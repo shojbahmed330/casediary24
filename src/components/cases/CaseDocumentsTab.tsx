@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import { FileText, Plus, Download, Trash2, Eye, Share2 } from "lucide-react";
 import { Button } from "@/components/cd/Button";
 import { Card } from "@/components/cd/Card";
