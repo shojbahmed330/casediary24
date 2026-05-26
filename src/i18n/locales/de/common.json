@@ -702,5 +702,106 @@
       "disable": "Disable portal",
       "disableConfirm": "If disabled, {{name}} can no longer access the portal. Continue?"
     }
+  },
+  "calendar": {
+    "courtClosed": "Court closed",
+    "noEvents": "No events on this day",
+    "hearings": "Hearings",
+    "personalEvents": "Personal events",
+    "addPersonalEvent": "Add personal event",
+    "addHearingHere": "Add hearing on this date",
+    "openCaseToAddHearing": "Open a case from the Cases page and add a hearing there.",
+    "goToCases": "Go to Cases",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "noHearings": "No hearings",
+    "noTime": "Time not set",
+    "noUpcoming": "No upcoming hearings",
+    "loadingMore": "Loading more...",
+    "moreCount": "+{{count}} more",
+    "weekdaysShort": {
+      "sun": "Sun",
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat"
+    },
+    "stats": {
+      "month": "This month",
+      "week": "This week",
+      "today": "Today",
+      "adjourned": "Adjourned"
+    },
+    "views": {
+      "monthly": "📅 Monthly",
+      "weekly": "📋 Weekly",
+      "agenda": "☰ Agenda"
+    },
+    "agendaFilters": {
+      "all": "All",
+      "mine": "Mine",
+      "pending": "Pending",
+      "completed": "Completed",
+      "urgent": "Urgent"
+    },
+    "eventTypes": {
+      "personal": "Personal",
+      "meeting": "Meeting",
+      "office": "Office",
+      "deadline": "Deadline",
+      "client_visit": "Client visit",
+      "other": "Other"
+    },
+    "event": {
+      "add": "Add event",
+      "title": "Title",
+      "titlePh": "e.g. Client meeting",
+      "type": "Event type",
+      "date": "Date",
+      "allDay": "All day",
+      "startTime": "Start time",
+      "endTime": "End time",
+      "color": "Color",
+      "description": "Description",
+      "save": "Save event",
+      "savedToast": "Added to calendar ✓",
+      "errTitle": "Title required",
+      "errDate": "Date required"
+    },
+    "conflict": {
+      "none": "No conflicts on this date",
+      "title": "Conflict warning",
+      "multipleTitle": "Multiple conflicts",
+      "descCount": "You already have {{count}} hearing(s) on this day:",
+      "addAnyway": "Add anyway"
+    },
+    "reminders": {
+      "metaTitle": "Reminders — CaseDiary",
+      "pageTitle": "Reminders",
+      "upcoming": "Upcoming",
+      "past": "Past",
+      "empty": "No upcoming reminders",
+      "backToCalendar": "Back to calendar",
+      "openPage": "Reminders",
+      "lawyerTitle": "Your notifications",
+      "lawyerSubtitle": "You will be notified before each hearing",
+      "clientTitle": "Notify client",
+      "clientSubtitle": "{{name}} will be notified on the portal",
+      "before7d": "7 days before",
+      "before3d": "3 days before",
+      "before1d": "1 day before",
+      "morningOf": "Morning of hearing",
+      "clientBefore3d": "Notify client 3 days before",
+      "clientBefore1d": "Notify client 1 day before",
+      "clientMorning": "Notify client morning of"
+    },
+    "banner": {
+      "today": "Hearing today",
+      "tomorrow": "Hearing tomorrow",
+      "view": "View",
+      "more": "more"
+    }
   }
 }
