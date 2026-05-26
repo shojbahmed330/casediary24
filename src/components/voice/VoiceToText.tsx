@@ -1,18 +1,24 @@
 import { useEffect, useRef, useState } from "react";
 import { Mic, MicOff } from "lucide-react";
+import { useTranslation } from "react-i18next";
+
+const LANG_MAP: Record<string, string> = {
+  bn: "bn-BD", en: "en-US", hi: "hi-IN", es: "es-ES", fa: "fa-IR", de: "de-DE",
+};
 
 interface Props {
-  lang?: "bn-BD" | "en-US";
+  lang?: string;
   onTranscript?: (text: string) => void;
   className?: string;
 }
 
 /**
  * Voice-to-text using the Web Speech API (SpeechRecognition).
- * Supports Bengali (bn-BD) on browsers that ship Chromium speech engines.
- * Falls back gracefully when the API is unavailable.
+ * Auto-detects speech locale from i18n; supports bn, en, hi, es, fa, de.
  */
-export function VoiceToText({ lang = "bn-BD", onTranscript, className }: Props) {
+export function VoiceToText({ lang, onTranscript, className }: Props) {
+  const { t, i18n } = useTranslation();
+  const speechLang = lang ?? LANG_MAP[i18n.language] ?? "en-US";
   const [supported, setSupported] = useState(true);
   const [listening, setListening] = useState(false);
   const [text, setText] = useState("");
@@ -26,7 +32,7 @@ export function VoiceToText({ lang = "bn-BD", onTranscript, className }: Props) 
       return;
     }
     const rec = new SR();
-    rec.lang = lang;
+    rec.lang = speechLang;
     rec.continuous = true;
     rec.interimResults = true;
     rec.onresult = (e: any) => {
@@ -37,11 +43,11 @@ export function VoiceToText({ lang = "bn-BD", onTranscript, className }: Props) 
       setText(full);
       onTranscript?.(full);
     };
-    rec.onerror = (e: any) => setError(e.error ?? "ভয়েস ত্রুটি");
+    rec.onerror = (e: any) => setError(e.error ?? t("voice.voiceError"));
     rec.onend = () => setListening(false);
     recRef.current = rec;
     return () => rec.stop();
-  }, [lang, onTranscript]);
+  }, [speechLang, onTranscript, t]);
 
   const toggle = () => {
     if (!recRef.current) return;
@@ -62,7 +68,7 @@ export function VoiceToText({ lang = "bn-BD", onTranscript, className }: Props) 
   if (!supported) {
     return (
       <div className={`rounded-lg border border-warning/30 bg-warning/10 p-3 text-xs ${className ?? ""}`}>
-        এই ব্রাউজারে ভয়েস-টু-টেক্সট সাপোর্ট নেই। Chrome/Edge ব্যবহার করুন।
+        {t("voice.notSupported")}
       </div>
     );
   }
@@ -80,7 +86,7 @@ export function VoiceToText({ lang = "bn-BD", onTranscript, className }: Props) 
           {listening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
         </button>
         <span className="text-xs text-text-secondary">
-          {listening ? "শুনছি... কথা বলুন" : "ভয়েস-টু-টেক্সট শুরু"}
+          {listening ? t("voice.listening") : t("voice.startVoice")}
         </span>
       </div>
       {text && (
