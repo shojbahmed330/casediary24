@@ -30,9 +30,163 @@
     "getStarted": "Loslegen",
     "login": "Anmelden",
     "features": "Funktionen",
-    "pricing": "Preise",
+    "pricing": {
+      "title": "Einfache, faire Preise",
+      "subtitle": "Wähle einen Plan, der zu deiner Kanzlei passt",
+      "popular": "Am beliebtesten",
+      "perMonth": "/Mon.",
+      "customPrice": "Individuell",
+      "solo": {
+        "name": "Solo",
+        "price": "৳999",
+        "tag": "Für Einzelanwälte",
+        "cta": "Loslegen",
+        "features": [
+          "1 Nutzer",
+          "Unbegrenzte Fälle",
+          "Gerichtstermin-Erinnerungen",
+          "Mandantenverwaltung",
+          "5 GB Dokumentenspeicher",
+          "Rechnungsstellung"
+        ]
+      },
+      "team": {
+        "name": "Team",
+        "price": "৳2499",
+        "tag": "Für kleine Teams",
+        "cta": "Loslegen",
+        "features": [
+          "Alles aus Solo +",
+          "5 Nutzer",
+          "Team-Aufgabenverwaltung",
+          "Mandantenportal",
+          "20 GB Speicher",
+          "KI-Assistent",
+          "Prioritäts-Support"
+        ]
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "price": "Individuell",
+        "tag": "Für große Kanzleien",
+        "cta": "Kontaktiere uns",
+        "features": [
+          "Alles aus Team +",
+          "Unbegrenzte Nutzer",
+          "Individuelle Integrationen",
+          "Dedizierter Support",
+          "Daten-Backup"
+        ]
+      }
+    },
     "testimonials": "Erfahrungen",
-    "tryFree": "Kostenlos testen"
+    "tryFree": "Kostenlos testen",
+    "demo": {
+      "greeting": "Guten Morgen, RA Rahim",
+      "todayDates": "Heutige Gerichtstermine",
+      "case1Title": "Aktenzeichen 123/2025",
+      "case1Court": "Bezirksgericht Dhaka",
+      "case2Title": "Aktenzeichen 456/2025",
+      "case2Court": "Gericht Chattogram",
+      "case3Title": "Aktenzeichen 789/2025",
+      "case3Court": "Oberster Gerichtshof",
+      "statusUrgent": "Dringend",
+      "statusPending": "Ausstehend",
+      "statusActive": "Aktiv",
+      "aiReady": "KI-Assistent bereit"
+    },
+    "stats": {
+      "lawyers": "Anwälte",
+      "cases": "Verwaltete Fälle",
+      "satisfied": "Zufriedene Mandanten",
+      "trialDays": "Kostenlose Testversion",
+      "lawyersValue": "500+",
+      "casesValue": "10.000+",
+      "satisfiedValue": "98%",
+      "trialValue": "30 Tage"
+    },
+    "featuresSection": {
+      "title": "Warum CaseDiary wählen?",
+      "subtitle": "Alle Funktionen für deine Kanzlei an einem Ort",
+      "items": {
+        "caseMgmt": {
+          "t": "Fallverwaltung",
+          "d": "Alle Fallinformationen an einem Ort. Verfolge sie einfach mit einem Kanban-Board."
+        },
+        "reminder": {
+          "t": "Gerichtstermin-Erinnerungen",
+          "d": "Verpasse keinen wichtigen Termin. Automatische Warnungen 7 Tage im Voraus."
+        },
+        "portal": {
+          "t": "Mandantenportal",
+          "d": "Mandanten können ihre Fallaktualisierungen selbst einsehen."
+        },
+        "billing": {
+          "t": "Honorare & Abrechnung",
+          "d": "Rechnungen erstellen, Zahlungen verfolgen, Umsätze analysieren — alles an einem Ort."
+        },
+        "docs": {
+          "t": "Dokumentenverwaltung",
+          "d": "Alle Dokumente sicher in der Cloud. Zugriff von überall, jederzeit."
+        },
+        "ai": {
+          "t": "KI-Assistent",
+          "d": "Schriftsätze entwerfen, recherchieren und Fälle zusammenfassen — mit KI in Sekunden."
+        }
+      }
+    },
+    "how": {
+      "title": "Wie fange ich an?",
+      "subtitle": "In nur 3 einfachen Schritten",
+      "step1": {
+        "n": "1",
+        "t": "Konto erstellen",
+        "d": "Kostenlos mit deiner E-Mail anmelden"
+      },
+      "step2": {
+        "n": "2",
+        "t": "Büro einrichten",
+        "d": "Kanzlei und Team hinzufügen"
+      },
+      "step3": {
+        "n": "3",
+        "t": "Loslegen!",
+        "d": "Fall hinzufügen und starten"
+      }
+    },
+    "testimonialsSection": {
+      "title": "Was unsere Kunden sagen",
+      "t1": {
+        "name": "RA Rahim Uddin",
+        "court": "Bezirksgericht Dhaka",
+        "quote": "Seit ich CaseDiary nutze, habe ich keinen einzigen Termin verpasst. Alles ist organisiert und einfach."
+      },
+      "t2": {
+        "name": "RA Sumaiya Begum",
+        "court": "Chattogram",
+        "quote": "Mein 4-köpfiges Team arbeitet jetzt viel organisierter. Die Abrechnung ist viel einfacher."
+      },
+      "t3": {
+        "name": "RA Karim Saheb",
+        "court": "Sylhet",
+        "quote": "Mandanten erhalten jetzt alle Updates über das Portal. Telefonanrufe haben sich halbiert."
+      }
+    },
+    "footer": {
+      "tagline": "Modernes Kanzleimanagement für Anwälte in Bangladesch",
+      "product": "Produkt",
+      "support": "Support",
+      "legal": "Rechtliches",
+      "features": "Funktionen",
+      "pricing": "Preise",
+      "demo": "Demo",
+      "help": "Hilfe-Center",
+      "contact": "Kontakt",
+      "faq": "FAQ",
+      "privacy": "Datenschutz",
+      "terms": "Bedingungen",
+      "copyright": "© 2025 CaseDiary. Alle Rechte vorbehalten."
+    }
   },
   "auth": {
     "loginTitle": "In Ihr Konto einloggen",

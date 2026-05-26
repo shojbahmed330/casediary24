@@ -30,9 +30,163 @@
     "getStarted": "Get started",
     "login": "Log in",
     "features": "Features",
-    "pricing": "Pricing",
+    "pricing": {
+      "title": "Simple, affordable pricing",
+      "subtitle": "Pick a plan that fits your chamber",
+      "popular": "Most popular",
+      "perMonth": "/mo",
+      "customPrice": "Custom",
+      "solo": {
+        "name": "Solo",
+        "price": "৳999",
+        "tag": "For solo lawyers",
+        "cta": "Get started",
+        "features": [
+          "1 user",
+          "Unlimited cases",
+          "Court reminders",
+          "Client management",
+          "5GB document storage",
+          "Invoicing"
+        ]
+      },
+      "team": {
+        "name": "Team",
+        "price": "৳2499",
+        "tag": "For small teams",
+        "cta": "Get started",
+        "features": [
+          "Everything in Solo +",
+          "5 users",
+          "Team task management",
+          "Client portal",
+          "20GB document storage",
+          "AI assistant",
+          "Priority support"
+        ]
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "price": "Custom",
+        "tag": "For large law firms",
+        "cta": "Contact us",
+        "features": [
+          "Everything in Team +",
+          "Unlimited users",
+          "Custom integrations",
+          "Dedicated support",
+          "Data backup"
+        ]
+      }
+    },
     "testimonials": "Testimonials",
-    "tryFree": "Try for free"
+    "tryFree": "Try for free",
+    "demo": {
+      "greeting": "Good morning, Adv. Rahim",
+      "todayDates": "Today's court dates",
+      "case1Title": "Case No. 123/2025",
+      "case1Court": "Dhaka District Court",
+      "case2Title": "Case No. 456/2025",
+      "case2Court": "Chattogram Court",
+      "case3Title": "Case No. 789/2025",
+      "case3Court": "High Court",
+      "statusUrgent": "Urgent",
+      "statusPending": "Pending",
+      "statusActive": "Active",
+      "aiReady": "AI assistant ready"
+    },
+    "stats": {
+      "lawyers": "Lawyers",
+      "cases": "Cases managed",
+      "satisfied": "Happy clients",
+      "trialDays": "Free trial",
+      "lawyersValue": "500+",
+      "casesValue": "10,000+",
+      "satisfiedValue": "98%",
+      "trialValue": "30 days"
+    },
+    "featuresSection": {
+      "title": "Why choose CaseDiary?",
+      "subtitle": "Every feature you need to run your chamber, in one place",
+      "items": {
+        "caseMgmt": {
+          "t": "Case management",
+          "d": "All case info in one place. Track easily with a Kanban board."
+        },
+        "reminder": {
+          "t": "Court date reminders",
+          "d": "Never miss an important date. Automatic alerts 7 days in advance."
+        },
+        "portal": {
+          "t": "Client portal",
+          "d": "Clients can view their case updates themselves."
+        },
+        "billing": {
+          "t": "Fees & billing",
+          "d": "Create invoices, track payments, analyze revenue — all in one place."
+        },
+        "docs": {
+          "t": "Document management",
+          "d": "All files secured in the cloud. Access from anywhere, anytime."
+        },
+        "ai": {
+          "t": "AI assistant",
+          "d": "Draft pleadings, run research, and summarize cases — with AI in seconds."
+        }
+      }
+    },
+    "how": {
+      "title": "How do I get started?",
+      "subtitle": "In just 3 easy steps",
+      "step1": {
+        "n": "1",
+        "t": "Create an account",
+        "d": "Sign up free with your email"
+      },
+      "step2": {
+        "n": "2",
+        "t": "Set up your office",
+        "d": "Add your chamber and team"
+      },
+      "step3": {
+        "n": "3",
+        "t": "Start working!",
+        "d": "Add a case and you're off"
+      }
+    },
+    "testimonialsSection": {
+      "title": "What our customers say",
+      "t1": {
+        "name": "Adv. Rahim Uddin",
+        "court": "Dhaka District Court",
+        "quote": "After using CaseDiary I haven't missed a single date. Everything is organized and simple."
+      },
+      "t2": {
+        "name": "Adv. Sumaiya Begum",
+        "court": "Chattogram",
+        "quote": "My team of 4 now works in a much more organized way. Billing is so much easier."
+      },
+      "t3": {
+        "name": "Adv. Karim Saheb",
+        "court": "Sylhet",
+        "quote": "Clients now get all updates from the portal. Phone calls have dropped by half."
+      }
+    },
+    "footer": {
+      "tagline": "Modern practice management for lawyers in Bangladesh",
+      "product": "Product",
+      "support": "Support",
+      "legal": "Legal",
+      "features": "Features",
+      "pricing": "Pricing",
+      "demo": "Demo",
+      "help": "Help Center",
+      "contact": "Contact",
+      "faq": "FAQ",
+      "privacy": "Privacy Policy",
+      "terms": "Terms",
+      "copyright": "© 2025 CaseDiary. All rights reserved."
+    }
   },
   "auth": {
     "loginTitle": "Sign in to your account",
