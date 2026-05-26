@@ -34,6 +34,7 @@ import { Route as AuthenticatedDocumentsTemplatesRouteImport } from './routes/_a
 import { Route as AuthenticatedClientsClientIdRouteImport } from './routes/_authenticated/clients.$clientId'
 import { Route as AuthenticatedCasesCaseIdRouteImport } from './routes/_authenticated/cases.$caseId'
 import { Route as AuthenticatedCalendarRemindersRouteImport } from './routes/_authenticated/calendar.reminders'
+import { Route as AuthenticatedDocumentsTemplatesIdRouteImport } from './routes/_authenticated/documents.templates.$id'
 
 const VerifyEmailRoute = VerifyEmailRouteImport.update({
   id: '/verify-email',
@@ -165,6 +166,12 @@ const AuthenticatedCalendarRemindersRoute =
     path: '/reminders',
     getParentRoute: () => AuthenticatedCalendarRoute,
   } as any)
+const AuthenticatedDocumentsTemplatesIdRoute =
+  AuthenticatedDocumentsTemplatesIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedDocumentsTemplatesRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -188,9 +195,10 @@ export interface FileRoutesByFullPath {
   '/calendar/reminders': typeof AuthenticatedCalendarRemindersRoute
   '/cases/$caseId': typeof AuthenticatedCasesCaseIdRoute
   '/clients/$clientId': typeof AuthenticatedClientsClientIdRoute
-  '/documents/templates': typeof AuthenticatedDocumentsTemplatesRoute
+  '/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
   '/cases/': typeof AuthenticatedCasesIndexRoute
   '/clients/': typeof AuthenticatedClientsIndexRoute
+  '/documents/templates/$id': typeof AuthenticatedDocumentsTemplatesIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -212,9 +220,10 @@ export interface FileRoutesByTo {
   '/calendar/reminders': typeof AuthenticatedCalendarRemindersRoute
   '/cases/$caseId': typeof AuthenticatedCasesCaseIdRoute
   '/clients/$clientId': typeof AuthenticatedClientsClientIdRoute
-  '/documents/templates': typeof AuthenticatedDocumentsTemplatesRoute
+  '/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
   '/cases': typeof AuthenticatedCasesIndexRoute
   '/clients': typeof AuthenticatedClientsIndexRoute
+  '/documents/templates/$id': typeof AuthenticatedDocumentsTemplatesIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -240,9 +249,10 @@ export interface FileRoutesById {
   '/_authenticated/calendar/reminders': typeof AuthenticatedCalendarRemindersRoute
   '/_authenticated/cases/$caseId': typeof AuthenticatedCasesCaseIdRoute
   '/_authenticated/clients/$clientId': typeof AuthenticatedClientsClientIdRoute
-  '/_authenticated/documents/templates': typeof AuthenticatedDocumentsTemplatesRoute
+  '/_authenticated/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
   '/_authenticated/cases/': typeof AuthenticatedCasesIndexRoute
   '/_authenticated/clients/': typeof AuthenticatedClientsIndexRoute
+  '/_authenticated/documents/templates/$id': typeof AuthenticatedDocumentsTemplatesIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -271,6 +281,7 @@ export interface FileRouteTypes {
     | '/documents/templates'
     | '/cases/'
     | '/clients/'
+    | '/documents/templates/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -295,6 +306,7 @@ export interface FileRouteTypes {
     | '/documents/templates'
     | '/cases'
     | '/clients'
+    | '/documents/templates/$id'
   id:
     | '__root__'
     | '/'
@@ -322,6 +334,7 @@ export interface FileRouteTypes {
     | '/_authenticated/documents/templates'
     | '/_authenticated/cases/'
     | '/_authenticated/clients/'
+    | '/_authenticated/documents/templates/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -512,6 +525,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCalendarRemindersRouteImport
       parentRoute: typeof AuthenticatedCalendarRoute
     }
+    '/_authenticated/documents/templates/$id': {
+      id: '/_authenticated/documents/templates/$id'
+      path: '/$id'
+      fullPath: '/documents/templates/$id'
+      preLoaderRoute: typeof AuthenticatedDocumentsTemplatesIdRouteImport
+      parentRoute: typeof AuthenticatedDocumentsTemplatesRoute
+    }
   }
 }
 
@@ -554,13 +574,29 @@ const AuthenticatedClientsRouteChildren: AuthenticatedClientsRouteChildren = {
 const AuthenticatedClientsRouteWithChildren =
   AuthenticatedClientsRoute._addFileChildren(AuthenticatedClientsRouteChildren)
 
+interface AuthenticatedDocumentsTemplatesRouteChildren {
+  AuthenticatedDocumentsTemplatesIdRoute: typeof AuthenticatedDocumentsTemplatesIdRoute
+}
+
+const AuthenticatedDocumentsTemplatesRouteChildren: AuthenticatedDocumentsTemplatesRouteChildren =
+  {
+    AuthenticatedDocumentsTemplatesIdRoute:
+      AuthenticatedDocumentsTemplatesIdRoute,
+  }
+
+const AuthenticatedDocumentsTemplatesRouteWithChildren =
+  AuthenticatedDocumentsTemplatesRoute._addFileChildren(
+    AuthenticatedDocumentsTemplatesRouteChildren,
+  )
+
 interface AuthenticatedDocumentsRouteChildren {
-  AuthenticatedDocumentsTemplatesRoute: typeof AuthenticatedDocumentsTemplatesRoute
+  AuthenticatedDocumentsTemplatesRoute: typeof AuthenticatedDocumentsTemplatesRouteWithChildren
 }
 
 const AuthenticatedDocumentsRouteChildren: AuthenticatedDocumentsRouteChildren =
   {
-    AuthenticatedDocumentsTemplatesRoute: AuthenticatedDocumentsTemplatesRoute,
+    AuthenticatedDocumentsTemplatesRoute:
+      AuthenticatedDocumentsTemplatesRouteWithChildren,
   }
 
 const AuthenticatedDocumentsRouteWithChildren =
