@@ -33,10 +33,10 @@ export function AgendaView({
     io.observe(el); return () => io.disconnect();
   }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
 
-  const items = (data?.pages ?? []).flat();
+  const items: any[] = (data?.pages ?? []).flat() as any[];
   const grouped = useMemo(() => {
     const map: Record<string, any[]> = {};
-    for (const h of items) (map[h.hearing_date] ||= []).push(h);
+    for (const h of items) (map[(h as any).hearing_date] ||= []).push(h);
     return map;
   }, [items]);
   const dates = Object.keys(grouped).sort();
