@@ -8,10 +8,10 @@ import { LoadingSpinner } from "@/components/cd/LoadingSpinner";
 import { Button } from "@/components/cd/Button";
 import { Input } from "@/components/cd/Input";
 import { CaseCard, CaseCardSkeleton } from "@/components/cases/CaseCard";
-import { CaseKanbanCard } from "@/components/cases/CaseKanbanCard";
+import { CasesKanbanBoard } from "@/components/cases/CasesKanbanBoard";
 import { AddCaseSheet } from "@/components/cases/AddCaseSheet";
 import {
-  useCasesList, useCasesStats, useCasesKanban, KANBAN_COLUMNS,
+  useCasesList, useCasesStats, useCasesKanban,
   type CaseListFilter, type CaseSort,
 } from "@/hooks/useCases";
 import { formatLocaleNumber } from "@/utils/formatLocale";
@@ -129,22 +129,7 @@ function CasesListPage() {
         kanban.isLoading ? (
           <div className="flex justify-center py-12"><LoadingSpinner /></div>
         ) : (
-          <div className="flex gap-3 overflow-x-auto pb-4 snap-x">
-            {KANBAN_COLUMNS.map((col) => {
-              const items = kanban.data?.[col.status] ?? [];
-              return (
-                <div key={col.status} className="shrink-0 w-[280px] md:w-[300px] snap-start">
-                  <div className="bg-secondary/60 rounded-t-xl px-3 py-2 flex items-center justify-between">
-                    <span className="font-semibold text-sm text-foreground">{t(`cases.kanban.${col.key}`)}</span>
-                    <span className="text-xs text-text-secondary">{items.length}</span>
-                  </div>
-                  <div className="bg-secondary/30 rounded-b-xl p-2 min-h-[200px] space-y-2">
-                    {items.map((c: any) => <CaseKanbanCard key={c.id} c={c} />)}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <CasesKanbanBoard data={kanban.data ?? {}} />
         )
       )}
 
