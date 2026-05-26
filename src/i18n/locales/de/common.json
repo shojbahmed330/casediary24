@@ -359,5 +359,105 @@
     },
     "indexMetaTitle": "CaseDiary — Kanzleimanagement-Software für Anwälte",
     "indexMetaDesc": "Fall-, Mandanten-, Kalender- und Abrechnungssoftware."
+  },
+  "dashboard": {
+    "viewAll": "Alle anzeigen",
+    "greeting": {
+      "morning": "Guten Morgen, {{name}}! ☀️",
+      "noon": "Guten Tag, {{name}}! 🌤",
+      "evening": "Guten Abend, {{name}}! 🌅",
+      "night": "Gute Nacht, {{name}}! 🌙"
+    },
+    "status": {
+      "todayHearings": "Sie haben heute {{count}} Verhandlung(en)",
+      "weekHearings": "{{count}} Verhandlung(en) diese Woche",
+      "quietDay": "Heute keine Verhandlungen — ein ruhiger Tag!"
+    },
+    "today": {
+      "title": "Heutige Verhandlungen",
+      "empty": "Heute keine Verhandlungen",
+      "viewUpcoming": "Anstehende Verhandlungen"
+    },
+    "stats": {
+      "activeCases": "Aktive Fälle",
+      "clients": "Mandanten",
+      "weekHearings": "Verhandlungen diese Woche",
+      "pendingTasks": "Offene Aufgaben",
+      "overdueCount": "{{count}} überfällig"
+    },
+    "financial": {
+      "title": "Finanzüberblick",
+      "details": "Details",
+      "monthIncome": "Einnahmen diesen Monat",
+      "unpaid": "Offener Betrag",
+      "collectSoon": "Bald eintreiben",
+      "allPaid": "Alles bezahlt ✓"
+    },
+    "upcoming": {
+      "title": "Anstehende Verhandlungen",
+      "empty": "Keine anstehenden Verhandlungen.",
+      "today": "Heute",
+      "tomorrow": "Morgen",
+      "inDays": "{{count}} Tage",
+      "overdue": "Überfällig"
+    },
+    "tasks": {
+      "title": "Meine Aufgaben",
+      "empty": "Keine offenen Aufgaben. Tolle Arbeit! 🎉",
+      "markDone": "Als erledigt markieren",
+      "completed": "Aufgabe erledigt! ✓"
+    },
+    "recentCases": {
+      "title": "Aktuelle Fälle",
+      "empty": "Noch keine Fälle hinzugefügt",
+      "addNew": "Neuen Fall hinzufügen"
+    },
+    "quick": {
+      "title": "Schnellaktionen",
+      "case": "Neuer Fall",
+      "client": "Neuer Mandant",
+      "court": "Gerichtstermin",
+      "task": "Neue Aufgabe",
+      "voice": "Sprachnotiz",
+      "invoice": "Rechnung erstellen"
+    },
+    "activity": {
+      "title": "Letzte Aktivität",
+      "empty": "Noch keine Aktivität. Legen Sie los!",
+      "actions": {
+        "case_created": "{{userName}} hat einen neuen Fall hinzugefügt: {{entityName}}",
+        "client_added": "{{userName}} hat einen neuen Mandanten hinzugefügt: {{entityName}}",
+        "court_date_added": "{{userName}} hat einen Gerichtstermin hinzugefügt: {{entityName}}",
+        "invoice_paid": "Rechnung {{entityName}} wurde bezahlt",
+        "task_completed": "{{userName}} hat die Aufgabe erledigt: {{entityName}}",
+        "document_uploaded": "{{userName}} hat ein Dokument hochgeladen: {{entityName}}",
+        "hearing_outcome_recorded": "{{userName}} hat das Verhandlungsergebnis erfasst",
+        "voice_note_added": "{{userName}} hat eine Sprachnotiz hinzugefügt"
+      }
+    },
+    "hearingStatus": {
+      "scheduled": "Geplant",
+      "completed": "Abgeschlossen",
+      "adjourned": "Vertagt",
+      "cancelled": "Abgesagt",
+      "urgent": "Dringend"
+    },
+    "caseStatus": {
+      "active": "Aktiv",
+      "pending": "Ausstehend",
+      "hearing": "Verhandlung",
+      "judgement_pending": "Urteil ausstehend",
+      "won": "Gewonnen",
+      "lost": "Verloren",
+      "settled": "Vergleich",
+      "withdrawn": "Zurückgezogen",
+      "archived": "Archiviert"
+    },
+    "priority": {
+      "low": "Niedrig",
+      "normal": "Normal",
+      "high": "Hoch",
+      "urgent": "Dringend"
+    }
   }
 }

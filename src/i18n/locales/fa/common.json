@@ -359,5 +359,105 @@
     },
     "indexMetaTitle": "CaseDiary — نرم‌افزار مدیریت دفتر وکالت",
     "indexMetaDesc": "نرم‌افزار مدیریت پرونده، موکل، تقویم و صورت‌حساب."
+  },
+  "dashboard": {
+    "viewAll": "مشاهده همه",
+    "greeting": {
+      "morning": "صبح بخیر، {{name}}! ☀️",
+      "noon": "ظهر بخیر، {{name}}! 🌤",
+      "evening": "عصر بخیر، {{name}}! 🌅",
+      "night": "شب بخیر، {{name}}! 🌙"
+    },
+    "status": {
+      "todayHearings": "امروز {{count}} جلسه دادگاه دارید",
+      "weekHearings": "این هفته {{count}} جلسه دارید",
+      "quietDay": "امروز جلسه‌ای نیست — روز آرام!"
+    },
+    "today": {
+      "title": "جلسات امروز",
+      "empty": "امروز جلسه‌ای نیست",
+      "viewUpcoming": "جلسات آتی"
+    },
+    "stats": {
+      "activeCases": "پرونده‌های فعال",
+      "clients": "موکلان",
+      "weekHearings": "جلسات این هفته",
+      "pendingTasks": "وظایف باقی‌مانده",
+      "overdueCount": "{{count}} عقب‌افتاده"
+    },
+    "financial": {
+      "title": "خلاصه مالی",
+      "details": "جزئیات",
+      "monthIncome": "درآمد این ماه",
+      "unpaid": "مبلغ پرداخت‌نشده",
+      "collectSoon": "سریع وصول کنید",
+      "allPaid": "همه پرداخت شد ✓"
+    },
+    "upcoming": {
+      "title": "جلسات آتی",
+      "empty": "جلسه‌ی آتی وجود ندارد.",
+      "today": "امروز",
+      "tomorrow": "فردا",
+      "inDays": "{{count}} روز",
+      "overdue": "عقب‌افتاده"
+    },
+    "tasks": {
+      "title": "وظایف من",
+      "empty": "وظیفه‌ای باقی نمانده. عالی! 🎉",
+      "markDone": "علامت‌گذاری به‌عنوان انجام‌شده",
+      "completed": "وظیفه انجام شد! ✓"
+    },
+    "recentCases": {
+      "title": "پرونده‌های اخیر",
+      "empty": "هنوز پرونده‌ای اضافه نشده",
+      "addNew": "افزودن پرونده جدید"
+    },
+    "quick": {
+      "title": "اقدامات سریع",
+      "case": "پرونده جدید",
+      "client": "موکل جدید",
+      "court": "تاریخ دادگاه",
+      "task": "وظیفه جدید",
+      "voice": "یادداشت صوتی",
+      "invoice": "ایجاد فاکتور"
+    },
+    "activity": {
+      "title": "فعالیت‌های اخیر",
+      "empty": "هنوز فعالیتی نیست. شروع کنید!",
+      "actions": {
+        "case_created": "{{userName}} پرونده جدید اضافه کرد: {{entityName}}",
+        "client_added": "{{userName}} موکل جدید اضافه کرد: {{entityName}}",
+        "court_date_added": "{{userName}} تاریخ دادگاه اضافه کرد: {{entityName}}",
+        "invoice_paid": "فاکتور {{entityName}} پرداخت شد",
+        "task_completed": "{{userName}} وظیفه را انجام داد: {{entityName}}",
+        "document_uploaded": "{{userName}} سند بارگذاری کرد: {{entityName}}",
+        "hearing_outcome_recorded": "{{userName}} نتیجه جلسه را ثبت کرد",
+        "voice_note_added": "{{userName}} یادداشت صوتی اضافه کرد"
+      }
+    },
+    "hearingStatus": {
+      "scheduled": "برنامه‌ریزی‌شده",
+      "completed": "انجام‌شده",
+      "adjourned": "موکول",
+      "cancelled": "لغو",
+      "urgent": "فوری"
+    },
+    "caseStatus": {
+      "active": "فعال",
+      "pending": "در انتظار",
+      "hearing": "جلسه",
+      "judgement_pending": "حکم در انتظار",
+      "won": "برنده",
+      "lost": "بازنده",
+      "settled": "حل‌شده",
+      "withdrawn": "مسترد",
+      "archived": "بایگانی"
+    },
+    "priority": {
+      "low": "کم",
+      "normal": "عادی",
+      "high": "زیاد",
+      "urgent": "فوری"
+    }
   }
 }

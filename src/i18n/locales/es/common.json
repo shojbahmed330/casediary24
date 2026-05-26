@@ -359,5 +359,105 @@
     },
     "indexMetaTitle": "CaseDiary — Software de gestión para abogados",
     "indexMetaDesc": "Software de gestión de casos, clientes, calendario y facturación."
+  },
+  "dashboard": {
+    "viewAll": "Ver todo",
+    "greeting": {
+      "morning": "Buenos días, {{name}}! ☀️",
+      "noon": "Buenas tardes, {{name}}! 🌤",
+      "evening": "Buenas tardes, {{name}}! 🌅",
+      "night": "Buenas noches, {{name}}! 🌙"
+    },
+    "status": {
+      "todayHearings": "Tienes {{count}} audiencia(s) hoy",
+      "weekHearings": "{{count}} audiencia(s) esta semana",
+      "quietDay": "Sin audiencias hoy — ¡día tranquilo!"
+    },
+    "today": {
+      "title": "Audiencias de hoy",
+      "empty": "Sin audiencias hoy",
+      "viewUpcoming": "Próximas audiencias"
+    },
+    "stats": {
+      "activeCases": "Casos activos",
+      "clients": "Clientes",
+      "weekHearings": "Audiencias esta semana",
+      "pendingTasks": "Tareas pendientes",
+      "overdueCount": "{{count}} vencidas"
+    },
+    "financial": {
+      "title": "Resumen financiero",
+      "details": "Detalles",
+      "monthIncome": "Ingresos del mes",
+      "unpaid": "Importe pendiente",
+      "collectSoon": "Cobrar pronto",
+      "allPaid": "Todo pagado ✓"
+    },
+    "upcoming": {
+      "title": "Próximas audiencias",
+      "empty": "Sin próximas audiencias.",
+      "today": "Hoy",
+      "tomorrow": "Mañana",
+      "inDays": "{{count}} días",
+      "overdue": "Vencida"
+    },
+    "tasks": {
+      "title": "Mis tareas",
+      "empty": "Sin tareas pendientes. ¡Excelente trabajo! 🎉",
+      "markDone": "Marcar como hecha",
+      "completed": "¡Tarea completada! ✓"
+    },
+    "recentCases": {
+      "title": "Casos recientes",
+      "empty": "Aún no hay casos añadidos",
+      "addNew": "Añadir nuevo caso"
+    },
+    "quick": {
+      "title": "Acciones rápidas",
+      "case": "Nuevo caso",
+      "client": "Nuevo cliente",
+      "court": "Fecha de corte",
+      "task": "Nueva tarea",
+      "voice": "Nota de voz",
+      "invoice": "Crear factura"
+    },
+    "activity": {
+      "title": "Actividad reciente",
+      "empty": "Aún sin actividad. ¡Empieza!",
+      "actions": {
+        "case_created": "{{userName}} añadió un nuevo caso: {{entityName}}",
+        "client_added": "{{userName}} añadió un nuevo cliente: {{entityName}}",
+        "court_date_added": "{{userName}} añadió fecha de corte: {{entityName}}",
+        "invoice_paid": "Factura {{entityName}} pagada",
+        "task_completed": "{{userName}} completó la tarea: {{entityName}}",
+        "document_uploaded": "{{userName}} subió un documento: {{entityName}}",
+        "hearing_outcome_recorded": "{{userName}} registró resultado de audiencia",
+        "voice_note_added": "{{userName}} añadió una nota de voz"
+      }
+    },
+    "hearingStatus": {
+      "scheduled": "Programada",
+      "completed": "Completada",
+      "adjourned": "Aplazada",
+      "cancelled": "Cancelada",
+      "urgent": "Urgente"
+    },
+    "caseStatus": {
+      "active": "Activo",
+      "pending": "Pendiente",
+      "hearing": "Audiencia",
+      "judgement_pending": "Fallo pendiente",
+      "won": "Ganado",
+      "lost": "Perdido",
+      "settled": "Acordado",
+      "withdrawn": "Retirado",
+      "archived": "Archivado"
+    },
+    "priority": {
+      "low": "Baja",
+      "normal": "Normal",
+      "high": "Alta",
+      "urgent": "Urgente"
+    }
   }
 }
