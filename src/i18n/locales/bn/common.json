@@ -702,5 +702,106 @@
       "disable": "পোর্টাল বন্ধ করুন",
       "disableConfirm": "বন্ধ করলে {{name}} আর পোর্টালে প্রবেশ করতে পারবেন না। নিশ্চিত?"
     }
+  },
+  "calendar": {
+    "courtClosed": "আদালত বন্ধ",
+    "noEvents": "এই দিনে কিছু নেই",
+    "hearings": "শুনানি",
+    "personalEvents": "ব্যক্তিগত ঘটনা",
+    "addPersonalEvent": "ব্যক্তিগত ঘটনা যোগ করুন",
+    "addHearingHere": "এই দিনে শুনানি যোগ করুন",
+    "openCaseToAddHearing": "কেস পেইজে গিয়ে একটি কেস খুলুন এবং সেখানে শুনানি যোগ করুন।",
+    "goToCases": "কেসে যান",
+    "today": "আজ",
+    "tomorrow": "আগামীকাল",
+    "noHearings": "শুনানি নেই",
+    "noTime": "সময় নির্ধারিত নেই",
+    "noUpcoming": "কোনো আসন্ন শুনানি নেই",
+    "loadingMore": "আরও লোড হচ্ছে...",
+    "moreCount": "+{{count}} আরও",
+    "weekdaysShort": {
+      "sun": "রবি",
+      "mon": "সোম",
+      "tue": "মঙ্গ",
+      "wed": "বুধ",
+      "thu": "বৃহ",
+      "fri": "শুক্র",
+      "sat": "শনি"
+    },
+    "stats": {
+      "month": "এই মাসে",
+      "week": "এই সপ্তাহে",
+      "today": "আজ",
+      "adjourned": "মুলতবি"
+    },
+    "views": {
+      "monthly": "📅 মাসিক",
+      "weekly": "📋 সাপ্তাহিক",
+      "agenda": "☰ তালিকা"
+    },
+    "agendaFilters": {
+      "all": "সকল",
+      "mine": "আমার",
+      "pending": "পেন্ডিং",
+      "completed": "সম্পন্ন",
+      "urgent": "জরুরি"
+    },
+    "eventTypes": {
+      "personal": "ব্যক্তিগত",
+      "meeting": "মিটিং",
+      "office": "অফিস",
+      "deadline": "ডেডলাইন",
+      "client_visit": "মক্কেল সাক্ষাৎ",
+      "other": "অন্যান্য"
+    },
+    "event": {
+      "add": "ঘটনা যোগ করুন",
+      "title": "শিরোনাম",
+      "titlePh": "যেমন: মক্কেল মিটিং",
+      "type": "ঘটনার ধরন",
+      "date": "তারিখ",
+      "allDay": "সারাদিন",
+      "startTime": "শুরুর সময়",
+      "endTime": "শেষ সময়",
+      "color": "রং",
+      "description": "বিবরণ",
+      "save": "ঘটনা সেভ করুন",
+      "savedToast": "ক্যালেন্ডারে যোগ হয়েছে ✓",
+      "errTitle": "শিরোনাম দরকার",
+      "errDate": "তারিখ দরকার"
+    },
+    "conflict": {
+      "none": "এই তারিখে কোনো সংঘর্ষ নেই",
+      "title": "সংঘাত সতর্কতা",
+      "multipleTitle": "একাধিক সংঘাত",
+      "descCount": "এই দিনে আপনার ইতিমধ্যে {{count}}টি শুনানি আছে:",
+      "addAnyway": "তবুও যোগ করুন"
+    },
+    "reminders": {
+      "metaTitle": "রিমাইন্ডার — CaseDiary",
+      "pageTitle": "রিমাইন্ডার",
+      "upcoming": "আসন্ন রিমাইন্ডার",
+      "past": "পুরনো রিমাইন্ডার",
+      "empty": "কোনো আসন্ন রিমাইন্ডার নেই",
+      "backToCalendar": "ক্যালেন্ডারে ফিরুন",
+      "openPage": "রিমাইন্ডার",
+      "lawyerTitle": "আপনার নোটিফিকেশন",
+      "lawyerSubtitle": "এই শুনানির আগে আপনাকে জানানো হবে",
+      "clientTitle": "মক্কেলকে জানানো হবে",
+      "clientSubtitle": "{{name}}-কে পোর্টালে নোটিফিকেশন যাবে",
+      "before7d": "৭ দিন আগে",
+      "before3d": "৩ দিন আগে",
+      "before1d": "১ দিন আগে",
+      "morningOf": "শুনানির দিন সকালে",
+      "clientBefore3d": "মক্কেলকে ৩ দিন আগে জানাও",
+      "clientBefore1d": "মক্কেলকে ১ দিন আগে জানাও",
+      "clientMorning": "মক্কেলকে শুনানির দিন সকালে জানাও"
+    },
+    "banner": {
+      "today": "আজ শুনানি আছে",
+      "tomorrow": "আগামীকাল শুনানি",
+      "view": "দেখুন",
+      "more": "আরও"
+    }
   }
 }

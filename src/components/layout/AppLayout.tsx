@@ -4,6 +4,7 @@ import { BottomNav } from "./BottomNav";
 import { MoreSheet } from "./MoreSheet";
 import { MobileHeader } from "./MobileHeader";
 import { DesktopHeader } from "./DesktopHeader";
+import { HearingReminderBanner } from "@/components/notifications/HearingReminderBanner";
 
 /** Wrapper for all authenticated pages — provides sidebar + bottom nav shell. */
 export function AppLayout({ children }: { children: ReactNode }) {
@@ -15,6 +16,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
       <div className="md:ml-[260px] flex flex-col min-h-screen">
         <MobileHeader />
         <DesktopHeader />
+        <HearingReminderBanner />
         <main
           className="flex-1 p-4 md:p-6"
           style={{ paddingBottom: "calc(80px + env(safe-area-inset-bottom))" }}
