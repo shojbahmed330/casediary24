@@ -115,18 +115,20 @@ function Hero() {
 }
 
 function PhoneMockup() {
+  const { t } = useTranslation();
+  const cases = [
+    { t: t("landing.demo.case1Title"), c: t("landing.demo.case1Court"), s: "urgent" as const },
+    { t: t("landing.demo.case2Title"), c: t("landing.demo.case2Court"), s: "pending" as const },
+    { t: t("landing.demo.case3Title"), c: t("landing.demo.case3Court"), s: "active" as const },
+  ];
   return (
     <div className="mx-auto w-[280px] h-[560px] rounded-[40px] bg-primary-dark border-[10px] border-primary-dark shadow-[var(--shadow-modal)] overflow-hidden relative">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-5 bg-primary-dark rounded-b-2xl z-10" />
       <div className="h-full bg-background p-3 pt-7 overflow-hidden">
-        <div className="text-[10px] text-text-secondary mb-2">শুভ সকাল, অ্যাড. রহিম</div>
-        <h3 className="text-base font-semibold mb-3">আজকের কোর্ট তারিখ</h3>
+        <div className="text-[10px] text-text-secondary mb-2">{t("landing.demo.greeting")}</div>
+        <h3 className="text-base font-semibold mb-3">{t("landing.demo.todayDates")}</h3>
         <div className="space-y-2">
-          {[
-            { t: "মামলা নং ১২৩/২০২৫", c: "ঢাকা জজ কোর্ট", s: "urgent" },
-            { t: "মামলা নং ৪৫৬/২০২৫", c: "চট্টগ্রাম কোর্ট", s: "pending" },
-            { t: "মামলা নং ৭৮৯/২০২৫", c: "হাইকোর্ট", s: "active" },
-          ].map((m, i) => (
+          {cases.map((m, i) => (
             <div key={i} className="bg-card p-3 rounded-lg shadow-[var(--shadow-card)]">
               <div className="flex items-start justify-between">
                 <div>
@@ -141,7 +143,7 @@ function PhoneMockup() {
                     m.s === "active" && "bg-success/15 text-success",
                   )}
                 >
-                  {m.s === "urgent" ? "জরুরি" : m.s === "pending" ? "অপেক্ষমাণ" : "সক্রিয়"}
+                  {m.s === "urgent" ? t("landing.demo.statusUrgent") : m.s === "pending" ? t("landing.demo.statusPending") : t("landing.demo.statusActive")}
                 </span>
               </div>
             </div>
@@ -150,7 +152,7 @@ function PhoneMockup() {
         <div className="mt-3 bg-primary/5 rounded-lg p-3">
           <div className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-accent" />
-            <span className="text-xs font-medium">AI সহকারী প্রস্তুত</span>
+            <span className="text-xs font-medium">{t("landing.demo.aiReady")}</span>
           </div>
         </div>
       </div>
@@ -159,11 +161,12 @@ function PhoneMockup() {
 }
 
 function StatsBar() {
+  const { t } = useTranslation();
   const stats = [
-    { v: "৫০০+", l: "আইনজীবী" },
-    { v: "১০,০০০+", l: "মামলা পরিচালিত" },
-    { v: "৯৮%", l: "সন্তুষ্ট গ্রাহক" },
-    { v: "৩০ দিন", l: "ফ্রি ট্রায়াল" },
+    { v: t("landing.stats.lawyersValue"), l: t("landing.stats.lawyers") },
+    { v: t("landing.stats.casesValue"), l: t("landing.stats.cases") },
+    { v: t("landing.stats.satisfiedValue"), l: t("landing.stats.satisfied") },
+    { v: t("landing.stats.trialValue"), l: t("landing.stats.trialDays") },
   ];
   return (
     <section className="bg-card border-y border-border">
@@ -180,32 +183,33 @@ function StatsBar() {
 }
 
 function Features() {
+  const { t } = useTranslation();
   const features = [
-    { icon: FolderOpen, t: "কেস ম্যানেজমেন্ট", d: "সব মামলার তথ্য এক জায়গায়। কানবান বোর্ডে সহজে ট্র্যাক করুন।" },
-    { icon: CalendarClock, t: "কোর্ট ডেট রিমাইন্ডার", d: "গুরুত্বপূর্ণ তারিখ আর মিস হবে না। ৭ দিন আগে থেকে স্বয়ংক্রিয় সতর্কতা।" },
-    { icon: Users, t: "মক্কেল পোর্টাল", d: "মক্কেলরা নিজেই তাদের কেসের আপডেট দেখতে পাবেন।" },
-    { icon: Wallet, t: "ফি ও বিলিং", d: "ইনভয়েস তৈরি, পেমেন্ট ট্র্যাক, আয়ের বিশ্লেষণ — সব এক জায়গায়।" },
-    { icon: FileText, t: "ডকুমেন্ট ম্যানেজমেন্ট", d: "সব নথি ক্লাউডে সুরক্ষিত। যেকোনো সময় যেকোনো জায়গা থেকে অ্যাক্সেস।" },
-    { icon: Sparkles, t: "AI সহকারী", d: "আর্জি ড্রাফট, রিসার্চ, এবং কেস সামারি — AI দিয়ে সেকেন্ডে।" },
-  ];
+    { icon: FolderOpen, k: "caseMgmt" },
+    { icon: CalendarClock, k: "reminder" },
+    { icon: Users, k: "portal" },
+    { icon: Wallet, k: "billing" },
+    { icon: FileText, k: "docs" },
+    { icon: Sparkles, k: "ai" },
+  ] as const;
   return (
     <section id="features" className="py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-4 md:px-6">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="text-2xl md:text-4xl font-bold text-foreground">কেন CaseDiary বেছে নেবেন?</h2>
-          <p className="text-text-secondary mt-3">আপনার চেম্বার চালানোর জন্য প্রয়োজনীয় সব ফিচার এক জায়গায়</p>
+          <h2 className="text-2xl md:text-4xl font-bold text-foreground">{t("landing.featuresSection.title")}</h2>
+          <p className="text-text-secondary mt-3">{t("landing.featuresSection.subtitle")}</p>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {features.map((f) => (
             <div
-              key={f.t}
+              key={f.k}
               className="bg-card p-6 rounded-xl shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-elevated)] hover:-translate-y-1 transition-all"
             >
               <div className="w-12 h-12 rounded-full bg-accent/15 flex items-center justify-center text-accent mb-4">
                 <f.icon className="h-6 w-6" />
               </div>
-              <h3 className="text-lg font-semibold mb-2">{f.t}</h3>
-              <p className="text-sm text-text-secondary leading-relaxed">{f.d}</p>
+              <h3 className="text-lg font-semibold mb-2">{t(`landing.featuresSection.items.${f.k}.t`)}</h3>
+              <p className="text-sm text-text-secondary leading-relaxed">{t(`landing.featuresSection.items.${f.k}.d`)}</p>
             </div>
           ))}
         </div>
@@ -215,28 +219,29 @@ function Features() {
 }
 
 function HowItWorks() {
+  const { t } = useTranslation();
   const steps = [
-    { n: "১", icon: UserPlus, t: "অ্যাকাউন্ট তৈরি করুন", d: "ইমেইল দিয়ে ফ্রি অ্যাকাউন্ট খুলুন" },
-    { n: "২", icon: SettingsIcon, t: "আপনার অফিস সেটআপ করুন", d: "চেম্বার ও টিম যোগ করুন" },
-    { n: "৩", icon: Rocket, t: "কাজ শুরু করুন!", d: "মামলা যোগ করে কাজ শুরু" },
-  ];
+    { k: "step1", icon: UserPlus },
+    { k: "step2", icon: SettingsIcon },
+    { k: "step3", icon: Rocket },
+  ] as const;
   return (
     <section className="py-16 md:py-24 bg-surface-secondary">
       <div className="max-w-7xl mx-auto px-4 md:px-6">
         <div className="text-center mb-12">
-          <h2 className="text-2xl md:text-4xl font-bold">কিভাবে শুরু করবেন?</h2>
-          <p className="text-text-secondary mt-3">মাত্র ৩টি সহজ ধাপে</p>
+          <h2 className="text-2xl md:text-4xl font-bold">{t("landing.how.title")}</h2>
+          <p className="text-text-secondary mt-3">{t("landing.how.subtitle")}</p>
         </div>
         <div className="grid md:grid-cols-3 gap-6 relative">
           {steps.map((s, i) => (
-            <div key={s.n} className="relative">
+            <div key={s.k} className="relative">
               <div className="bg-card p-6 rounded-xl shadow-[var(--shadow-card)] text-center">
                 <div className="w-12 h-12 rounded-full bg-accent text-accent-foreground mx-auto flex items-center justify-center font-bold text-lg mb-4">
-                  {s.n}
+                  {t(`landing.how.${s.k}.n`)}
                 </div>
                 <s.icon className="h-8 w-8 text-primary mx-auto mb-3" />
-                <h3 className="text-lg font-semibold">{s.t}</h3>
-                <p className="text-sm text-text-secondary mt-2">{s.d}</p>
+                <h3 className="text-lg font-semibold">{t(`landing.how.${s.k}.t`)}</h3>
+                <p className="text-sm text-text-secondary mt-2">{t(`landing.how.${s.k}.d`)}</p>
               </div>
               {i < steps.length - 1 && (
                 <ArrowRight className="hidden md:block absolute top-1/2 -right-4 -translate-y-1/2 h-6 w-6 text-accent z-10" />
@@ -250,29 +255,27 @@ function HowItWorks() {
 }
 
 function Pricing() {
-  const plans = [
-    {
-      name: "Solo", price: "৳৯৯৯", tag: "একক আইনজীবীর জন্য", featured: false,
-      features: ["১ ব্যবহারকারী", "সীমাহীন কেস", "কোর্ট রিমাইন্ডার", "মক্কেল ব্যবস্থাপনা", "ডকুমেন্ট স্টোরেজ ৫GB", "ইনভয়েস তৈরি"],
-      cta: "শুরু করুন",
-    },
-    {
-      name: "Team", price: "৳২৪৯৯", tag: "ছোট দলের জন্য", featured: true,
-      features: ["Solo সব ফিচার +", "৫ ব্যবহারকারী", "টিম টাস্ক ম্যানেজমেন্ট", "মক্কেল পোর্টাল", "ডকুমেন্ট স্টোরেজ ২০GB", "AI সহকারী", "অগ্রাধিকার সাপোর্ট"],
-      cta: "শুরু করুন",
-    },
-    {
-      name: "Enterprise", price: "কাস্টম", tag: "বড় আইন ফার্মের জন্য", featured: false,
-      features: ["Team সব ফিচার +", "সীমাহীন ব্যবহারকারী", "কাস্টম ইন্টিগ্রেশন", "ডেডিকেটেড সাপোর্ট", "ডেটা ব্যাকআপ"],
-      cta: "আমাদের সাথে যোগাযোগ করুন",
-    },
-  ];
+  const { t } = useTranslation();
+  const planKeys = ["solo", "team", "enterprise"] as const;
+  const customPrice = t("landing.pricing.customPrice");
+  const plans = planKeys.map((k) => {
+    const featuresRaw = t(`landing.pricing.${k}.features`, { returnObjects: true }) as unknown;
+    const features = Array.isArray(featuresRaw) ? (featuresRaw as string[]) : [];
+    return {
+      name: t(`landing.pricing.${k}.name`),
+      price: t(`landing.pricing.${k}.price`),
+      tag: t(`landing.pricing.${k}.tag`),
+      cta: t(`landing.pricing.${k}.cta`),
+      featured: k === "team",
+      features,
+    };
+  });
   return (
     <section id="pricing" className="py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-4 md:px-6">
         <div className="text-center mb-12">
-          <h2 className="text-2xl md:text-4xl font-bold">সহজ ও সাশ্রয়ী মূল্য</h2>
-          <p className="text-text-secondary mt-3">আপনার চেম্বারের আকার অনুযায়ী বেছে নিন</p>
+          <h2 className="text-2xl md:text-4xl font-bold">{t("landing.pricing.title")}</h2>
+          <p className="text-text-secondary mt-3">{t("landing.pricing.subtitle")}</p>
         </div>
         <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {plans.map((p) => (
@@ -287,14 +290,14 @@ function Pricing() {
             >
               {p.featured && (
                 <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-accent text-accent-foreground text-xs font-bold px-3 py-1 rounded-full">
-                  সবচেয়ে জনপ্রিয়
+                  {t("landing.pricing.popular")}
                 </span>
               )}
               <h3 className={cn("text-lg font-semibold", p.featured ? "text-white" : "")}>{p.name}</h3>
               <p className={cn("text-xs mt-1", p.featured ? "text-white/70" : "text-text-secondary")}>{p.tag}</p>
               <div className="mt-4">
                 <span className="text-3xl font-bold">{p.price}</span>
-                {p.price.startsWith("৳") && <span className={cn("text-sm", p.featured ? "text-white/70" : "text-text-secondary")}>/মাস</span>}
+                {p.price !== customPrice && <span className={cn("text-sm", p.featured ? "text-white/70" : "text-text-secondary")}>{t("landing.pricing.perMonth")}</span>}
               </div>
               <ul className="mt-5 space-y-2.5">
                 {p.features.map((f) => (
@@ -318,31 +321,32 @@ function Pricing() {
 }
 
 function Testimonials() {
-  const items = [
-    { name: "অ্যাডভোকেট রহিম উদ্দিন", court: "ঢাকা জজ কোর্ট", quote: "CaseDiary ব্যবহারের পর আর কোনো তারিখ মিস হয়নি। সবকিছু গোছানো ও সহজ।" },
-    { name: "অ্যাডভোকেট সুমাইয়া বেগম", court: "চট্টগ্রাম", quote: "আমার ৪ জনের টিম এখন অনেক গোছানোভাবে কাজ করতে পারছি। বিলিং অনেক সহজ।" },
-    { name: "অ্যাডভোকেট করিম সাহেব", court: "সিলেট", quote: "মক্কেলরা এখন পোর্টাল থেকেই সব আপডেট পান। ফোন কল অর্ধেক হয়ে গেছে।" },
-  ];
+  const { t } = useTranslation();
+  const items = (["t1", "t2", "t3"] as const).map((k) => ({
+    name: t(`landing.testimonialsSection.${k}.name`),
+    court: t(`landing.testimonialsSection.${k}.court`),
+    quote: t(`landing.testimonialsSection.${k}.quote`),
+  }));
   return (
     <section id="about" className="py-16 md:py-24 bg-surface-secondary">
       <div className="max-w-7xl mx-auto px-4 md:px-6">
         <div className="text-center mb-12">
-          <h2 className="text-2xl md:text-4xl font-bold">আমাদের গ্রাহকরা কী বলেন</h2>
+          <h2 className="text-2xl md:text-4xl font-bold">{t("landing.testimonialsSection.title")}</h2>
         </div>
         <div className="grid md:grid-cols-3 gap-5">
-          {items.map((t) => (
-            <div key={t.name} className="bg-card p-6 rounded-xl shadow-[var(--shadow-card)]">
+          {items.map((item) => (
+            <div key={item.name} className="bg-card p-6 rounded-xl shadow-[var(--shadow-card)]">
               <div className="flex gap-1 mb-3">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} className="h-4 w-4 fill-accent text-accent" />
                 ))}
               </div>
-              <p className="text-sm text-foreground leading-relaxed">"{t.quote}"</p>
+              <p className="text-sm text-foreground leading-relaxed">"{item.quote}"</p>
               <div className="flex items-center gap-3 mt-5 pt-4 border-t border-border">
-                <Avatar name={t.name} size="md" />
+                <Avatar name={item.name} size="md" />
                 <div>
-                  <p className="text-sm font-semibold">{t.name}</p>
-                  <p className="text-xs text-text-secondary">{t.court}</p>
+                  <p className="text-sm font-semibold">{item.name}</p>
+                  <p className="text-xs text-text-secondary">{item.court}</p>
                 </div>
               </div>
             </div>
@@ -354,6 +358,7 @@ function Testimonials() {
 }
 
 function Footer() {
+  const { t } = useTranslation();
   return (
     <footer className="bg-primary-dark text-white">
       <div className="max-w-7xl mx-auto px-4 md:px-6 py-12 grid md:grid-cols-4 gap-8">
@@ -362,35 +367,35 @@ function Footer() {
             <Scale className="h-6 w-6 text-accent" />
             <span className="font-bold text-lg">Case<span className="text-accent">Diary</span></span>
           </div>
-          <p className="text-sm text-white/70">বাংলাদেশের আইনজীবীদের জন্য আধুনিক প্র্যাকটিস ম্যানেজমেন্ট</p>
+          <p className="text-sm text-white/70">{t("landing.footer.tagline")}</p>
         </div>
         <div>
-          <h4 className="font-semibold mb-3">Product</h4>
+          <h4 className="font-semibold mb-3">{t("landing.footer.product")}</h4>
           <ul className="space-y-2 text-sm text-white/70">
-            <li><a href="#features" className="hover:text-white">Features</a></li>
-            <li><a href="#pricing" className="hover:text-white">Pricing</a></li>
-            <li><a href="#features" className="hover:text-white">Demo</a></li>
+            <li><a href="#features" className="hover:text-white">{t("landing.footer.features")}</a></li>
+            <li><a href="#pricing" className="hover:text-white">{t("landing.footer.pricing")}</a></li>
+            <li><a href="#features" className="hover:text-white">{t("landing.footer.demo")}</a></li>
           </ul>
         </div>
         <div>
-          <h4 className="font-semibold mb-3">Support</h4>
+          <h4 className="font-semibold mb-3">{t("landing.footer.support")}</h4>
           <ul className="space-y-2 text-sm text-white/70">
-            <li><a href="#" className="hover:text-white">Help Center</a></li>
-            <li><a href="#" className="hover:text-white">Contact</a></li>
-            <li><a href="#" className="hover:text-white">FAQ</a></li>
+            <li><a href="#" className="hover:text-white">{t("landing.footer.help")}</a></li>
+            <li><a href="#" className="hover:text-white">{t("landing.footer.contact")}</a></li>
+            <li><a href="#" className="hover:text-white">{t("landing.footer.faq")}</a></li>
           </ul>
         </div>
         <div>
-          <h4 className="font-semibold mb-3">Legal</h4>
+          <h4 className="font-semibold mb-3">{t("landing.footer.legal")}</h4>
           <ul className="space-y-2 text-sm text-white/70">
-            <li><a href="#" className="hover:text-white">Privacy Policy</a></li>
-            <li><a href="#" className="hover:text-white">Terms</a></li>
+            <li><a href="#" className="hover:text-white">{t("landing.footer.privacy")}</a></li>
+            <li><a href="#" className="hover:text-white">{t("landing.footer.terms")}</a></li>
           </ul>
         </div>
       </div>
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 md:px-6 py-5 text-sm text-white/60 text-center">
-          © 2025 CaseDiary. সর্বস্বত্ব সংরক্ষিত।
+          {t("landing.footer.copyright")}
         </div>
       </div>
     </footer>

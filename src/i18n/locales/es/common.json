@@ -30,9 +30,163 @@
     "getStarted": "Comenzar",
     "login": "Iniciar sesión",
     "features": "Funciones",
-    "pricing": "Precios",
+    "pricing": {
+      "title": "Precios simples y asequibles",
+      "subtitle": "Elige un plan que se adapte a tu despacho",
+      "popular": "Más popular",
+      "perMonth": "/mes",
+      "customPrice": "Personalizado",
+      "solo": {
+        "name": "Solo",
+        "price": "৳999",
+        "tag": "Para abogados individuales",
+        "cta": "Comenzar",
+        "features": [
+          "1 usuario",
+          "Casos ilimitados",
+          "Recordatorios de tribunal",
+          "Gestión de clientes",
+          "5GB almacenamiento",
+          "Facturación"
+        ]
+      },
+      "team": {
+        "name": "Team",
+        "price": "৳2499",
+        "tag": "Para equipos pequeños",
+        "cta": "Comenzar",
+        "features": [
+          "Todo de Solo +",
+          "5 usuarios",
+          "Gestión de tareas",
+          "Portal del cliente",
+          "20GB almacenamiento",
+          "Asistente IA",
+          "Soporte prioritario"
+        ]
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "price": "Personalizado",
+        "tag": "Para grandes bufetes",
+        "cta": "Contáctanos",
+        "features": [
+          "Todo de Team +",
+          "Usuarios ilimitados",
+          "Integraciones personalizadas",
+          "Soporte dedicado",
+          "Copia de seguridad"
+        ]
+      }
+    },
     "testimonials": "Testimonios",
-    "tryFree": "Prueba gratis"
+    "tryFree": "Prueba gratis",
+    "demo": {
+      "greeting": "Buenos días, Abg. Rahim",
+      "todayDates": "Fechas de tribunal de hoy",
+      "case1Title": "Caso N.º 123/2025",
+      "case1Court": "Tribunal de Dhaka",
+      "case2Title": "Caso N.º 456/2025",
+      "case2Court": "Tribunal de Chattogram",
+      "case3Title": "Caso N.º 789/2025",
+      "case3Court": "Tribunal Superior",
+      "statusUrgent": "Urgente",
+      "statusPending": "Pendiente",
+      "statusActive": "Activo",
+      "aiReady": "Asistente IA listo"
+    },
+    "stats": {
+      "lawyers": "Abogados",
+      "cases": "Casos gestionados",
+      "satisfied": "Clientes satisfechos",
+      "trialDays": "Prueba gratis",
+      "lawyersValue": "500+",
+      "casesValue": "10.000+",
+      "satisfiedValue": "98%",
+      "trialValue": "30 días"
+    },
+    "featuresSection": {
+      "title": "¿Por qué elegir CaseDiary?",
+      "subtitle": "Todas las funciones que necesitas para tu despacho en un solo lugar",
+      "items": {
+        "caseMgmt": {
+          "t": "Gestión de casos",
+          "d": "Toda la información del caso en un solo lugar. Rastrea fácilmente con un tablero Kanban."
+        },
+        "reminder": {
+          "t": "Recordatorios de tribunal",
+          "d": "No te pierdas ninguna fecha. Alertas automáticas 7 días antes."
+        },
+        "portal": {
+          "t": "Portal del cliente",
+          "d": "Los clientes ven las actualizaciones de su caso por sí mismos."
+        },
+        "billing": {
+          "t": "Honorarios y facturación",
+          "d": "Crea facturas, rastrea pagos, analiza ingresos — todo en un solo lugar."
+        },
+        "docs": {
+          "t": "Gestión documental",
+          "d": "Todos los documentos seguros en la nube. Accede desde cualquier lugar."
+        },
+        "ai": {
+          "t": "Asistente IA",
+          "d": "Redacta escritos, investiga y resume casos — con IA en segundos."
+        }
+      }
+    },
+    "how": {
+      "title": "¿Cómo empiezo?",
+      "subtitle": "En solo 3 pasos sencillos",
+      "step1": {
+        "n": "1",
+        "t": "Crea una cuenta",
+        "d": "Regístrate gratis con tu correo"
+      },
+      "step2": {
+        "n": "2",
+        "t": "Configura tu oficina",
+        "d": "Añade tu despacho y equipo"
+      },
+      "step3": {
+        "n": "3",
+        "t": "¡Empieza a trabajar!",
+        "d": "Añade un caso y listo"
+      }
+    },
+    "testimonialsSection": {
+      "title": "Lo que dicen nuestros clientes",
+      "t1": {
+        "name": "Abg. Rahim Uddin",
+        "court": "Tribunal de Dhaka",
+        "quote": "Desde que uso CaseDiary no he perdido una sola fecha. Todo está organizado y simple."
+      },
+      "t2": {
+        "name": "Abg. Sumaiya Begum",
+        "court": "Chattogram",
+        "quote": "Mi equipo de 4 trabaja de forma mucho más organizada. La facturación es mucho más fácil."
+      },
+      "t3": {
+        "name": "Abg. Karim Saheb",
+        "court": "Sylhet",
+        "quote": "Los clientes ahora reciben todas las actualizaciones desde el portal. Las llamadas se redujeron a la mitad."
+      }
+    },
+    "footer": {
+      "tagline": "Gestión moderna de despachos para abogados en Bangladesh",
+      "product": "Producto",
+      "support": "Soporte",
+      "legal": "Legal",
+      "features": "Funciones",
+      "pricing": "Precios",
+      "demo": "Demo",
+      "help": "Centro de ayuda",
+      "contact": "Contacto",
+      "faq": "FAQ",
+      "privacy": "Política de privacidad",
+      "terms": "Términos",
+      "copyright": "© 2025 CaseDiary. Todos los derechos reservados."
+    }
   },
   "auth": {
     "loginTitle": "Inicia sesión en tu cuenta",
