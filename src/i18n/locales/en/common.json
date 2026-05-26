@@ -228,7 +228,11 @@
       "passMin": "Password must be at least 8 characters",
       "passChanged": "Password updated",
       "recoveryLoading": "Loading recovery session... if you opened this page directly, use the email link."
-    }
+    },
+    "supabaseMissing": "Supabase is not connected.",
+    "demoUser": "Demo user",
+    "demoFirm": "Demo Law Firm",
+    "invalidInvite": "Invalid invite code"
   },
   "register": {
     "step1Title": "Personal information",

@@ -228,7 +228,11 @@
       "passMin": "La contraseña debe tener al menos 8 caracteres",
       "passChanged": "Contraseña actualizada",
       "recoveryLoading": "Cargando sesión de recuperación... si abriste esta página directamente, usa el enlace del correo."
-    }
+    },
+    "supabaseMissing": "Supabase no está conectado.",
+    "demoUser": "Usuario de prueba",
+    "demoFirm": "Bufete de prueba",
+    "invalidInvite": "Código de invitación inválido"
   },
   "register": {
     "step1Title": "Información personal",
