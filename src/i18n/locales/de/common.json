@@ -53,7 +53,26 @@
     "confirmPassword": "Passwort bestätigen",
     "verifyTitle": "E-Mail bestätigen",
     "verifyMessage": "Wir haben einen Bestätigungslink an deine E-Mail gesendet. Klicke auf den Link, um dein Konto zu aktivieren.",
-    "gotoLogin": "Zur Anmeldung"
+    "gotoLogin": "Zur Anmeldung",
+    "forgotPassword": {
+      "forgotTitle": "Passwort vergessen?",
+      "forgotSubtitle": "Wir senden dir einen Link zum Zurücksetzen an deine E-Mail.",
+      "backToLogin": "Zurück zum Login",
+      "sending": "Wird gesendet...",
+      "sendLink": "Reset-Link senden",
+      "sentSuccess": "Reset-Link gesendet",
+      "sentDetail": "Reset-Link wurde an {{email}} gesendet. Prüfe dein Postfach.",
+      "errEmail": "E-Mail eingeben",
+      "errGeneric": "Etwas ist schiefgelaufen",
+      "newPassTitle": "Neues Passwort festlegen",
+      "newPassHint": "Mindestens 8 Zeichen, 1 Großbuchstabe und eine Zahl.",
+      "saving": "Wird gespeichert...",
+      "changePass": "Passwort ändern",
+      "passMismatch": "Passwörter stimmen nicht überein",
+      "passMin": "Passwort muss mindestens 8 Zeichen haben",
+      "passChanged": "Passwort aktualisiert",
+      "recoveryLoading": "Wiederherstellungssitzung wird geladen... wenn du diese Seite direkt geöffnet hast, nutze den Link aus der E-Mail."
+    }
   },
   "register": {
     "step1Title": "Persönliche Daten",

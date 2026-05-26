@@ -53,7 +53,26 @@
     "confirmPassword": "Confirmar contraseña",
     "verifyTitle": "Verifica tu correo",
     "verifyMessage": "Hemos enviado un enlace de verificación a tu correo. Haz clic en el enlace para activar tu cuenta.",
-    "gotoLogin": "Ir al inicio de sesión"
+    "gotoLogin": "Ir al inicio de sesión",
+    "forgotPassword": {
+      "forgotTitle": "¿Olvidaste tu contraseña?",
+      "forgotSubtitle": "Te enviaremos un enlace de restablecimiento a tu correo.",
+      "backToLogin": "Volver al inicio de sesión",
+      "sending": "Enviando...",
+      "sendLink": "Enviar enlace",
+      "sentSuccess": "Enlace enviado",
+      "sentDetail": "Enlace de restablecimiento enviado a {{email}}. Revisa tu bandeja.",
+      "errEmail": "Introduce tu correo",
+      "errGeneric": "Algo salió mal",
+      "newPassTitle": "Establece una nueva contraseña",
+      "newPassHint": "Usa al menos 8 caracteres, 1 mayúscula y un número.",
+      "saving": "Guardando...",
+      "changePass": "Cambiar contraseña",
+      "passMismatch": "Las contraseñas no coinciden",
+      "passMin": "La contraseña debe tener al menos 8 caracteres",
+      "passChanged": "Contraseña actualizada",
+      "recoveryLoading": "Cargando sesión de recuperación... si abriste esta página directamente, usa el enlace del correo."
+    }
   },
   "register": {
     "step1Title": "Información personal",

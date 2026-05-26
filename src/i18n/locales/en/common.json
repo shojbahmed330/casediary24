@@ -53,7 +53,26 @@
     "confirmPassword": "Confirm password",
     "verifyTitle": "Verify your email",
     "verifyMessage": "We've sent a verification link to your email. Click the link to activate your account.",
-    "gotoLogin": "Go to login"
+    "gotoLogin": "Go to login",
+    "forgotPassword": {
+      "forgotTitle": "Forgot password?",
+      "forgotSubtitle": "We'll send a reset link to your email.",
+      "backToLogin": "Back to login",
+      "sending": "Sending...",
+      "sendLink": "Send reset link",
+      "sentSuccess": "Reset link sent",
+      "sentDetail": "Reset link sent to {{email}}. Check your inbox.",
+      "errEmail": "Enter your email",
+      "errGeneric": "Something went wrong",
+      "newPassTitle": "Set a new password",
+      "newPassHint": "Use at least 8 characters, 1 uppercase letter and a number.",
+      "saving": "Saving...",
+      "changePass": "Change password",
+      "passMismatch": "Passwords don't match",
+      "passMin": "Password must be at least 8 characters",
+      "passChanged": "Password updated",
+      "recoveryLoading": "Loading recovery session... if you opened this page directly, use the email link."
+    }
   },
   "register": {
     "step1Title": "Personal information",
