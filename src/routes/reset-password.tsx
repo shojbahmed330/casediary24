@@ -2,17 +2,19 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Lock, Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 import { AuthShell, PasswordStrength } from "@/components/auth/AuthShell";
 import { Button } from "@/components/cd/Button";
 import { Input } from "@/components/cd/Input";
 import { supabase } from "@/lib/supabase";
 
 export const Route = createFileRoute("/reset-password")({
-  head: () => ({ meta: [{ title: "নতুন পাসওয়ার্ড — CaseDiary" }] }),
+  head: () => ({ meta: [{ title: "New Password — CaseDiary" }] }),
   component: ResetPasswordPage,
 });
 
 function ResetPasswordPage() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -34,16 +36,16 @@ function ResetPasswordPage() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (password.length < 8) return toast.error("পাসওয়ার্ড কমপক্ষে ৮ অক্ষর");
-    if (password !== confirm) return toast.error("পাসওয়ার্ড মেলেনি");
+    if (password.length < 8) return toast.error(t("auth.forgotPassword.passMin"));
+    if (password !== confirm) return toast.error(t("auth.forgotPassword.passMismatch"));
     setLoading(true);
     try {
       const { error } = await supabase.auth.updateUser({ password });
       if (error) throw error;
-      toast.success("পাসওয়ার্ড পরিবর্তিত হয়েছে");
+      toast.success(t("auth.forgotPassword.passChanged"));
       navigate({ to: "/login" });
     } catch (err: any) {
-      toast.error(err?.message ?? "ত্রুটি");
+      toast.error(err?.message ?? t("auth.forgotPassword.errGeneric"));
     } finally {
       setLoading(false);
     }
@@ -51,14 +53,12 @@ function ResetPasswordPage() {
 
   return (
     <AuthShell>
-      <h1 className="text-2xl font-bold mb-2">নতুন পাসওয়ার্ড সেট করুন</h1>
-      <p className="text-sm text-text-secondary mb-6">
-        কমপক্ষে ৮ অক্ষর, ১টি বড় হাতের অক্ষর ও সংখ্যা ব্যবহার করুন।
-      </p>
+      <h1 className="text-2xl font-bold mb-2">{t("auth.forgotPassword.newPassTitle")}</h1>
+      <p className="text-sm text-text-secondary mb-6">{t("auth.forgotPassword.newPassHint")}</p>
       <form onSubmit={submit} className="space-y-4">
         <div>
           <Input
-            label="নতুন পাসওয়ার্ড"
+            label={t("auth.newPassword")}
             type={show ? "text" : "password"}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -73,7 +73,7 @@ function ResetPasswordPage() {
           <PasswordStrength password={password} />
         </div>
         <Input
-          label="পাসওয়ার্ড নিশ্চিত করুন"
+          label={t("auth.confirmPassword")}
           type={show ? "text" : "password"}
           value={confirm}
           onChange={(e) => setConfirm(e.target.value)}
@@ -81,12 +81,10 @@ function ResetPasswordPage() {
           required
         />
         <Button type="submit" className="w-full" disabled={loading || !ready}>
-          {loading ? "সংরক্ষণ হচ্ছে..." : "পাসওয়ার্ড পরিবর্তন করুন"}
+          {loading ? t("auth.forgotPassword.saving") : t("auth.forgotPassword.changePass")}
         </Button>
         {!ready && (
-          <p className="text-xs text-text-secondary text-center">
-            রিকভারি সেশন লোড হচ্ছে... যদি আপনি সরাসরি এই পৃষ্ঠায় এসেছেন, ইমেইলের লিংক ব্যবহার করুন।
-          </p>
+          <p className="text-xs text-text-secondary text-center">{t("auth.forgotPassword.recoveryLoading")}</p>
         )}
       </form>
     </AuthShell>
