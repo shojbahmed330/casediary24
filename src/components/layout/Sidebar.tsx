@@ -1,0 +1,94 @@
+import { Link, useRouterState } from "@tanstack/react-router";
+import { Scale, LogOut } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Avatar } from "@/components/cd/Avatar";
+import { useAuth } from "@/contexts/AuthContext";
+import {
+  mainNav,
+  financialNav,
+  toolsNav,
+  settingsItem,
+  type NavItem,
+} from "./navItems";
+
+function NavLink({ item, active }: { item: NavItem; active: boolean }) {
+  const Icon = item.icon;
+  return (
+    <Link
+      to={item.path}
+      className={cn(
+        "flex items-center gap-3 h-11 px-4 mx-2 rounded-lg text-sm transition-colors relative",
+        active
+          ? "bg-white/20 text-white font-semibold border-l-[3px] border-accent"
+          : "text-white/80 hover:bg-white/10 hover:text-white",
+      )}
+    >
+      <Icon className="h-5 w-5 shrink-0" />
+      <span>{item.label}</span>
+    </Link>
+  );
+}
+
+function SectionLabel({ children }: { children: string }) {
+  return (
+    <div className="px-6 pt-5 pb-2 text-[11px] uppercase tracking-wider text-white/40 font-semibold">
+      {children}
+    </div>
+  );
+}
+
+export function Sidebar() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const { user, logout } = useAuth();
+
+  return (
+    <aside className="hidden md:flex fixed left-0 top-0 bottom-0 w-[260px] bg-primary flex-col z-40">
+      <div className="flex items-center gap-2 px-6 h-16 border-b border-white/10">
+        <Scale className="h-6 w-6 text-accent" />
+        <span className="text-white font-bold text-lg">
+          Case<span className="text-accent">Dairy</span>
+        </span>
+      </div>
+
+      <div className="flex-1 overflow-y-auto py-3">
+        <div className="space-y-1">
+          {mainNav.map((item) => (
+            <NavLink key={item.path} item={item} active={pathname === item.path} />
+          ))}
+        </div>
+
+        <SectionLabel>আর্থিক</SectionLabel>
+        <div className="space-y-1">
+          {financialNav.map((item) => (
+            <NavLink key={item.path} item={item} active={pathname === item.path} />
+          ))}
+        </div>
+
+        <SectionLabel>টুলস</SectionLabel>
+        <div className="space-y-1">
+          {toolsNav.map((item) => (
+            <NavLink key={item.path} item={item} active={pathname === item.path} />
+          ))}
+        </div>
+      </div>
+
+      <div className="border-t border-white/10 p-3 space-y-2">
+        <NavLink item={settingsItem} active={pathname === settingsItem.path} />
+        <div className="flex items-center gap-3 px-3 py-2 rounded-lg bg-white/5">
+          <Avatar name={user?.full_name ?? user?.email ?? "User"} size="sm" />
+          <div className="flex-1 min-w-0">
+            <p className="text-sm text-white truncate">{user?.full_name ?? "ব্যবহারকারী"}</p>
+            <p className="text-xs text-white/60 truncate">{user?.role ?? "lawyer"}</p>
+          </div>
+          <button
+            onClick={logout}
+            aria-label="Logout"
+            className="text-white/70 hover:text-white p-1"
+          >
+            <LogOut className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+    </aside>
+  );
+}
