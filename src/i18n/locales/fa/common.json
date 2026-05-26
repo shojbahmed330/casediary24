@@ -704,7 +704,7 @@
     }
   },
   "calendar": {
-    "courtClosed": "Court closed",
+    "courtClosed": "دادگاه تعطیل",
     "noEvents": "No events on this day",
     "hearings": "Hearings",
     "personalEvents": "Personal events",
@@ -802,7 +802,25 @@
       "tomorrow": "Hearing tomorrow",
       "view": "View",
       "more": "more"
-    }
+    },
+    "pills": {
+      "today": "امروز",
+      "tomorrow": "فردا",
+      "in3days": "۳ روز دیگر",
+      "nextWeek": "هفته بعد",
+      "pickDate": "انتخاب تاریخ"
+    },
+    "wheelPicker": {
+      "title": "ماه و سال را انتخاب کنید",
+      "month": "ماه",
+      "year": "سال",
+      "done": "تمام"
+    },
+    "desktopGrid": {
+      "allDay": "تمام روز",
+      "noEvent": "—"
+    },
+    "swipeHint": "← برای جابجایی هفته بکشید →"
   },
   "cases": {
     "title": "Cases",
@@ -1007,7 +1025,12 @@
         "adjourned": "Adjourned",
         "cancelled": "Cancelled",
         "urgent": "Urgent"
-      }
+      },
+      "conflictLoading": "بررسی تداخل...",
+      "reminderSectionTitle": "تنظیم یادآور",
+      "duplicateBlocked": "برای این پرونده در آن تاریخ جلسه‌ای وجود دارد",
+      "pickQuickDate": "تاریخ سریع",
+      "savingReminders": "ذخیره یادآورها..."
     },
     "notes": {
       "placeholder": "Write a note about this case...",

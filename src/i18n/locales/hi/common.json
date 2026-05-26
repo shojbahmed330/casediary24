@@ -704,7 +704,7 @@
     }
   },
   "calendar": {
-    "courtClosed": "Court closed",
+    "courtClosed": "न्यायालय बंद",
     "noEvents": "No events on this day",
     "hearings": "Hearings",
     "personalEvents": "Personal events",
@@ -802,7 +802,25 @@
       "tomorrow": "Hearing tomorrow",
       "view": "View",
       "more": "more"
-    }
+    },
+    "pills": {
+      "today": "आज",
+      "tomorrow": "कल",
+      "in3days": "3 दिन में",
+      "nextWeek": "अगला सप्ताह",
+      "pickDate": "तारीख चुनें"
+    },
+    "wheelPicker": {
+      "title": "महीना और साल चुनें",
+      "month": "महीना",
+      "year": "साल",
+      "done": "पूर्ण"
+    },
+    "desktopGrid": {
+      "allDay": "दिनभर",
+      "noEvent": "—"
+    },
+    "swipeHint": "← स्वाइप करें →"
   },
   "cases": {
     "title": "Cases",
@@ -1007,7 +1025,12 @@
         "adjourned": "Adjourned",
         "cancelled": "Cancelled",
         "urgent": "Urgent"
-      }
+      },
+      "conflictLoading": "टकराव जाँचा जा रहा है...",
+      "reminderSectionTitle": "रिमाइंडर सेट करें",
+      "duplicateBlocked": "इस केस के लिए उस तारीख पर सुनवाई पहले से है",
+      "pickQuickDate": "त्वरित तारीख",
+      "savingReminders": "रिमाइंडर सहेजे जा रहे हैं..."
     },
     "notes": {
       "placeholder": "Write a note about this case...",
