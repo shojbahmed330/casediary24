@@ -1,21 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FileText } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import i18n from "@/i18n";
 import { PageHeader } from "@/components/cd/PageHeader";
 import { EmptyState } from "@/components/cd/EmptyState";
 
 export const Route = createFileRoute("/_authenticated/documents")({
-  head: () => ({ meta: [{ title: "নথি ব্যবস্থাপনা — CaseDiary" }] }),
+  head: () => ({ meta: [{ title: i18n.t("pages.documents.metaTitle") }] }),
   component: Page,
 });
 
 function Page() {
+  const { t } = useTranslation();
   return (
     <div>
-      <PageHeader title="নথি ব্যবস্থাপনা" subtitle="সব ডকুমেন্ট সুরক্ষিতভাবে সংরক্ষণ।" />
+      <PageHeader title={t("pages.documents.title")} subtitle={t("pages.documents.subtitle")} />
       <EmptyState
         icon={<FileText className="h-7 w-7" />}
-        title="শীঘ্রই আসছে"
-        description="এই ফিচারটি পরবর্তী ধাপে যুক্ত করা হবে।"
+        title={t("common.comingSoon")}
+        description={t("common.comingSoonDesc")}
       />
     </div>
   );

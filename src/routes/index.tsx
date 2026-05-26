@@ -1,15 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
+import i18n from "@/i18n";
 import { LandingPage } from "@/components/landing/LandingPage";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "CaseDiary — আইনজীবীদের জন্য সর্বোচ্চ ব্যবস্থাপনা সফটওয়্যার" },
-      {
-        name: "description",
-        content:
-          "বাংলাদেশের আইনজীবী ও ল ফার্মের জন্য মামলা, মক্কেল, ক্যালেন্ডার ও বিলিং ম্যানেজমেন্ট সফটওয়্যার।",
-      },
+      { title: i18n.t("pages.indexMetaTitle") },
+      { name: "description", content: i18n.t("pages.indexMetaDesc") },
     ],
   }),
   component: Index,

@@ -1,21 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Settings } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import i18n from "@/i18n";
 import { PageHeader } from "@/components/cd/PageHeader";
 import { EmptyState } from "@/components/cd/EmptyState";
 
 export const Route = createFileRoute("/_authenticated/settings")({
-  head: () => ({ meta: [{ title: "সেটিংস — CaseDiary" }] }),
+  head: () => ({ meta: [{ title: i18n.t("pages.settings.metaTitle") }] }),
   component: Page,
 });
 
 function Page() {
+  const { t } = useTranslation();
   return (
     <div>
-      <PageHeader title="সেটিংস" subtitle="অ্যাকাউন্ট ও চেম্বার সেটিংস।" />
+      <PageHeader title={t("pages.settings.title")} subtitle={t("pages.settings.subtitle")} />
       <EmptyState
         icon={<Settings className="h-7 w-7" />}
-        title="শীঘ্রই আসছে"
-        description="এই ফিচারটি পরবর্তী ধাপে যুক্ত করা হবে।"
+        title={t("common.comingSoon")}
+        description={t("common.comingSoonDesc")}
       />
     </div>
   );

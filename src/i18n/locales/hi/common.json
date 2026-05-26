@@ -7,7 +7,9 @@
     "cancel": "रद्द करें",
     "next": "अगला",
     "back": "वापस",
-    "submit": "जमा करें"
+    "submit": "जमा करें",
+    "comingSoon": "जल्द आ रहा है",
+    "comingSoonDesc": "यह सुविधा अगले चरण में जोड़ी जाएगी।"
   },
   "nav": {
     "dashboard": "डैशबोर्ड",
@@ -226,7 +228,11 @@
       "passMin": "पासवर्ड कम से कम 8 अक्षर",
       "passChanged": "पासवर्ड अपडेट हो गया",
       "recoveryLoading": "रिकवरी सेशन लोड हो रहा है... यदि आप सीधे यहाँ आए हैं, तो ईमेल लिंक का उपयोग करें।"
-    }
+    },
+    "supabaseMissing": "Supabase कनेक्ट नहीं है।",
+    "demoUser": "डेमो उपयोगकर्ता",
+    "demoFirm": "डेमो लॉ फर्म",
+    "invalidInvite": "अमान्य आमंत्रण कोड"
   },
   "register": {
     "step1Title": "व्यक्तिगत जानकारी",
@@ -292,5 +298,66 @@
     "maxMinutes": "अधिकतम {{n}} मिनट",
     "startRecord": "रिकॉर्डिंग शुरू",
     "recordAgain": "फिर से रिकॉर्ड करें"
+  },
+  "pages": {
+    "dashboard": {
+      "title": "डैशबोर्ड",
+      "subtitle": "आपके चैंबर का सारांश और मुख्य जानकारी।",
+      "metaTitle": "डैशबोर्ड — CaseDiary"
+    },
+    "cases": {
+      "title": "केस प्रबंधन",
+      "subtitle": "सभी केस एक जगह ट्रैक करें।",
+      "metaTitle": "केस — CaseDiary"
+    },
+    "calendar": {
+      "title": "कैलेंडर और कोर्ट तिथियाँ",
+      "subtitle": "कोर्ट सुनवाई और महत्वपूर्ण तिथियाँ।",
+      "metaTitle": "कैलेंडर — CaseDiary"
+    },
+    "clients": {
+      "title": "क्लाइंट प्रबंधन",
+      "subtitle": "क्लाइंट जानकारी और संपर्क।",
+      "metaTitle": "क्लाइंट — CaseDiary"
+    },
+    "tasks": {
+      "title": "टास्क प्रबंधन",
+      "subtitle": "टीम के काम सौंपें और ट्रैक करें।",
+      "metaTitle": "टास्क — CaseDiary"
+    },
+    "documents": {
+      "title": "दस्तावेज़ प्रबंधन",
+      "subtitle": "सभी दस्तावेज़ सुरक्षित रूप से संग्रहीत।",
+      "metaTitle": "दस्तावेज़ — CaseDiary"
+    },
+    "team": {
+      "title": "टीम प्रबंधन",
+      "subtitle": "टीम सदस्य और अनुमतियाँ।",
+      "metaTitle": "टीम — CaseDiary"
+    },
+    "billing": {
+      "title": "बिलिंग और इनवॉइस",
+      "subtitle": "फीस, इनवॉइस और भुगतान।",
+      "metaTitle": "बिलिंग — CaseDiary"
+    },
+    "reports": {
+      "title": "रिपोर्ट और विश्लेषण",
+      "subtitle": "व्यावसायिक रिपोर्ट और आँकड़े।",
+      "metaTitle": "रिपोर्ट — CaseDiary"
+    },
+    "settings": {
+      "title": "सेटिंग्स",
+      "subtitle": "खाता और चैंबर सेटिंग्स।",
+      "metaTitle": "सेटिंग्स — CaseDiary"
+    },
+    "ai": {
+      "title": "AI सहायक",
+      "subtitle": "वॉयस नोट्स और बहुभाषी वॉयस-टू-टेक्स्ट।",
+      "metaTitle": "AI सहायक — CaseDiary",
+      "recorder": "वॉयस रिकॉर्डर",
+      "v2t": "वॉयस-टू-टेक्स्ट"
+    },
+    "indexMetaTitle": "CaseDiary — वकीलों के लिए प्रबंधन सॉफ्टवेयर",
+    "indexMetaDesc": "केस, क्लाइंट, कैलेंडर और बिलिंग प्रबंधन सॉफ्टवेयर।"
   }
 }

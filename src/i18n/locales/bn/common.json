@@ -7,7 +7,9 @@
     "cancel": "বাতিল",
     "next": "পরবর্তী",
     "back": "পেছনে",
-    "submit": "জমা দিন"
+    "submit": "জমা দিন",
+    "comingSoon": "শীঘ্রই আসছে",
+    "comingSoonDesc": "এই ফিচারটি পরবর্তী ধাপে যুক্ত করা হবে।"
   },
   "nav": {
     "dashboard": "ড্যাশবোর্ড",
@@ -226,7 +228,11 @@
       "passMin": "পাসওয়ার্ড কমপক্ষে ৮ অক্ষর",
       "passChanged": "পাসওয়ার্ড পরিবর্তিত হয়েছে",
       "recoveryLoading": "রিকভারি সেশন লোড হচ্ছে... যদি আপনি সরাসরি এই পৃষ্ঠায় এসেছেন, ইমেইলের লিংক ব্যবহার করুন।"
-    }
+    },
+    "supabaseMissing": "Supabase সংযোগ নেই।",
+    "demoUser": "ডেমো ব্যবহারকারী",
+    "demoFirm": "ডেমো ল ফার্ম",
+    "invalidInvite": "অবৈধ ইনভাইট কোড"
   },
   "register": {
     "step1Title": "ব্যক্তিগত তথ্য",
@@ -292,5 +298,66 @@
     "maxMinutes": "সর্বোচ্চ {{n}} মিনিট",
     "startRecord": "রেকর্ড শুরু",
     "recordAgain": "আবার রেকর্ড করুন"
+  },
+  "pages": {
+    "dashboard": {
+      "title": "ড্যাশবোর্ড",
+      "subtitle": "আপনার চেম্বারের সারসংক্ষেপ ও মূল তথ্য।",
+      "metaTitle": "ড্যাশবোর্ড — CaseDiary"
+    },
+    "cases": {
+      "title": "মামলা ব্যবস্থাপনা",
+      "subtitle": "সব মামলা এক জায়গায় ট্র্যাক করুন।",
+      "metaTitle": "মামলা — CaseDiary"
+    },
+    "calendar": {
+      "title": "ক্যালেন্ডার ও কোর্ট তারিখ",
+      "subtitle": "কোর্ট হাজিরা ও গুরুত্বপূর্ণ তারিখ।",
+      "metaTitle": "ক্যালেন্ডার — CaseDiary"
+    },
+    "clients": {
+      "title": "মক্কেল ব্যবস্থাপনা",
+      "subtitle": "মক্কেলদের তথ্য ও যোগাযোগ।",
+      "metaTitle": "মক্কেল — CaseDiary"
+    },
+    "tasks": {
+      "title": "টাস্ক ম্যানেজমেন্ট",
+      "subtitle": "টিমের কাজ অর্পণ ও ট্র্যাক।",
+      "metaTitle": "টাস্ক — CaseDiary"
+    },
+    "documents": {
+      "title": "নথি ব্যবস্থাপনা",
+      "subtitle": "সব ডকুমেন্ট সুরক্ষিতভাবে সংরক্ষণ।",
+      "metaTitle": "নথি — CaseDiary"
+    },
+    "team": {
+      "title": "টিম ম্যানেজমেন্ট",
+      "subtitle": "টিমের সদস্য ও পারমিশন।",
+      "metaTitle": "টিম — CaseDiary"
+    },
+    "billing": {
+      "title": "বিলিং ও ইনভয়েস",
+      "subtitle": "ফি, ইনভয়েস ও পেমেন্ট।",
+      "metaTitle": "বিলিং — CaseDiary"
+    },
+    "reports": {
+      "title": "রিপোর্ট ও বিশ্লেষণ",
+      "subtitle": "ব্যবসায়িক রিপোর্ট ও পরিসংখ্যান।",
+      "metaTitle": "রিপোর্ট — CaseDiary"
+    },
+    "settings": {
+      "title": "সেটিংস",
+      "subtitle": "অ্যাকাউন্ট ও চেম্বার সেটিংস।",
+      "metaTitle": "সেটিংস — CaseDiary"
+    },
+    "ai": {
+      "title": "AI সহকারী",
+      "subtitle": "ভয়েস নোট ও মাল্টিল্যাঙ্গুয়েজ ভয়েস-টু-টেক্সট।",
+      "metaTitle": "AI সহকারী — CaseDiary",
+      "recorder": "ভয়েস রেকর্ডার",
+      "v2t": "ভয়েস-টু-টেক্সট"
+    },
+    "indexMetaTitle": "CaseDiary — আইনজীবীদের জন্য সর্বোচ্চ ব্যবস্থাপনা সফটওয়্যার",
+    "indexMetaDesc": "মামলা, মক্কেল, ক্যালেন্ডার ও বিলিং ম্যানেজমেন্ট সফটওয়্যার।"
   }
 }

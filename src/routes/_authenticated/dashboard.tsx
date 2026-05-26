@@ -1,21 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Home } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import i18n from "@/i18n";
 import { PageHeader } from "@/components/cd/PageHeader";
 import { EmptyState } from "@/components/cd/EmptyState";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  head: () => ({ meta: [{ title: "ড্যাশবোর্ড — CaseDiary" }] }),
+  head: () => ({ meta: [{ title: i18n.t("pages.dashboard.metaTitle") }] }),
   component: Page,
 });
 
 function Page() {
+  const { t } = useTranslation();
   return (
     <div>
-      <PageHeader title="ড্যাশবোর্ড" subtitle="আপনার চেম্বারের সারসংক্ষেপ ও মূল তথ্য — Step 3 এ আসছে।" />
+      <PageHeader title={t("pages.dashboard.title")} subtitle={t("pages.dashboard.subtitle")} />
       <EmptyState
         icon={<Home className="h-7 w-7" />}
-        title="শীঘ্রই আসছে"
-        description="এই ফিচারটি পরবর্তী ধাপে যুক্ত করা হবে।"
+        title={t("common.comingSoon")}
+        description={t("common.comingSoonDesc")}
       />
     </div>
   );

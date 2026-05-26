@@ -8,6 +8,7 @@ import {
 } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
+import i18n from "@/i18n";
 
 export type UserRole = "owner" | "senior_lawyer" | "junior_lawyer" | "clerk" | "intern";
 
@@ -65,9 +66,7 @@ const DEMO_KEY = "casediary_demo_user";
 
 function requireSupabase() {
   if (!supabase) {
-    throw new Error(
-      "Supabase যুক্ত নেই। VITE_SUPABASE_URL এবং VITE_SUPABASE_ANON_KEY যোগ করুন।",
-    );
+    throw new Error(i18n.t("auth.supabaseMissing"));
   }
   return supabase;
 }
@@ -163,10 +162,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const demoUser: AuthUser = {
       id: "demo-user",
       email: "demo@casediary.app",
-      full_name: "ডেমো ব্যবহারকারী",
+      full_name: i18n.t("auth.demoUser"),
       role: "owner",
       firm_id: "demo-firm",
-      firm_name: "ডেমো ল ফার্ম",
+      firm_name: i18n.t("auth.demoFirm"),
       avatar_url: null,
       onboarding_completed: true,
     };
@@ -195,7 +194,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .select("id")
         .eq("invite_code", d.invite_code.toUpperCase())
         .maybeSingle();
-      if (fErr || !firm) throw new Error("অবৈধ ইনভাইট কোড");
+      if (fErr || !firm) throw new Error(i18n.t("auth.invalidInvite"));
       firmId = firm.id;
     } else if (d.firm_name) {
       const { data: firm, error: fErr } = await sb

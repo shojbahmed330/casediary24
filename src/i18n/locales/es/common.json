@@ -7,7 +7,9 @@
     "cancel": "Cancelar",
     "next": "Siguiente",
     "back": "Atrás",
-    "submit": "Enviar"
+    "submit": "Enviar",
+    "comingSoon": "Próximamente",
+    "comingSoonDesc": "Esta función se añadirá en la siguiente fase."
   },
   "nav": {
     "dashboard": "Panel",
@@ -226,7 +228,11 @@
       "passMin": "La contraseña debe tener al menos 8 caracteres",
       "passChanged": "Contraseña actualizada",
       "recoveryLoading": "Cargando sesión de recuperación... si abriste esta página directamente, usa el enlace del correo."
-    }
+    },
+    "supabaseMissing": "Supabase no está conectado.",
+    "demoUser": "Usuario de prueba",
+    "demoFirm": "Bufete de prueba",
+    "invalidInvite": "Código de invitación inválido"
   },
   "register": {
     "step1Title": "Información personal",
@@ -292,5 +298,66 @@
     "maxMinutes": "Máximo {{n}} minutos",
     "startRecord": "Iniciar grabación",
     "recordAgain": "Grabar de nuevo"
+  },
+  "pages": {
+    "dashboard": {
+      "title": "Panel",
+      "subtitle": "Resumen e información clave de tu despacho.",
+      "metaTitle": "Panel — CaseDiary"
+    },
+    "cases": {
+      "title": "Gestión de casos",
+      "subtitle": "Sigue todos los casos en un solo lugar.",
+      "metaTitle": "Casos — CaseDiary"
+    },
+    "calendar": {
+      "title": "Calendario y fechas de tribunal",
+      "subtitle": "Audiencias y fechas importantes.",
+      "metaTitle": "Calendario — CaseDiary"
+    },
+    "clients": {
+      "title": "Gestión de clientes",
+      "subtitle": "Información y contacto de clientes.",
+      "metaTitle": "Clientes — CaseDiary"
+    },
+    "tasks": {
+      "title": "Gestión de tareas",
+      "subtitle": "Asigna y sigue el trabajo del equipo.",
+      "metaTitle": "Tareas — CaseDiary"
+    },
+    "documents": {
+      "title": "Gestión de documentos",
+      "subtitle": "Todos los documentos guardados de forma segura.",
+      "metaTitle": "Documentos — CaseDiary"
+    },
+    "team": {
+      "title": "Gestión de equipo",
+      "subtitle": "Miembros del equipo y permisos.",
+      "metaTitle": "Equipo — CaseDiary"
+    },
+    "billing": {
+      "title": "Facturación",
+      "subtitle": "Honorarios, facturas y pagos.",
+      "metaTitle": "Facturación — CaseDiary"
+    },
+    "reports": {
+      "title": "Informes y análisis",
+      "subtitle": "Informes y estadísticas del negocio.",
+      "metaTitle": "Informes — CaseDiary"
+    },
+    "settings": {
+      "title": "Configuración",
+      "subtitle": "Cuenta y configuración del despacho.",
+      "metaTitle": "Configuración — CaseDiary"
+    },
+    "ai": {
+      "title": "Asistente IA",
+      "subtitle": "Notas de voz y voz a texto multilingüe.",
+      "metaTitle": "Asistente IA — CaseDiary",
+      "recorder": "Grabadora de voz",
+      "v2t": "Voz a texto"
+    },
+    "indexMetaTitle": "CaseDiary — Software de gestión para abogados",
+    "indexMetaDesc": "Software de gestión de casos, clientes, calendario y facturación."
   }
 }

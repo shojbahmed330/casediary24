@@ -1,21 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CheckSquare } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import i18n from "@/i18n";
 import { PageHeader } from "@/components/cd/PageHeader";
 import { EmptyState } from "@/components/cd/EmptyState";
 
 export const Route = createFileRoute("/_authenticated/tasks")({
-  head: () => ({ meta: [{ title: "টাস্ক ম্যানেজমেন্ট — CaseDiary" }] }),
+  head: () => ({ meta: [{ title: i18n.t("pages.tasks.metaTitle") }] }),
   component: Page,
 });
 
 function Page() {
+  const { t } = useTranslation();
   return (
     <div>
-      <PageHeader title="টাস্ক ম্যানেজমেন্ট" subtitle="টিমের কাজ অর্পণ ও ট্র্যাক।" />
+      <PageHeader title={t("pages.tasks.title")} subtitle={t("pages.tasks.subtitle")} />
       <EmptyState
         icon={<CheckSquare className="h-7 w-7" />}
-        title="শীঘ্রই আসছে"
-        description="এই ফিচারটি পরবর্তী ধাপে যুক্ত করা হবে।"
+        title={t("common.comingSoon")}
+        description={t("common.comingSoonDesc")}
       />
     </div>
   );

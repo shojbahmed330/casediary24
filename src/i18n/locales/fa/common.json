@@ -7,7 +7,9 @@
     "cancel": "لغو",
     "next": "بعدی",
     "back": "بازگشت",
-    "submit": "ارسال"
+    "submit": "ارسال",
+    "comingSoon": "به‌زودی",
+    "comingSoonDesc": "این قابلیت در مرحله بعدی اضافه می‌شود."
   },
   "nav": {
     "dashboard": "داشبورد",
@@ -226,7 +228,11 @@
       "passMin": "رمز عبور حداقل ۸ کاراکتر",
       "passChanged": "رمز عبور به‌روزرسانی شد",
       "recoveryLoading": "در حال بارگذاری جلسه بازیابی... اگر مستقیماً به این صفحه آمده‌اید، از لینک ایمیل استفاده کنید."
-    }
+    },
+    "supabaseMissing": "Supabase متصل نیست.",
+    "demoUser": "کاربر آزمایشی",
+    "demoFirm": "دفتر وکالت آزمایشی",
+    "invalidInvite": "کد دعوت نامعتبر"
   },
   "register": {
     "step1Title": "اطلاعات شخصی",
@@ -292,5 +298,66 @@
     "maxMinutes": "حداکثر {{n}} دقیقه",
     "startRecord": "شروع ضبط",
     "recordAgain": "ضبط مجدد"
+  },
+  "pages": {
+    "dashboard": {
+      "title": "داشبورد",
+      "subtitle": "خلاصه و اطلاعات کلیدی دفتر شما.",
+      "metaTitle": "داشبورد — CaseDiary"
+    },
+    "cases": {
+      "title": "مدیریت پرونده‌ها",
+      "subtitle": "همه پرونده‌ها را در یک جا پیگیری کنید.",
+      "metaTitle": "پرونده‌ها — CaseDiary"
+    },
+    "calendar": {
+      "title": "تقویم و تاریخ‌های دادگاه",
+      "subtitle": "جلسات دادگاه و تاریخ‌های مهم.",
+      "metaTitle": "تقویم — CaseDiary"
+    },
+    "clients": {
+      "title": "مدیریت موکلین",
+      "subtitle": "اطلاعات و ارتباط با موکلین.",
+      "metaTitle": "موکلین — CaseDiary"
+    },
+    "tasks": {
+      "title": "مدیریت وظایف",
+      "subtitle": "تخصیص و پیگیری کار تیم.",
+      "metaTitle": "وظایف — CaseDiary"
+    },
+    "documents": {
+      "title": "مدیریت اسناد",
+      "subtitle": "همه اسناد به‌صورت امن ذخیره می‌شوند.",
+      "metaTitle": "اسناد — CaseDiary"
+    },
+    "team": {
+      "title": "مدیریت تیم",
+      "subtitle": "اعضای تیم و دسترسی‌ها.",
+      "metaTitle": "تیم — CaseDiary"
+    },
+    "billing": {
+      "title": "صورت‌حساب و فاکتور",
+      "subtitle": "حق‌الزحمه، فاکتور و پرداخت‌ها.",
+      "metaTitle": "صورت‌حساب — CaseDiary"
+    },
+    "reports": {
+      "title": "گزارش‌ها و تحلیل",
+      "subtitle": "گزارش‌های کاری و آمار.",
+      "metaTitle": "گزارش‌ها — CaseDiary"
+    },
+    "settings": {
+      "title": "تنظیمات",
+      "subtitle": "تنظیمات حساب و دفتر.",
+      "metaTitle": "تنظیمات — CaseDiary"
+    },
+    "ai": {
+      "title": "دستیار هوش مصنوعی",
+      "subtitle": "یادداشت صوتی و تبدیل گفتار به نوشتار چندزبانه.",
+      "metaTitle": "دستیار هوش مصنوعی — CaseDiary",
+      "recorder": "ضبط صدا",
+      "v2t": "گفتار به نوشتار"
+    },
+    "indexMetaTitle": "CaseDiary — نرم‌افزار مدیریت دفتر وکالت",
+    "indexMetaDesc": "نرم‌افزار مدیریت پرونده، موکل، تقویم و صورت‌حساب."
   }
 }
