@@ -20,10 +20,13 @@ import {
 import { Button } from "@/components/cd/Button";
 import { Avatar } from "@/components/cd/Avatar";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { t } = useTranslation();
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
     window.addEventListener("scroll", onScroll);
@@ -45,26 +48,30 @@ function Navbar() {
           </span>
         </Link>
         <nav className="hidden md:flex items-center gap-7 text-sm text-text-secondary">
-          <a href="#features" className="hover:text-primary">Features</a>
-          <a href="#pricing" className="hover:text-primary">Pricing</a>
-          <a href="#about" className="hover:text-primary">About</a>
+          <a href="#features" className="hover:text-primary">{t("landing.features")}</a>
+          <a href="#pricing" className="hover:text-primary">{t("landing.pricing")}</a>
+          <a href="#about" className="hover:text-primary">{t("landing.testimonials")}</a>
         </nav>
         <div className="hidden md:flex items-center gap-2">
-          <Link to="/login"><Button variant="ghost">লগইন করুন</Button></Link>
-          <Link to="/register"><Button variant="primary">বিনামূল্যে শুরু করুন</Button></Link>
+          <LanguageSwitcher />
+          <Link to="/login"><Button variant="ghost">{t("auth.signIn")}</Button></Link>
+          <Link to="/register"><Button variant="primary">{t("landing.tryFree")}</Button></Link>
         </div>
-        <button className="md:hidden p-2" onClick={() => setOpen(!open)} aria-label="menu">
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
+        <div className="md:hidden flex items-center gap-1">
+          <LanguageSwitcher compact />
+          <button className="p-2" onClick={() => setOpen(!open)} aria-label="menu">
+            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
       </div>
       {open && (
         <div className="md:hidden border-t border-border bg-card px-4 py-4 space-y-3">
-          <a href="#features" className="block text-sm" onClick={() => setOpen(false)}>Features</a>
-          <a href="#pricing" className="block text-sm" onClick={() => setOpen(false)}>Pricing</a>
-          <a href="#about" className="block text-sm" onClick={() => setOpen(false)}>About</a>
+          <a href="#features" className="block text-sm" onClick={() => setOpen(false)}>{t("landing.features")}</a>
+          <a href="#pricing" className="block text-sm" onClick={() => setOpen(false)}>{t("landing.pricing")}</a>
+          <a href="#about" className="block text-sm" onClick={() => setOpen(false)}>{t("landing.testimonials")}</a>
           <div className="flex flex-col gap-2 pt-2">
-            <Link to="/login"><Button variant="secondary" fullWidth>লগইন করুন</Button></Link>
-            <Link to="/register"><Button variant="primary" fullWidth>বিনামূল্যে শুরু করুন</Button></Link>
+            <Link to="/login"><Button variant="secondary" fullWidth>{t("auth.signIn")}</Button></Link>
+            <Link to="/register"><Button variant="primary" fullWidth>{t("landing.tryFree")}</Button></Link>
           </div>
         </div>
       )}
