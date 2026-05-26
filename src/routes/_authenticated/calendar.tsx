@@ -10,6 +10,7 @@ import { AgendaView } from "@/components/calendar/AgendaView";
 import { DayDetailSheet } from "@/components/calendar/DayDetailSheet";
 import { AddPersonalEventSheet } from "@/components/calendar/AddPersonalEventSheet";
 import { AddHearingSheet } from "@/components/cases/AddHearingSheet";
+import { WheelMonthYearPicker } from "@/components/calendar/WheelMonthYearPicker";
 import { useCalendarMonth, useCalendarStats } from "@/hooks/useCalendar";
 import { addDays, localeDigits, startOfWeek } from "@/utils/bengaliCalendar";
 import { formatLocaleDate } from "@/utils/formatLocale";
@@ -35,6 +36,7 @@ function CalendarPage() {
   const [selectedISO, setSelectedISO] = useState<string | null>(null);
   const [hearingSheet, setHearingSheet] = useState<{ open: boolean; date?: string }>({ open: false });
   const [eventSheet, setEventSheet] = useState<{ open: boolean; date?: string }>({ open: false });
+  const [wheelOpen, setWheelOpen] = useState(false);
 
   const year = cursor.getFullYear();
   const month0 = cursor.getMonth();
@@ -45,6 +47,8 @@ function CalendarPage() {
   const goPrev = () => setCursor((c) => new Date(c.getFullYear(), c.getMonth() - 1, 1));
   const goNext = () => setCursor((c) => new Date(c.getFullYear(), c.getMonth() + 1, 1));
   const goToday = () => setCursor(new Date());
+  const goWeek = (d: Date) => setCursor(d);
+  const goMonth = (y: number, m: number) => setCursor(new Date(y, m, 1));
 
   const selectedHearings = selectedISO ? (monthData?.byDate?.[selectedISO] ?? []) : [];
   const selectedPersonal = selectedISO ? (monthData?.personalByDate?.[selectedISO] ?? []) : [];
@@ -57,7 +61,12 @@ function CalendarPage() {
         <button onClick={goPrev} className="p-2 rounded-lg hover:bg-secondary" aria-label="prev">
           <ChevronLeft className="h-5 w-5" />
         </button>
-        <button onClick={goToday} className="flex-1 text-center text-base font-semibold">
+        <button
+          onClick={() => setWheelOpen(true)}
+          onDoubleClick={goToday}
+          className="flex-1 text-center text-base font-semibold hover:bg-secondary/50 rounded-lg py-1"
+          title={t("calendar.wheelPicker.title")}
+        >
           {formatLocaleDate(cursor, { month: "long", year: "numeric" })}
         </button>
         <button onClick={goNext} className="p-2 rounded-lg hover:bg-secondary" aria-label="next">
@@ -102,9 +111,12 @@ function CalendarPage() {
           month0={month0}
           selectedISO={selectedISO}
           onSelectDate={(iso) => setSelectedISO(iso)}
+          onMonthChange={goMonth}
         />
       )}
-      {view === "weekly" && <WeeklyCalendar weekStart={startOfWeek(cursor)} />}
+      {view === "weekly" && (
+        <WeeklyCalendar weekStart={startOfWeek(cursor)} onWeekChange={goWeek} />
+      )}
       {view === "agenda" && <AgendaView filter={agendaFilter} onFilterChange={setAgendaFilter} />}
 
       <a href="/calendar/reminders" className="inline-flex items-center gap-1 text-sm text-primary mt-2">
@@ -135,6 +147,14 @@ function CalendarPage() {
           onClose={() => setHearingSheet({ open: false })}
         />
       )}
+
+      <WheelMonthYearPicker
+        open={wheelOpen}
+        onOpenChange={setWheelOpen}
+        year={year}
+        month0={month0}
+        onApply={goMonth}
+      />
     </div>
   );
 }
