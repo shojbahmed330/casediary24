@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, useNavigate, useParams, Link } from "@tanstack/react-router";
-import { ArrowLeft, Edit, Plus, Calendar, FileText, Users, Activity, Mic, Pin, Trash2 } from "lucide-react";
+import { ArrowLeft, Edit, Plus, Calendar, FileText, Users, Activity, Pin, Trash2, CheckCircle2, Clock } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -13,6 +13,9 @@ import { CaseStatusBadge } from "@/components/cases/CaseStatusBadge";
 import { AddCaseSheet } from "@/components/cases/AddCaseSheet";
 import { AddHearingSheet } from "@/components/cases/AddHearingSheet";
 import { CaseStatusChangeSheet } from "@/components/cases/CaseStatusChangeSheet";
+import { HearingOutcomeSheet } from "@/components/cases/HearingOutcomeSheet";
+import { CaseTimeline } from "@/components/cases/CaseTimeline";
+import { CaseDocumentsTab } from "@/components/cases/CaseDocumentsTab";
 import {
   useCaseDetail, useCaseHearings, useCaseNotes, useCaseTeam, useCaseActivity,
   useAddCaseNote, useDeleteCaseNote, useTogglePinCaseNote,
@@ -82,6 +85,8 @@ function CaseDetailPage() {
         <TabsList className="w-full overflow-x-auto flex justify-start">
           <TabsTrigger value="overview">{t("cases.tabs.overview")}</TabsTrigger>
           <TabsTrigger value="hearings">{t("cases.tabs.hearings")} ({summary.total_hearings})</TabsTrigger>
+          <TabsTrigger value="timeline">{t("cases.tabs.timeline")}</TabsTrigger>
+          <TabsTrigger value="documents">{t("cases.tabs.documents")} ({summary.document_count})</TabsTrigger>
           <TabsTrigger value="notes">{t("cases.tabs.notes")}</TabsTrigger>
           <TabsTrigger value="team">{t("cases.tabs.team")}</TabsTrigger>
           <TabsTrigger value="activity">{t("cases.tabs.activity")}</TabsTrigger>
@@ -121,6 +126,14 @@ function CaseDetailPage() {
 
         <TabsContent value="hearings" className="mt-3">
           <HearingsTab caseId={caseId} courtName={c.court_name} hearingOpen={hearingOpen} setHearingOpen={setHearingOpen} />
+        </TabsContent>
+
+        <TabsContent value="timeline" className="mt-3">
+          <CaseTimeline caseId={caseId} />
+        </TabsContent>
+
+        <TabsContent value="documents" className="mt-3">
+          <CaseDocumentsTab caseId={caseId} clientId={c.client_id ?? null} />
         </TabsContent>
 
         <TabsContent value="notes" className="mt-3">
@@ -164,6 +177,7 @@ function Row({ label, value }: { label: string; value: string }) {
 function HearingsTab({ caseId, courtName, hearingOpen, setHearingOpen }: any) {
   const { t } = useTranslation();
   const hearings = useCaseHearings(caseId);
+  const [outcomeFor, setOutcomeFor] = useState<any | null>(null);
   if (hearings.isLoading) return <LoadingSpinner />;
   const items = hearings.data ?? [];
   return (
@@ -189,8 +203,17 @@ function HearingsTab({ caseId, courtName, hearingOpen, setHearingOpen }: any) {
               <p className="text-foreground/80">{h.outcome_notes}</p>
             </div>
           )}
+          {h.status !== "completed" && (
+            <div className="mt-2 flex justify-end">
+              <Button size="sm" variant="ghost" onClick={() => setOutcomeFor(h)}>
+                <CheckCircle2 className="h-4 w-4" />{t("cases.hearing.recordOutcome")}
+              </Button>
+            </div>
+          )}
         </Card>
       ))}
+      <HearingOutcomeSheet open={!!outcomeFor} onOpenChange={(b) => !b && setOutcomeFor(null)}
+        caseId={caseId} hearing={outcomeFor} />
     </div>
   );
 }
