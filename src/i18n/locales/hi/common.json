@@ -1,0 +1,61 @@
+{
+  "common": {
+    "appName": "CaseDiary",
+    "tagline": "वकीलों के लिए डिजिटल सहायक",
+    "loading": "लोड हो रहा है...",
+    "save": "सहेजें",
+    "cancel": "रद्द करें",
+    "next": "अगला",
+    "back": "वापस",
+    "submit": "जमा करें"
+  },
+  "nav": {
+    "dashboard": "डैशबोर्ड",
+    "cases": "मुकदमे",
+    "calendar": "कैलेंडर",
+    "clients": "क्लाइंट",
+    "tasks": "कार्य",
+    "documents": "दस्तावेज़",
+    "team": "टीम",
+    "billing": "बिलिंग",
+    "reports": "रिपोर्ट",
+    "ai": "AI सहायक",
+    "settings": "सेटिंग्स",
+    "more": "और",
+    "logout": "लॉग आउट"
+  },
+  "landing": {
+    "heroTitle": "अपनी लॉ फर्म चलाने का स्मार्ट तरीका",
+    "heroSubtitle": "मुकदमे, कैलेंडर, क्लाइंट और बिलिंग — सब एक जगह",
+    "getStarted": "शुरू करें",
+    "login": "लॉग इन",
+    "features": "विशेषताएँ",
+    "pricing": "मूल्य",
+    "testimonials": "प्रशंसापत्र",
+    "tryFree": "मुफ्त आज़माएँ"
+  },
+  "auth": {
+    "loginTitle": "अपने खाते में साइन इन करें",
+    "registerTitle": "नया खाता बनाएँ",
+    "email": "ईमेल",
+    "password": "पासवर्ड",
+    "phone": "मोबाइल",
+    "fullName": "पूरा नाम",
+    "forgot": "पासवर्ड भूल गए?",
+    "noAccount": "खाता नहीं है?",
+    "haveAccount": "पहले से खाता है?",
+    "signIn": "साइन इन",
+    "signUp": "साइन अप",
+    "googleLogin": "Google से जारी रखें",
+    "resetTitle": "पासवर्ड रीसेट",
+    "resetSubmit": "रीसेट लिंक भेजें",
+    "newPassword": "नया पासवर्ड",
+    "confirmPassword": "पासवर्ड पुष्टि करें",
+    "verifyTitle": "अपना ईमेल सत्यापित करें",
+    "verifyMessage": "हमने आपके ईमेल पर सत्यापन लिंक भेजा है।",
+    "gotoLogin": "लॉग इन पर जाएँ"
+  },
+  "lang": {
+    "switcher": "भाषा"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "common": {
+    "appName": "CaseDiary",
+    "tagline": "Digital assistant for lawyers",
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "next": "Next",
+    "back": "Back",
+    "submit": "Submit"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "cases": "Cases",
+    "calendar": "Calendar",
+    "clients": "Clients",
+    "tasks": "Tasks",
+    "documents": "Documents",
+    "team": "Team",
+    "billing": "Billing",
+    "reports": "Reports",
+    "ai": "AI Assistant",
+    "settings": "Settings",
+    "more": "More",
+    "logout": "Log out"
+  },
+  "landing": {
+    "heroTitle": "The smart way to run your law firm",
+    "heroSubtitle": "Cases, calendar, clients and billing — all in one place",
+    "getStarted": "Get started",
+    "login": "Log in",
+    "features": "Features",
+    "pricing": "Pricing",
+    "testimonials": "Testimonials",
+    "tryFree": "Try for free"
+  },
+  "auth": {
+    "loginTitle": "Sign in to your account",
+    "registerTitle": "Create a new account",
+    "email": "Email",
+    "password": "Password",
+    "phone": "Mobile",
+    "fullName": "Full name",
+    "forgot": "Forgot password?",
+    "noAccount": "No account?",
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "googleLogin": "Continue with Google",
+    "resetTitle": "Reset password",
+    "resetSubmit": "Send reset link",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm password",
+    "verifyTitle": "Verify your email",
+    "verifyMessage": "We've sent a verification link to your email.",
+    "gotoLogin": "Go to login"
+  },
+  "lang": {
+    "switcher": "Language"
+  }
+}

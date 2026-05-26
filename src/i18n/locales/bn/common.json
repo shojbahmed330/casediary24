@@ -1,0 +1,61 @@
+{
+  "common": {
+    "appName": "CaseDiary",
+    "tagline": "আইনজীবীদের ডিজিটাল সহকারী",
+    "loading": "লোড হচ্ছে...",
+    "save": "সংরক্ষণ",
+    "cancel": "বাতিল",
+    "next": "পরবর্তী",
+    "back": "পেছনে",
+    "submit": "জমা দিন"
+  },
+  "nav": {
+    "dashboard": "ড্যাশবোর্ড",
+    "cases": "মামলা",
+    "calendar": "ক্যালেন্ডার",
+    "clients": "ক্লায়েন্ট",
+    "tasks": "টাস্ক",
+    "documents": "ডকুমেন্ট",
+    "team": "টিম",
+    "billing": "বিলিং",
+    "reports": "রিপোর্ট",
+    "ai": "AI সহকারী",
+    "settings": "সেটিংস",
+    "more": "আরও",
+    "logout": "লগ আউট"
+  },
+  "landing": {
+    "heroTitle": "আপনার আইন ফার্ম পরিচালনার স্মার্ট সমাধান",
+    "heroSubtitle": "মামলা, ক্যালেন্ডার, ক্লায়েন্ট ও বিলিং — সব এক জায়গায়",
+    "getStarted": "শুরু করুন",
+    "login": "লগইন",
+    "features": "ফিচার",
+    "pricing": "প্যাকেজ",
+    "testimonials": "ব্যবহারকারীদের কথা",
+    "tryFree": "বিনামূল্যে চেষ্টা করুন"
+  },
+  "auth": {
+    "loginTitle": "আপনার অ্যাকাউন্টে লগইন",
+    "registerTitle": "নতুন অ্যাকাউন্ট তৈরি",
+    "email": "ইমেইল",
+    "password": "পাসওয়ার্ড",
+    "phone": "মোবাইল",
+    "fullName": "পূর্ণ নাম",
+    "forgot": "পাসওয়ার্ড ভুলে গেছেন?",
+    "noAccount": "অ্যাকাউন্ট নেই?",
+    "haveAccount": "ইতিমধ্যে অ্যাকাউন্ট আছে?",
+    "signIn": "লগইন করুন",
+    "signUp": "নিবন্ধন",
+    "googleLogin": "Google দিয়ে লগইন",
+    "resetTitle": "পাসওয়ার্ড রিসেট",
+    "resetSubmit": "রিসেট লিংক পাঠান",
+    "newPassword": "নতুন পাসওয়ার্ড",
+    "confirmPassword": "পাসওয়ার্ড নিশ্চিত করুন",
+    "verifyTitle": "ইমেইল যাচাই করুন",
+    "verifyMessage": "আমরা আপনার ইমেইলে একটি ভেরিফিকেশন লিংক পাঠিয়েছি।",
+    "gotoLogin": "লগইন পৃষ্ঠায় যান"
+  },
+  "lang": {
+    "switcher": "ভাষা"
+  }
+}
