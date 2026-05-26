@@ -177,6 +177,7 @@ function Row({ label, value }: { label: string; value: string }) {
 function HearingsTab({ caseId, courtName, hearingOpen, setHearingOpen }: any) {
   const { t } = useTranslation();
   const hearings = useCaseHearings(caseId);
+  const [outcomeFor, setOutcomeFor] = useState<any | null>(null);
   if (hearings.isLoading) return <LoadingSpinner />;
   const items = hearings.data ?? [];
   return (
@@ -202,8 +203,17 @@ function HearingsTab({ caseId, courtName, hearingOpen, setHearingOpen }: any) {
               <p className="text-foreground/80">{h.outcome_notes}</p>
             </div>
           )}
+          {h.status !== "completed" && (
+            <div className="mt-2 flex justify-end">
+              <Button size="sm" variant="ghost" onClick={() => setOutcomeFor(h)}>
+                <CheckCircle2 className="h-4 w-4" />{t("cases.hearing.recordOutcome")}
+              </Button>
+            </div>
+          )}
         </Card>
       ))}
+      <HearingOutcomeSheet open={!!outcomeFor} onOpenChange={(b) => !b && setOutcomeFor(null)}
+        caseId={caseId} hearing={outcomeFor} />
     </div>
   );
 }
