@@ -1,0 +1,61 @@
+{
+  "common": {
+    "appName": "CaseDiary",
+    "tagline": "Digitaler Assistent für Anwälte",
+    "loading": "Lädt...",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "next": "Weiter",
+    "back": "Zurück",
+    "submit": "Absenden"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "cases": "Fälle",
+    "calendar": "Kalender",
+    "clients": "Mandanten",
+    "tasks": "Aufgaben",
+    "documents": "Dokumente",
+    "team": "Team",
+    "billing": "Abrechnung",
+    "reports": "Berichte",
+    "ai": "KI-Assistent",
+    "settings": "Einstellungen",
+    "more": "Mehr",
+    "logout": "Abmelden"
+  },
+  "landing": {
+    "heroTitle": "Die intelligente Art, Ihre Kanzlei zu führen",
+    "heroSubtitle": "Fälle, Kalender, Mandanten und Abrechnung — alles an einem Ort",
+    "getStarted": "Loslegen",
+    "login": "Anmelden",
+    "features": "Funktionen",
+    "pricing": "Preise",
+    "testimonials": "Erfahrungen",
+    "tryFree": "Kostenlos testen"
+  },
+  "auth": {
+    "loginTitle": "In Ihr Konto einloggen",
+    "registerTitle": "Neues Konto erstellen",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "phone": "Mobil",
+    "fullName": "Vollständiger Name",
+    "forgot": "Passwort vergessen?",
+    "noAccount": "Noch kein Konto?",
+    "haveAccount": "Bereits ein Konto?",
+    "signIn": "Anmelden",
+    "signUp": "Registrieren",
+    "googleLogin": "Mit Google fortfahren",
+    "resetTitle": "Passwort zurücksetzen",
+    "resetSubmit": "Link senden",
+    "newPassword": "Neues Passwort",
+    "confirmPassword": "Passwort bestätigen",
+    "verifyTitle": "E-Mail bestätigen",
+    "verifyMessage": "Wir haben einen Bestätigungslink an Ihre E-Mail gesendet.",
+    "gotoLogin": "Zur Anmeldung"
+  },
+  "lang": {
+    "switcher": "Sprache"
+  }
+}

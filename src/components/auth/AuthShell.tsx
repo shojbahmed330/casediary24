@@ -1,12 +1,14 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Scale } from "lucide-react";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 /** Shared layout: navy top + white card with rounded top corners. */
 export function AuthShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col bg-card">
-      <div className="bg-gradient-to-br from-primary to-primary-dark text-white pt-12 pb-16 px-6 text-center">
+      <div className="bg-gradient-to-br from-primary to-primary-dark text-white pt-12 pb-16 px-6 text-center relative">
+        <div className="absolute top-3 right-3"><LanguageSwitcher compact /></div>
         <Link to="/" className="inline-flex items-center gap-2">
           <Scale className="h-7 w-7 text-accent" />
           <span className="font-bold text-2xl">

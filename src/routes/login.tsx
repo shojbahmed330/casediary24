@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Mail, Lock, Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/cd/Button";
 import { Input } from "@/components/cd/Input";
 import { AuthShell, GoogleButton } from "@/components/auth/AuthShell";
@@ -14,6 +15,7 @@ export const Route = createFileRoute("/login")({
 
 function LoginPage() {
   const { user, loading, login, loginWithGoogle, loginDemo } = useAuth();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -62,12 +64,12 @@ function LoginPage() {
 
   return (
     <AuthShell>
-      <h1 className="text-[22px] font-semibold text-foreground">লগইন করুন</h1>
-      <p className="text-sm text-text-secondary mt-1">আপনার অ্যাকাউন্টে প্রবেশ করুন</p>
+      <h1 className="text-[22px] font-semibold text-foreground">{t("auth.signIn")}</h1>
+      <p className="text-sm text-text-secondary mt-1">{t("auth.loginTitle")}</p>
 
       <form className="space-y-4 mt-6" onSubmit={submit}>
         <Input
-          label="ইমেইল ঠিকানা"
+          label={t("auth.email")}
           type="email"
           placeholder="example@email.com"
           value={email}
@@ -77,9 +79,9 @@ function LoginPage() {
         />
         <div>
           <Input
-            label="পাসওয়ার্ড"
+            label={t("auth.password")}
             type={showPw ? "text" : "password"}
-            placeholder="আপনার পাসওয়ার্ড দিন"
+            placeholder={t("auth.password")}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             leadingIcon={<Lock className="h-4 w-4" />}
@@ -92,18 +94,18 @@ function LoginPage() {
           />
           <div className="text-right mt-1">
             <Link to="/forgot-password" className="text-xs text-primary font-medium">
-              পাসওয়ার্ড ভুলে গেছেন?
+              {t("auth.forgot")}
             </Link>
           </div>
         </div>
         <Button type="submit" variant="primary" size="lg" fullWidth loading={busy}>
-          লগইন করুন
+          {t("auth.signIn")}
         </Button>
       </form>
 
       <div className="my-5 flex items-center gap-3">
         <div className="flex-1 h-px bg-border" />
-        <span className="text-xs text-muted-foreground">অথবা</span>
+        <span className="text-xs text-muted-foreground">—</span>
         <div className="flex-1 h-px bg-border" />
       </div>
       <GoogleButton onClick={handleGoogle} loading={busy} />
@@ -118,8 +120,8 @@ function LoginPage() {
       )}
 
       <p className="text-sm text-center text-text-secondary mt-6">
-        নতুন অ্যাকাউন্ট নেই?{" "}
-        <Link to="/register" className="text-accent font-semibold">এখনই রেজিস্টার করুন</Link>
+        {t("auth.noAccount")}{" "}
+        <Link to="/register" className="text-accent font-semibold">{t("auth.signUp")}</Link>
       </p>
     </AuthShell>
   );

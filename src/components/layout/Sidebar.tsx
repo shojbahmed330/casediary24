@@ -1,8 +1,10 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Scale, LogOut } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import { Avatar } from "@/components/cd/Avatar";
 import { useAuth } from "@/contexts/AuthContext";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import {
   mainNav,
   financialNav,
@@ -12,6 +14,7 @@ import {
 } from "./navItems";
 
 function NavLink({ item, active }: { item: NavItem; active: boolean }) {
+  const { t } = useTranslation();
   const Icon = item.icon;
   return (
     <Link
@@ -24,7 +27,7 @@ function NavLink({ item, active }: { item: NavItem; active: boolean }) {
       )}
     >
       <Icon className="h-5 w-5 shrink-0" />
-      <span>{item.label}</span>
+      <span>{t(item.labelKey)}</span>
     </Link>
   );
 }
@@ -40,13 +43,14 @@ function SectionLabel({ children }: { children: string }) {
 export function Sidebar() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { user, logout } = useAuth();
+  const { t } = useTranslation();
 
   return (
     <aside className="hidden md:flex fixed left-0 top-0 bottom-0 w-[260px] bg-primary flex-col z-40">
       <div className="flex items-center gap-2 px-6 h-16 border-b border-white/10">
         <Scale className="h-6 w-6 text-accent" />
         <span className="text-white font-bold text-lg">
-          Case<span className="text-accent">Dairy</span>
+          Case<span className="text-accent">Diary</span>
         </span>
       </div>
 
@@ -57,14 +61,14 @@ export function Sidebar() {
           ))}
         </div>
 
-        <SectionLabel>আর্থিক</SectionLabel>
+        <SectionLabel>{t("nav.billing")}</SectionLabel>
         <div className="space-y-1">
           {financialNav.map((item) => (
             <NavLink key={item.path} item={item} active={pathname === item.path} />
           ))}
         </div>
 
-        <SectionLabel>টুলস</SectionLabel>
+        <SectionLabel>{t("nav.more")}</SectionLabel>
         <div className="space-y-1">
           {toolsNav.map((item) => (
             <NavLink key={item.path} item={item} active={pathname === item.path} />
@@ -74,6 +78,7 @@ export function Sidebar() {
 
       <div className="border-t border-white/10 p-3 space-y-2">
         <NavLink item={settingsItem} active={pathname === settingsItem.path} />
+        <div className="px-1"><LanguageSwitcher /></div>
         <div className="flex items-center gap-3 px-3 py-2 rounded-lg bg-white/5">
           <Avatar name={user?.full_name ?? user?.email ?? "User"} size="sm" />
           <div className="flex-1 min-w-0">

@@ -1,0 +1,61 @@
+{
+  "common": {
+    "appName": "CaseDiary",
+    "tagline": "Asistente digital para abogados",
+    "loading": "Cargando...",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "next": "Siguiente",
+    "back": "Atrás",
+    "submit": "Enviar"
+  },
+  "nav": {
+    "dashboard": "Panel",
+    "cases": "Casos",
+    "calendar": "Calendario",
+    "clients": "Clientes",
+    "tasks": "Tareas",
+    "documents": "Documentos",
+    "team": "Equipo",
+    "billing": "Facturación",
+    "reports": "Informes",
+    "ai": "Asistente IA",
+    "settings": "Ajustes",
+    "more": "Más",
+    "logout": "Cerrar sesión"
+  },
+  "landing": {
+    "heroTitle": "La forma inteligente de gestionar tu bufete",
+    "heroSubtitle": "Casos, calendario, clientes y facturación — todo en un solo lugar",
+    "getStarted": "Comenzar",
+    "login": "Iniciar sesión",
+    "features": "Funciones",
+    "pricing": "Precios",
+    "testimonials": "Testimonios",
+    "tryFree": "Prueba gratis"
+  },
+  "auth": {
+    "loginTitle": "Inicia sesión en tu cuenta",
+    "registerTitle": "Crear una cuenta nueva",
+    "email": "Correo",
+    "password": "Contraseña",
+    "phone": "Móvil",
+    "fullName": "Nombre completo",
+    "forgot": "¿Olvidaste tu contraseña?",
+    "noAccount": "¿No tienes cuenta?",
+    "haveAccount": "¿Ya tienes cuenta?",
+    "signIn": "Iniciar sesión",
+    "signUp": "Registrarse",
+    "googleLogin": "Continuar con Google",
+    "resetTitle": "Restablecer contraseña",
+    "resetSubmit": "Enviar enlace",
+    "newPassword": "Nueva contraseña",
+    "confirmPassword": "Confirmar contraseña",
+    "verifyTitle": "Verifica tu correo",
+    "verifyMessage": "Hemos enviado un enlace de verificación a tu correo.",
+    "gotoLogin": "Ir al inicio de sesión"
+  },
+  "lang": {
+    "switcher": "Idioma"
+  }
+}

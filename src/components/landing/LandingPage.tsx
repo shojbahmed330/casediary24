@@ -20,10 +20,13 @@ import {
 import { Button } from "@/components/cd/Button";
 import { Avatar } from "@/components/cd/Avatar";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { t } = useTranslation();
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
     window.addEventListener("scroll", onScroll);
@@ -41,30 +44,34 @@ function Navbar() {
         <Link to="/" className="flex items-center gap-2">
           <Scale className="h-6 w-6 text-primary" />
           <span className="font-bold text-lg text-primary">
-            Case<span className="text-accent">Dairy</span>
+            Case<span className="text-accent">Diary</span>
           </span>
         </Link>
         <nav className="hidden md:flex items-center gap-7 text-sm text-text-secondary">
-          <a href="#features" className="hover:text-primary">Features</a>
-          <a href="#pricing" className="hover:text-primary">Pricing</a>
-          <a href="#about" className="hover:text-primary">About</a>
+          <a href="#features" className="hover:text-primary">{t("landing.features")}</a>
+          <a href="#pricing" className="hover:text-primary">{t("landing.pricing")}</a>
+          <a href="#about" className="hover:text-primary">{t("landing.testimonials")}</a>
         </nav>
         <div className="hidden md:flex items-center gap-2">
-          <Link to="/login"><Button variant="ghost">লগইন করুন</Button></Link>
-          <Link to="/register"><Button variant="primary">বিনামূল্যে শুরু করুন</Button></Link>
+          <LanguageSwitcher />
+          <Link to="/login"><Button variant="ghost">{t("auth.signIn")}</Button></Link>
+          <Link to="/register"><Button variant="primary">{t("landing.tryFree")}</Button></Link>
         </div>
-        <button className="md:hidden p-2" onClick={() => setOpen(!open)} aria-label="menu">
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
+        <div className="md:hidden flex items-center gap-1">
+          <LanguageSwitcher compact />
+          <button className="p-2" onClick={() => setOpen(!open)} aria-label="menu">
+            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
       </div>
       {open && (
         <div className="md:hidden border-t border-border bg-card px-4 py-4 space-y-3">
-          <a href="#features" className="block text-sm" onClick={() => setOpen(false)}>Features</a>
-          <a href="#pricing" className="block text-sm" onClick={() => setOpen(false)}>Pricing</a>
-          <a href="#about" className="block text-sm" onClick={() => setOpen(false)}>About</a>
+          <a href="#features" className="block text-sm" onClick={() => setOpen(false)}>{t("landing.features")}</a>
+          <a href="#pricing" className="block text-sm" onClick={() => setOpen(false)}>{t("landing.pricing")}</a>
+          <a href="#about" className="block text-sm" onClick={() => setOpen(false)}>{t("landing.testimonials")}</a>
           <div className="flex flex-col gap-2 pt-2">
-            <Link to="/login"><Button variant="secondary" fullWidth>লগইন করুন</Button></Link>
-            <Link to="/register"><Button variant="primary" fullWidth>বিনামূল্যে শুরু করুন</Button></Link>
+            <Link to="/login"><Button variant="secondary" fullWidth>{t("auth.signIn")}</Button></Link>
+            <Link to="/register"><Button variant="primary" fullWidth>{t("landing.tryFree")}</Button></Link>
           </div>
         </div>
       )}
@@ -73,31 +80,30 @@ function Navbar() {
 }
 
 function Hero() {
+  const { t } = useTranslation();
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-primary via-primary to-primary-dark text-white">
       <div className="max-w-7xl mx-auto px-4 md:px-6 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
         <div>
           <span className="inline-block px-3 py-1 rounded-full bg-accent/20 text-accent-light text-xs font-medium mb-4">
-            বাংলাদেশের আইনজীবীদের জন্য
+            {t("common.tagline")}
           </span>
           <h1 className="text-white text-3xl md:text-5xl font-bold leading-tight">
-            আইনজীবীদের জন্য সর্বোচ্চ ব্যবস্থাপনা সফটওয়্যার
+            {t("landing.heroTitle")}
           </h1>
-          <p className="text-white/70 text-sm mt-2">The Complete Practice Management Software for Lawyers</p>
           <p className="text-white/85 text-base md:text-lg mt-5 max-w-xl">
-            মামলা ট্র্যাক করুন, মক্কেল পরিচালনা করুন, কোর্ট তারিখ মনে রাখুন — সব এক জায়গায়
+            {t("landing.heroSubtitle")}
           </p>
           <div className="mt-7 flex flex-col sm:flex-row gap-3">
             <Link to="/register">
               <Button variant="accent" size="lg" fullWidth>
-                বিনামূল্যে ৩০ দিন ব্যবহার করুন
+                {t("landing.tryFree")}
               </Button>
             </Link>
             <a href="#features">
-              <Button variant="outline" size="lg" fullWidth>ডেমো দেখুন</Button>
+              <Button variant="outline" size="lg" fullWidth>{t("landing.features")}</Button>
             </a>
           </div>
-          <p className="text-xs text-white/60 mt-4">কোনো ক্রেডিট কার্ড লাগবে না • সেটআপ ৫ মিনিটে</p>
         </div>
         <div className="relative">
           <PhoneMockup />
@@ -354,7 +360,7 @@ function Footer() {
         <div className="md:col-span-1">
           <div className="flex items-center gap-2 mb-3">
             <Scale className="h-6 w-6 text-accent" />
-            <span className="font-bold text-lg">Case<span className="text-accent">Dairy</span></span>
+            <span className="font-bold text-lg">Case<span className="text-accent">Diary</span></span>
           </div>
           <p className="text-sm text-white/70">বাংলাদেশের আইনজীবীদের জন্য আধুনিক প্র্যাকটিস ম্যানেজমেন্ট</p>
         </div>

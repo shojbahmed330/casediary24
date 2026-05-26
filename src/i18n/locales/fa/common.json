@@ -1,0 +1,61 @@
+{
+  "common": {
+    "appName": "CaseDiary",
+    "tagline": "دستیار دیجیتال وکلا",
+    "loading": "در حال بارگذاری...",
+    "save": "ذخیره",
+    "cancel": "لغو",
+    "next": "بعدی",
+    "back": "بازگشت",
+    "submit": "ارسال"
+  },
+  "nav": {
+    "dashboard": "داشبورد",
+    "cases": "پرونده‌ها",
+    "calendar": "تقویم",
+    "clients": "مشتریان",
+    "tasks": "وظایف",
+    "documents": "اسناد",
+    "team": "تیم",
+    "billing": "صورتحساب",
+    "reports": "گزارش‌ها",
+    "ai": "دستیار هوشمند",
+    "settings": "تنظیمات",
+    "more": "بیشتر",
+    "logout": "خروج"
+  },
+  "landing": {
+    "heroTitle": "روش هوشمند مدیریت دفتر وکالت شما",
+    "heroSubtitle": "پرونده‌ها، تقویم، مشتریان و صورتحساب — همه در یک مکان",
+    "getStarted": "شروع کنید",
+    "login": "ورود",
+    "features": "ویژگی‌ها",
+    "pricing": "قیمت‌گذاری",
+    "testimonials": "نظرات",
+    "tryFree": "رایگان امتحان کنید"
+  },
+  "auth": {
+    "loginTitle": "به حساب خود وارد شوید",
+    "registerTitle": "ایجاد حساب جدید",
+    "email": "ایمیل",
+    "password": "رمز عبور",
+    "phone": "موبایل",
+    "fullName": "نام کامل",
+    "forgot": "رمز عبور را فراموش کرده‌اید؟",
+    "noAccount": "حساب ندارید؟",
+    "haveAccount": "قبلاً حساب دارید؟",
+    "signIn": "ورود",
+    "signUp": "ثبت‌نام",
+    "googleLogin": "ادامه با گوگل",
+    "resetTitle": "بازنشانی رمز",
+    "resetSubmit": "ارسال لینک بازنشانی",
+    "newPassword": "رمز عبور جدید",
+    "confirmPassword": "تأیید رمز عبور",
+    "verifyTitle": "ایمیل خود را تأیید کنید",
+    "verifyMessage": "ما لینک تأیید را به ایمیل شما ارسال کردیم.",
+    "gotoLogin": "رفتن به صفحه ورود"
+  },
+  "lang": {
+    "switcher": "زبان"
+  }
+}
