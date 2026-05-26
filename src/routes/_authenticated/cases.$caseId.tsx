@@ -90,7 +90,7 @@ function CaseDetailPage() {
         <TabsContent value="overview" className="mt-3 space-y-3">
           <Card>
             <h4 className="font-semibold text-sm mb-2">{t("cases.detail.details")}</h4>
-            <Row label={t("cases.form.type")} value={c.case_type ? t(`cases.types.${c.case_type}`, c.case_type) : "—"} />
+            <Row label={t("cases.form.type")} value={c.case_type ? (t(`cases.types.${c.case_type}`) as string) : "—"} />
             <Row label={t("cases.form.court")} value={c.court_name ?? "—"} />
             <Row label={t("cases.form.bench")} value={c.bench_number ?? "—"} />
             <Row label={t("cases.form.judge")} value={c.judge_name ?? "—"} />
@@ -175,11 +175,11 @@ function HearingsTab({ caseId, courtName, hearingOpen, setHearingOpen }: any) {
           <div className="flex justify-between items-start gap-2">
             <div>
               <p className="font-semibold text-foreground">{formatLocaleDate(h.hearing_date)}</p>
-              {h.hearing_type && <p className="text-xs text-text-secondary">{t(`cases.hearing.types.${h.hearing_type}`, h.hearing_type)}</p>}
+              {h.hearing_type && <p className="text-xs text-text-secondary">{t(`cases.hearing.types.${h.hearing_type}`) as string}</p>}
               {h.court_room && <p className="text-xs text-muted-foreground">{h.court_room}</p>}
             </div>
             <span className="text-[11px] px-2 h-6 inline-flex items-center rounded-full border border-border">
-              {t(`cases.hearing.status.${h.status}`, h.status)}
+              {t(`cases.hearing.status.${h.status}`) as string}
             </span>
           </div>
           {h.notes && <p className="text-sm mt-2 text-foreground/80">{h.notes}</p>}
@@ -271,7 +271,7 @@ function TeamTab({ caseId }: { caseId: string }) {
             <Avatar name={m.user_profiles?.full_name} src={m.user_profiles?.avatar_url} size="md" />
             <div className="flex-1">
               <p className="font-medium text-foreground">{m.user_profiles?.full_name}</p>
-              <p className="text-xs text-text-secondary">{t(`cases.team.roles.${m.role_in_case}`, m.role_in_case)}</p>
+              <p className="text-xs text-text-secondary">{t(`cases.team.roles.${m.role_in_case}`) as string}</p>
             </div>
           </div>
         </Card>
