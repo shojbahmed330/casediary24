@@ -28,7 +28,7 @@ export function CaseKanbanCard({ c }: { c: any }) {
       )}
       {c.user_profiles && (
         <div className="flex justify-end mt-1">
-          <Avatar name={c.user_profiles.full_name} src={c.user_profiles.avatar_url} size="xs" />
+          <Avatar name={c.user_profiles.full_name} src={c.user_profiles.avatar_url} size="sm" />
         </div>
       )}
     </Link>
