@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 
 @custom-variant dark (&:is(.dark *));
 
@@ -59,29 +60,48 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-primary-light: var(--primary-light);
+  --color-primary-dark: var(--primary-dark);
+  --color-accent-light: var(--accent-light);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-text-secondary: var(--text-secondary);
+  --color-surface-secondary: var(--surface-secondary);
+  --font-sans: var(--font-sans);
+  --shadow-card: var(--shadow-card);
+  --shadow-elevated: var(--shadow-elevated);
+  --shadow-modal: var(--shadow-modal);
 }
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  /* CaseDairy brand tokens (hex preserved as oklch via direct values) */
+  --background: oklch(0.985 0.005 250);          /* #F8F9FC */
+  --foreground: oklch(0.18 0.04 265);            /* #0F172A */
+  --card: oklch(1 0 0);                          /* #FFFFFF */
+  --card-foreground: oklch(0.18 0.04 265);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --popover-foreground: oklch(0.18 0.04 265);
+  --primary: oklch(0.34 0.09 260);               /* #1B3A6B */
+  --primary-foreground: oklch(1 0 0);
+  --primary-light: oklch(0.48 0.13 260);         /* #2E5EAA */
+  --primary-dark: oklch(0.22 0.07 262);          /* #0F2240 */
+  --secondary: oklch(0.955 0.01 250);            /* #F1F5F9 */
+  --secondary-foreground: oklch(0.34 0.09 260);
+  --muted: oklch(0.955 0.01 250);
+  --muted-foreground: oklch(0.65 0.03 255);      /* #94A3B8 */
+  --accent: oklch(0.76 0.13 85);                 /* #C9A84C gold */
+  --accent-foreground: oklch(0.22 0.07 262);
+  --accent-light: oklch(0.84 0.13 90);           /* #E8C96D */
+  --success: oklch(0.62 0.18 145);               /* #16A34A */
+  --warning: oklch(0.68 0.16 60);                /* #D97706 */
+  --destructive: oklch(0.6 0.22 27);             /* #DC2626 */
+  --destructive-foreground: oklch(1 0 0);
+  --text-secondary: oklch(0.48 0.03 255);        /* #475569 */
+  --border: oklch(0.92 0.012 255);               /* #E2E8F0 */
+  --input: oklch(0.92 0.012 255);
+  --ring: oklch(0.48 0.13 260);                  /* #2E5EAA */
+  --surface-secondary: oklch(0.955 0.01 250);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -95,6 +115,10 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-elevated: 0 4px 12px rgba(0,0,0,0.10), 0 2px 4px rgba(0,0,0,0.06);
+  --shadow-modal: 0 20px 60px rgba(0,0,0,0.15);
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 }
 
 .dark {
@@ -140,5 +164,10 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
   }
+  h1 { font-size: 28px; font-weight: 700; color: var(--foreground); line-height: 1.2; }
+  h2 { font-size: 22px; font-weight: 600; color: var(--foreground); line-height: 1.3; }
+  h3 { font-size: 18px; font-weight: 600; color: var(--foreground); line-height: 1.4; }
 }
