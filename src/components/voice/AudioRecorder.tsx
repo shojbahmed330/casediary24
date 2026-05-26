@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Mic, Square, Pause, Play, Trash2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export interface RecordedAudio {
   blob: Blob;
@@ -14,6 +15,7 @@ interface Props {
 
 /** Mic recorder using MediaRecorder. Returns a Blob the caller can upload. */
 export function AudioRecorder({ onComplete, maxSeconds = 300 }: Props) {
+  const { t } = useTranslation();
   const [state, setState] = useState<"idle" | "recording" | "paused" | "done">("idle");
   const [seconds, setSeconds] = useState(0);
   const [audio, setAudio] = useState<RecordedAudio | null>(null);
@@ -66,7 +68,7 @@ export function AudioRecorder({ onComplete, maxSeconds = 300 }: Props) {
       setState("recording");
       startTick();
     } catch (e: any) {
-      setError("মাইক্রোফোন অনুমতি দিতে হবে");
+      setError(t("voice.micPermission"));
     }
   };
 
@@ -104,7 +106,7 @@ export function AudioRecorder({ onComplete, maxSeconds = 300 }: Props) {
           <Mic className={`h-9 w-9 ${state === "recording" ? "text-destructive" : "text-accent"}`} />
         </div>
         <div className="mt-3 text-3xl font-mono tabular-nums">{mm}:{ss}</div>
-        <p className="text-xs text-text-secondary mt-1">সর্বোচ্চ {Math.floor(maxSeconds / 60)} মিনিট</p>
+        <p className="text-xs text-text-secondary mt-1">{t("voice.maxMinutes", { n: Math.floor(maxSeconds / 60) })}</p>
       </div>
 
       {error && <p className="text-xs text-destructive text-center">{error}</p>}
@@ -112,7 +114,7 @@ export function AudioRecorder({ onComplete, maxSeconds = 300 }: Props) {
       <div className="flex justify-center gap-2">
         {state === "idle" && (
           <button onClick={start} className="h-12 px-6 rounded-full bg-primary text-primary-foreground font-medium inline-flex items-center gap-2">
-            <Mic className="h-4 w-4" /> রেকর্ড শুরু
+            <Mic className="h-4 w-4" /> {t("voice.startRecord")}
           </button>
         )}
         {state === "recording" && (
@@ -131,7 +133,7 @@ export function AudioRecorder({ onComplete, maxSeconds = 300 }: Props) {
           <div className="w-full space-y-3">
             <audio src={audio.url} controls className="w-full" />
             <button onClick={reset} className="w-full h-10 rounded-lg border border-border inline-flex items-center justify-center gap-2 text-sm">
-              <Trash2 className="h-4 w-4" /> আবার রেকর্ড করুন
+              <Trash2 className="h-4 w-4" /> {t("voice.recordAgain")}
             </button>
           </div>
         )}
