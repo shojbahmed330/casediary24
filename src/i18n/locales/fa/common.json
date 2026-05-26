@@ -803,5 +803,485 @@
       "view": "View",
       "more": "more"
     }
+  },
+  "cases": {
+    "title": "Cases",
+    "mgmt": "Case Management",
+    "subtitle": "Track every case in one place.",
+    "add": "Add new case",
+    "addShort": "Add",
+    "edit": "Edit case",
+    "save": "Save",
+    "saveChanges": "Save changes",
+    "cancel": "Cancel",
+    "search": "Search by title, number or party...",
+    "caseNo": "Case no.",
+    "noNumber": "No case number",
+    "noClient": "No client",
+    "noDate": "No date set",
+    "today": "Today",
+    "notFound": "Case not found",
+    "daysRunning": "{{n}} days running",
+    "stats": {
+      "active": "Active cases",
+      "weekHearings": "This week's hearings",
+      "pending": "Judgement pending",
+      "wonMonth": "Won this month",
+      "totalHearings": "Total hearings",
+      "completed": "Completed",
+      "next": "Next hearing",
+      "docs": "Documents"
+    },
+    "filters": {
+      "all": "All",
+      "active": "Active",
+      "hearing": "Hearing",
+      "judgement_pending": "Judgement pending",
+      "won": "Won",
+      "lost": "Lost",
+      "settled": "Settled",
+      "mine": "My cases"
+    },
+    "sort": {
+      "recent": "Recently updated",
+      "next_hearing": "Next hearing",
+      "filing": "Filing date",
+      "name_asc": "Name (A-Z)",
+      "priority": "Priority"
+    },
+    "kanban": {
+      "new": "New",
+      "running": "Running",
+      "hearing": "Hearing",
+      "judgement": "Judgement",
+      "won": "Won",
+      "settled": "Settled"
+    },
+    "status": {
+      "active": "Active",
+      "pending": "Pending",
+      "hearing": "Hearing",
+      "judgement_pending": "Judgement pending",
+      "won": "Won",
+      "lost": "Lost",
+      "settled": "Settled",
+      "withdrawn": "Withdrawn",
+      "archived": "Archived"
+    },
+    "priority": {
+      "low": "Low",
+      "normal": "Normal",
+      "high": "High",
+      "urgent": "Urgent"
+    },
+    "types": {
+      "criminal": "Criminal",
+      "civil": "Civil",
+      "family": "Family",
+      "land": "Land",
+      "commercial": "Commercial",
+      "labor": "Labor",
+      "constitution": "Constitutional",
+      "tax": "Tax",
+      "cheque": "Cheque (NI Act)",
+      "other": "Other"
+    },
+    "courts": {
+      "supreme_appellate": "Supreme Court - Appellate Division",
+      "supreme_high": "Supreme Court - High Court Division",
+      "dhaka_judge": "Dhaka District Judge Court",
+      "chittagong_judge": "Chattogram District Judge Court",
+      "sylhet_judge": "Sylhet District Judge Court",
+      "rajshahi_judge": "Rajshahi District Judge Court",
+      "khulna_judge": "Khulna District Judge Court",
+      "barisal_judge": "Barishal District Judge Court",
+      "mymensingh_judge": "Mymensingh District Judge Court",
+      "comilla_judge": "Cumilla District Judge Court",
+      "other": "Other"
+    },
+    "feeTypes": {
+      "flat": "Flat fee",
+      "hourly": "Hourly",
+      "contingency": "Contingency",
+      "retainer": "Retainer"
+    },
+    "empty": {
+      "title": "No cases yet",
+      "desc": "Add your first case to start managing it.",
+      "cta": "Add first case"
+    },
+    "tabs": {
+      "overview": "Overview",
+      "hearings": "Hearings",
+      "notes": "Notes",
+      "team": "Team",
+      "activity": "Activity",
+      "documents": "Documents",
+      "timeline": "Timeline"
+    },
+    "actions": {
+      "addHearing": "Add hearing",
+      "changeStatus": "Change status"
+    },
+    "detail": {
+      "details": "Details",
+      "client": "Client"
+    },
+    "form": {
+      "basic": "Basic info",
+      "parties": "Parties",
+      "opposite": "Opposite party",
+      "fee": "Fee",
+      "descSection": "Description",
+      "title": "Case title",
+      "titlePh": "e.g. State vs. Mr. Rahim",
+      "number": "Case number",
+      "numberPh": "e.g. 123/2025",
+      "numberHelp": "Optional, can be added later",
+      "type": "Case type",
+      "court": "Court",
+      "bench": "Bench / Court no.",
+      "benchPh": "e.g. Bench 3",
+      "filingDate": "Filing date",
+      "priority": "Priority",
+      "client": "Client",
+      "lawyer": "Assigned lawyer",
+      "oppositeParty": "Opposite party",
+      "oppositePartyPh": "Name of the other side",
+      "oppositeLawyer": "Opposite lawyer",
+      "oppositePhone": "Opposite lawyer phone",
+      "judge": "Judge",
+      "actSection": "Act / Section",
+      "actPh": "e.g. PC §302",
+      "relief": "Relief sought",
+      "reliefPh": "What relief is being asked",
+      "feeType": "Fee type",
+      "agreedFee": "Agreed fee (BDT)",
+      "caseValue": "Case value",
+      "caseValueHelp": "Optional",
+      "description": "Description",
+      "descPh": "Brief description of the case",
+      "firstHearing": "First hearing date",
+      "firstHearingHelp": "Schedules an initial hearing",
+      "errTitle": "Title required",
+      "errType": "Type required",
+      "errClient": "Client required",
+      "errLawyer": "Assigned lawyer required",
+      "savedToast": "Case saved",
+      "updatedToast": "Case updated"
+    },
+    "hearing": {
+      "add": "Add hearing",
+      "empty": "No hearings yet",
+      "save": "Save hearing",
+      "savedToast": "Hearing saved",
+      "errDate": "Hearing date required",
+      "date": "Date",
+      "time": "Time",
+      "court": "Court",
+      "room": "Court room",
+      "roomPh": "e.g. Room 5",
+      "type": "Hearing type",
+      "assigned": "Assigned lawyer",
+      "notes": "Notes",
+      "notesPh": "Pre-hearing notes",
+      "outcome": "Outcome",
+      "recordOutcome": "Record outcome",
+      "outcomeNotes": "Outcome notes",
+      "outcomeNotesPh": "What happened in court",
+      "nextDate": "Next hearing date",
+      "nextDateHelp": "If adjourned, schedule next",
+      "outcomeSaved": "Outcome recorded",
+      "types": {
+        "initial": "Initial",
+        "evidence": "Evidence",
+        "argument": "Argument",
+        "order": "Order",
+        "date": "Date",
+        "appeal": "Appeal",
+        "other": "Other"
+      },
+      "status": {
+        "scheduled": "Scheduled",
+        "completed": "Completed",
+        "adjourned": "Adjourned",
+        "cancelled": "Cancelled",
+        "urgent": "Urgent"
+      }
+    },
+    "notes": {
+      "placeholder": "Write a note about this case...",
+      "private": "Private note",
+      "save": "Save note",
+      "savedToast": "Note saved",
+      "types": {
+        "general": "General",
+        "strategy": "Strategy",
+        "legal_point": "Legal point",
+        "client_instruction": "Client instruction",
+        "court_observation": "Court observation",
+        "reminder": "Reminder"
+      }
+    },
+    "team": {
+      "empty": "No team members on this case",
+      "roles": {
+        "lead": "Lead",
+        "second_chair": "Second chair",
+        "junior": "Junior",
+        "researcher": "Researcher",
+        "clerk": "Clerk"
+      }
+    },
+    "activity": {
+      "empty": "No activity yet"
+    },
+    "statusChange": {
+      "title": "Change case status",
+      "confirm": "Confirm",
+      "wonDate": "Won on",
+      "wonToast": "Congratulations! Case won 🏆",
+      "savedToast": "Status updated",
+      "notes": "Closing notes",
+      "notesPh": "Add closing notes"
+    },
+    "timeline": {
+      "title": "Case timeline",
+      "filed": "Case filed",
+      "hearing": "Hearing",
+      "note": "Note added",
+      "status": "Status changed",
+      "document": "Document uploaded",
+      "team": "Team member added",
+      "empty": "Timeline will appear as activity happens"
+    },
+    "documents": {
+      "title": "Documents",
+      "empty": "No documents for this case yet",
+      "add": "Add document"
+    }
+  },
+  "documents": {
+    "title": "Documents",
+    "mgmt": "Document management",
+    "subtitle": "All your firm's documents in one place.",
+    "upload": {
+      "title": "Upload document",
+      "single": "Single file",
+      "bulk": "Multiple files",
+      "camera": "Camera",
+      "url": "From URL",
+      "drop": "Drop file or tap to choose",
+      "dropMulti": "Drop multiple files",
+      "limits": "Max 20MB · PDF, image, Word",
+      "name": "Document name",
+      "client": "Client",
+      "case": "Case (optional)",
+      "category": "Category",
+      "description": "Description",
+      "textContent": "Document body text (for search)",
+      "textContentHelp": "Type or speak key points for search",
+      "expiryToggle": "Does this document have an expiry?",
+      "alertBefore": "Alert how many days before?",
+      "uploadBtn": "Upload",
+      "uploading": "Uploading... {{n}}%",
+      "success": "Uploaded successfully",
+      "error": "Upload failed",
+      "selectClient": "Select a client",
+      "tooLarge": "File too large (max 20MB)"
+    },
+    "template": "Template",
+    "search": "Search by name, content or client...",
+    "recentSearches": "Recent searches",
+    "resultCount": "{{count}} result(s)",
+    "stats": {
+      "total": "Total documents",
+      "storage": "Storage used",
+      "clientUploads": "Client uploads",
+      "expiring": "Expiring (30d)"
+    },
+    "filters": {
+      "all": "All",
+      "identity": "Identity",
+      "evidence": "Evidence",
+      "court_document": "Court",
+      "property": "Property",
+      "financial": "Financial",
+      "medical": "Medical",
+      "contract": "Contract",
+      "uploadedByClient": "Client uploads"
+    },
+    "sort": {
+      "recent": "Most recent",
+      "name": "Name (A-Z)",
+      "size": "Size (largest)",
+      "expiry": "Expiry date",
+      "accessed": "Most accessed"
+    },
+    "views": {
+      "list": "List",
+      "grid": "Grid",
+      "folder": "Folders"
+    },
+    "tabs": {
+      "all": "All documents",
+      "templates": "Templates",
+      "expiry": "Expiry"
+    },
+    "sections": {
+      "recent": "Recently added",
+      "expiringSoon": "Expiring soon",
+      "clientRecent": "Recent client uploads"
+    },
+    "actions": {
+      "view": "View",
+      "download": "Download",
+      "share": "Share link",
+      "addNote": "Add note",
+      "verify": "Mark verified",
+      "setExpiry": "Set expiry",
+      "copy": "Copy to...",
+      "delete": "Delete"
+    },
+    "badges": {
+      "verified": "Verified",
+      "clientUpload": "Client upload",
+      "shared": "Shared",
+      "hiddenByClient": "Hidden by client",
+      "expiringIn": "Expires in {{days}} days",
+      "expired": "Expired"
+    },
+    "selection": {
+      "count": "{{n}} selected",
+      "download": "Download",
+      "category": "Change category",
+      "delete": "Delete"
+    },
+    "viewer": {
+      "close": "Close",
+      "next": "Next",
+      "prev": "Previous",
+      "download": "Download",
+      "open": "Open file",
+      "cannotPreview": "Cannot preview this file type in the browser",
+      "info": "Document info",
+      "category": "Category",
+      "uploadedAt": "Uploaded",
+      "uploadedBy": "Uploaded by",
+      "size": "Size",
+      "accessed": "Viewed {{n}} times",
+      "verified": "Verified",
+      "notVerified": "Not verified",
+      "expiry": "Expiry",
+      "noExpiry": "None",
+      "linkedClient": "Client",
+      "linkedCase": "Case",
+      "lawyerNotes": "Lawyer notes",
+      "editNotes": "Edit notes"
+    },
+    "share": {
+      "title": "Share document",
+      "expiry": "How long should the link work?",
+      "expiry1d": "1 day",
+      "expiry3d": "3 days",
+      "expiry7d": "7 days",
+      "expiry30d": "30 days",
+      "unlimited": "Unlimited",
+      "access": "Access type",
+      "viewOnly": "View only",
+      "downloadAllowed": "Download allowed",
+      "create": "Create link",
+      "copy": "Copy",
+      "copied": "Link copied",
+      "whatsapp": "WhatsApp",
+      "sms": "SMS",
+      "activeShares": "Active shares",
+      "revoke": "Revoke",
+      "waMessage": "View '{{name}}' for {{client}} here: {{url}} (valid until {{expiry}})",
+      "publicTitle": "Shared document",
+      "expired": "This share link has expired",
+      "viewBtn": "View document",
+      "downloadBtn": "Download"
+    },
+    "expiry": {
+      "set": "Set expiry",
+      "title": "Set document expiry",
+      "date": "Expiry date",
+      "alertWhen": "Alert how many days before?",
+      "save": "Save",
+      "savedToast": "Expiry set",
+      "extend": "Extend",
+      "expired": "Expired",
+      "thisWeek": "This week",
+      "thisMonth": "This month",
+      "daysLeft": "{{n}} days left"
+    },
+    "templates": {
+      "title": "Legal document templates",
+      "subtitle": "Generate documents from ready-made templates",
+      "system": "System",
+      "firm": "Your firm",
+      "useCount": "{{n}} uses",
+      "use": "Use template",
+      "categoryAll": "All",
+      "newCustom": "New template",
+      "categories": {
+        "petition": "Petition",
+        "vakalatnama": "Vakalatnama",
+        "notice": "Notice",
+        "affidavit": "Affidavit",
+        "agreement": "Agreement",
+        "power_of_attorney": "Power of attorney",
+        "bail_application": "Bail application",
+        "plaint": "Plaint",
+        "written_statement": "Written statement",
+        "appeal": "Appeal",
+        "other": "Other"
+      },
+      "languages": {
+        "bengali": "Bengali",
+        "english": "English",
+        "both": "Both"
+      },
+      "fill": {
+        "autoFill": "Auto-fill",
+        "selectClient": "Select client",
+        "selectCase": "Select case (optional)",
+        "manualFields": "Fill in details",
+        "preview": "Preview",
+        "previewBtn": "Show live preview",
+        "generate": "Generate document",
+        "outputFormat": "Output format",
+        "asPdf": "Save as PDF",
+        "asText": "Copy as text",
+        "asDraft": "Save as draft",
+        "saveToClient": "Save to client documents",
+        "textCopied": "Text copied",
+        "draftSaved": "Document saved",
+        "printHint": "Choose 'Save as PDF' from the print dialog"
+      },
+      "create": {
+        "title": "Create custom template",
+        "name": "Template name (English)",
+        "nameBn": "Template name (Bengali)",
+        "category": "Category",
+        "language": "Language",
+        "content": "Template content",
+        "contentHelp": "Use {{variable}} syntax for fillable fields",
+        "addVariable": "Add variable",
+        "variablesConfig": "Variables",
+        "varLabel": "Label",
+        "varType": "Type",
+        "varRequired": "Required",
+        "save": "Save template",
+        "saved": "Template saved",
+        "errName": "Name required",
+        "errContent": "Content required"
+      }
+    },
+    "shared": {
+      "watermark": "Shared via CaseDiary",
+      "viewerHeading": "View shared document"
+    }
   }
 }
