@@ -6,7 +6,7 @@ import { Input } from "@/components/cd/Input";
 import { useAuth } from "@/contexts/AuthContext";
 
 export const Route = createFileRoute("/register")({
-  head: () => ({ meta: [{ title: "নিবন্ধন — CaseDairy" }] }),
+  head: () => ({ meta: [{ title: "নিবন্ধন — CaseDiary" }] }),
   component: RegisterPage,
 });
 

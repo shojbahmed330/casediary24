@@ -24,7 +24,7 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
-const DEMO_KEY = "casedairy_demo_user";
+const DEMO_KEY = "casediary_demo_user";
 
 /**
  * AuthProvider — wraps the app and exposes Supabase auth state.
@@ -79,7 +79,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const loginDemo = () => {
     const demoUser: AuthUser = {
       id: "demo-user",
-      email: "demo@casedairy.app",
+      email: "demo@casediary.app",
       full_name: "ডেমো ব্যবহারকারী",
       role: "owner",
     };

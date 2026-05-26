@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/cd/PageHeader";
 import { EmptyState } from "@/components/cd/EmptyState";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  head: () => ({ meta: [{ title: "ড্যাশবোর্ড — CaseDairy" }] }),
+  head: () => ({ meta: [{ title: "ড্যাশবোর্ড — CaseDiary" }] }),
   component: Page,
 });
 

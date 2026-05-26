@@ -4,7 +4,7 @@ import { LandingPage } from "@/components/landing/LandingPage";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "CaseDairy — আইনজীবীদের জন্য সর্বোচ্চ ব্যবস্থাপনা সফটওয়্যার" },
+      { title: "CaseDiary — আইনজীবীদের জন্য সর্বোচ্চ ব্যবস্থাপনা সফটওয়্যার" },
       {
         name: "description",
         content:

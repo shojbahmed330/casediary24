@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/cd/PageHeader";
 import { EmptyState } from "@/components/cd/EmptyState";
 
 export const Route = createFileRoute("/_authenticated/ai-assistant")({
-  head: () => ({ meta: [{ title: "AI সহকারী — CaseDairy" }] }),
+  head: () => ({ meta: [{ title: "AI সহকারী — CaseDiary" }] }),
   component: Page,
 });
 

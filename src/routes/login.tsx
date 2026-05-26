@@ -6,7 +6,7 @@ import { Input } from "@/components/cd/Input";
 import { useAuth } from "@/contexts/AuthContext";
 
 export const Route = createFileRoute("/login")({
-  head: () => ({ meta: [{ title: "লগইন — CaseDairy" }] }),
+  head: () => ({ meta: [{ title: "লগইন — CaseDiary" }] }),
   component: LoginPage,
 });
 

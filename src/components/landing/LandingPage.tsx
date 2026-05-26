@@ -186,7 +186,7 @@ function Features() {
     <section id="features" className="py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-4 md:px-6">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="text-2xl md:text-4xl font-bold text-foreground">কেন CaseDairy বেছে নেবেন?</h2>
+          <h2 className="text-2xl md:text-4xl font-bold text-foreground">কেন CaseDiary বেছে নেবেন?</h2>
           <p className="text-text-secondary mt-3">আপনার চেম্বার চালানোর জন্য প্রয়োজনীয় সব ফিচার এক জায়গায়</p>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -313,7 +313,7 @@ function Pricing() {
 
 function Testimonials() {
   const items = [
-    { name: "অ্যাডভোকেট রহিম উদ্দিন", court: "ঢাকা জজ কোর্ট", quote: "CaseDairy ব্যবহারের পর আর কোনো তারিখ মিস হয়নি। সবকিছু গোছানো ও সহজ।" },
+    { name: "অ্যাডভোকেট রহিম উদ্দিন", court: "ঢাকা জজ কোর্ট", quote: "CaseDiary ব্যবহারের পর আর কোনো তারিখ মিস হয়নি। সবকিছু গোছানো ও সহজ।" },
     { name: "অ্যাডভোকেট সুমাইয়া বেগম", court: "চট্টগ্রাম", quote: "আমার ৪ জনের টিম এখন অনেক গোছানোভাবে কাজ করতে পারছি। বিলিং অনেক সহজ।" },
     { name: "অ্যাডভোকেট করিম সাহেব", court: "সিলেট", quote: "মক্কেলরা এখন পোর্টাল থেকেই সব আপডেট পান। ফোন কল অর্ধেক হয়ে গেছে।" },
   ];
@@ -384,7 +384,7 @@ function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 md:px-6 py-5 text-sm text-white/60 text-center">
-          © 2025 CaseDairy. সর্বস্বত্ব সংরক্ষিত।
+          © 2025 CaseDiary. সর্বস্বত্ব সংরক্ষিত।
         </div>
       </div>
     </footer>
