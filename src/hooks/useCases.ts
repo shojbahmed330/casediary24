@@ -296,7 +296,7 @@ export function useSaveCase() {
       }
       if (team && team.length && !payload.id) {
         await supabase.from("case_team").insert(
-          team.map((m) => ({
+          team.map((m: { user_id: string; role_in_case: string }) => ({
             case_id: caseId, user_id: m.user_id, role_in_case: m.role_in_case, added_by: user.id,
           })),
         );
