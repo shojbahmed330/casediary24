@@ -128,5 +128,15 @@
   },
   "lang": {
     "switcher": "Idioma"
+  },
+  "voice": {
+    "listening": "Escuchando... habla ahora",
+    "startVoice": "Iniciar voz a texto",
+    "notSupported": "La voz a texto no es compatible con este navegador. Usa Chrome o Edge.",
+    "voiceError": "Error de voz",
+    "micPermission": "Se requiere permiso del micrófono",
+    "maxMinutes": "Máximo {{n}} minutos",
+    "startRecord": "Iniciar grabación",
+    "recordAgain": "Grabar de nuevo"
   }
 }

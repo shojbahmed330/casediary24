@@ -128,5 +128,15 @@
   },
   "lang": {
     "switcher": "زبان"
+  },
+  "voice": {
+    "listening": "در حال شنیدن... صحبت کنید",
+    "startVoice": "شروع تبدیل صدا به متن",
+    "notSupported": "تبدیل صدا به متن در این مرورگر پشتیبانی نمی‌شود. از Chrome/Edge استفاده کنید.",
+    "voiceError": "خطای صدا",
+    "micPermission": "اجازه میکروفون لازم است",
+    "maxMinutes": "حداکثر {{n}} دقیقه",
+    "startRecord": "شروع ضبط",
+    "recordAgain": "ضبط مجدد"
   }
 }

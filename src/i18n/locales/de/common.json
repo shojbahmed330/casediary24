@@ -128,5 +128,15 @@
   },
   "lang": {
     "switcher": "Sprache"
+  },
+  "voice": {
+    "listening": "Höre zu... bitte sprechen",
+    "startVoice": "Sprache-zu-Text starten",
+    "notSupported": "Sprache-zu-Text wird in diesem Browser nicht unterstützt. Verwende Chrome/Edge.",
+    "voiceError": "Sprachfehler",
+    "micPermission": "Mikrofon-Berechtigung erforderlich",
+    "maxMinutes": "Maximal {{n}} Minuten",
+    "startRecord": "Aufnahme starten",
+    "recordAgain": "Erneut aufnehmen"
   }
 }

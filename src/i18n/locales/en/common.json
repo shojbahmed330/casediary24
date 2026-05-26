@@ -128,5 +128,15 @@
   },
   "lang": {
     "switcher": "Language"
+  },
+  "voice": {
+    "listening": "Listening... speak now",
+    "startVoice": "Start voice-to-text",
+    "notSupported": "Voice-to-text is not supported in this browser. Use Chrome or Edge.",
+    "voiceError": "Voice error",
+    "micPermission": "Microphone permission is required",
+    "maxMinutes": "Maximum {{n}} minutes",
+    "startRecord": "Start recording",
+    "recordAgain": "Record again"
   }
 }

@@ -128,5 +128,15 @@
   },
   "lang": {
     "switcher": "ভাষা"
+  },
+  "voice": {
+    "listening": "শুনছি... কথা বলুন",
+    "startVoice": "ভয়েস-টু-টেক্সট শুরু",
+    "notSupported": "এই ব্রাউজারে ভয়েস-টু-টেক্সট সাপোর্ট নেই। Chrome/Edge ব্যবহার করুন।",
+    "voiceError": "ভয়েস ত্রুটি",
+    "micPermission": "মাইক্রোফোন অনুমতি দিতে হবে",
+    "maxMinutes": "সর্বোচ্চ {{n}} মিনিট",
+    "startRecord": "রেকর্ড শুরু",
+    "recordAgain": "আবার রেকর্ড করুন"
   }
 }
