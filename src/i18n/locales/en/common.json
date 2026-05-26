@@ -7,7 +7,9 @@
     "cancel": "Cancel",
     "next": "Next",
     "back": "Back",
-    "submit": "Submit"
+    "submit": "Submit",
+    "comingSoon": "Coming soon",
+    "comingSoonDesc": "This feature will be added in the next phase."
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -292,5 +294,66 @@
     "maxMinutes": "Maximum {{n}} minutes",
     "startRecord": "Start recording",
     "recordAgain": "Record again"
+  },
+  "pages": {
+    "dashboard": {
+      "title": "Dashboard",
+      "subtitle": "Overview and key insights for your chamber.",
+      "metaTitle": "Dashboard — CaseDiary"
+    },
+    "cases": {
+      "title": "Case management",
+      "subtitle": "Track every case in one place.",
+      "metaTitle": "Cases — CaseDiary"
+    },
+    "calendar": {
+      "title": "Calendar & court dates",
+      "subtitle": "Court hearings and important dates.",
+      "metaTitle": "Calendar — CaseDiary"
+    },
+    "clients": {
+      "title": "Client management",
+      "subtitle": "Client information and contact.",
+      "metaTitle": "Clients — CaseDiary"
+    },
+    "tasks": {
+      "title": "Task management",
+      "subtitle": "Assign and track team work.",
+      "metaTitle": "Tasks — CaseDiary"
+    },
+    "documents": {
+      "title": "Document management",
+      "subtitle": "All documents securely stored.",
+      "metaTitle": "Documents — CaseDiary"
+    },
+    "team": {
+      "title": "Team management",
+      "subtitle": "Team members and permissions.",
+      "metaTitle": "Team — CaseDiary"
+    },
+    "billing": {
+      "title": "Billing & invoices",
+      "subtitle": "Fees, invoices and payments.",
+      "metaTitle": "Billing — CaseDiary"
+    },
+    "reports": {
+      "title": "Reports & analytics",
+      "subtitle": "Business reports and statistics.",
+      "metaTitle": "Reports — CaseDiary"
+    },
+    "settings": {
+      "title": "Settings",
+      "subtitle": "Account and chamber settings.",
+      "metaTitle": "Settings — CaseDiary"
+    },
+    "ai": {
+      "title": "AI assistant",
+      "subtitle": "Voice notes and multilingual voice-to-text.",
+      "metaTitle": "AI Assistant — CaseDiary",
+      "recorder": "Voice recorder",
+      "v2t": "Voice-to-text"
+    },
+    "indexMetaTitle": "CaseDiary — Practice management software for lawyers",
+    "indexMetaDesc": "Case, client, calendar and billing management software."
   }
 }
