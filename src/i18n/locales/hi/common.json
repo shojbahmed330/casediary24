@@ -359,5 +359,105 @@
     },
     "indexMetaTitle": "CaseDiary — वकीलों के लिए प्रबंधन सॉफ्टवेयर",
     "indexMetaDesc": "केस, क्लाइंट, कैलेंडर और बिलिंग प्रबंधन सॉफ्टवेयर।"
+  },
+  "dashboard": {
+    "viewAll": "सभी देखें",
+    "greeting": {
+      "morning": "सुप्रभात, {{name}}! ☀️",
+      "noon": "नमस्ते, {{name}}! 🌤",
+      "evening": "शुभ संध्या, {{name}}! 🌅",
+      "night": "शुभ रात्रि, {{name}}! 🌙"
+    },
+    "status": {
+      "todayHearings": "आज आपकी {{count}} सुनवाइयाँ हैं",
+      "weekHearings": "इस सप्ताह {{count}} सुनवाइयाँ हैं",
+      "quietDay": "आज कोई सुनवाई नहीं — शांत दिन!"
+    },
+    "today": {
+      "title": "आज की सुनवाई",
+      "empty": "आज कोई सुनवाई नहीं",
+      "viewUpcoming": "आगामी सुनवाई"
+    },
+    "stats": {
+      "activeCases": "सक्रिय मामले",
+      "clients": "मुवक्किल",
+      "weekHearings": "इस सप्ताह सुनवाई",
+      "pendingTasks": "बाकी कार्य",
+      "overdueCount": "{{count}} समय-सीमा पार"
+    },
+    "financial": {
+      "title": "वित्तीय सारांश",
+      "details": "विवरण",
+      "monthIncome": "इस माह की आय",
+      "unpaid": "बकाया राशि",
+      "collectSoon": "जल्द वसूल करें",
+      "allPaid": "सभी भुगतान ✓"
+    },
+    "upcoming": {
+      "title": "आगामी सुनवाई",
+      "empty": "कोई आगामी सुनवाई नहीं।",
+      "today": "आज",
+      "tomorrow": "कल",
+      "inDays": "{{count}} दिन",
+      "overdue": "समय-सीमा पार"
+    },
+    "tasks": {
+      "title": "मेरे कार्य",
+      "empty": "कोई कार्य बाकी नहीं। बढ़िया! 🎉",
+      "markDone": "पूर्ण के रूप में चिह्नित करें",
+      "completed": "कार्य पूरा! ✓"
+    },
+    "recentCases": {
+      "title": "हाल के मामले",
+      "empty": "अभी तक कोई मामला नहीं जोड़ा गया",
+      "addNew": "नया मामला जोड़ें"
+    },
+    "quick": {
+      "title": "त्वरित कार्य",
+      "case": "नया मामला",
+      "client": "नया मुवक्किल",
+      "court": "कोर्ट तारीख",
+      "task": "नया कार्य",
+      "voice": "वॉइस नोट",
+      "invoice": "इनवॉइस बनाएं"
+    },
+    "activity": {
+      "title": "हाल की गतिविधि",
+      "empty": "अभी तक कोई गतिविधि नहीं। शुरू करें!",
+      "actions": {
+        "case_created": "{{userName}} ने नया मामला जोड़ा: {{entityName}}",
+        "client_added": "{{userName}} ने नया मुवक्किल जोड़ा: {{entityName}}",
+        "court_date_added": "{{userName}} ने कोर्ट तारीख जोड़ी: {{entityName}}",
+        "invoice_paid": "इनवॉइस {{entityName}} का भुगतान हुआ",
+        "task_completed": "{{userName}} ने कार्य पूरा किया: {{entityName}}",
+        "document_uploaded": "{{userName}} ने दस्तावेज़ अपलोड किया: {{entityName}}",
+        "hearing_outcome_recorded": "{{userName}} ने सुनवाई का परिणाम दर्ज किया",
+        "voice_note_added": "{{userName}} ने वॉइस नोट जोड़ा"
+      }
+    },
+    "hearingStatus": {
+      "scheduled": "निर्धारित",
+      "completed": "पूरा",
+      "adjourned": "स्थगित",
+      "cancelled": "रद्द",
+      "urgent": "तत्काल"
+    },
+    "caseStatus": {
+      "active": "सक्रिय",
+      "pending": "लंबित",
+      "hearing": "सुनवाई",
+      "judgement_pending": "निर्णय लंबित",
+      "won": "जीता",
+      "lost": "हारा",
+      "settled": "निपटाया",
+      "withdrawn": "वापस लिया",
+      "archived": "संग्रहित"
+    },
+    "priority": {
+      "low": "कम",
+      "normal": "सामान्य",
+      "high": "उच्च",
+      "urgent": "तत्काल"
+    }
   }
 }

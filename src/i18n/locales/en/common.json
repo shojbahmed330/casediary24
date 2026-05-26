@@ -359,5 +359,105 @@
     },
     "indexMetaTitle": "CaseDiary — Practice management software for lawyers",
     "indexMetaDesc": "Case, client, calendar and billing management software."
+  },
+  "dashboard": {
+    "viewAll": "View all",
+    "greeting": {
+      "morning": "Good morning, {{name}}! ☀️",
+      "noon": "Good afternoon, {{name}}! 🌤",
+      "evening": "Good evening, {{name}}! 🌅",
+      "night": "Good night, {{name}}! 🌙"
+    },
+    "status": {
+      "todayHearings": "You have {{count}} hearing(s) today",
+      "weekHearings": "{{count}} hearing(s) this week",
+      "quietDay": "No hearings today — a quiet day!"
+    },
+    "today": {
+      "title": "Today's hearings",
+      "empty": "No hearings today",
+      "viewUpcoming": "Upcoming hearings"
+    },
+    "stats": {
+      "activeCases": "Active cases",
+      "clients": "Clients",
+      "weekHearings": "This week's hearings",
+      "pendingTasks": "Pending tasks",
+      "overdueCount": "{{count}} overdue"
+    },
+    "financial": {
+      "title": "Financial snapshot",
+      "details": "Details",
+      "monthIncome": "This month's income",
+      "unpaid": "Unpaid amount",
+      "collectSoon": "Collect soon",
+      "allPaid": "All paid ✓"
+    },
+    "upcoming": {
+      "title": "Upcoming hearings",
+      "empty": "No upcoming hearings.",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "inDays": "{{count}} days",
+      "overdue": "Overdue"
+    },
+    "tasks": {
+      "title": "My tasks",
+      "empty": "No pending tasks. Great work! 🎉",
+      "markDone": "Mark as done",
+      "completed": "Task completed! ✓"
+    },
+    "recentCases": {
+      "title": "Recent cases",
+      "empty": "No cases added yet",
+      "addNew": "Add new case"
+    },
+    "quick": {
+      "title": "Quick actions",
+      "case": "New case",
+      "client": "New client",
+      "court": "Court date",
+      "task": "New task",
+      "voice": "Voice note",
+      "invoice": "Create invoice"
+    },
+    "activity": {
+      "title": "Recent activity",
+      "empty": "No activity yet. Get started!",
+      "actions": {
+        "case_created": "{{userName}} added a new case: {{entityName}}",
+        "client_added": "{{userName}} added a new client: {{entityName}}",
+        "court_date_added": "{{userName}} added a court date: {{entityName}}",
+        "invoice_paid": "Invoice {{entityName}} was paid",
+        "task_completed": "{{userName}} completed task: {{entityName}}",
+        "document_uploaded": "{{userName}} uploaded a document: {{entityName}}",
+        "hearing_outcome_recorded": "{{userName}} recorded hearing outcome",
+        "voice_note_added": "{{userName}} added a voice note"
+      }
+    },
+    "hearingStatus": {
+      "scheduled": "Scheduled",
+      "completed": "Completed",
+      "adjourned": "Adjourned",
+      "cancelled": "Cancelled",
+      "urgent": "Urgent"
+    },
+    "caseStatus": {
+      "active": "Active",
+      "pending": "Pending",
+      "hearing": "Hearing",
+      "judgement_pending": "Judgement pending",
+      "won": "Won",
+      "lost": "Lost",
+      "settled": "Settled",
+      "withdrawn": "Withdrawn",
+      "archived": "Archived"
+    },
+    "priority": {
+      "low": "Low",
+      "normal": "Normal",
+      "high": "High",
+      "urgent": "Urgent"
+    }
   }
 }
