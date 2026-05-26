@@ -53,7 +53,7 @@ function ForgotPasswordPage() {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            icon={<Mail className="h-4 w-4" />}
+            leadingIcon={<Mail className="h-4 w-4" />}
             placeholder="you@example.com"
             required
           />
