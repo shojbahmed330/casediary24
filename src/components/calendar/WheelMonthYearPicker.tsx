@@ -53,8 +53,13 @@ function WheelColumn({
     <div className="relative flex-1 h-[200px] overflow-hidden">
       <div
         ref={ref}
-        className="h-full overflow-y-scroll snap-y snap-mandatory scrollbar-none"
-        style={{ scrollPaddingTop: 80, paddingTop: 80, paddingBottom: 80 }}
+        className="h-full overflow-y-scroll snap-y snap-mandatory"
+        style={{
+          scrollPaddingTop: 80,
+          paddingTop: 80,
+          paddingBottom: 80,
+          scrollbarWidth: "none",
+        }}
       >
         {values.map((v) => (
           <div
