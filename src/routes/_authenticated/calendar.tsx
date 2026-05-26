@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/cd/PageHeader";
 import { EmptyState } from "@/components/cd/EmptyState";
 
 export const Route = createFileRoute("/_authenticated/calendar")({
-  head: () => ({ meta: [{ title: "ক্যালেন্ডার ও কোর্ট তারিখ — CaseDairy" }] }),
+  head: () => ({ meta: [{ title: "ক্যালেন্ডার ও কোর্ট তারিখ — CaseDiary" }] }),
   component: Page,
 });
 

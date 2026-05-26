@@ -1,7 +1,7 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 
 @custom-variant dark (&:is(.dark *));
 
@@ -75,7 +75,7 @@
 
 :root {
   --radius: 0.625rem;
-  /* CaseDairy brand tokens (hex preserved as oklch via direct values) */
+  /* CaseDiary brand tokens (hex preserved as oklch via direct values) */
   --background: oklch(0.985 0.005 250);          /* #F8F9FC */
   --foreground: oklch(0.18 0.04 265);            /* #0F172A */
   --card: oklch(1 0 0);                          /* #FFFFFF */
