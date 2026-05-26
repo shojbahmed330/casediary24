@@ -802,7 +802,25 @@
       "tomorrow": "Hearing tomorrow",
       "view": "View",
       "more": "more"
-    }
+    },
+    "pills": {
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "in3days": "In 3 days",
+      "nextWeek": "Next week",
+      "pickDate": "Pick date"
+    },
+    "wheelPicker": {
+      "title": "Pick month & year",
+      "month": "Month",
+      "year": "Year",
+      "done": "Done"
+    },
+    "desktopGrid": {
+      "allDay": "All-day",
+      "noEvent": "—"
+    },
+    "swipeHint": "← swipe to move week →"
   },
   "cases": {
     "title": "Cases",
@@ -1007,7 +1025,12 @@
         "adjourned": "Adjourned",
         "cancelled": "Cancelled",
         "urgent": "Urgent"
-      }
+      },
+      "conflictLoading": "Checking conflicts...",
+      "reminderSectionTitle": "Set reminders",
+      "duplicateBlocked": "A hearing already exists for this case on that date",
+      "pickQuickDate": "Quick date",
+      "savingReminders": "Saving reminders..."
     },
     "notes": {
       "placeholder": "Write a note about this case...",

@@ -704,7 +704,7 @@
     }
   },
   "calendar": {
-    "courtClosed": "আদালত বন্ধ",
+    "courtClosed": "কোর্ট বন্ধ",
     "noEvents": "এই দিনে কিছু নেই",
     "hearings": "শুনানি",
     "personalEvents": "ব্যক্তিগত ঘটনা",
@@ -802,7 +802,25 @@
       "tomorrow": "আগামীকাল শুনানি",
       "view": "দেখুন",
       "more": "আরও"
-    }
+    },
+    "pills": {
+      "today": "আজ",
+      "tomorrow": "কাল",
+      "in3days": "৩ দিনে",
+      "nextWeek": "পরের সপ্তাহ",
+      "pickDate": "তারিখ বাছাই"
+    },
+    "wheelPicker": {
+      "title": "মাস ও বছর বাছাই",
+      "month": "মাস",
+      "year": "বছর",
+      "done": "সম্পন্ন"
+    },
+    "desktopGrid": {
+      "allDay": "সারাদিন",
+      "noEvent": "—"
+    },
+    "swipeHint": "← স্ক্রল/সোয়াইপ করে পরের সপ্তাহ →"
   },
   "cases": {
     "title": "মামলা",
@@ -1007,7 +1025,12 @@
         "adjourned": "মুলতবি",
         "cancelled": "বাতিল",
         "urgent": "জরুরি"
-      }
+      },
+      "conflictLoading": "সংঘাত চেক করা হচ্ছে...",
+      "reminderSectionTitle": "রিমাইন্ডার সেট করুন",
+      "duplicateBlocked": "একই তারিখে এই কেসে শুনানি রয়েছে",
+      "pickQuickDate": "দ্রুত তারিখ",
+      "savingReminders": "রিমাইন্ডার সেভ হচ্ছে..."
     },
     "notes": {
       "placeholder": "এই মামলার সম্পর্কে নোট লিখুন...",

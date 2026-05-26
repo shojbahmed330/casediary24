@@ -2,23 +2,37 @@ import { useTranslation } from "react-i18next";
 import { buildMonthGrid, localeDigits } from "@/utils/bengaliCalendar";
 import { DateCell } from "./DateCell";
 import { useCalendarMonth } from "@/hooks/useCalendar";
+import { useSwipe } from "@/hooks/useSwipe";
 
 const WEEKDAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 
 export function MonthlyCalendar({
-  year, month0, selectedISO, onSelectDate,
+  year, month0, selectedISO, onSelectDate, onMonthChange,
 }: {
   year: number;
   month0: number;
   selectedISO: string | null;
   onSelectDate: (iso: string) => void;
+  onMonthChange?: (year: number, month0: number) => void;
 }) {
   const { t } = useTranslation();
   const { data, isLoading } = useCalendarMonth(year, month0);
   const cells = buildMonthGrid(year, month0);
 
+  const swipeRef = useSwipe<HTMLDivElement>({
+    enabled: !!onMonthChange,
+    onLeft: () => {
+      const d = new Date(year, month0 + 1, 1);
+      onMonthChange?.(d.getFullYear(), d.getMonth());
+    },
+    onRight: () => {
+      const d = new Date(year, month0 - 1, 1);
+      onMonthChange?.(d.getFullYear(), d.getMonth());
+    },
+  });
+
   return (
-    <div className="rounded-xl border border-border bg-card overflow-hidden">
+    <div ref={swipeRef} className="rounded-xl border border-border bg-card overflow-hidden">
       <div className="grid grid-cols-7 bg-secondary/40 text-[11px]">
         {WEEKDAY_KEYS.map((k) => (
           <div

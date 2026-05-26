@@ -5,10 +5,27 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sh
 import { Button } from "@/components/cd/Button";
 import { Input } from "@/components/cd/Input";
 import { VoiceToText } from "@/components/voice/VoiceToText";
-import { useAddHearing } from "@/hooks/useCases";
+import { useAddHearing, useCaseHearings } from "@/hooks/useCases";
 import { useFirmLawyers } from "@/hooks/useClients";
+import { ConflictWarning } from "@/components/calendar/ConflictWarning";
+import {
+  ReminderSettings,
+  defaultReminderState,
+  buildReminderRows,
+  type ReminderState,
+} from "@/components/calendar/ReminderSettings";
+import { useConflictCheck, useSaveReminders } from "@/hooks/useCalendar";
+import { addDays, toISODate } from "@/utils/bengaliCalendar";
 
-const HEARING_TYPES = ["initial","evidence","argument","order","date","appeal","other"];
+const HEARING_TYPES = ["initial", "evidence", "argument", "order", "date", "appeal", "other"];
+
+type QuickPill = { key: string; offsetDays: number };
+const QUICK_PILLS: QuickPill[] = [
+  { key: "today", offsetDays: 0 },
+  { key: "tomorrow", offsetDays: 1 },
+  { key: "in3days", offsetDays: 3 },
+  { key: "nextWeek", offsetDays: 7 },
+];
 
 export function AddHearingSheet({
   open, onOpenChange, caseId, defaultCourt,
@@ -20,8 +37,12 @@ export function AddHearingSheet({
 }) {
   const { t } = useTranslation();
   const add = useAddHearing(caseId);
+  const saveReminders = useSaveReminders();
   const { data: lawyers } = useFirmLawyers();
+  const { data: existingHearings } = useCaseHearings(caseId);
   const [form, setForm] = useState<any>({});
+  const [reminderState, setReminderState] = useState<ReminderState>(defaultReminderState);
+  const [conflictOverride, setConflictOverride] = useState(false);
 
   useEffect(() => {
     const tomorrow = new Date();
@@ -32,15 +53,45 @@ export function AddHearingSheet({
       court_name: defaultCourt ?? "",
       status: "scheduled",
     });
+    setReminderState(defaultReminderState);
+    setConflictOverride(false);
   }, [open, defaultCourt]);
 
   const set = (k: string, v: any) => setForm((f: any) => ({ ...f, [k]: v }));
 
+  const conflict = useConflictCheck(
+    form.hearing_date,
+    form.assigned_lawyer_id,
+    null,
+  );
+
+  const isDuplicate = !!(form.hearing_date && (existingHearings ?? []).some(
+    (h: any) => h.hearing_date === form.hearing_date && h.status !== "cancelled",
+  ));
+
+  const isBlocked =
+    isDuplicate ||
+    ((conflict.data?.conflict_count ?? 0) > 0 && !conflictOverride) ||
+    (!!conflict.data?.is_holiday && !conflictOverride);
+
+  const applyPill = (offset: number) => {
+    set("hearing_date", toISODate(addDays(new Date(), offset)));
+  };
+
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.hearing_date) return toast.error(t("cases.hearing.errDate"));
+    if (isDuplicate) return toast.error(t("cases.hearing.duplicateBlocked"));
     try {
-      await add.mutateAsync(form);
+      const hearingId = await add.mutateAsync(form);
+      const rows = buildReminderRows(form.hearing_date, reminderState);
+      if (rows.length > 0 && hearingId) {
+        try {
+          await saveReminders.mutateAsync({ court_date_id: hearingId, reminders: rows });
+        } catch (rErr: any) {
+          toast.error(rErr.message ?? "Reminder save failed");
+        }
+      }
       toast.success(t("cases.hearing.savedToast"));
       onOpenChange(false);
     } catch (err: any) {
@@ -50,13 +101,61 @@ export function AddHearingSheet({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="bottom" className="h-[80vh] overflow-y-auto p-0 rounded-t-2xl">
+      <SheetContent side="bottom" className="h-[85vh] overflow-y-auto p-0 rounded-t-2xl">
         <SheetHeader className="sticky top-0 bg-card z-10 px-4 py-3 border-b">
           <SheetTitle>{t("cases.hearing.add")}</SheetTitle>
         </SheetHeader>
         <form onSubmit={onSubmit} className="p-4 space-y-3 pb-24">
+          {/* Smart date pills */}
+          <div>
+            <label className="block text-[13px] font-medium text-foreground mb-1.5">
+              {t("cases.hearing.pickQuickDate")}
+            </label>
+            <div className="flex flex-wrap gap-2">
+              {QUICK_PILLS.map((p) => {
+                const iso = toISODate(addDays(new Date(), p.offsetDays));
+                const active = form.hearing_date === iso;
+                return (
+                  <button
+                    key={p.key}
+                    type="button"
+                    onClick={() => applyPill(p.offsetDays)}
+                    className={`px-3 h-9 rounded-full text-sm border transition ${
+                      active
+                        ? "bg-primary text-primary-foreground border-primary"
+                        : "bg-card text-foreground border-border"
+                    }`}
+                  >
+                    {t(`calendar.pills.${p.key}`)}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           <Input label={t("cases.hearing.date") + " *"} type="date" value={form.hearing_date ?? ""}
             onChange={(e) => set("hearing_date", e.target.value)} />
+
+          {isDuplicate && (
+            <div className="rounded-xl border border-red-300 bg-red-50 dark:bg-red-900/20 p-3 text-sm">
+              🚫 {t("cases.hearing.duplicateBlocked")}
+            </div>
+          )}
+
+          {conflict.isFetching && (
+            <p className="text-xs text-muted-foreground">{t("cases.hearing.conflictLoading")}</p>
+          )}
+          {conflict.data && !isDuplicate && (
+            <ConflictWarning
+              conflictCount={conflict.data.conflict_count}
+              existing={conflict.data.existing_hearings}
+              isHoliday={conflict.data.is_holiday}
+              holidayName={conflict.data.holiday_name}
+              override={conflictOverride}
+              onOverrideChange={setConflictOverride}
+            />
+          )}
+
           <Input label={t("cases.hearing.time")} type="time" value={form.hearing_time ?? ""}
             onChange={(e) => set("hearing_time", e.target.value)} />
           <Input label={t("cases.hearing.court")} value={form.court_name ?? ""}
@@ -94,11 +193,26 @@ export function AddHearingSheet({
             <VoiceToText onTranscript={(txt) => set("notes", txt)} className="mt-2" />
           </div>
 
+          {/* Reminders section */}
+          <div className="pt-2">
+            <p className="text-sm font-semibold mb-2">{t("cases.hearing.reminderSectionTitle")}</p>
+            <ReminderSettings
+              state={reminderState}
+              onChange={setReminderState}
+              clientPortalEnabled={false}
+            />
+          </div>
+
           <div className="fixed bottom-0 left-0 right-0 bg-card border-t p-3 flex gap-2 z-20">
             <Button type="button" variant="ghost" fullWidth onClick={() => onOpenChange(false)}>
               {t("cases.cancel")}
             </Button>
-            <Button type="submit" fullWidth loading={add.isPending}>
+            <Button
+              type="submit"
+              fullWidth
+              loading={add.isPending || saveReminders.isPending}
+              disabled={isBlocked}
+            >
               {t("cases.hearing.save")}
             </Button>
           </div>

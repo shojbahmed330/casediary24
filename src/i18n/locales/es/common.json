@@ -704,7 +704,7 @@
     }
   },
   "calendar": {
-    "courtClosed": "Court closed",
+    "courtClosed": "Tribunal cerrado",
     "noEvents": "No events on this day",
     "hearings": "Hearings",
     "personalEvents": "Personal events",
@@ -802,7 +802,25 @@
       "tomorrow": "Hearing tomorrow",
       "view": "View",
       "more": "more"
-    }
+    },
+    "pills": {
+      "today": "Hoy",
+      "tomorrow": "Mañana",
+      "in3days": "En 3 días",
+      "nextWeek": "Próxima semana",
+      "pickDate": "Elegir fecha"
+    },
+    "wheelPicker": {
+      "title": "Elige mes y año",
+      "month": "Mes",
+      "year": "Año",
+      "done": "Listo"
+    },
+    "desktopGrid": {
+      "allDay": "Todo el día",
+      "noEvent": "—"
+    },
+    "swipeHint": "← desliza para mover semana →"
   },
   "cases": {
     "title": "Cases",
@@ -1007,7 +1025,12 @@
         "adjourned": "Adjourned",
         "cancelled": "Cancelled",
         "urgent": "Urgent"
-      }
+      },
+      "conflictLoading": "Buscando conflictos...",
+      "reminderSectionTitle": "Configurar recordatorios",
+      "duplicateBlocked": "Ya hay una audiencia para este caso en esa fecha",
+      "pickQuickDate": "Fecha rápida",
+      "savingReminders": "Guardando recordatorios..."
     },
     "notes": {
       "placeholder": "Write a note about this case...",
