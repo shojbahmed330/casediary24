@@ -3,6 +3,7 @@ import { Calendar, User, Mic, MoreVertical } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Avatar } from "@/components/cd/Avatar";
 import { CaseStatusBadge, PRIORITY_BORDER, PriorityChip } from "./CaseStatusBadge";
+import type { CasePriority } from "@/hooks/useCases";
 import { formatLocaleDate, relativeTime, daysUntil } from "@/utils/formatLocale";
 
 export function CaseCard({ c, onMore }: { c: any; onMore?: (c: any) => void }) {
@@ -11,7 +12,7 @@ export function CaseCard({ c, onMore }: { c: any; onMore?: (c: any) => void }) {
   const days = next ? daysUntil(next) : null;
   const lawyer = c.user_profiles;
   const client = c.clients;
-  const priority = c.priority ?? "normal";
+  const priority = (c.priority ?? "normal") as NonNullable<CasePriority>;
   return (
     <Link
       to="/cases/$caseId"
