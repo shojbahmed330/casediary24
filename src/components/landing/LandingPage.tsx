@@ -80,31 +80,30 @@ function Navbar() {
 }
 
 function Hero() {
+  const { t } = useTranslation();
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-primary via-primary to-primary-dark text-white">
       <div className="max-w-7xl mx-auto px-4 md:px-6 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
         <div>
           <span className="inline-block px-3 py-1 rounded-full bg-accent/20 text-accent-light text-xs font-medium mb-4">
-            বাংলাদেশের আইনজীবীদের জন্য
+            {t("common.tagline")}
           </span>
           <h1 className="text-white text-3xl md:text-5xl font-bold leading-tight">
-            আইনজীবীদের জন্য সর্বোচ্চ ব্যবস্থাপনা সফটওয়্যার
+            {t("landing.heroTitle")}
           </h1>
-          <p className="text-white/70 text-sm mt-2">The Complete Practice Management Software for Lawyers</p>
           <p className="text-white/85 text-base md:text-lg mt-5 max-w-xl">
-            মামলা ট্র্যাক করুন, মক্কেল পরিচালনা করুন, কোর্ট তারিখ মনে রাখুন — সব এক জায়গায়
+            {t("landing.heroSubtitle")}
           </p>
           <div className="mt-7 flex flex-col sm:flex-row gap-3">
             <Link to="/register">
               <Button variant="accent" size="lg" fullWidth>
-                বিনামূল্যে ৩০ দিন ব্যবহার করুন
+                {t("landing.tryFree")}
               </Button>
             </Link>
             <a href="#features">
-              <Button variant="outline" size="lg" fullWidth>ডেমো দেখুন</Button>
+              <Button variant="outline" size="lg" fullWidth>{t("landing.features")}</Button>
             </a>
           </div>
-          <p className="text-xs text-white/60 mt-4">কোনো ক্রেডিট কার্ড লাগবে না • সেটআপ ৫ মিনিটে</p>
         </div>
         <div className="relative">
           <PhoneMockup />
