@@ -1,21 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Receipt } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import i18n from "@/i18n";
 import { PageHeader } from "@/components/cd/PageHeader";
 import { EmptyState } from "@/components/cd/EmptyState";
 
 export const Route = createFileRoute("/_authenticated/billing")({
-  head: () => ({ meta: [{ title: "বিলিং ও ইনভয়েস — CaseDiary" }] }),
+  head: () => ({ meta: [{ title: i18n.t("pages.billing.metaTitle") }] }),
   component: Page,
 });
 
 function Page() {
+  const { t } = useTranslation();
   return (
     <div>
-      <PageHeader title="বিলিং ও ইনভয়েস" subtitle="ফি, ইনভয়েস ও পেমেন্ট।" />
+      <PageHeader title={t("pages.billing.title")} subtitle={t("pages.billing.subtitle")} />
       <EmptyState
         icon={<Receipt className="h-7 w-7" />}
-        title="শীঘ্রই আসছে"
-        description="এই ফিচারটি পরবর্তী ধাপে যুক্ত করা হবে।"
+        title={t("common.comingSoon")}
+        description={t("common.comingSoonDesc")}
       />
     </div>
   );

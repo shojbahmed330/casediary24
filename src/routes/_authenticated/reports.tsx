@@ -1,21 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BarChart3 } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import i18n from "@/i18n";
 import { PageHeader } from "@/components/cd/PageHeader";
 import { EmptyState } from "@/components/cd/EmptyState";
 
 export const Route = createFileRoute("/_authenticated/reports")({
-  head: () => ({ meta: [{ title: "রিপোর্ট ও বিশ্লেষণ — CaseDiary" }] }),
+  head: () => ({ meta: [{ title: i18n.t("pages.reports.metaTitle") }] }),
   component: Page,
 });
 
 function Page() {
+  const { t } = useTranslation();
   return (
     <div>
-      <PageHeader title="রিপোর্ট ও বিশ্লেষণ" subtitle="ব্যবসায়িক রিপোর্ট ও পরিসংখ্যান।" />
+      <PageHeader title={t("pages.reports.title")} subtitle={t("pages.reports.subtitle")} />
       <EmptyState
         icon={<BarChart3 className="h-7 w-7" />}
-        title="শীঘ্রই আসছে"
-        description="এই ফিচারটি পরবর্তী ধাপে যুক্ত করা হবে।"
+        title={t("common.comingSoon")}
+        description={t("common.comingSoonDesc")}
       />
     </div>
   );
