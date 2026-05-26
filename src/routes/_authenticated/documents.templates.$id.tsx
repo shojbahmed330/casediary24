@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { ArrowLeft, FileText, Copy, Printer } from "lucide-react";
+import { ArrowLeft, Copy, Printer } from "lucide-react";
 import i18n from "@/i18n";
 import { PageHeader } from "@/components/cd/PageHeader";
 import { Card } from "@/components/cd/Card";
@@ -50,10 +50,10 @@ function TemplateFillPage() {
 
   return (
     <div>
-      <PageHeader
-        title={isBn ? tpl.template_name_bn : tpl.template_name}
-        backAction={<button onClick={() => nav({ to: "/documents/templates" })} className="p-2"><ArrowLeft className="h-5 w-5" /></button>}
-      />
+      <button onClick={() => nav({ to: "/documents/templates" })} className="inline-flex items-center gap-1 text-sm text-text-secondary mb-2">
+        <ArrowLeft className="h-4 w-4" />{t("documents.templates.title")}
+      </button>
+      <PageHeader title={isBn ? tpl.template_name_bn : tpl.template_name} />
 
       <div className="grid lg:grid-cols-2 gap-3">
         <Card title={t("documents.templates.fill.manualFields")}>
