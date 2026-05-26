@@ -803,5 +803,485 @@
       "view": "দেখুন",
       "more": "আরও"
     }
+  },
+  "cases": {
+    "title": "মামলা",
+    "mgmt": "মামলা ব্যবস্থাপনা",
+    "subtitle": "আপনার সব মামলা এক জায়গায়।",
+    "add": "নতুন মামলা যোগ করুন",
+    "addShort": "যোগ",
+    "edit": "মামলা সম্পাদনা",
+    "save": "সেভ",
+    "saveChanges": "পরিবর্তন সেভ করুন",
+    "cancel": "বাতিল",
+    "search": "শিরোনাম, নম্বর বা পক্ষ অনুসারে খুঁজুন...",
+    "caseNo": "মামলা নম্বর",
+    "noNumber": "মামলা নম্বর নেই",
+    "noClient": "মক্কেল নেই",
+    "noDate": "তারিখ নেই",
+    "today": "আজ",
+    "notFound": "মামলা পাওয়া যায়নি",
+    "daysRunning": "{{n}} দিন চলছে",
+    "stats": {
+      "active": "সক্রিয় মামলা",
+      "weekHearings": "এই সপ্তাহের শুনানি",
+      "pending": "রায় অপেক্ষমাণ",
+      "wonMonth": "এই মাসে জিতেছেন",
+      "totalHearings": "মোট শুনানি",
+      "completed": "সম্পন্ন",
+      "next": "পরবর্তী শুনানি",
+      "docs": "নথি"
+    },
+    "filters": {
+      "all": "সব",
+      "active": "সক্রিয়",
+      "hearing": "শুনানি",
+      "judgement_pending": "রায় অপেক্ষমাণ",
+      "won": "জিতেছেন",
+      "lost": "হেরেছেন",
+      "settled": "মীমাংসিত",
+      "mine": "আমার মামলা"
+    },
+    "sort": {
+      "recent": "সাম্প্রতিক",
+      "next_hearing": "পরবর্তী শুনানি",
+      "filing": "দাখিলের তারিখ",
+      "name_asc": "নাম (ক-হ)",
+      "priority": "অগ্রাধিকার"
+    },
+    "kanban": {
+      "new": "নতুন",
+      "running": "চলমান",
+      "hearing": "শুনানি",
+      "judgement": "রায়",
+      "won": "জিতেছেন",
+      "settled": "মীমাংসিত"
+    },
+    "status": {
+      "active": "সক্রিয়",
+      "pending": "অপেক্ষমাণ",
+      "hearing": "শুনানি",
+      "judgement_pending": "রায় অপেক্ষমাণ",
+      "won": "জিতেছেন",
+      "lost": "হেরেছেন",
+      "settled": "মীমাংসিত",
+      "withdrawn": "প্রত্যাহার",
+      "archived": "আর্কাইভ"
+    },
+    "priority": {
+      "low": "কম",
+      "normal": "স্বাভাবিক",
+      "high": "বেশি",
+      "urgent": "জরুরি"
+    },
+    "types": {
+      "criminal": "ফৌজদারি",
+      "civil": "দেওয়ানি",
+      "family": "পারিবারিক",
+      "land": "জমি",
+      "commercial": "বাণিজ্যিক",
+      "labor": "শ্রম",
+      "constitution": "সাংবিধানিক",
+      "tax": "কর",
+      "cheque": "চেক (এন.আই. অ্যাক্ট)",
+      "other": "অন্যান্য"
+    },
+    "courts": {
+      "supreme_appellate": "সুপ্রিম কোর্ট - আপিল বিভাগ",
+      "supreme_high": "সুপ্রিম কোর্ট - হাইকোর্ট বিভাগ",
+      "dhaka_judge": "ঢাকা জজ কোর্ট",
+      "chittagong_judge": "চট্টগ্রাম জজ কোর্ট",
+      "sylhet_judge": "সিলেট জজ কোর্ট",
+      "rajshahi_judge": "রাজশাহী জজ কোর্ট",
+      "khulna_judge": "খুলনা জজ কোর্ট",
+      "barisal_judge": "বরিশাল জজ কোর্ট",
+      "mymensingh_judge": "ময়মনসিংহ জজ কোর্ট",
+      "comilla_judge": "কুমিল্লা জজ কোর্ট",
+      "other": "অন্যান্য"
+    },
+    "feeTypes": {
+      "flat": "নির্ধারিত ফি",
+      "hourly": "ঘণ্টা ভিত্তিক",
+      "contingency": "শর্তসাপেক্ষ",
+      "retainer": "রিটেইনার"
+    },
+    "empty": {
+      "title": "কোনো মামলা নেই",
+      "desc": "শুরু করতে প্রথম মামলাটি যোগ করুন।",
+      "cta": "প্রথম মামলা যোগ করুন"
+    },
+    "tabs": {
+      "overview": "সারসংক্ষেপ",
+      "hearings": "শুনানি",
+      "notes": "নোট",
+      "team": "টিম",
+      "activity": "কার্যকলাপ",
+      "documents": "নথি",
+      "timeline": "টাইমলাইন"
+    },
+    "actions": {
+      "addHearing": "শুনানি যোগ করুন",
+      "changeStatus": "স্ট্যাটাস পরিবর্তন"
+    },
+    "detail": {
+      "details": "বিস্তারিত",
+      "client": "মক্কেল"
+    },
+    "form": {
+      "basic": "মৌলিক তথ্য",
+      "parties": "পক্ষসমূহ",
+      "opposite": "বিপক্ষ",
+      "fee": "ফি",
+      "descSection": "বিবরণ",
+      "title": "মামলার শিরোনাম",
+      "titlePh": "যেমন: রাষ্ট্র বনাম জনাব রহিম",
+      "number": "মামলা নম্বর",
+      "numberPh": "যেমন: ১২৩/২০২৫",
+      "numberHelp": "ঐচ্ছিক, পরে যোগ করা যাবে",
+      "type": "মামলার ধরন",
+      "court": "আদালত",
+      "bench": "বেঞ্চ / কোর্ট নম্বর",
+      "benchPh": "যেমন: বেঞ্চ ৩",
+      "filingDate": "দাখিলের তারিখ",
+      "priority": "অগ্রাধিকার",
+      "client": "মক্কেল",
+      "lawyer": "নিযুক্ত আইনজীবী",
+      "oppositeParty": "বিপক্ষ পক্ষ",
+      "oppositePartyPh": "অপর পক্ষের নাম",
+      "oppositeLawyer": "বিপক্ষের আইনজীবী",
+      "oppositePhone": "বিপক্ষ আইনজীবীর ফোন",
+      "judge": "বিচারক",
+      "actSection": "আইন / ধারা",
+      "actPh": "যেমন: দণ্ডবিধি ৩০২",
+      "relief": "প্রার্থিত প্রতিকার",
+      "reliefPh": "কী প্রতিকার চাওয়া হচ্ছে",
+      "feeType": "ফি ধরন",
+      "agreedFee": "চুক্তিকৃত ফি (টাকা)",
+      "caseValue": "মামলার মূল্যমান",
+      "caseValueHelp": "ঐচ্ছিক",
+      "description": "বিবরণ",
+      "descPh": "মামলার সংক্ষিপ্ত বিবরণ",
+      "firstHearing": "প্রথম শুনানির তারিখ",
+      "firstHearingHelp": "প্রথম শুনানির সময়সূচি",
+      "errTitle": "শিরোনাম দিন",
+      "errType": "ধরন নির্বাচন করুন",
+      "errClient": "মক্কেল নির্বাচন করুন",
+      "errLawyer": "আইনজীবী নির্বাচন করুন",
+      "savedToast": "মামলা সেভ হয়েছে",
+      "updatedToast": "মামলা আপডেট হয়েছে"
+    },
+    "hearing": {
+      "add": "শুনানি যোগ করুন",
+      "empty": "কোনো শুনানি নেই",
+      "save": "শুনানি সেভ করুন",
+      "savedToast": "শুনানি সেভ হয়েছে",
+      "errDate": "শুনানির তারিখ দিন",
+      "date": "তারিখ",
+      "time": "সময়",
+      "court": "আদালত",
+      "room": "কোর্ট রুম",
+      "roomPh": "যেমন: রুম ৫",
+      "type": "শুনানির ধরন",
+      "assigned": "নিযুক্ত আইনজীবী",
+      "notes": "নোট",
+      "notesPh": "শুনানির পূর্ব নোট",
+      "outcome": "ফলাফল",
+      "recordOutcome": "ফলাফল রেকর্ড করুন",
+      "outcomeNotes": "ফলাফলের নোট",
+      "outcomeNotesPh": "আদালতে কী হলো",
+      "nextDate": "পরবর্তী শুনানির তারিখ",
+      "nextDateHelp": "মুলতবি হলে পরবর্তী তারিখ দিন",
+      "outcomeSaved": "ফলাফল রেকর্ড হয়েছে",
+      "types": {
+        "initial": "প্রাথমিক",
+        "evidence": "সাক্ষ্য",
+        "argument": "যুক্তিতর্ক",
+        "order": "আদেশ",
+        "date": "ধার্য তারিখ",
+        "appeal": "আপিল",
+        "other": "অন্যান্য"
+      },
+      "status": {
+        "scheduled": "নির্ধারিত",
+        "completed": "সম্পন্ন",
+        "adjourned": "মুলতবি",
+        "cancelled": "বাতিল",
+        "urgent": "জরুরি"
+      }
+    },
+    "notes": {
+      "placeholder": "এই মামলার সম্পর্কে নোট লিখুন...",
+      "private": "ব্যক্তিগত নোট",
+      "save": "নোট সেভ",
+      "savedToast": "নোট সেভ হয়েছে",
+      "types": {
+        "general": "সাধারণ",
+        "strategy": "কৌশল",
+        "legal_point": "আইনি বিষয়",
+        "client_instruction": "মক্কেলের নির্দেশ",
+        "court_observation": "আদালতের পর্যবেক্ষণ",
+        "reminder": "স্মরণিকা"
+      }
+    },
+    "team": {
+      "empty": "এই মামলায় কোনো টিম সদস্য নেই",
+      "roles": {
+        "lead": "প্রধান",
+        "second_chair": "দ্বিতীয় চেয়ার",
+        "junior": "জুনিয়র",
+        "researcher": "গবেষক",
+        "clerk": "কেরানি"
+      }
+    },
+    "activity": {
+      "empty": "এখনো কোনো কার্যকলাপ নেই"
+    },
+    "statusChange": {
+      "title": "মামলার স্ট্যাটাস পরিবর্তন",
+      "confirm": "নিশ্চিত করুন",
+      "wonDate": "জয়ের তারিখ",
+      "wonToast": "অভিনন্দন! মামলা জিতেছেন 🏆",
+      "savedToast": "স্ট্যাটাস আপডেট হয়েছে",
+      "notes": "সমাপ্তির নোট",
+      "notesPh": "সমাপ্তির নোট লিখুন"
+    },
+    "timeline": {
+      "title": "মামলার টাইমলাইন",
+      "filed": "মামলা দাখিল",
+      "hearing": "শুনানি",
+      "note": "নোট যোগ",
+      "status": "স্ট্যাটাস পরিবর্তন",
+      "document": "নথি আপলোড",
+      "team": "টিম সদস্য যোগ",
+      "empty": "কার্যকলাপ হলে এখানে দেখা যাবে"
+    },
+    "documents": {
+      "title": "নথিপত্র",
+      "empty": "এই মামলার কোনো নথি নেই",
+      "add": "নথি যোগ করুন"
+    }
+  },
+  "documents": {
+    "title": "নথিপত্র",
+    "mgmt": "নথি ব্যবস্থাপনা",
+    "subtitle": "আপনার ফার্মের সকল নথি এক জায়গায়",
+    "upload": {
+      "title": "নথি আপলোড",
+      "single": "একটি ফাইল",
+      "bulk": "একাধিক ফাইল",
+      "camera": "ক্যামেরা",
+      "url": "URL থেকে",
+      "drop": "ফাইল বেছে নিন বা এখানে টেনে আনুন",
+      "dropMulti": "একসাথে একাধিক ফাইল আপলোড করুন",
+      "limits": "সর্বোচ্চ ২০MB · PDF, ছবি, Word",
+      "name": "নথির নাম",
+      "client": "মক্কেল",
+      "case": "মামলা (ঐচ্ছিক)",
+      "category": "ক্যাটাগরি",
+      "description": "বিবরণ",
+      "textContent": "নথির মূল বিষয় (সার্চের জন্য)",
+      "textContentHelp": "এই ঘরে টাইপ বা বলুন নথির মূল কথা",
+      "expiryToggle": "এই নথির মেয়াদ আছে?",
+      "alertBefore": "কতদিন আগে সতর্ক করব?",
+      "uploadBtn": "আপলোড করুন",
+      "uploading": "আপলোড হচ্ছে... {{n}}%",
+      "success": "সফলভাবে আপলোড হয়েছে",
+      "error": "আপলোড ব্যর্থ",
+      "selectClient": "মক্কেল নির্বাচন করুন",
+      "tooLarge": "ফাইল অনেক বড় (সর্বোচ্চ ২০MB)"
+    },
+    "template": "টেমপ্লেট",
+    "search": "নথির নাম, বিষয়বস্তু বা মক্কেলের নাম খুঁজুন...",
+    "recentSearches": "সাম্প্রতিক খোঁজ",
+    "resultCount": "{{count}} টি ফলাফল",
+    "stats": {
+      "total": "মোট নথি",
+      "storage": "স্টোরেজ ব্যবহৃত",
+      "clientUploads": "মক্কেল আপলোড",
+      "expiring": "মেয়াদ শেষ হচ্ছে (৩০ দিন)"
+    },
+    "filters": {
+      "all": "সকল",
+      "identity": "পরিচয়পত্র",
+      "evidence": "প্রমাণ",
+      "court_document": "আদালতের নথি",
+      "property": "সম্পত্তি",
+      "financial": "আর্থিক",
+      "medical": "চিকিৎসা",
+      "contract": "চুক্তিপত্র",
+      "uploadedByClient": "মক্কেল আপলোড"
+    },
+    "sort": {
+      "recent": "সর্বশেষ আপলোড",
+      "name": "নাম (ক-হ)",
+      "size": "আকার (বড়→ছোট)",
+      "expiry": "মেয়াদ উত্তীর্ণের তারিখ",
+      "accessed": "সর্বাধিক ব্যবহৃত"
+    },
+    "views": {
+      "list": "তালিকা",
+      "grid": "গ্রিড",
+      "folder": "ফোল্ডার"
+    },
+    "tabs": {
+      "all": "সকল নথি",
+      "templates": "টেমপ্লেট",
+      "expiry": "মেয়াদ"
+    },
+    "sections": {
+      "recent": "সম্প্রতি যোগ করা",
+      "expiringSoon": "মেয়াদ শেষ হচ্ছে শীঘ্রই",
+      "clientRecent": "মক্কেল সম্প্রতি আপলোড করেছেন"
+    },
+    "actions": {
+      "view": "দেখুন",
+      "download": "ডাউনলোড করুন",
+      "share": "শেয়ার লিংক",
+      "addNote": "নোট যোগ করুন",
+      "verify": "যাচাই করুন",
+      "setExpiry": "মেয়াদ সেট করুন",
+      "copy": "অনুলিপি করুন",
+      "delete": "মুছুন"
+    },
+    "badges": {
+      "verified": "যাচাইকৃত",
+      "clientUpload": "মক্কেল আপলোড",
+      "shared": "শেয়ার করা",
+      "hiddenByClient": "মক্কেল লুকিয়েছেন",
+      "expiringIn": "মেয়াদ: {{days}} দিন বাকি",
+      "expired": "মেয়াদ শেষ"
+    },
+    "selection": {
+      "count": "{{n}} টি নির্বাচিত",
+      "download": "ডাউনলোড",
+      "category": "ক্যাটাগরি পরিবর্তন",
+      "delete": "মুছুন"
+    },
+    "viewer": {
+      "close": "বন্ধ",
+      "next": "পরবর্তী",
+      "prev": "পূর্ববর্তী",
+      "download": "ডাউনলোড",
+      "open": "খুলুন",
+      "cannotPreview": "এই ধরনের ফাইল অ্যাপে দেখা যায় না",
+      "info": "নথির তথ্য",
+      "category": "ক্যাটাগরি",
+      "uploadedAt": "আপলোড",
+      "uploadedBy": "আপলোড করেছেন",
+      "size": "আকার",
+      "accessed": "দেখা হয়েছে {{n}} বার",
+      "verified": "যাচাই",
+      "notVerified": "যাচাই হয়নি",
+      "expiry": "মেয়াদ",
+      "noExpiry": "নেই",
+      "linkedClient": "মক্কেল",
+      "linkedCase": "মামলা",
+      "lawyerNotes": "আইনজীবীর নোট",
+      "editNotes": "নোট সম্পাদনা"
+    },
+    "share": {
+      "title": "নথি শেয়ার করুন",
+      "expiry": "লিংক কতদিন কার্যকর থাকবে?",
+      "expiry1d": "১ দিন",
+      "expiry3d": "৩ দিন",
+      "expiry7d": "৭ দিন",
+      "expiry30d": "৩০ দিন",
+      "unlimited": "সীমাহীন",
+      "access": "অ্যাক্সেস টাইপ",
+      "viewOnly": "শুধু দেখা যাবে",
+      "downloadAllowed": "ডাউনলোড করা যাবে",
+      "create": "লিংক তৈরি করুন",
+      "copy": "কপি করুন",
+      "copied": "কপি হয়েছে",
+      "whatsapp": "WhatsApp",
+      "sms": "SMS",
+      "activeShares": "সক্রিয় শেয়ার",
+      "revoke": "বাতিল করুন",
+      "waMessage": "{{client}}-এর '{{name}}' নথিটি এই লিংক থেকে দেখুন: {{url}} (এই লিংক {{expiry}} পর্যন্ত কার্যকর)",
+      "publicTitle": "শেয়ার করা নথি",
+      "expired": "এই লিংকের মেয়াদ শেষ হয়ে গেছে",
+      "viewBtn": "নথি দেখুন",
+      "downloadBtn": "ডাউনলোড করুন"
+    },
+    "expiry": {
+      "set": "মেয়াদ সেট করুন",
+      "title": "নথির মেয়াদ নির্ধারণ করুন",
+      "date": "মেয়াদ উত্তীর্ণের তারিখ",
+      "alertWhen": "কতদিন আগে সতর্ক করব?",
+      "save": "সেভ",
+      "savedToast": "মেয়াদ সেট হয়েছে",
+      "extend": "মেয়াদ বাড়ান",
+      "expired": "মেয়াদ উত্তীর্ণ",
+      "thisWeek": "এই সপ্তাহে",
+      "thisMonth": "এই মাসে",
+      "daysLeft": "{{n}} দিন বাকি"
+    },
+    "templates": {
+      "title": "আইনি নথির টেমপ্লেট",
+      "subtitle": "রেডিমেড টেমপ্লেট থেকে নথি তৈরি করুন",
+      "system": "CaseDiary",
+      "firm": "আপনার ফার্ম",
+      "useCount": "{{n}} বার ব্যবহৃত",
+      "use": "ব্যবহার করুন",
+      "categoryAll": "সকল",
+      "newCustom": "নতুন টেমপ্লেট",
+      "categories": {
+        "petition": "আবেদনপত্র",
+        "vakalatnama": "ওকালতনামা",
+        "notice": "নোটিশ",
+        "affidavit": "হলফনামা",
+        "agreement": "চুক্তিপত্র",
+        "power_of_attorney": "পাওয়ার অফ অ্যাটর্নি",
+        "bail_application": "জামিনের আবেদন",
+        "plaint": "আরজি",
+        "written_statement": "জবাব",
+        "appeal": "আপিল",
+        "other": "অন্যান্য"
+      },
+      "languages": {
+        "bengali": "বাংলা",
+        "english": "ইংরেজি",
+        "both": "উভয়"
+      },
+      "fill": {
+        "autoFill": "স্বয়ংক্রিয়ভাবে পূরণ করুন",
+        "selectClient": "মক্কেল নির্বাচন করুন",
+        "selectCase": "মামলা নির্বাচন করুন (ঐচ্ছিক)",
+        "manualFields": "বিস্তারিত পূরণ করুন",
+        "preview": "প্রিভিউ",
+        "previewBtn": "লাইভ প্রিভিউ দেখুন",
+        "generate": "নথি তৈরি করুন",
+        "outputFormat": "আউটপুট ফরম্যাট",
+        "asPdf": "PDF হিসেবে সেভ করুন",
+        "asText": "টেক্সট হিসেবে কপি করুন",
+        "asDraft": "ড্রাফট হিসেবে সেভ করুন",
+        "saveToClient": "মক্কেলের নথিতে সেভ করুন",
+        "textCopied": "নথির টেক্সট কপি হয়েছে",
+        "draftSaved": "নথি সেভ হয়েছে",
+        "printHint": "প্রিন্ট ডায়ালগ থেকে 'PDF হিসেবে সেভ করুন' নির্বাচন করুন"
+      },
+      "create": {
+        "title": "কাস্টম টেমপ্লেট তৈরি করুন",
+        "name": "টেমপ্লেট নাম (ইংরেজি)",
+        "nameBn": "টেমপ্লেট নাম (বাংলা)",
+        "category": "ক্যাটাগরি",
+        "language": "ভাষা",
+        "content": "টেমপ্লেট কন্টেন্ট",
+        "contentHelp": "পূরণযোগ্য ফিল্ডের জন্য {{variable}} সিনট্যাক্স ব্যবহার করুন",
+        "addVariable": "ভেরিয়েবল যোগ করুন",
+        "variablesConfig": "ভেরিয়েবলস",
+        "varLabel": "লেবেল",
+        "varType": "ধরন",
+        "varRequired": "আবশ্যক",
+        "save": "টেমপ্লেট সেভ করুন",
+        "saved": "টেমপ্লেট সেভ হয়েছে",
+        "errName": "নাম দিন",
+        "errContent": "কন্টেন্ট দিন"
+      }
+    },
+    "shared": {
+      "watermark": "CaseDiary-এ শেয়ার করা হয়েছে",
+      "viewerHeading": "শেয়ার করা নথি দেখুন"
+    }
   }
 }
