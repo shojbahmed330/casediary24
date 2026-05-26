@@ -41,7 +41,7 @@ function Navbar() {
         <Link to="/" className="flex items-center gap-2">
           <Scale className="h-6 w-6 text-primary" />
           <span className="font-bold text-lg text-primary">
-            Case<span className="text-accent">Dairy</span>
+            Case<span className="text-accent">Diary</span>
           </span>
         </Link>
         <nav className="hidden md:flex items-center gap-7 text-sm text-text-secondary">
@@ -354,7 +354,7 @@ function Footer() {
         <div className="md:col-span-1">
           <div className="flex items-center gap-2 mb-3">
             <Scale className="h-6 w-6 text-accent" />
-            <span className="font-bold text-lg">Case<span className="text-accent">Dairy</span></span>
+            <span className="font-bold text-lg">Case<span className="text-accent">Diary</span></span>
           </div>
           <p className="text-sm text-white/70">বাংলাদেশের আইনজীবীদের জন্য আধুনিক প্র্যাকটিস ম্যানেজমেন্ট</p>
         </div>
