@@ -359,5 +359,105 @@
     },
     "indexMetaTitle": "CaseDiary — আইনজীবীদের জন্য সর্বোচ্চ ব্যবস্থাপনা সফটওয়্যার",
     "indexMetaDesc": "মামলা, মক্কেল, ক্যালেন্ডার ও বিলিং ম্যানেজমেন্ট সফটওয়্যার।"
+  },
+  "dashboard": {
+    "viewAll": "সব দেখুন",
+    "greeting": {
+      "morning": "সুপ্রভাত, {{name}}! ☀️",
+      "noon": "শুভ দুপুর, {{name}}! 🌤",
+      "evening": "শুভ বিকেল, {{name}}! 🌅",
+      "night": "শুভ সন্ধ্যা, {{name}}! 🌙"
+    },
+    "status": {
+      "todayHearings": "আজ আপনার {{count}}টি শুনানি আছে",
+      "weekHearings": "এই সপ্তাহে {{count}}টি শুনানি আছে",
+      "quietDay": "আজ কোনো শুনানি নেই — একটি শান্ত দিন!"
+    },
+    "today": {
+      "title": "আজকের শুনানি",
+      "empty": "আজ কোনো শুনানি নেই",
+      "viewUpcoming": "আসন্ন শুনানি"
+    },
+    "stats": {
+      "activeCases": "সক্রিয় মামলা",
+      "clients": "মক্কেল",
+      "weekHearings": "এই সপ্তাহে শুনানি",
+      "pendingTasks": "বাকি টাস্ক",
+      "overdueCount": "{{count}}টি মেয়াদ উত্তীর্ণ"
+    },
+    "financial": {
+      "title": "আর্থিক সারসংক্ষেপ",
+      "details": "বিস্তারিত",
+      "monthIncome": "এই মাসে আয়",
+      "unpaid": "বকেয়া ফি",
+      "collectSoon": "দ্রুত সংগ্রহ করুন",
+      "allPaid": "সব পরিশোধিত ✓"
+    },
+    "upcoming": {
+      "title": "আসন্ন শুনানি",
+      "empty": "কোনো আসন্ন শুনানি নেই।",
+      "today": "আজ",
+      "tomorrow": "কাল",
+      "inDays": "{{count}} দিন",
+      "overdue": "মেয়াদ উত্তীর্ণ"
+    },
+    "tasks": {
+      "title": "আমার টাস্ক",
+      "empty": "কোনো বাকি টাস্ক নেই। দারুণ কাজ! 🎉",
+      "markDone": "সম্পন্ন হিসেবে চিহ্নিত করুন",
+      "completed": "টাস্ক সম্পন্ন! ✓"
+    },
+    "recentCases": {
+      "title": "সাম্প্রতিক মামলা",
+      "empty": "এখনো কোনো মামলা যোগ করা হয়নি",
+      "addNew": "নতুন মামলা যোগ করুন"
+    },
+    "quick": {
+      "title": "দ্রুত কাজ করুন",
+      "case": "নতুন মামলা",
+      "client": "নতুন মক্কেল",
+      "court": "কোর্ট তারিখ",
+      "task": "নতুন টাস্ক",
+      "voice": "ভয়েস নোট",
+      "invoice": "ইনভয়েস তৈরি"
+    },
+    "activity": {
+      "title": "সাম্প্রতিক কার্যক্রম",
+      "empty": "এখনো কোনো কার্যক্রম নেই। শুরু করুন!",
+      "actions": {
+        "case_created": "{{userName}} নতুন মামলা যোগ করেছেন: {{entityName}}",
+        "client_added": "{{userName}} নতুন মক্কেল যোগ করেছেন: {{entityName}}",
+        "court_date_added": "{{userName}} কোর্ট তারিখ যোগ করেছেন: {{entityName}}",
+        "invoice_paid": "{{entityName}} ইনভয়েস পরিশোধ হয়েছে",
+        "task_completed": "{{userName}} টাস্ক সম্পন্ন করেছেন: {{entityName}}",
+        "document_uploaded": "{{userName}} ডকুমেন্ট আপলোড করেছেন: {{entityName}}",
+        "hearing_outcome_recorded": "{{userName}} শুনানির ফলাফল রেকর্ড করেছেন",
+        "voice_note_added": "{{userName}} ভয়েস নোট যোগ করেছেন"
+      }
+    },
+    "hearingStatus": {
+      "scheduled": "নির্ধারিত",
+      "completed": "সম্পন্ন",
+      "adjourned": "মুলতবি",
+      "cancelled": "বাতিল",
+      "urgent": "জরুরি"
+    },
+    "caseStatus": {
+      "active": "সক্রিয়",
+      "pending": "পেন্ডিং",
+      "hearing": "শুনানি",
+      "judgement_pending": "রায় পেন্ডিং",
+      "won": "জয়ী",
+      "lost": "পরাজিত",
+      "settled": "নিষ্পত্তি",
+      "withdrawn": "প্রত্যাহার",
+      "archived": "আর্কাইভড"
+    },
+    "priority": {
+      "low": "কম",
+      "normal": "সাধারণ",
+      "high": "উচ্চ",
+      "urgent": "জরুরি"
+    }
   }
 }
