@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { FileText, Plus, Search, X, Download, Trash2, ExternalLink, HardDrive, UploadCloud, AlertTriangle } from "lucide-react";
+import { FileText, Plus, Search, X, Download, Trash2, Eye, HardDrive, UploadCloud, AlertTriangle, Share2, FileStack, Calendar } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import i18n from "@/i18n";
 import { PageHeader } from "@/components/cd/PageHeader";
 import { EmptyState } from "@/components/cd/EmptyState";
@@ -15,6 +14,8 @@ import {
   getDocSignedUrl, humanFileSize, DOC_CATEGORIES, type DocSort,
 } from "@/hooks/useDocuments";
 import { DocumentUploadSheet } from "@/components/documents/DocumentUploadSheet";
+import { DocumentViewer } from "@/components/documents/DocumentViewer";
+import { ShareDocumentSheet } from "@/components/documents/ShareDocumentSheet";
 import { formatLocaleNumber, relativeTime } from "@/utils/formatLocale";
 
 export const Route = createFileRoute("/_authenticated/documents")({
@@ -30,18 +31,13 @@ function DocumentsPage() {
   const [category, setCategory] = useState("all");
   const [sort, setSort] = useState<DocSort>("recent");
   const [open, setOpen] = useState(false);
+  const [viewerDoc, setViewerDoc] = useState<any | null>(null);
+  const [shareDoc, setShareDoc] = useState<any | null>(null);
 
   const stats = useDocumentStats();
   const list = useFirmDocuments({ filter: { search, category }, sort });
   const del = useDeleteFirmDocument();
   const rows = (list.data?.pages ?? []).flat();
-
-  const onOpen = async (path: string) => {
-    try {
-      const url = await getDocSignedUrl(path);
-      window.open(url, "_blank", "noopener");
-    } catch (e: any) { toast.error(e.message); }
-  };
 
   return (
     <div>
@@ -55,6 +51,17 @@ function DocumentsPage() {
           </Button>
         }
       />
+
+      <div className="grid grid-cols-2 gap-2 mb-3">
+        <Link to="/documents/templates" className="flex items-center gap-2 bg-card border rounded-xl p-3 text-sm hover:bg-secondary/30 transition">
+          <FileStack className="h-4 w-4 text-primary" />
+          <span className="font-medium">{t("documents.templates.title")}</span>
+        </Link>
+        <Link to="/documents/expiring" className="flex items-center gap-2 bg-card border rounded-xl p-3 text-sm hover:bg-secondary/30 transition">
+          <Calendar className="h-4 w-4 text-accent-foreground" />
+          <span className="font-medium">{t("documents.expiry.title")}</span>
+        </Link>
+      </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-3">
         <Stat icon={<FileText className="h-4 w-4" />} label={t("documents.stats.total")}
@@ -141,8 +148,11 @@ function DocumentsPage() {
                   {d.description && <p className="text-xs text-foreground/80 mt-1 line-clamp-2">{d.description}</p>}
                 </div>
                 <div className="flex gap-1">
-                  <button onClick={() => onOpen(d.file_path)} className="p-2" aria-label={t("documents.actions.view")}>
-                    <ExternalLink className="h-4 w-4" />
+                  <button onClick={() => setViewerDoc(d)} className="p-2" aria-label={t("documents.actions.view")}>
+                    <Eye className="h-4 w-4" />
+                  </button>
+                  <button onClick={() => setShareDoc(d)} className="p-2" aria-label={t("documents.actions.share")}>
+                    <Share2 className="h-4 w-4" />
                   </button>
                   <a href="#" onClick={async (e) => {
                     e.preventDefault();
@@ -169,6 +179,9 @@ function DocumentsPage() {
       )}
 
       <DocumentUploadSheet open={open} onOpenChange={setOpen} />
+      <DocumentViewer open={!!viewerDoc} onOpenChange={(o) => !o && setViewerDoc(null)} doc={viewerDoc}
+        onShare={(d) => { setViewerDoc(null); setShareDoc(d); }} />
+      <ShareDocumentSheet open={!!shareDoc} onOpenChange={(o) => !o && setShareDoc(null)} doc={shareDoc} />
     </div>
   );
 }

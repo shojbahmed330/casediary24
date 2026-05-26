@@ -16,6 +16,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SharedTokenRouteImport } from './routes/shared.$token'
 import { Route as AuthenticatedTeamRouteImport } from './routes/_authenticated/team'
 import { Route as AuthenticatedTasksRouteImport } from './routes/_authenticated/tasks'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
@@ -29,9 +30,13 @@ import { Route as AuthenticatedBillingRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedAiAssistantRouteImport } from './routes/_authenticated/ai-assistant'
 import { Route as AuthenticatedClientsIndexRouteImport } from './routes/_authenticated/clients.index'
 import { Route as AuthenticatedCasesIndexRouteImport } from './routes/_authenticated/cases.index'
+import { Route as AuthenticatedDocumentsTemplatesRouteImport } from './routes/_authenticated/documents.templates'
+import { Route as AuthenticatedDocumentsExpiringRouteImport } from './routes/_authenticated/documents.expiring'
 import { Route as AuthenticatedClientsClientIdRouteImport } from './routes/_authenticated/clients.$clientId'
 import { Route as AuthenticatedCasesCaseIdRouteImport } from './routes/_authenticated/cases.$caseId'
 import { Route as AuthenticatedCalendarRemindersRouteImport } from './routes/_authenticated/calendar.reminders'
+import { Route as AuthenticatedDocumentsTemplatesNewRouteImport } from './routes/_authenticated/documents.templates.new'
+import { Route as AuthenticatedDocumentsTemplatesIdRouteImport } from './routes/_authenticated/documents.templates.$id'
 
 const VerifyEmailRoute = VerifyEmailRouteImport.update({
   id: '/verify-email',
@@ -65,6 +70,11 @@ const AuthenticatedRoute = AuthenticatedRouteImport.update({
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SharedTokenRoute = SharedTokenRouteImport.update({
+  id: '/shared/$token',
+  path: '/shared/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedTeamRoute = AuthenticatedTeamRouteImport.update({
@@ -134,6 +144,18 @@ const AuthenticatedCasesIndexRoute = AuthenticatedCasesIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedCasesRoute,
 } as any)
+const AuthenticatedDocumentsTemplatesRoute =
+  AuthenticatedDocumentsTemplatesRouteImport.update({
+    id: '/templates',
+    path: '/templates',
+    getParentRoute: () => AuthenticatedDocumentsRoute,
+  } as any)
+const AuthenticatedDocumentsExpiringRoute =
+  AuthenticatedDocumentsExpiringRouteImport.update({
+    id: '/expiring',
+    path: '/expiring',
+    getParentRoute: () => AuthenticatedDocumentsRoute,
+  } as any)
 const AuthenticatedClientsClientIdRoute =
   AuthenticatedClientsClientIdRouteImport.update({
     id: '/$clientId',
@@ -152,6 +174,18 @@ const AuthenticatedCalendarRemindersRoute =
     path: '/reminders',
     getParentRoute: () => AuthenticatedCalendarRoute,
   } as any)
+const AuthenticatedDocumentsTemplatesNewRoute =
+  AuthenticatedDocumentsTemplatesNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AuthenticatedDocumentsTemplatesRoute,
+  } as any)
+const AuthenticatedDocumentsTemplatesIdRoute =
+  AuthenticatedDocumentsTemplatesIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedDocumentsTemplatesRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -166,16 +200,21 @@ export interface FileRoutesByFullPath {
   '/cases': typeof AuthenticatedCasesRouteWithChildren
   '/clients': typeof AuthenticatedClientsRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
-  '/documents': typeof AuthenticatedDocumentsRoute
+  '/documents': typeof AuthenticatedDocumentsRouteWithChildren
   '/reports': typeof AuthenticatedReportsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/tasks': typeof AuthenticatedTasksRoute
   '/team': typeof AuthenticatedTeamRoute
+  '/shared/$token': typeof SharedTokenRoute
   '/calendar/reminders': typeof AuthenticatedCalendarRemindersRoute
   '/cases/$caseId': typeof AuthenticatedCasesCaseIdRoute
   '/clients/$clientId': typeof AuthenticatedClientsClientIdRoute
+  '/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
+  '/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
   '/cases/': typeof AuthenticatedCasesIndexRoute
   '/clients/': typeof AuthenticatedClientsIndexRoute
+  '/documents/templates/$id': typeof AuthenticatedDocumentsTemplatesIdRoute
+  '/documents/templates/new': typeof AuthenticatedDocumentsTemplatesNewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -188,16 +227,21 @@ export interface FileRoutesByTo {
   '/billing': typeof AuthenticatedBillingRoute
   '/calendar': typeof AuthenticatedCalendarRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
-  '/documents': typeof AuthenticatedDocumentsRoute
+  '/documents': typeof AuthenticatedDocumentsRouteWithChildren
   '/reports': typeof AuthenticatedReportsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/tasks': typeof AuthenticatedTasksRoute
   '/team': typeof AuthenticatedTeamRoute
+  '/shared/$token': typeof SharedTokenRoute
   '/calendar/reminders': typeof AuthenticatedCalendarRemindersRoute
   '/cases/$caseId': typeof AuthenticatedCasesCaseIdRoute
   '/clients/$clientId': typeof AuthenticatedClientsClientIdRoute
+  '/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
+  '/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
   '/cases': typeof AuthenticatedCasesIndexRoute
   '/clients': typeof AuthenticatedClientsIndexRoute
+  '/documents/templates/$id': typeof AuthenticatedDocumentsTemplatesIdRoute
+  '/documents/templates/new': typeof AuthenticatedDocumentsTemplatesNewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -214,16 +258,21 @@ export interface FileRoutesById {
   '/_authenticated/cases': typeof AuthenticatedCasesRouteWithChildren
   '/_authenticated/clients': typeof AuthenticatedClientsRouteWithChildren
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
-  '/_authenticated/documents': typeof AuthenticatedDocumentsRoute
+  '/_authenticated/documents': typeof AuthenticatedDocumentsRouteWithChildren
   '/_authenticated/reports': typeof AuthenticatedReportsRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/tasks': typeof AuthenticatedTasksRoute
   '/_authenticated/team': typeof AuthenticatedTeamRoute
+  '/shared/$token': typeof SharedTokenRoute
   '/_authenticated/calendar/reminders': typeof AuthenticatedCalendarRemindersRoute
   '/_authenticated/cases/$caseId': typeof AuthenticatedCasesCaseIdRoute
   '/_authenticated/clients/$clientId': typeof AuthenticatedClientsClientIdRoute
+  '/_authenticated/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
+  '/_authenticated/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
   '/_authenticated/cases/': typeof AuthenticatedCasesIndexRoute
   '/_authenticated/clients/': typeof AuthenticatedClientsIndexRoute
+  '/_authenticated/documents/templates/$id': typeof AuthenticatedDocumentsTemplatesIdRoute
+  '/_authenticated/documents/templates/new': typeof AuthenticatedDocumentsTemplatesNewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -245,11 +294,16 @@ export interface FileRouteTypes {
     | '/settings'
     | '/tasks'
     | '/team'
+    | '/shared/$token'
     | '/calendar/reminders'
     | '/cases/$caseId'
     | '/clients/$clientId'
+    | '/documents/expiring'
+    | '/documents/templates'
     | '/cases/'
     | '/clients/'
+    | '/documents/templates/$id'
+    | '/documents/templates/new'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -267,11 +321,16 @@ export interface FileRouteTypes {
     | '/settings'
     | '/tasks'
     | '/team'
+    | '/shared/$token'
     | '/calendar/reminders'
     | '/cases/$caseId'
     | '/clients/$clientId'
+    | '/documents/expiring'
+    | '/documents/templates'
     | '/cases'
     | '/clients'
+    | '/documents/templates/$id'
+    | '/documents/templates/new'
   id:
     | '__root__'
     | '/'
@@ -292,11 +351,16 @@ export interface FileRouteTypes {
     | '/_authenticated/settings'
     | '/_authenticated/tasks'
     | '/_authenticated/team'
+    | '/shared/$token'
     | '/_authenticated/calendar/reminders'
     | '/_authenticated/cases/$caseId'
     | '/_authenticated/clients/$clientId'
+    | '/_authenticated/documents/expiring'
+    | '/_authenticated/documents/templates'
     | '/_authenticated/cases/'
     | '/_authenticated/clients/'
+    | '/_authenticated/documents/templates/$id'
+    | '/_authenticated/documents/templates/new'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -307,6 +371,7 @@ export interface RootRouteChildren {
   RegisterRoute: typeof RegisterRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   VerifyEmailRoute: typeof VerifyEmailRoute
+  SharedTokenRoute: typeof SharedTokenRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -358,6 +423,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shared/$token': {
+      id: '/shared/$token'
+      path: '/shared/$token'
+      fullPath: '/shared/$token'
+      preLoaderRoute: typeof SharedTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/team': {
@@ -451,6 +523,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCasesIndexRouteImport
       parentRoute: typeof AuthenticatedCasesRoute
     }
+    '/_authenticated/documents/templates': {
+      id: '/_authenticated/documents/templates'
+      path: '/templates'
+      fullPath: '/documents/templates'
+      preLoaderRoute: typeof AuthenticatedDocumentsTemplatesRouteImport
+      parentRoute: typeof AuthenticatedDocumentsRoute
+    }
+    '/_authenticated/documents/expiring': {
+      id: '/_authenticated/documents/expiring'
+      path: '/expiring'
+      fullPath: '/documents/expiring'
+      preLoaderRoute: typeof AuthenticatedDocumentsExpiringRouteImport
+      parentRoute: typeof AuthenticatedDocumentsRoute
+    }
     '/_authenticated/clients/$clientId': {
       id: '/_authenticated/clients/$clientId'
       path: '/$clientId'
@@ -471,6 +557,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/calendar/reminders'
       preLoaderRoute: typeof AuthenticatedCalendarRemindersRouteImport
       parentRoute: typeof AuthenticatedCalendarRoute
+    }
+    '/_authenticated/documents/templates/new': {
+      id: '/_authenticated/documents/templates/new'
+      path: '/new'
+      fullPath: '/documents/templates/new'
+      preLoaderRoute: typeof AuthenticatedDocumentsTemplatesNewRouteImport
+      parentRoute: typeof AuthenticatedDocumentsTemplatesRoute
+    }
+    '/_authenticated/documents/templates/$id': {
+      id: '/_authenticated/documents/templates/$id'
+      path: '/$id'
+      fullPath: '/documents/templates/$id'
+      preLoaderRoute: typeof AuthenticatedDocumentsTemplatesIdRouteImport
+      parentRoute: typeof AuthenticatedDocumentsTemplatesRoute
     }
   }
 }
@@ -514,6 +614,41 @@ const AuthenticatedClientsRouteChildren: AuthenticatedClientsRouteChildren = {
 const AuthenticatedClientsRouteWithChildren =
   AuthenticatedClientsRoute._addFileChildren(AuthenticatedClientsRouteChildren)
 
+interface AuthenticatedDocumentsTemplatesRouteChildren {
+  AuthenticatedDocumentsTemplatesIdRoute: typeof AuthenticatedDocumentsTemplatesIdRoute
+  AuthenticatedDocumentsTemplatesNewRoute: typeof AuthenticatedDocumentsTemplatesNewRoute
+}
+
+const AuthenticatedDocumentsTemplatesRouteChildren: AuthenticatedDocumentsTemplatesRouteChildren =
+  {
+    AuthenticatedDocumentsTemplatesIdRoute:
+      AuthenticatedDocumentsTemplatesIdRoute,
+    AuthenticatedDocumentsTemplatesNewRoute:
+      AuthenticatedDocumentsTemplatesNewRoute,
+  }
+
+const AuthenticatedDocumentsTemplatesRouteWithChildren =
+  AuthenticatedDocumentsTemplatesRoute._addFileChildren(
+    AuthenticatedDocumentsTemplatesRouteChildren,
+  )
+
+interface AuthenticatedDocumentsRouteChildren {
+  AuthenticatedDocumentsExpiringRoute: typeof AuthenticatedDocumentsExpiringRoute
+  AuthenticatedDocumentsTemplatesRoute: typeof AuthenticatedDocumentsTemplatesRouteWithChildren
+}
+
+const AuthenticatedDocumentsRouteChildren: AuthenticatedDocumentsRouteChildren =
+  {
+    AuthenticatedDocumentsExpiringRoute: AuthenticatedDocumentsExpiringRoute,
+    AuthenticatedDocumentsTemplatesRoute:
+      AuthenticatedDocumentsTemplatesRouteWithChildren,
+  }
+
+const AuthenticatedDocumentsRouteWithChildren =
+  AuthenticatedDocumentsRoute._addFileChildren(
+    AuthenticatedDocumentsRouteChildren,
+  )
+
 interface AuthenticatedRouteChildren {
   AuthenticatedAiAssistantRoute: typeof AuthenticatedAiAssistantRoute
   AuthenticatedBillingRoute: typeof AuthenticatedBillingRoute
@@ -521,7 +656,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedCasesRoute: typeof AuthenticatedCasesRouteWithChildren
   AuthenticatedClientsRoute: typeof AuthenticatedClientsRouteWithChildren
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
-  AuthenticatedDocumentsRoute: typeof AuthenticatedDocumentsRoute
+  AuthenticatedDocumentsRoute: typeof AuthenticatedDocumentsRouteWithChildren
   AuthenticatedReportsRoute: typeof AuthenticatedReportsRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
   AuthenticatedTasksRoute: typeof AuthenticatedTasksRoute
@@ -535,7 +670,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedCasesRoute: AuthenticatedCasesRouteWithChildren,
   AuthenticatedClientsRoute: AuthenticatedClientsRouteWithChildren,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
-  AuthenticatedDocumentsRoute: AuthenticatedDocumentsRoute,
+  AuthenticatedDocumentsRoute: AuthenticatedDocumentsRouteWithChildren,
   AuthenticatedReportsRoute: AuthenticatedReportsRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
   AuthenticatedTasksRoute: AuthenticatedTasksRoute,
@@ -554,17 +689,8 @@ const rootRouteChildren: RootRouteChildren = {
   RegisterRoute: RegisterRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   VerifyEmailRoute: VerifyEmailRoute,
+  SharedTokenRoute: SharedTokenRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
