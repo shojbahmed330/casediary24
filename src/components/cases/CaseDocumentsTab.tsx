@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { FileText, Plus, Download, Trash2, ExternalLink } from "lucide-react";
+import { FileText, Plus, Download, Trash2, Eye, Share2 } from "lucide-react";
 import { Button } from "@/components/cd/Button";
 import { Card } from "@/components/cd/Card";
 import { LoadingSpinner } from "@/components/cd/LoadingSpinner";
@@ -10,6 +10,8 @@ import {
   useCaseDocuments, useDeleteFirmDocument, getDocSignedUrl, humanFileSize,
 } from "@/hooks/useDocuments";
 import { DocumentUploadSheet } from "@/components/documents/DocumentUploadSheet";
+import { DocumentViewer } from "@/components/documents/DocumentViewer";
+import { ShareDocumentSheet } from "@/components/documents/ShareDocumentSheet";
 import { relativeTime } from "@/utils/formatLocale";
 
 export function CaseDocumentsTab({ caseId, clientId }: { caseId: string; clientId: string | null }) {
@@ -17,14 +19,9 @@ export function CaseDocumentsTab({ caseId, clientId }: { caseId: string; clientI
   const docs = useCaseDocuments(caseId);
   const del = useDeleteFirmDocument();
   const [open, setOpen] = useState(false);
+  const [viewerDoc, setViewerDoc] = useState<any | null>(null);
+  const [shareDoc, setShareDoc] = useState<any | null>(null);
   const items = docs.data ?? [];
-
-  const onOpen = async (path: string) => {
-    try {
-      const url = await getDocSignedUrl(path);
-      window.open(url, "_blank", "noopener");
-    } catch (e: any) { toast.error(e.message); }
-  };
 
   return (
     <div className="space-y-3">
@@ -49,8 +46,11 @@ export function CaseDocumentsTab({ caseId, clientId }: { caseId: string; clientI
                   {d.description && <p className="text-xs text-foreground/80 mt-1 line-clamp-2">{d.description}</p>}
                 </div>
                 <div className="flex gap-1">
-                  <button onClick={() => onOpen(d.file_path)} className="p-2" aria-label={t("documents.actions.view")}>
-                    <ExternalLink className="h-4 w-4" />
+                  <button onClick={() => setViewerDoc(d)} className="p-2" aria-label={t("documents.actions.view")}>
+                    <Eye className="h-4 w-4" />
+                  </button>
+                  <button onClick={() => setShareDoc(d)} className="p-2" aria-label={t("documents.actions.share")}>
+                    <Share2 className="h-4 w-4" />
                   </button>
                   <a href="#" onClick={async (e) => {
                     e.preventDefault();
@@ -69,6 +69,9 @@ export function CaseDocumentsTab({ caseId, clientId }: { caseId: string; clientI
         </div>
       )}
       <DocumentUploadSheet open={open} onOpenChange={setOpen} defaultClientId={clientId} defaultCaseId={caseId} />
+      <DocumentViewer open={!!viewerDoc} onOpenChange={(o) => !o && setViewerDoc(null)} doc={viewerDoc}
+        onShare={(d) => { setViewerDoc(null); setShareDoc(d); }} />
+      <ShareDocumentSheet open={!!shareDoc} onOpenChange={(o) => !o && setShareDoc(null)} doc={shareDoc} />
     </div>
   );
 }
