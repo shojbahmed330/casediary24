@@ -14,40 +14,41 @@ import {
 } from "lucide-react";
 
 export interface NavItem {
-  label: string;
+  /** i18n key under common `nav.*` namespace */
+  labelKey: string;
   path: string;
   icon: LucideIcon;
   section?: "main" | "financial" | "tools";
 }
 
 export const mainNav: NavItem[] = [
-  { label: "ড্যাশবোর্ড", path: "/dashboard", icon: Home, section: "main" },
-  { label: "মামলা", path: "/cases", icon: Scale, section: "main" },
-  { label: "ক্যালেন্ডার", path: "/calendar", icon: Calendar, section: "main" },
-  { label: "মক্কেল", path: "/clients", icon: Users, section: "main" },
-  { label: "নথি", path: "/documents", icon: FileText, section: "main" },
-  { label: "টাস্ক", path: "/tasks", icon: CheckSquare, section: "main" },
+  { labelKey: "nav.dashboard", path: "/dashboard", icon: Home, section: "main" },
+  { labelKey: "nav.cases", path: "/cases", icon: Scale, section: "main" },
+  { labelKey: "nav.calendar", path: "/calendar", icon: Calendar, section: "main" },
+  { labelKey: "nav.clients", path: "/clients", icon: Users, section: "main" },
+  { labelKey: "nav.documents", path: "/documents", icon: FileText, section: "main" },
+  { labelKey: "nav.tasks", path: "/tasks", icon: CheckSquare, section: "main" },
 ];
 
 export const financialNav: NavItem[] = [
-  { label: "বিলিং", path: "/billing", icon: Receipt, section: "financial" },
-  { label: "রিপোর্ট", path: "/reports", icon: BarChart3, section: "financial" },
+  { labelKey: "nav.billing", path: "/billing", icon: Receipt, section: "financial" },
+  { labelKey: "nav.reports", path: "/reports", icon: BarChart3, section: "financial" },
 ];
 
 export const toolsNav: NavItem[] = [
-  { label: "AI সহকারী", path: "/ai-assistant", icon: Sparkles, section: "tools" },
-  { label: "টিম", path: "/team", icon: UserCog, section: "tools" },
+  { labelKey: "nav.ai", path: "/ai-assistant", icon: Sparkles, section: "tools" },
+  { labelKey: "nav.team", path: "/team", icon: UserCog, section: "tools" },
 ];
 
 export const settingsItem: NavItem = {
-  label: "সেটিংস",
+  labelKey: "nav.settings",
   path: "/settings",
   icon: Settings,
 };
 
 export const bottomNavItems: NavItem[] = [
-  { label: "হোম", path: "/dashboard", icon: Home },
-  { label: "মামলা", path: "/cases", icon: Scale },
-  { label: "ক্যালেন্ডার", path: "/calendar", icon: Calendar },
-  { label: "মক্কেল", path: "/clients", icon: Users },
+  { labelKey: "nav.dashboard", path: "/dashboard", icon: Home },
+  { labelKey: "nav.cases", path: "/cases", icon: Scale },
+  { labelKey: "nav.calendar", path: "/calendar", icon: Calendar },
+  { labelKey: "nav.clients", path: "/clients", icon: Users },
 ];
