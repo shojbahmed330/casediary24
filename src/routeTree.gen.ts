@@ -31,6 +31,7 @@ import { Route as AuthenticatedAiAssistantRouteImport } from './routes/_authenti
 import { Route as AuthenticatedClientsIndexRouteImport } from './routes/_authenticated/clients.index'
 import { Route as AuthenticatedCasesIndexRouteImport } from './routes/_authenticated/cases.index'
 import { Route as AuthenticatedDocumentsTemplatesRouteImport } from './routes/_authenticated/documents.templates'
+import { Route as AuthenticatedDocumentsExpiringRouteImport } from './routes/_authenticated/documents.expiring'
 import { Route as AuthenticatedClientsClientIdRouteImport } from './routes/_authenticated/clients.$clientId'
 import { Route as AuthenticatedCasesCaseIdRouteImport } from './routes/_authenticated/cases.$caseId'
 import { Route as AuthenticatedCalendarRemindersRouteImport } from './routes/_authenticated/calendar.reminders'
@@ -149,6 +150,12 @@ const AuthenticatedDocumentsTemplatesRoute =
     path: '/templates',
     getParentRoute: () => AuthenticatedDocumentsRoute,
   } as any)
+const AuthenticatedDocumentsExpiringRoute =
+  AuthenticatedDocumentsExpiringRouteImport.update({
+    id: '/expiring',
+    path: '/expiring',
+    getParentRoute: () => AuthenticatedDocumentsRoute,
+  } as any)
 const AuthenticatedClientsClientIdRoute =
   AuthenticatedClientsClientIdRouteImport.update({
     id: '/$clientId',
@@ -202,6 +209,7 @@ export interface FileRoutesByFullPath {
   '/calendar/reminders': typeof AuthenticatedCalendarRemindersRoute
   '/cases/$caseId': typeof AuthenticatedCasesCaseIdRoute
   '/clients/$clientId': typeof AuthenticatedClientsClientIdRoute
+  '/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
   '/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
   '/cases/': typeof AuthenticatedCasesIndexRoute
   '/clients/': typeof AuthenticatedClientsIndexRoute
@@ -228,6 +236,7 @@ export interface FileRoutesByTo {
   '/calendar/reminders': typeof AuthenticatedCalendarRemindersRoute
   '/cases/$caseId': typeof AuthenticatedCasesCaseIdRoute
   '/clients/$clientId': typeof AuthenticatedClientsClientIdRoute
+  '/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
   '/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
   '/cases': typeof AuthenticatedCasesIndexRoute
   '/clients': typeof AuthenticatedClientsIndexRoute
@@ -258,6 +267,7 @@ export interface FileRoutesById {
   '/_authenticated/calendar/reminders': typeof AuthenticatedCalendarRemindersRoute
   '/_authenticated/cases/$caseId': typeof AuthenticatedCasesCaseIdRoute
   '/_authenticated/clients/$clientId': typeof AuthenticatedClientsClientIdRoute
+  '/_authenticated/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
   '/_authenticated/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
   '/_authenticated/cases/': typeof AuthenticatedCasesIndexRoute
   '/_authenticated/clients/': typeof AuthenticatedClientsIndexRoute
@@ -288,6 +298,7 @@ export interface FileRouteTypes {
     | '/calendar/reminders'
     | '/cases/$caseId'
     | '/clients/$clientId'
+    | '/documents/expiring'
     | '/documents/templates'
     | '/cases/'
     | '/clients/'
@@ -314,6 +325,7 @@ export interface FileRouteTypes {
     | '/calendar/reminders'
     | '/cases/$caseId'
     | '/clients/$clientId'
+    | '/documents/expiring'
     | '/documents/templates'
     | '/cases'
     | '/clients'
@@ -343,6 +355,7 @@ export interface FileRouteTypes {
     | '/_authenticated/calendar/reminders'
     | '/_authenticated/cases/$caseId'
     | '/_authenticated/clients/$clientId'
+    | '/_authenticated/documents/expiring'
     | '/_authenticated/documents/templates'
     | '/_authenticated/cases/'
     | '/_authenticated/clients/'
@@ -517,6 +530,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDocumentsTemplatesRouteImport
       parentRoute: typeof AuthenticatedDocumentsRoute
     }
+    '/_authenticated/documents/expiring': {
+      id: '/_authenticated/documents/expiring'
+      path: '/expiring'
+      fullPath: '/documents/expiring'
+      preLoaderRoute: typeof AuthenticatedDocumentsExpiringRouteImport
+      parentRoute: typeof AuthenticatedDocumentsRoute
+    }
     '/_authenticated/clients/$clientId': {
       id: '/_authenticated/clients/$clientId'
       path: '/$clientId'
@@ -613,11 +633,13 @@ const AuthenticatedDocumentsTemplatesRouteWithChildren =
   )
 
 interface AuthenticatedDocumentsRouteChildren {
+  AuthenticatedDocumentsExpiringRoute: typeof AuthenticatedDocumentsExpiringRoute
   AuthenticatedDocumentsTemplatesRoute: typeof AuthenticatedDocumentsTemplatesRouteWithChildren
 }
 
 const AuthenticatedDocumentsRouteChildren: AuthenticatedDocumentsRouteChildren =
   {
+    AuthenticatedDocumentsExpiringRoute: AuthenticatedDocumentsExpiringRoute,
     AuthenticatedDocumentsTemplatesRoute:
       AuthenticatedDocumentsTemplatesRouteWithChildren,
   }
