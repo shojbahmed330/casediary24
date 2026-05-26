@@ -9,7 +9,31 @@
     "back": "পেছনে",
     "submit": "জমা দিন",
     "comingSoon": "শীঘ্রই আসছে",
-    "comingSoonDesc": "এই ফিচারটি পরবর্তী ধাপে যুক্ত করা হবে।"
+    "comingSoonDesc": "এই ফিচারটি পরবর্তী ধাপে যুক্ত করা হবে।",
+    "actions": {
+      "edit": "এডিট",
+      "delete": "মুছুন",
+      "archive": "আর্কাইভ",
+      "view": "দেখুন",
+      "complete": "সম্পন্ন"
+    },
+    "priority": {
+      "urgent": "জরুরি",
+      "high": "উচ্চ",
+      "normal": "সাধারণ",
+      "low": "নিম্ন"
+    },
+    "time": {
+      "today": "আজ",
+      "tomorrow": "আগামীকাল",
+      "daysOverdue": "{{count}} দিন বিলম্ব"
+    },
+    "feedback": {
+      "saved": "সেভ হয়েছে"
+    },
+    "misc": {
+      "all": "সব"
+    }
   },
   "nav": {
     "dashboard": "ড্যাশবোর্ড",
@@ -1305,6 +1329,212 @@
     "shared": {
       "watermark": "CaseDiary-এ শেয়ার করা হয়েছে",
       "viewerHeading": "শেয়ার করা নথি দেখুন"
+    }
+  },
+  "tasks": {
+    "page": {
+      "title": "টাস্ক ব্যবস্থাপনা",
+      "subtitle": "সব কাজ সংগঠিতভাবে পরিচালনা করুন",
+      "metaTitle": "টাস্ক — কেসডায়েরি"
+    },
+    "stats": {
+      "dueToday": "আজ বাকি",
+      "doneToday": "আজ সম্পন্ন",
+      "overdue": "মেয়াদ উত্তীর্ণ"
+    },
+    "status": {
+      "todo": "করতে হবে",
+      "inProgress": "চলমান",
+      "done": "সম্পন্ন",
+      "cancelled": "বাতিল"
+    },
+    "filter": {
+      "all": "সব",
+      "myTasks": "আমার টাস্ক",
+      "assignedByMe": "আমার দেওয়া",
+      "overdue": "মেয়াদ উত্তীর্ণ",
+      "dueToday": "আজকের",
+      "dueTomorrow": "আগামীকালের",
+      "noDueDate": "তারিখ নেই",
+      "advanced": "আরও ফিল্টার",
+      "assignedTo": "যাকে দেওয়া হয়েছে",
+      "linkedCase": "সংযুক্ত মামলা",
+      "dueBetween": "তারিখের মধ্যে"
+    },
+    "sort": {
+      "dueDate": "শেষ তারিখ",
+      "priority": "অগ্রাধিকার",
+      "created": "তৈরির তারিখ",
+      "alphabetical": "বর্ণানুক্রম",
+      "assignee": "দায়িত্বপ্রাপ্ত"
+    },
+    "groups": {
+      "overdue": "মেয়াদ উত্তীর্ণ",
+      "today": "আজ",
+      "tomorrow": "আগামীকাল",
+      "thisWeek": "এই সপ্তাহে",
+      "later": "পরবর্তী",
+      "noDueDate": "তারিখ নির্ধারিত নেই"
+    },
+    "actions": {
+      "addTask": "নতুন টাস্ক যোগ করুন",
+      "saveTask": "টাস্ক সেভ করুন",
+      "assign": "অ্যাসাইন",
+      "assignTo": "কাকে দেবেন?",
+      "setPriority": "অগ্রাধিকার",
+      "setDueDate": "শেষ তারিখ",
+      "addSubtask": "সাব-টাস্ক যোগ",
+      "duplicate": "অনুলিপি",
+      "complete": "সম্পন্ন",
+      "reopen": "পুনরায় খুলুন",
+      "linkCase": "মামলার সাথে যুক্ত",
+      "edit": "এডিট",
+      "delete": "মুছে ফেলুন",
+      "archive": "আর্কাইভ"
+    },
+    "fields": {
+      "title": "টাস্কের শিরোনাম",
+      "description": "বিবরণ",
+      "assignedTo": "দায়িত্বপ্রাপ্ত",
+      "dueDate": "শেষ তারিখ",
+      "startDate": "শুরুর তারিখ",
+      "estimatedTime": "আনুমানিক সময়",
+      "linkedCase": "সংযুক্ত মামলা",
+      "createdBy": "তৈরি করেছেন",
+      "tags": "ট্যাগ",
+      "status": "স্ট্যাটাস",
+      "priority": "অগ্রাধিকার",
+      "category": "ক্যাটাগরি"
+    },
+    "form": {
+      "titlePlaceholder": "টাস্কের শিরোনাম লিখুন বা বলুন...",
+      "moreOptions": "আরও অপশন",
+      "assignToMe": "নিজেকে অ্যাসাইন",
+      "specificTime": "নির্দিষ্ট সময়",
+      "setReminder": "রিমাইন্ডার সেট"
+    },
+    "category": {
+      "general": "সাধারণ",
+      "research": "গবেষণা",
+      "drafting": "ড্রাফটিং",
+      "courtPrep": "কোর্ট প্রস্তুতি",
+      "clientMeeting": "মক্কেল সাক্ষাৎ",
+      "documentation": "ডকুমেন্টেশন",
+      "followUp": "ফলো-আপ",
+      "administrative": "প্রশাসনিক",
+      "deadline": "ডেডলাইন",
+      "other": "অন্যান্য"
+    },
+    "priority": {
+      "urgent": "জরুরি",
+      "high": "উচ্চ",
+      "normal": "সাধারণ",
+      "low": "নিম্ন"
+    },
+    "subtasks": {
+      "title": "সাব-টাস্ক",
+      "progress": "{{done}}/{{total}} সম্পন্ন",
+      "addPlaceholder": "সাব-টাস্কের শিরোনাম..."
+    },
+    "comments": {
+      "placeholder": "মন্তব্য লিখুন বা বলুন...",
+      "recordVoice": "ভয়েস মন্তব্য",
+      "empty": "কোনো মন্তব্য নেই",
+      "send": "পাঠান"
+    },
+    "attachments": {
+      "title": "সংযুক্তি",
+      "count": "টি সংযুক্তি",
+      "add": "সংযুক্তি যোগ",
+      "uploadNew": "নতুন আপলোড",
+      "linkExisting": "বিদ্যমান নথি",
+      "empty": "কোনো সংযুক্তি নেই"
+    },
+    "recurring": {
+      "label": "পুনরাবৃত্তিমূলক",
+      "makeRecurring": "পুনরাবৃত্তিমূলক করুন",
+      "frequency": "ধরন",
+      "daily": "প্রতিদিন",
+      "weekly": "প্রতি সপ্তাহে",
+      "biweekly": "প্রতি দুই সপ্তাহে",
+      "monthly": "প্রতি মাসে",
+      "noEnd": "কোনো সমাপ্তি নেই",
+      "endByDate": "নির্দিষ্ট তারিখে শেষ",
+      "info": "সম্পন্ন হলে পরবর্তী টাস্ক স্বয়ংক্রিয়ভাবে তৈরি হবে।"
+    },
+    "tabs": {
+      "comments": "মন্তব্য",
+      "activity": "কার্যক্রম",
+      "subtasks": "সাব-টাস্ক",
+      "attachments": "সংযুক্তি"
+    },
+    "quickAdd": {
+      "dueDate": "তারিখ",
+      "priority": "অগ্রাধিকার",
+      "assignTo": "অ্যাসাইন",
+      "linkCase": "মামলা",
+      "today": "আজ",
+      "tomorrow": "আগামীকাল",
+      "nextWeek": "আগামী সপ্তাহে",
+      "nextMonth": "আগামী মাসে",
+      "pickDate": "তারিখ বাছুন",
+      "clear": "মুছুন"
+    },
+    "timeline": {
+      "weekOf": "{{date}} সপ্তাহ",
+      "noTasks": "কোনো টাস্ক নেই"
+    },
+    "kanban": {
+      "olderDone": "টি পুরোনো সম্পন্ন",
+      "addToColumn": "এখানে যোগ"
+    },
+    "reminder": {
+      "atDueTime": "শেষ সময়ে",
+      "30minBefore": "৩০ মিনিট আগে",
+      "1hrBefore": "১ ঘণ্টা আগে",
+      "1dayBefore": "১ দিন আগে",
+      "overdueBanner": "{{count}} টি টাস্ক মেয়াদ উত্তীর্ণ",
+      "overdueSubtext": "এখন সম্পন্ন করুন বা তারিখ আপডেট করুন",
+      "dueTodayBanner": "{{count}} টি টাস্ক আজ শেষ"
+    },
+    "feedback": {
+      "created": "টাস্ক তৈরি হয়েছে ✓",
+      "updated": "টাস্ক আপডেট হয়েছে",
+      "completed": "টাস্ক সম্পন্ন! 🎉",
+      "deleted": "টাস্ক মুছে ফেলা হয়েছে",
+      "commentAdded": "মন্তব্য যোগ হয়েছে"
+    },
+    "empty": {
+      "title": "কোনো টাস্ক নেই",
+      "subtitle": "নতুন টাস্ক যোগ করে শুরু করুন",
+      "filtered": "এই ফিল্টারে কোনো টাস্ক মেলেনি"
+    },
+    "time": {
+      "minutes": "মিনিট",
+      "hours": "ঘণ্টা",
+      "today": "আজ",
+      "tomorrow": "আগামীকাল",
+      "daysOverdue": "{{count}} দিন বিলম্ব"
+    },
+    "unassigned": "অনির্ধারিত",
+    "noCase": "মামলা সংযুক্ত নয়",
+    "noDueDate": "তারিখ নেই",
+    "noDescription": "বিবরণ নেই",
+    "case": {
+      "progress": "{{done}}/{{total}} টাস্ক সম্পন্ন",
+      "sectionTitle": "টাস্ক"
+    },
+    "description": {
+      "placeholder": "বিবরণ লিখুন বা বলুন...",
+      "recordAudio": "অথবা অডিও রেকর্ড করুন"
+    },
+    "search": {
+      "placeholder": "টাস্ক খুঁজুন..."
+    },
+    "views": {
+      "list": "লিস্ট",
+      "kanban": "কানবান",
+      "timeline": "টাইমলাইন"
     }
   }
 }

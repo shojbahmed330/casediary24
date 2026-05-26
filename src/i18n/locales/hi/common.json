@@ -9,7 +9,31 @@
     "back": "वापस",
     "submit": "जमा करें",
     "comingSoon": "जल्द आ रहा है",
-    "comingSoonDesc": "यह सुविधा अगले चरण में जोड़ी जाएगी।"
+    "comingSoonDesc": "यह सुविधा अगले चरण में जोड़ी जाएगी।",
+    "actions": {
+      "edit": "संपादित",
+      "delete": "हटाएं",
+      "archive": "संग्रह",
+      "view": "देखें",
+      "complete": "पूर्ण"
+    },
+    "priority": {
+      "urgent": "अति आवश्यक",
+      "high": "उच्च",
+      "normal": "सामान्य",
+      "low": "निम्न"
+    },
+    "time": {
+      "today": "आज",
+      "tomorrow": "कल",
+      "daysOverdue": "{{count}} दिन देरी"
+    },
+    "feedback": {
+      "saved": "सहेजा गया"
+    },
+    "misc": {
+      "all": "सभी"
+    }
   },
   "nav": {
     "dashboard": "डैशबोर्ड",
@@ -1305,6 +1329,212 @@
     "shared": {
       "watermark": "Shared via CaseDiary",
       "viewerHeading": "View shared document"
+    }
+  },
+  "tasks": {
+    "page": {
+      "title": "टास्क प्रबंधन",
+      "subtitle": "सभी कार्य व्यवस्थित करें",
+      "metaTitle": "टास्क — कैसडायरी"
+    },
+    "stats": {
+      "dueToday": "Due Today",
+      "doneToday": "Done Today",
+      "overdue": "Overdue"
+    },
+    "status": {
+      "todo": "करना है",
+      "inProgress": "चल रहा",
+      "done": "पूर्ण",
+      "cancelled": "रद्द"
+    },
+    "filter": {
+      "all": "All",
+      "myTasks": "My Tasks",
+      "assignedByMe": "Assigned by Me",
+      "overdue": "Overdue",
+      "dueToday": "Due Today",
+      "dueTomorrow": "Due Tomorrow",
+      "noDueDate": "No Due Date",
+      "advanced": "More Filters",
+      "assignedTo": "Assigned To",
+      "linkedCase": "Linked Case",
+      "dueBetween": "Due Between"
+    },
+    "sort": {
+      "dueDate": "Due Date",
+      "priority": "Priority",
+      "created": "Created",
+      "alphabetical": "A-Z",
+      "assignee": "Assignee"
+    },
+    "groups": {
+      "overdue": "Overdue",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "thisWeek": "This Week",
+      "later": "Later",
+      "noDueDate": "No Due Date"
+    },
+    "actions": {
+      "addTask": "नया टास्क",
+      "saveTask": "Save Task",
+      "assign": "Assign",
+      "assignTo": "Assign To",
+      "setPriority": "Set Priority",
+      "setDueDate": "Set Due Date",
+      "addSubtask": "Add Subtask",
+      "duplicate": "Duplicate",
+      "complete": "Complete",
+      "reopen": "Reopen",
+      "linkCase": "Link Case",
+      "edit": "Edit",
+      "delete": "Delete",
+      "archive": "Archive"
+    },
+    "fields": {
+      "title": "Task Title",
+      "description": "Description",
+      "assignedTo": "Assigned To",
+      "dueDate": "Due Date",
+      "startDate": "Start Date",
+      "estimatedTime": "Estimated Time",
+      "linkedCase": "Linked Case",
+      "createdBy": "Created By",
+      "tags": "Tags",
+      "status": "Status",
+      "priority": "Priority",
+      "category": "Category"
+    },
+    "form": {
+      "titlePlaceholder": "Type or speak the task title...",
+      "moreOptions": "More Options",
+      "assignToMe": "Assign to Me",
+      "specificTime": "Specific Time",
+      "setReminder": "Set Reminder"
+    },
+    "category": {
+      "general": "General",
+      "research": "Research",
+      "drafting": "Drafting",
+      "courtPrep": "Court Prep",
+      "clientMeeting": "Client Meeting",
+      "documentation": "Documentation",
+      "followUp": "Follow-up",
+      "administrative": "Administrative",
+      "deadline": "Deadline",
+      "other": "Other"
+    },
+    "priority": {
+      "urgent": "Urgent",
+      "high": "High",
+      "normal": "Normal",
+      "low": "Low"
+    },
+    "subtasks": {
+      "title": "Subtasks",
+      "progress": "{{done}}/{{total}} done",
+      "addPlaceholder": "Subtask title..."
+    },
+    "comments": {
+      "placeholder": "Write or speak a comment...",
+      "recordVoice": "Voice comment",
+      "empty": "No comments yet",
+      "send": "Send"
+    },
+    "attachments": {
+      "title": "Attachments",
+      "count": " attachments",
+      "add": "Add Attachment",
+      "uploadNew": "Upload New",
+      "linkExisting": "Link Existing",
+      "empty": "No attachments"
+    },
+    "recurring": {
+      "label": "Recurring",
+      "makeRecurring": "Make Recurring",
+      "frequency": "Frequency",
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "biweekly": "Every 2 Weeks",
+      "monthly": "Monthly",
+      "noEnd": "No End",
+      "endByDate": "End by Date",
+      "info": "When completed, the next task will be created automatically."
+    },
+    "tabs": {
+      "comments": "Comments",
+      "activity": "Activity",
+      "subtasks": "Subtasks",
+      "attachments": "Attachments"
+    },
+    "quickAdd": {
+      "dueDate": "Date",
+      "priority": "Priority",
+      "assignTo": "Assign",
+      "linkCase": "Case",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "nextWeek": "Next Week",
+      "nextMonth": "Next Month",
+      "pickDate": "Pick Date",
+      "clear": "Clear"
+    },
+    "timeline": {
+      "weekOf": "Week of {{date}}",
+      "noTasks": "No tasks"
+    },
+    "kanban": {
+      "olderDone": " older completed",
+      "addToColumn": "Add here"
+    },
+    "reminder": {
+      "atDueTime": "At due time",
+      "30minBefore": "30 minutes before",
+      "1hrBefore": "1 hour before",
+      "1dayBefore": "1 day before",
+      "overdueBanner": "{{count}} tasks overdue",
+      "overdueSubtext": "Complete them now or update due dates",
+      "dueTodayBanner": "{{count}} tasks due today"
+    },
+    "feedback": {
+      "created": "Task created ✓",
+      "updated": "Task updated",
+      "completed": "Task completed! 🎉",
+      "deleted": "Task deleted",
+      "commentAdded": "Comment added"
+    },
+    "empty": {
+      "title": "No Tasks",
+      "subtitle": "Add a new task to get started",
+      "filtered": "No tasks match this filter"
+    },
+    "time": {
+      "minutes": "minutes",
+      "hours": "hours",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "daysOverdue": "{{count}} days overdue"
+    },
+    "unassigned": "Unassigned",
+    "noCase": "No case linked",
+    "noDueDate": "No due date",
+    "noDescription": "No description",
+    "case": {
+      "progress": "{{done}}/{{total}} tasks done",
+      "sectionTitle": "Tasks"
+    },
+    "description": {
+      "placeholder": "Type or speak details...",
+      "recordAudio": "Or record an audio note"
+    },
+    "search": {
+      "placeholder": "Search tasks..."
+    },
+    "views": {
+      "list": "List",
+      "kanban": "Kanban",
+      "timeline": "Timeline"
     }
   }
 }
