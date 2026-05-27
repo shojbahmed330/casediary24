@@ -99,7 +99,7 @@ function TasksPage() {
       {list.isLoading ? (
         <p className="text-center text-sm text-muted-foreground">{t("common.loading")}</p>
       ) : isEmpty ? (
-        <EmptyState title={t("tasks.empty.title")} description={t("tasks.empty.subtitle")} />
+        <EmptyState icon={null} title={t("tasks.empty.title")} description={t("tasks.empty.subtitle")} />
       ) : view === "kanban" ? (
         <TaskKanban board={kanban.board} onOpen={setOpenId} />
       ) : (

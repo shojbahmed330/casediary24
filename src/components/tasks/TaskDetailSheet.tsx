@@ -67,7 +67,7 @@ export function TaskDetailSheet({
               className="rounded-full border border-border bg-card px-3 h-8 text-xs">
               {["urgent", "high", "normal", "low"].map((p) => <option key={p} value={p}>{t(`tasks.priority.${p}`)}</option>)}
             </select>
-            <Button size="sm" variant={done ? "ghost" : "default"} onClick={() => done ? update.mutate({ id: task.id, patch: { status: "todo" } }) : complete.mutate(task.id)}>
+            <Button size="sm" variant={done ? "ghost" : "primary"} onClick={() => done ? update.mutate({ id: task.id, patch: { status: "todo" } }) : complete.mutate(task.id)}>
               {done ? t("tasks.actions.reopen") : t("tasks.actions.complete")}
             </Button>
           </div>

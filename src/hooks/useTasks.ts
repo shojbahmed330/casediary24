@@ -196,7 +196,7 @@ export function useAddTask() {
       await logActivity({
         firmId: user.firm_id, userId: user.id,
         actionType: "task_created", entityType: "task",
-        entityId: data.id, entityName: payload.title ?? null,
+        entityId: data.id, entityName: payload.title ?? undefined,
       });
       return data.id as string;
     },
