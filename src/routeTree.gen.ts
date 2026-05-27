@@ -17,6 +17,7 @@ import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SharedTokenRouteImport } from './routes/shared.$token'
+import { Route as JoinTokenRouteImport } from './routes/join.$token'
 import { Route as InvoiceTokenRouteImport } from './routes/invoice.$token'
 import { Route as AuthenticatedTeamRouteImport } from './routes/_authenticated/team'
 import { Route as AuthenticatedTasksRouteImport } from './routes/_authenticated/tasks'
@@ -31,6 +32,7 @@ import { Route as AuthenticatedBillingRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedAiAssistantRouteImport } from './routes/_authenticated/ai-assistant'
 import { Route as AuthenticatedClientsIndexRouteImport } from './routes/_authenticated/clients.index'
 import { Route as AuthenticatedCasesIndexRouteImport } from './routes/_authenticated/cases.index'
+import { Route as AuthenticatedTeamProfileRouteImport } from './routes/_authenticated/team.profile'
 import { Route as AuthenticatedDocumentsTemplatesRouteImport } from './routes/_authenticated/documents.templates'
 import { Route as AuthenticatedDocumentsExpiringRouteImport } from './routes/_authenticated/documents.expiring'
 import { Route as AuthenticatedClientsClientIdRouteImport } from './routes/_authenticated/clients.$clientId'
@@ -77,6 +79,11 @@ const IndexRoute = IndexRouteImport.update({
 const SharedTokenRoute = SharedTokenRouteImport.update({
   id: '/shared/$token',
   path: '/shared/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JoinTokenRoute = JoinTokenRouteImport.update({
+  id: '/join/$token',
+  path: '/join/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InvoiceTokenRoute = InvoiceTokenRouteImport.update({
@@ -151,6 +158,12 @@ const AuthenticatedCasesIndexRoute = AuthenticatedCasesIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedCasesRoute,
 } as any)
+const AuthenticatedTeamProfileRoute =
+  AuthenticatedTeamProfileRouteImport.update({
+    id: '/profile',
+    path: '/profile',
+    getParentRoute: () => AuthenticatedTeamRoute,
+  } as any)
 const AuthenticatedDocumentsTemplatesRoute =
   AuthenticatedDocumentsTemplatesRouteImport.update({
     id: '/templates',
@@ -217,8 +230,9 @@ export interface FileRoutesByFullPath {
   '/reports': typeof AuthenticatedReportsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/tasks': typeof AuthenticatedTasksRoute
-  '/team': typeof AuthenticatedTeamRoute
+  '/team': typeof AuthenticatedTeamRouteWithChildren
   '/invoice/$token': typeof InvoiceTokenRoute
+  '/join/$token': typeof JoinTokenRoute
   '/shared/$token': typeof SharedTokenRoute
   '/billing/$invoiceId': typeof AuthenticatedBillingInvoiceIdRoute
   '/calendar/reminders': typeof AuthenticatedCalendarRemindersRoute
@@ -226,6 +240,7 @@ export interface FileRoutesByFullPath {
   '/clients/$clientId': typeof AuthenticatedClientsClientIdRoute
   '/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
   '/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
+  '/team/profile': typeof AuthenticatedTeamProfileRoute
   '/cases/': typeof AuthenticatedCasesIndexRoute
   '/clients/': typeof AuthenticatedClientsIndexRoute
   '/documents/templates/$id': typeof AuthenticatedDocumentsTemplatesIdRoute
@@ -246,8 +261,9 @@ export interface FileRoutesByTo {
   '/reports': typeof AuthenticatedReportsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/tasks': typeof AuthenticatedTasksRoute
-  '/team': typeof AuthenticatedTeamRoute
+  '/team': typeof AuthenticatedTeamRouteWithChildren
   '/invoice/$token': typeof InvoiceTokenRoute
+  '/join/$token': typeof JoinTokenRoute
   '/shared/$token': typeof SharedTokenRoute
   '/billing/$invoiceId': typeof AuthenticatedBillingInvoiceIdRoute
   '/calendar/reminders': typeof AuthenticatedCalendarRemindersRoute
@@ -255,6 +271,7 @@ export interface FileRoutesByTo {
   '/clients/$clientId': typeof AuthenticatedClientsClientIdRoute
   '/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
   '/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
+  '/team/profile': typeof AuthenticatedTeamProfileRoute
   '/cases': typeof AuthenticatedCasesIndexRoute
   '/clients': typeof AuthenticatedClientsIndexRoute
   '/documents/templates/$id': typeof AuthenticatedDocumentsTemplatesIdRoute
@@ -279,8 +296,9 @@ export interface FileRoutesById {
   '/_authenticated/reports': typeof AuthenticatedReportsRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/tasks': typeof AuthenticatedTasksRoute
-  '/_authenticated/team': typeof AuthenticatedTeamRoute
+  '/_authenticated/team': typeof AuthenticatedTeamRouteWithChildren
   '/invoice/$token': typeof InvoiceTokenRoute
+  '/join/$token': typeof JoinTokenRoute
   '/shared/$token': typeof SharedTokenRoute
   '/_authenticated/billing/$invoiceId': typeof AuthenticatedBillingInvoiceIdRoute
   '/_authenticated/calendar/reminders': typeof AuthenticatedCalendarRemindersRoute
@@ -288,6 +306,7 @@ export interface FileRoutesById {
   '/_authenticated/clients/$clientId': typeof AuthenticatedClientsClientIdRoute
   '/_authenticated/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
   '/_authenticated/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
+  '/_authenticated/team/profile': typeof AuthenticatedTeamProfileRoute
   '/_authenticated/cases/': typeof AuthenticatedCasesIndexRoute
   '/_authenticated/clients/': typeof AuthenticatedClientsIndexRoute
   '/_authenticated/documents/templates/$id': typeof AuthenticatedDocumentsTemplatesIdRoute
@@ -314,6 +333,7 @@ export interface FileRouteTypes {
     | '/tasks'
     | '/team'
     | '/invoice/$token'
+    | '/join/$token'
     | '/shared/$token'
     | '/billing/$invoiceId'
     | '/calendar/reminders'
@@ -321,6 +341,7 @@ export interface FileRouteTypes {
     | '/clients/$clientId'
     | '/documents/expiring'
     | '/documents/templates'
+    | '/team/profile'
     | '/cases/'
     | '/clients/'
     | '/documents/templates/$id'
@@ -343,6 +364,7 @@ export interface FileRouteTypes {
     | '/tasks'
     | '/team'
     | '/invoice/$token'
+    | '/join/$token'
     | '/shared/$token'
     | '/billing/$invoiceId'
     | '/calendar/reminders'
@@ -350,6 +372,7 @@ export interface FileRouteTypes {
     | '/clients/$clientId'
     | '/documents/expiring'
     | '/documents/templates'
+    | '/team/profile'
     | '/cases'
     | '/clients'
     | '/documents/templates/$id'
@@ -375,6 +398,7 @@ export interface FileRouteTypes {
     | '/_authenticated/tasks'
     | '/_authenticated/team'
     | '/invoice/$token'
+    | '/join/$token'
     | '/shared/$token'
     | '/_authenticated/billing/$invoiceId'
     | '/_authenticated/calendar/reminders'
@@ -382,6 +406,7 @@ export interface FileRouteTypes {
     | '/_authenticated/clients/$clientId'
     | '/_authenticated/documents/expiring'
     | '/_authenticated/documents/templates'
+    | '/_authenticated/team/profile'
     | '/_authenticated/cases/'
     | '/_authenticated/clients/'
     | '/_authenticated/documents/templates/$id'
@@ -397,6 +422,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   VerifyEmailRoute: typeof VerifyEmailRoute
   InvoiceTokenRoute: typeof InvoiceTokenRoute
+  JoinTokenRoute: typeof JoinTokenRoute
   SharedTokenRoute: typeof SharedTokenRoute
 }
 
@@ -456,6 +482,13 @@ declare module '@tanstack/react-router' {
       path: '/shared/$token'
       fullPath: '/shared/$token'
       preLoaderRoute: typeof SharedTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/join/$token': {
+      id: '/join/$token'
+      path: '/join/$token'
+      fullPath: '/join/$token'
+      preLoaderRoute: typeof JoinTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/invoice/$token': {
@@ -555,6 +588,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/cases/'
       preLoaderRoute: typeof AuthenticatedCasesIndexRouteImport
       parentRoute: typeof AuthenticatedCasesRoute
+    }
+    '/_authenticated/team/profile': {
+      id: '/_authenticated/team/profile'
+      path: '/profile'
+      fullPath: '/team/profile'
+      preLoaderRoute: typeof AuthenticatedTeamProfileRouteImport
+      parentRoute: typeof AuthenticatedTeamRoute
     }
     '/_authenticated/documents/templates': {
       id: '/_authenticated/documents/templates'
@@ -700,6 +740,17 @@ const AuthenticatedDocumentsRouteWithChildren =
     AuthenticatedDocumentsRouteChildren,
   )
 
+interface AuthenticatedTeamRouteChildren {
+  AuthenticatedTeamProfileRoute: typeof AuthenticatedTeamProfileRoute
+}
+
+const AuthenticatedTeamRouteChildren: AuthenticatedTeamRouteChildren = {
+  AuthenticatedTeamProfileRoute: AuthenticatedTeamProfileRoute,
+}
+
+const AuthenticatedTeamRouteWithChildren =
+  AuthenticatedTeamRoute._addFileChildren(AuthenticatedTeamRouteChildren)
+
 interface AuthenticatedRouteChildren {
   AuthenticatedAiAssistantRoute: typeof AuthenticatedAiAssistantRoute
   AuthenticatedBillingRoute: typeof AuthenticatedBillingRouteWithChildren
@@ -711,7 +762,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedReportsRoute: typeof AuthenticatedReportsRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
   AuthenticatedTasksRoute: typeof AuthenticatedTasksRoute
-  AuthenticatedTeamRoute: typeof AuthenticatedTeamRoute
+  AuthenticatedTeamRoute: typeof AuthenticatedTeamRouteWithChildren
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
@@ -725,7 +776,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedReportsRoute: AuthenticatedReportsRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
   AuthenticatedTasksRoute: AuthenticatedTasksRoute,
-  AuthenticatedTeamRoute: AuthenticatedTeamRoute,
+  AuthenticatedTeamRoute: AuthenticatedTeamRouteWithChildren,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
@@ -741,6 +792,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   VerifyEmailRoute: VerifyEmailRoute,
   InvoiceTokenRoute: InvoiceTokenRoute,
+  JoinTokenRoute: JoinTokenRoute,
   SharedTokenRoute: SharedTokenRoute,
 }
 export const routeTree = rootRouteImport
