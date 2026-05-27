@@ -1932,5 +1932,90 @@
       "searchMember": "সদস্য খুঁজুন...",
       "noMembers": "কোনো সদস্য নেই"
     }
+  },
+  "notifications": {
+    "center": {
+      "title": "নোটিফিকেশন",
+      "markAllRead": "সব পড়া হয়েছে",
+      "settings": "সেটিংস"
+    },
+    "types": {
+      "hearings": "শুনানি",
+      "tasks": "টাস্ক",
+      "billing": "বিলিং",
+      "team": "টিম",
+      "system": "সিস্টেম"
+    },
+    "categories": {
+      "hearings": "শুনানি রিমাইন্ডার",
+      "tasks": "টাস্ক",
+      "billing": "বিলিং",
+      "team": "টিম",
+      "client": "মক্কেল পোর্টাল"
+    },
+    "empty": {
+      "allRead": "সব পড়া হয়েছে!",
+      "allReadSubtext": "নতুন কোনো নোটিফিকেশন নেই।",
+      "none": "কোনো নোটিফিকেশন নেই",
+      "noneSubtext": "নতুন আপডেট এলে এখানে দেখা যাবে।"
+    },
+    "actions": {
+      "markRead": "পড়া হয়েছে চিহ্নিত করুন",
+      "snooze": "পরে দেখাবে",
+      "recordOutcome": "ফলাফল লিখুন",
+      "viewCase": "মামলা দেখুন",
+      "completeTask": "টাস্ক সম্পন্ন",
+      "reschedule": "তারিখ পরিবর্তন",
+      "recordPayment": "পেমেন্ট রেকর্ড",
+      "viewDocument": "নথি দেখুন",
+      "verify": "যাচাই করুন"
+    },
+    "push": {
+      "permissionTitle": "নোটিফিকেশন চালু করুন",
+      "permissionBody": "শুনানি, টাস্ক এবং পেমেন্ট আপডেট সরাসরি আপনার ব্রাউজারে পান।",
+      "enable": "চালু করুন",
+      "enabled": "চালু আছে",
+      "blocked": "ব্লক করা",
+      "notAsked": "এখনো চালু করা হয়নি",
+      "deniedHint": "ব্রাউজার সেটিংস থেকে নোটিফিকেশন অনুমতি দিন।"
+    },
+    "toasts": {
+      "hearingReminder": "শুনানির রিমাইন্ডার",
+      "taskAssigned": "নতুন টাস্ক বরাদ্দ",
+      "paymentReceived": "পেমেন্ট পেয়েছেন!"
+    },
+    "preferences": {
+      "title": "নোটিফিকেশন পছন্দ"
+    },
+    "prefs": {
+      "taskAssigned": "টাস্ক বরাদ্দ",
+      "taskDueToday": "আজকের টাস্ক",
+      "taskOverdue": "মেয়াদোত্তীর্ণ টাস্ক",
+      "invoiceOverdue": "মেয়াদোত্তীর্ণ ইনভয়েস",
+      "paymentReceived": "পেমেন্ট প্রাপ্তি",
+      "teamActivity": "টিম কার্যকলাপ",
+      "memberJoined": "নতুন সদস্য যোগদান",
+      "clientUpload": "মক্কেল আপলোড",
+      "quietHours": "নীরব সময়",
+      "quietStart": "শুরু সময়",
+      "quietEnd": "শেষ সময়",
+      "app": "অ্যাপ",
+      "push": "পুশ"
+    },
+    "snooze": {
+      "title": "কতক্ষণ পরে দেখাবে?",
+      "min30": "৩০ মিনিট পরে",
+      "hour1": "১ ঘণ্টা পরে",
+      "afternoon": "আজ বিকেলে",
+      "tomorrow": "আগামীকাল সকালে",
+      "nextWeek": "আগামী সোমবার"
+    },
+    "auto": {
+      "taskAssigned": "নতুন টাস্ক বরাদ্দ",
+      "taskCompleted": "টাস্ক সম্পন্ন",
+      "invoiceCreated": "ইনভয়েস তৈরি",
+      "paymentReceived": "পেমেন্ট পেয়েছেন",
+      "caseStatusChanged": "মামলার অবস্থা পরিবর্তিত"
+    }
   }
 }

@@ -198,6 +198,19 @@ export function useAddTask() {
         actionType: "task_created", entityType: "task",
         entityId: data.id, entityName: payload.title ?? undefined,
       });
+      if (payload.assigned_to && payload.assigned_to !== user.id) {
+        const { createNotification } = await import("@/utils/createNotification");
+        await createNotification({
+          firmId: user.firm_id,
+          recipientId: payload.assigned_to,
+          type: "task_assigned",
+          title: "📋 নতুন টাস্ক বরাদ্দ",
+          body: `${payload.title ?? ""} — ${user.full_name ?? user.email}`,
+          entityType: "task",
+          entityId: data.id,
+          actionUrl: "/tasks",
+        });
+      }
       return data.id as string;
     },
     onSuccess: () => invalidateTaskKeys(qc),
@@ -224,10 +237,24 @@ export function useCompleteTask() {
   const { user } = useAuth();
   return useMutation({
     mutationFn: async (taskId: string) => {
+      const { data: tk } = await supabase.from("tasks").select("title, created_by").eq("id", taskId).single();
       const { error } = await supabase.from("tasks")
         .update({ status: "done", completed_by: user?.id ?? null })
         .eq("id", taskId);
       if (error) throw error;
+      if (user?.firm_id && tk && tk.created_by && tk.created_by !== user.id) {
+        const { createNotification } = await import("@/utils/createNotification");
+        await createNotification({
+          firmId: user.firm_id,
+          recipientId: tk.created_by,
+          type: "task_completed",
+          title: "🎉 টাস্ক সম্পন্ন",
+          body: `${tk.title} — ${user.full_name ?? user.email}`,
+          entityType: "task",
+          entityId: taskId,
+          actionUrl: "/tasks",
+        });
+      }
     },
     onSuccess: () => invalidateTaskKeys(qc),
   });
