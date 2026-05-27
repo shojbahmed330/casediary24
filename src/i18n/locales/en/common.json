@@ -1552,5 +1552,216 @@
       "kanban": "Kanban",
       "timeline": "Timeline"
     }
+  },
+  "billing": {
+    "page": {
+      "title": "Billing & Payments",
+      "subtitle": "Manage financial transactions and invoices",
+      "searchPlaceholder": "Search invoices or clients..."
+    },
+    "stats": {
+      "monthIncome": "Income This Month",
+      "totalOutstanding": "Total Outstanding",
+      "paidThisMonth": "Paid This Month",
+      "overdueCount": "{{count}} overdue",
+      "totalBilled": "Total Billed",
+      "allPaid": "All paid"
+    },
+    "invoice": {
+      "title": "Invoice",
+      "number": "Invoice Number",
+      "date": "Invoice Date",
+      "dueDate": "Due Date",
+      "items": "Items",
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "tax": "VAT/Tax",
+      "total": "Total",
+      "paid": "Paid",
+      "balance": "Balance Due",
+      "notes": "Notes",
+      "terms": "Terms & Conditions",
+      "thankYou": "Thank you for your trust",
+      "quantity": "Qty",
+      "unitPrice": "Unit Price",
+      "billTo": "Bill To",
+      "description": "Description"
+    },
+    "status": {
+      "draft": "Draft",
+      "unpaid": "Unpaid",
+      "partial": "Partially Paid",
+      "paid": "Paid",
+      "overdue": "Overdue",
+      "cancelled": "Cancelled"
+    },
+    "feeType": {
+      "flat": "Flat Fee",
+      "hourly": "Hourly Rate",
+      "contingency": "Contingency",
+      "retainer": "Retainer"
+    },
+    "payment": {
+      "title": "Record Payment",
+      "method": "Payment Method",
+      "amount": "Amount",
+      "date": "Date",
+      "reference": "Reference Number",
+      "note": "Note",
+      "history": "Payment History",
+      "recordedBy": "Recorded by",
+      "methods": {
+        "cash": "Cash",
+        "bkash": "bKash",
+        "nagad": "Nagad",
+        "rocket": "Rocket",
+        "bank_transfer": "Bank Transfer",
+        "cheque": "Cheque",
+        "card": "Card",
+        "other": "Other"
+      }
+    },
+    "actions": {
+      "createInvoice": "Create Invoice",
+      "sendInvoice": "Send Invoice",
+      "recordPayment": "Record Payment",
+      "downloadPdf": "Download PDF",
+      "markPaid": "Mark as Paid",
+      "sendReminder": "Send Reminder",
+      "duplicate": "Duplicate",
+      "void": "Void Invoice",
+      "addItem": "Add Item",
+      "fromTimeLog": "Import from Time Log",
+      "fromExpenses": "Import Expenses",
+      "saveDraft": "Save as Draft",
+      "saveAndSend": "Save & Send"
+    },
+    "timeTracking": {
+      "title": "Time Tracking",
+      "unbilled": "Unbilled Time",
+      "billableHours": "Billable Hours",
+      "hourlyRate": "Hourly Rate",
+      "importToInvoice": "Add to Invoice",
+      "noUnbilled": "No unbilled tasks",
+      "selectAll": "Select all"
+    },
+    "expense": {
+      "title": "Expenses",
+      "add": "Add Expense",
+      "type": "Expense Type",
+      "amount": "Amount",
+      "description": "Description",
+      "billable": "Billable to client",
+      "noUnbilled": "No unbilled expenses",
+      "billed": "Billed",
+      "unbilled": "Not billed",
+      "billableLabel": "Billable",
+      "nonBillable": "Non-billable",
+      "receipt": "Receipt",
+      "types": {
+        "court_fee": "Court Fee",
+        "filing_fee": "Filing Fee",
+        "travel": "Travel",
+        "document": "Document Cost",
+        "other": "Other"
+      }
+    },
+    "filter": {
+      "all": "All",
+      "unpaid": "Unpaid",
+      "overdue": "Overdue",
+      "partial": "Partial",
+      "paid": "Paid",
+      "draft": "Draft",
+      "thisMonth": "This Month",
+      "lastMonth": "Last Month"
+    },
+    "sort": {
+      "newest": "Newest first",
+      "amountDesc": "Amount (high→low)",
+      "dueDate": "Due date",
+      "clientName": "Client name"
+    },
+    "report": {
+      "title": "Financial Report",
+      "incomeByMonth": "Income by Month",
+      "incomeByCase": "Income by Case",
+      "incomeByClient": "Income by Client",
+      "outstanding": "Outstanding Analysis",
+      "topClients": "Top Clients",
+      "collectionRate": "Collection Rate",
+      "billed": "Billed",
+      "collected": "Collected",
+      "export": "Export",
+      "range3": "3 months",
+      "range6": "6 months",
+      "range12": "1 year",
+      "rangeCustom": "Custom"
+    },
+    "reminder": {
+      "overdueBanner": "{{count}} invoices are overdue",
+      "sendWhatsApp": "Send WhatsApp Reminder",
+      "message": "Dear {{client}}, your invoice of ৳{{amount}} (No: {{number}}) is due. Please make the payment at your earliest convenience. — {{firm}}"
+    },
+    "send": {
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "link": "Share Link",
+      "sendBtn": "Send",
+      "copyLink": "Copy Link",
+      "linkCopied": "Link copied ✓",
+      "messagePrefill": "Dear {{client}},\n\nYour invoice (No: {{number}}) is ready.\n\nTotal: ৳{{amount}}\nDue Date: {{due}}\n\nThank you,\n{{lawyer}}\n{{firm}}"
+    },
+    "settings": {
+      "title": "Billing Settings",
+      "invoiceCustomization": "Invoice Customization",
+      "logo": "Firm Logo",
+      "prefix": "Invoice Prefix",
+      "startingNumber": "Starting Number",
+      "footerText": "Footer Text",
+      "defaultTerms": "Default Terms",
+      "defaultTax": "Default Tax %",
+      "defaultRates": "Default Rates",
+      "defaultHourlyRate": "Default Hourly Rate",
+      "paymentTerms": "Payment Terms (days)",
+      "paymentDetails": "Payment Details",
+      "bankName": "Bank Name",
+      "accountNumber": "Account Number",
+      "routing": "Routing/IFSC",
+      "bkashNumber": "bKash Number",
+      "nagadNumber": "Nagad Number",
+      "rocketNumber": "Rocket Number",
+      "save": "Save Settings"
+    },
+    "empty": {
+      "title": "No Invoices",
+      "subtitle": "Create your first invoice",
+      "noPayments": "No payments recorded"
+    },
+    "feedback": {
+      "created": "Invoice created ✓",
+      "sent": "Invoice sent ✓",
+      "paymentRecorded": "Payment recorded ✓",
+      "markedPaid": "Marked as fully paid ✓",
+      "fullyPaid": "🎉 Fully paid!",
+      "settingsSaved": "Settings saved ✓",
+      "voided": "Invoice voided",
+      "expenseAdded": "Expense added ✓"
+    },
+    "agreedFee": {
+      "prompt": "Agreed fee for this case: ৳{{amount}}. Auto-add to invoice?",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "due": {
+      "endsToday": "Due today",
+      "overdueBy": "{{count}} days overdue"
+    },
+    "outstanding": "Outstanding",
+    "public": {
+      "paidBanner": "Paid ✓",
+      "overdueBanner": "Overdue",
+      "payInstructions": "Payment Methods"
+    }
   }
 }
