@@ -248,14 +248,127 @@ export function useAddTaskComment(taskId: string) {
   const qc = useQueryClient();
   const { user } = useAuth();
   return useMutation({
-    mutationFn: async (content: string) => {
+    mutationFn: async (args: { content: string; voice_note_id?: string | null }) => {
       if (!user?.firm_id) throw new Error("No firm");
       const { error } = await supabase.from("task_comments").insert({
-        task_id: taskId, firm_id: user.firm_id, created_by: user.id, content,
+        task_id: taskId, firm_id: user.firm_id, created_by: user.id,
+        content: args.content,
+        voice_note_id: args.voice_note_id ?? null,
       });
       if (error) throw error;
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["task-comments", taskId] }),
+  });
+}
+
+/* ----------------------------- Attachments ------------------------------ */
+
+export function useTaskAttachments(taskId: string | undefined) {
+  return useQuery({
+    queryKey: ["task-attachments", taskId],
+    enabled: !!taskId,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("task_attachments")
+        .select("id, created_at, document:client_documents(id,file_name,file_type,file_size,file_path,category)")
+        .eq("task_id", taskId!)
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+}
+
+export function useAddTaskAttachment(taskId: string) {
+  const qc = useQueryClient();
+  const { user } = useAuth();
+  return useMutation({
+    mutationFn: async (documentId: string) => {
+      const { error } = await supabase.from("task_attachments").insert({
+        task_id: taskId, document_id: documentId, added_by: user?.id ?? null,
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["task-attachments", taskId] }),
+  });
+}
+
+export function useDeleteTaskAttachment(taskId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (attachmentId: string) => {
+      const { error } = await supabase.from("task_attachments").delete().eq("id", attachmentId);
+      if (error) throw error;
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["task-attachments", taskId] }),
+  });
+}
+
+/* ---------------------------- Batch operations -------------------------- */
+
+export function useBatchUpdateTasks() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (args: { ids: string[]; patch: Partial<TaskRow> }) => {
+      if (args.ids.length === 0) return;
+      const { error } = await supabase.from("tasks").update(args.patch).in("id", args.ids);
+      if (error) throw error;
+    },
+    onSuccess: () => invalidateTaskKeys(qc),
+  });
+}
+
+export function useBatchDeleteTasks() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (ids: string[]) => {
+      if (ids.length === 0) return;
+      const { error } = await supabase.from("tasks").delete().in("id", ids);
+      if (error) throw error;
+    },
+    onSuccess: () => invalidateTaskKeys(qc),
+  });
+}
+
+/* ----------------------------- Voice notes ----------------------------- */
+
+/** Uploads a blob to client-documents bucket and creates a voice_notes row. Returns voice_note id. */
+export async function uploadTaskVoiceNote(args: {
+  firmId: string; userId: string; taskId: string; caseId: string | null;
+  blob: Blob; durationSeconds: number;
+}): Promise<string> {
+  const path = `${args.firmId}/task-audio/${args.taskId}/${Date.now()}.webm`;
+  const up = await supabase.storage.from("client-documents")
+    .upload(path, args.blob, { contentType: args.blob.type || "audio/webm" });
+  if (up.error) throw up.error;
+  const { data, error } = await supabase.from("voice_notes").insert({
+    firm_id: args.firmId, created_by: args.userId, case_id: args.caseId,
+    storage_path: path, duration_seconds: args.durationSeconds,
+    mime_type: args.blob.type || "audio/webm", size_bytes: args.blob.size,
+  }).select("id").single();
+  if (error) throw error;
+  return data.id as string;
+}
+
+/** Returns a signed URL for a voice_notes.storage_path. */
+export async function signVoiceNoteUrl(storagePath: string, expiresIn = 3600): Promise<string | null> {
+  const { data, error } = await supabase.storage.from("client-documents")
+    .createSignedUrl(storagePath, expiresIn);
+  if (error) return null;
+  return data?.signedUrl ?? null;
+}
+
+export function useVoiceNote(id: string | null | undefined) {
+  return useQuery({
+    queryKey: ["voice-note", id],
+    enabled: !!id,
+    queryFn: async () => {
+      const { data, error } = await supabase.from("voice_notes")
+        .select("id,storage_path,duration_seconds,transcript").eq("id", id!).single();
+      if (error) throw error;
+      const url = await signVoiceNoteUrl(data.storage_path);
+      return { ...data, url };
+    },
   });
 }
 
