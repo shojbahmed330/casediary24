@@ -4,6 +4,7 @@ import {
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/contexts/AuthContext";
 import { logActivity } from "@/utils/logActivity";
+import { createNotification } from "@/utils/createNotification";
 
 export type CaseStatus =
   | "active" | "pending" | "hearing" | "judgement_pending"
@@ -347,6 +348,22 @@ export function useChangeCaseStatus() {
             args.status === "lost" ? "case_lost" : "case_status_changed",
           entityType: "case", entityId: args.id,
           metadata: { status: args.status },
+        });
+        const { data: c } = await supabase
+          .from("cases")
+          .select("case_title, assigned_lawyer_id")
+          .eq("id", args.id)
+          .maybeSingle();
+        const recipient = (c as any)?.assigned_lawyer_id ?? user.id;
+        await createNotification({
+          firmId: user.firm_id,
+          recipientId: recipient,
+          type: "case_status_changed",
+          title: "⚖️ কেসের স্ট্যাটাস আপডেট",
+          body: `${(c as any)?.case_title ?? ""} → ${args.status}`,
+          entityType: "case",
+          entityId: args.id,
+          actionUrl: `/cases/${args.id}`,
         });
       }
     },
