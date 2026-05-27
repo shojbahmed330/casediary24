@@ -133,7 +133,11 @@ export function useInvoicesList(filter: InvoiceFilter = {}) {
     enabled: !!user?.firm_id && user.id !== "demo-user",
     queryFn: async () => {
       // mark overdue invoices first (best-effort)
-      await supabase.rpc("mark_overdue_invoices", { p_firm_id: user!.firm_id! }).catch(() => undefined);
+      try {
+        await supabase.rpc("mark_overdue_invoices", { p_firm_id: user!.firm_id! });
+      } catch {
+        // ignore — best-effort
+      }
 
       let q = supabase.from("invoices").select(INVOICE_SELECT).eq("firm_id", user!.firm_id!);
       const s = filter.status ?? "all";
