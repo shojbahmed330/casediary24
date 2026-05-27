@@ -2255,6 +2255,20 @@
     },
     "mini": {
       "openFull": "পূর্ণ স্ক্রীন"
+    },
+    "fab": {
+      "openMenu": "Quick actions",
+      "askAi": "Ask AI",
+      "voiceNote": "Voice note"
+    },
+    "history": {
+      "title": "Conversation history",
+      "empty": "No previous chats",
+      "newChat": "New chat",
+      "deleted": "Conversation deleted"
+    },
+    "context": {
+      "analyzeCase": "Analyze with AI"
     }
   }
 }
