@@ -96,7 +96,7 @@ CREATE OR REPLACE FUNCTION search_firm_documents(
   p_limit INTEGER DEFAULT 30, p_offset INTEGER DEFAULT 0
 ) RETURNS TABLE (
   id UUID, document_name TEXT, category TEXT, file_url TEXT,
-  mime_type TEXT, file_size_bytes INTEGER, client_id UUID, client_name TEXT,
+  mime_type TEXT, file_size_bytes BIGINT, client_id UUID, client_name TEXT,
   case_id UUID, case_title TEXT, uploaded_by_client BOOLEAN, is_verified BOOLEAN,
   expiry_date DATE, created_at TIMESTAMPTZ, rank REAL
 ) AS $$
