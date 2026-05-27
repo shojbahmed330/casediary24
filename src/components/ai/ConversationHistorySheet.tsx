@@ -53,7 +53,7 @@ export function ConversationHistorySheet({ open, onClose, onSelect, activeId }: 
                       {c.title || t("ai.history.newChat")}
                     </p>
                     <p className="text-xs text-text-secondary">
-                      {t(`ai.modes.${c.mode === "case_analysis" ? "caseAnalysis" : c.mode === "doc_summary" ? "summary" : c.mode}`, c.mode)}
+                      {String(t(`ai.modes.${c.mode === "case_analysis" ? "caseAnalysis" : c.mode === "doc_summary" ? "summary" : c.mode}`, { defaultValue: c.mode }))}
                       {" · "}
                       {relativeTime(c.updated_at)}
                     </p>
