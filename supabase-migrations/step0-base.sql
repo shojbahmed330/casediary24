@@ -135,6 +135,23 @@ CREATE TABLE IF NOT EXISTS case_team (
 );
 
 -- =========================================================
+-- VOICE NOTES (referenced by court_dates & tasks)
+-- =========================================================
+CREATE TABLE IF NOT EXISTS voice_notes (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  firm_id UUID REFERENCES firm_profiles(id) ON DELETE CASCADE,
+  created_by UUID REFERENCES user_profiles(id) ON DELETE SET NULL,
+  case_id UUID REFERENCES cases(id) ON DELETE SET NULL,
+  storage_path TEXT NOT NULL,
+  duration_seconds INTEGER,
+  transcript TEXT,
+  language TEXT DEFAULT 'bn',
+  mime_type TEXT DEFAULT 'audio/webm',
+  size_bytes BIGINT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- =========================================================
 -- DOCUMENTS (step7 will ALTER to add more columns)
 -- =========================================================
 CREATE TABLE IF NOT EXISTS client_documents (
@@ -210,13 +227,13 @@ CREATE TABLE IF NOT EXISTS activity_log (
 GRANT SELECT, INSERT, UPDATE, DELETE ON
   firm_profiles, user_profiles, clients, client_notes,
   cases, court_dates, case_notes, case_team,
-  client_documents, tasks, invoices, activity_log
+  client_documents, tasks, invoices, activity_log, voice_notes
   TO authenticated;
 
 GRANT ALL ON
   firm_profiles, user_profiles, clients, client_notes,
   cases, court_dates, case_notes, case_team,
-  client_documents, tasks, invoices, activity_log
+  client_documents, tasks, invoices, activity_log, voice_notes
   TO service_role;
 
 -- =========================================================
@@ -234,6 +251,7 @@ ALTER TABLE client_documents ENABLE ROW LEVEL SECURITY;
 ALTER TABLE tasks            ENABLE ROW LEVEL SECURITY;
 ALTER TABLE invoices         ENABLE ROW LEVEL SECURITY;
 ALTER TABLE activity_log     ENABLE ROW LEVEL SECURITY;
+ALTER TABLE voice_notes      ENABLE ROW LEVEL SECURITY;
 
 -- Helper: return current user's firm_id
 CREATE OR REPLACE FUNCTION public.current_firm_id()
@@ -271,7 +289,7 @@ DECLARE t TEXT;
 BEGIN
   FOR t IN SELECT unnest(ARRAY[
     'clients','client_notes','cases','court_dates','case_notes','case_team',
-    'client_documents','tasks','invoices','activity_log'
+    'client_documents','tasks','invoices','activity_log','voice_notes'
   ])
   LOOP
     EXECUTE format('DROP POLICY IF EXISTS %I_all ON %I', t, t);
