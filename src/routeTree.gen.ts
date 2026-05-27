@@ -12,11 +12,15 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as VerifyEmailRouteImport } from './routes/verify-email'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as PortalRouteImport } from './routes/portal'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PortalIndexRouteImport } from './routes/portal.index'
 import { Route as SharedTokenRouteImport } from './routes/shared.$token'
+import { Route as PortalVerifyRouteImport } from './routes/portal.verify'
+import { Route as PortalLoginRouteImport } from './routes/portal.login'
 import { Route as JoinTokenRouteImport } from './routes/join.$token'
 import { Route as InvoiceTokenRouteImport } from './routes/invoice.$token'
 import { Route as AuthenticatedTeamRouteImport } from './routes/_authenticated/team'
@@ -32,6 +36,7 @@ import { Route as AuthenticatedBillingRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedAiAssistantRouteImport } from './routes/_authenticated/ai-assistant'
 import { Route as AuthenticatedClientsIndexRouteImport } from './routes/_authenticated/clients.index'
 import { Route as AuthenticatedCasesIndexRouteImport } from './routes/_authenticated/cases.index'
+import { Route as PortalInviteTokenRouteImport } from './routes/portal.invite.$token'
 import { Route as AuthenticatedTeamProfileRouteImport } from './routes/_authenticated/team.profile'
 import { Route as AuthenticatedDocumentsTemplatesRouteImport } from './routes/_authenticated/documents.templates'
 import { Route as AuthenticatedDocumentsExpiringRouteImport } from './routes/_authenticated/documents.expiring'
@@ -57,6 +62,11 @@ const RegisterRoute = RegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PortalRoute = PortalRouteImport.update({
+  id: '/portal',
+  path: '/portal',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
@@ -76,10 +86,25 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PortalIndexRoute = PortalIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PortalRoute,
+} as any)
 const SharedTokenRoute = SharedTokenRouteImport.update({
   id: '/shared/$token',
   path: '/shared/$token',
   getParentRoute: () => rootRouteImport,
+} as any)
+const PortalVerifyRoute = PortalVerifyRouteImport.update({
+  id: '/verify',
+  path: '/verify',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalLoginRoute = PortalLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => PortalRoute,
 } as any)
 const JoinTokenRoute = JoinTokenRouteImport.update({
   id: '/join/$token',
@@ -158,6 +183,11 @@ const AuthenticatedCasesIndexRoute = AuthenticatedCasesIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedCasesRoute,
 } as any)
+const PortalInviteTokenRoute = PortalInviteTokenRouteImport.update({
+  id: '/invite/$token',
+  path: '/invite/$token',
+  getParentRoute: () => PortalRoute,
+} as any)
 const AuthenticatedTeamProfileRoute =
   AuthenticatedTeamProfileRouteImport.update({
     id: '/profile',
@@ -217,6 +247,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/portal': typeof PortalRouteWithChildren
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
   '/verify-email': typeof VerifyEmailRoute
@@ -233,7 +264,10 @@ export interface FileRoutesByFullPath {
   '/team': typeof AuthenticatedTeamRouteWithChildren
   '/invoice/$token': typeof InvoiceTokenRoute
   '/join/$token': typeof JoinTokenRoute
+  '/portal/login': typeof PortalLoginRoute
+  '/portal/verify': typeof PortalVerifyRoute
   '/shared/$token': typeof SharedTokenRoute
+  '/portal/': typeof PortalIndexRoute
   '/billing/$invoiceId': typeof AuthenticatedBillingInvoiceIdRoute
   '/calendar/reminders': typeof AuthenticatedCalendarRemindersRoute
   '/cases/$caseId': typeof AuthenticatedCasesCaseIdRoute
@@ -241,6 +275,7 @@ export interface FileRoutesByFullPath {
   '/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
   '/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
   '/team/profile': typeof AuthenticatedTeamProfileRoute
+  '/portal/invite/$token': typeof PortalInviteTokenRoute
   '/cases/': typeof AuthenticatedCasesIndexRoute
   '/clients/': typeof AuthenticatedClientsIndexRoute
   '/documents/templates/$id': typeof AuthenticatedDocumentsTemplatesIdRoute
@@ -264,7 +299,10 @@ export interface FileRoutesByTo {
   '/team': typeof AuthenticatedTeamRouteWithChildren
   '/invoice/$token': typeof InvoiceTokenRoute
   '/join/$token': typeof JoinTokenRoute
+  '/portal/login': typeof PortalLoginRoute
+  '/portal/verify': typeof PortalVerifyRoute
   '/shared/$token': typeof SharedTokenRoute
+  '/portal': typeof PortalIndexRoute
   '/billing/$invoiceId': typeof AuthenticatedBillingInvoiceIdRoute
   '/calendar/reminders': typeof AuthenticatedCalendarRemindersRoute
   '/cases/$caseId': typeof AuthenticatedCasesCaseIdRoute
@@ -272,6 +310,7 @@ export interface FileRoutesByTo {
   '/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
   '/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
   '/team/profile': typeof AuthenticatedTeamProfileRoute
+  '/portal/invite/$token': typeof PortalInviteTokenRoute
   '/cases': typeof AuthenticatedCasesIndexRoute
   '/clients': typeof AuthenticatedClientsIndexRoute
   '/documents/templates/$id': typeof AuthenticatedDocumentsTemplatesIdRoute
@@ -283,6 +322,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/portal': typeof PortalRouteWithChildren
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
   '/verify-email': typeof VerifyEmailRoute
@@ -299,7 +339,10 @@ export interface FileRoutesById {
   '/_authenticated/team': typeof AuthenticatedTeamRouteWithChildren
   '/invoice/$token': typeof InvoiceTokenRoute
   '/join/$token': typeof JoinTokenRoute
+  '/portal/login': typeof PortalLoginRoute
+  '/portal/verify': typeof PortalVerifyRoute
   '/shared/$token': typeof SharedTokenRoute
+  '/portal/': typeof PortalIndexRoute
   '/_authenticated/billing/$invoiceId': typeof AuthenticatedBillingInvoiceIdRoute
   '/_authenticated/calendar/reminders': typeof AuthenticatedCalendarRemindersRoute
   '/_authenticated/cases/$caseId': typeof AuthenticatedCasesCaseIdRoute
@@ -307,6 +350,7 @@ export interface FileRoutesById {
   '/_authenticated/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
   '/_authenticated/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
   '/_authenticated/team/profile': typeof AuthenticatedTeamProfileRoute
+  '/portal/invite/$token': typeof PortalInviteTokenRoute
   '/_authenticated/cases/': typeof AuthenticatedCasesIndexRoute
   '/_authenticated/clients/': typeof AuthenticatedClientsIndexRoute
   '/_authenticated/documents/templates/$id': typeof AuthenticatedDocumentsTemplatesIdRoute
@@ -318,6 +362,7 @@ export interface FileRouteTypes {
     | '/'
     | '/forgot-password'
     | '/login'
+    | '/portal'
     | '/register'
     | '/reset-password'
     | '/verify-email'
@@ -334,7 +379,10 @@ export interface FileRouteTypes {
     | '/team'
     | '/invoice/$token'
     | '/join/$token'
+    | '/portal/login'
+    | '/portal/verify'
     | '/shared/$token'
+    | '/portal/'
     | '/billing/$invoiceId'
     | '/calendar/reminders'
     | '/cases/$caseId'
@@ -342,6 +390,7 @@ export interface FileRouteTypes {
     | '/documents/expiring'
     | '/documents/templates'
     | '/team/profile'
+    | '/portal/invite/$token'
     | '/cases/'
     | '/clients/'
     | '/documents/templates/$id'
@@ -365,7 +414,10 @@ export interface FileRouteTypes {
     | '/team'
     | '/invoice/$token'
     | '/join/$token'
+    | '/portal/login'
+    | '/portal/verify'
     | '/shared/$token'
+    | '/portal'
     | '/billing/$invoiceId'
     | '/calendar/reminders'
     | '/cases/$caseId'
@@ -373,6 +425,7 @@ export interface FileRouteTypes {
     | '/documents/expiring'
     | '/documents/templates'
     | '/team/profile'
+    | '/portal/invite/$token'
     | '/cases'
     | '/clients'
     | '/documents/templates/$id'
@@ -383,6 +436,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/forgot-password'
     | '/login'
+    | '/portal'
     | '/register'
     | '/reset-password'
     | '/verify-email'
@@ -399,7 +453,10 @@ export interface FileRouteTypes {
     | '/_authenticated/team'
     | '/invoice/$token'
     | '/join/$token'
+    | '/portal/login'
+    | '/portal/verify'
     | '/shared/$token'
+    | '/portal/'
     | '/_authenticated/billing/$invoiceId'
     | '/_authenticated/calendar/reminders'
     | '/_authenticated/cases/$caseId'
@@ -407,6 +464,7 @@ export interface FileRouteTypes {
     | '/_authenticated/documents/expiring'
     | '/_authenticated/documents/templates'
     | '/_authenticated/team/profile'
+    | '/portal/invite/$token'
     | '/_authenticated/cases/'
     | '/_authenticated/clients/'
     | '/_authenticated/documents/templates/$id'
@@ -418,6 +476,7 @@ export interface RootRouteChildren {
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   LoginRoute: typeof LoginRoute
+  PortalRoute: typeof PortalRouteWithChildren
   RegisterRoute: typeof RegisterRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   VerifyEmailRoute: typeof VerifyEmailRoute
@@ -449,6 +508,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/portal': {
+      id: '/portal'
+      path: '/portal'
+      fullPath: '/portal'
+      preLoaderRoute: typeof PortalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
@@ -477,12 +543,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/portal/': {
+      id: '/portal/'
+      path: '/'
+      fullPath: '/portal/'
+      preLoaderRoute: typeof PortalIndexRouteImport
+      parentRoute: typeof PortalRoute
+    }
     '/shared/$token': {
       id: '/shared/$token'
       path: '/shared/$token'
       fullPath: '/shared/$token'
       preLoaderRoute: typeof SharedTokenRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/portal/verify': {
+      id: '/portal/verify'
+      path: '/verify'
+      fullPath: '/portal/verify'
+      preLoaderRoute: typeof PortalVerifyRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/login': {
+      id: '/portal/login'
+      path: '/login'
+      fullPath: '/portal/login'
+      preLoaderRoute: typeof PortalLoginRouteImport
+      parentRoute: typeof PortalRoute
     }
     '/join/$token': {
       id: '/join/$token'
@@ -588,6 +675,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/cases/'
       preLoaderRoute: typeof AuthenticatedCasesIndexRouteImport
       parentRoute: typeof AuthenticatedCasesRoute
+    }
+    '/portal/invite/$token': {
+      id: '/portal/invite/$token'
+      path: '/invite/$token'
+      fullPath: '/portal/invite/$token'
+      preLoaderRoute: typeof PortalInviteTokenRouteImport
+      parentRoute: typeof PortalRoute
     }
     '/_authenticated/team/profile': {
       id: '/_authenticated/team/profile'
@@ -783,11 +877,29 @@ const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
   AuthenticatedRouteChildren,
 )
 
+interface PortalRouteChildren {
+  PortalLoginRoute: typeof PortalLoginRoute
+  PortalVerifyRoute: typeof PortalVerifyRoute
+  PortalIndexRoute: typeof PortalIndexRoute
+  PortalInviteTokenRoute: typeof PortalInviteTokenRoute
+}
+
+const PortalRouteChildren: PortalRouteChildren = {
+  PortalLoginRoute: PortalLoginRoute,
+  PortalVerifyRoute: PortalVerifyRoute,
+  PortalIndexRoute: PortalIndexRoute,
+  PortalInviteTokenRoute: PortalInviteTokenRoute,
+}
+
+const PortalRouteWithChildren =
+  PortalRoute._addFileChildren(PortalRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
   ForgotPasswordRoute: ForgotPasswordRoute,
   LoginRoute: LoginRoute,
+  PortalRoute: PortalRouteWithChildren,
   RegisterRoute: RegisterRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   VerifyEmailRoute: VerifyEmailRoute,

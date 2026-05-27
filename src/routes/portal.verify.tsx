@@ -135,7 +135,9 @@ function PortalVerify() {
           {digits.map((d, i) => (
             <input
               key={i}
-              ref={(el) => (refs.current[i] = el)}
+              ref={(el) => {
+                refs.current[i] = el;
+              }}
               value={d}
               onChange={(e) => handleChange(i, e.target.value)}
               onKeyDown={(e) => handleKey(i, e)}
