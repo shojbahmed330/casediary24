@@ -57,6 +57,10 @@ CREATE TABLE IF NOT EXISTS calendar_events (
 );
 CREATE INDEX IF NOT EXISTS calendar_events_firm_date_idx ON calendar_events(firm_id, event_date);
 
+GRANT SELECT ON court_holidays TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON hearing_reminders, calendar_events TO authenticated;
+GRANT ALL ON court_holidays, hearing_reminders, calendar_events TO service_role;
+
 -- RLS
 ALTER TABLE court_holidays    ENABLE ROW LEVEL SECURITY;
 ALTER TABLE hearing_reminders ENABLE ROW LEVEL SECURITY;
