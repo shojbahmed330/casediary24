@@ -352,6 +352,18 @@ export function useSaveInvoice() {
         entityId: invoiceId!,
         entityName: payload.invoice_number,
       });
+      if (!isUpdate) {
+        await createNotification({
+          firmId: user.firm_id,
+          recipientId: user.id,
+          type: "invoice_created",
+          title: "💰 নতুন ইনভয়েস তৈরি হয়েছে",
+          body: `${payload.invoice_number ?? ""} — ৳${payload.amount}`,
+          entityType: "invoice",
+          entityId: invoiceId!,
+          actionUrl: `/billing/${invoiceId}`,
+        });
+      }
       return invoiceId!;
     },
     onSuccess: () => invalidate(qc),
@@ -373,6 +385,18 @@ export function useUpdateInvoice() {
           entityType: "invoice",
           entityId: id,
         });
+        if ((patch as any).sent_at) {
+          await createNotification({
+            firmId: user.firm_id,
+            recipientId: user.id,
+            type: "invoice_created",
+            title: "📤 ইনভয়েস পাঠানো হয়েছে",
+            body: (patch as any).sent_via ? `via ${(patch as any).sent_via}` : "",
+            entityType: "invoice",
+            entityId: id,
+            actionUrl: `/billing/${id}`,
+          });
+        }
       }
     },
     onSuccess: () => invalidate(qc),
@@ -408,6 +432,23 @@ export function useRecordPayment() {
         entityId: payload.invoice_id,
         metadata: { amount: payload.amount, method: payload.payment_method },
       });
+      const { data: inv } = await supabase
+        .from("invoices")
+        .select("invoice_number, clients(full_name)")
+        .eq("id", payload.invoice_id)
+        .maybeSingle();
+      const clientName = (inv as any)?.clients?.full_name ?? "";
+      await createNotification({
+        firmId: user.firm_id,
+        recipientId: user.id,
+        type: "payment_received",
+        title: "💚 পেমেন্ট পাওয়া গেছে",
+        body: `৳${payload.amount} — ${clientName}`,
+        entityType: "invoice",
+        entityId: payload.invoice_id,
+        actionUrl: `/billing/${payload.invoice_id}`,
+      });
+      showPaymentToast(payload.amount, clientName);
     },
     onSuccess: () => invalidate(qc),
   });
