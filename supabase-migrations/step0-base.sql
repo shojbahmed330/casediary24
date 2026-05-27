@@ -135,6 +135,23 @@ CREATE TABLE IF NOT EXISTS case_team (
 );
 
 -- =========================================================
+-- VOICE NOTES (referenced by court_dates & tasks)
+-- =========================================================
+CREATE TABLE IF NOT EXISTS voice_notes (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  firm_id UUID REFERENCES firm_profiles(id) ON DELETE CASCADE,
+  created_by UUID REFERENCES user_profiles(id) ON DELETE SET NULL,
+  case_id UUID REFERENCES cases(id) ON DELETE SET NULL,
+  storage_path TEXT NOT NULL,
+  duration_seconds INTEGER,
+  transcript TEXT,
+  language TEXT DEFAULT 'bn',
+  mime_type TEXT DEFAULT 'audio/webm',
+  size_bytes BIGINT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- =========================================================
 -- DOCUMENTS (step7 will ALTER to add more columns)
 -- =========================================================
 CREATE TABLE IF NOT EXISTS client_documents (
