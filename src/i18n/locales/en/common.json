@@ -1763,5 +1763,174 @@
       "overdueBanner": "Overdue",
       "payInstructions": "Payment Methods"
     }
+  },
+  "team": {
+    "page": {
+      "title": "Team",
+      "subtitle": "Manage your firm members"
+    },
+    "tabs": {
+      "members": "Members",
+      "workload": "Workload",
+      "activity": "Activity"
+    },
+    "stats": {
+      "totalMembers": "Total members",
+      "activeCases": "Active cases",
+      "pendingTasks": "Pending tasks",
+      "thisMonthActivity": "This month activity"
+    },
+    "filter": {
+      "all": "All",
+      "lawyers": "Lawyers",
+      "clerks": "Clerks",
+      "interns": "Interns",
+      "pending": "Pending",
+      "inactive": "Inactive"
+    },
+    "search": {
+      "placeholder": "Search name, phone or email..."
+    },
+    "member": {
+      "invite": "Invite member",
+      "inviteViaPhone": "Via phone/email",
+      "inviteViaLink": "Via link",
+      "changeRole": "Change role",
+      "viewProfile": "View profile",
+      "deactivate": "Deactivate",
+      "reactivate": "Reactivate",
+      "remove": "Remove from firm",
+      "pending": "Pending invitations",
+      "inviteSentOn": "Invitation sent: {{date}}",
+      "resendInvite": "Resend",
+      "role": "Role",
+      "online": "Online",
+      "lastActive": "Last active: {{time}}"
+    },
+    "invite": {
+      "personalNote": "Personal note (optional)",
+      "whatsappMessage": "You're invited to join {{firm_name}} on CaseDiary: {{link}}",
+      "linkCreated": "Invitation link created",
+      "linkCopied": "Link copied",
+      "expiresIn": "{{count}} days left",
+      "expired": "This invitation has expired",
+      "expiry24h": "24 hours",
+      "expiry7d": "7 days",
+      "expiry30d": "30 days",
+      "expiryOnce": "One-time use",
+      "permissionsDetails": "View permissions details",
+      "createLink": "Create link",
+      "send": "Send invitation",
+      "shareVia": "Share via",
+      "via_whatsapp": "WhatsApp",
+      "via_sms": "SMS",
+      "via_copy": "Copy link",
+      "joinedTitle": "You've been invited to join {{firm_name}}",
+      "invitedBy": "Invited by",
+      "joinNewAccount": "Create new account",
+      "joinExisting": "Join with existing account",
+      "tryYourOwn": "Create your own CaseDiary account"
+    },
+    "workload": {
+      "title": "Workload comparison",
+      "overloaded": "Overloaded",
+      "balanced": "Balanced",
+      "light": "Light",
+      "activeCases": "Active cases",
+      "pendingTasks": "Pending tasks",
+      "overdueTasks": "Overdue",
+      "upcomingHearings": "Upcoming hearings",
+      "summary": "Team total: {{cases}} cases • {{tasks}} tasks • {{hearings}} hearings",
+      "redistribute": "{{overloaded}} is overloaded. Consider reassigning to {{light}}.",
+      "redistributeBtn": "Redistribute tasks",
+      "reassignTasks": "Reassign tasks",
+      "reassignTo": "Reassign to?",
+      "confirmReassign": "Reassign"
+    },
+    "activity": {
+      "title": "Team activity",
+      "actionType": "Action type",
+      "filterByMember": "By member",
+      "empty": "No activity yet"
+    },
+    "performance": {
+      "title": "Performance",
+      "casesHandled": "Cases handled",
+      "tasksCompleted": "Tasks completed",
+      "onTimeRate": "On-time rate",
+      "hearingsAttended": "Hearings attended",
+      "documentsUploaded": "Documents uploaded",
+      "voiceNotes": "Voice notes",
+      "last3Months": "Last 3 months",
+      "trend": "6-month trend",
+      "myAchievements": "Your achievements this month"
+    },
+    "profile": {
+      "title": "My profile",
+      "personalInfo": "Personal information",
+      "practiceAreas": "Practice areas",
+      "notificationPrefs": "Notification preferences",
+      "appearance": "Appearance",
+      "language": "Language",
+      "theme": "Theme",
+      "lightMode": "Light mode",
+      "darkModeSoon": "Dark mode coming soon",
+      "smsHearings": "SMS for court dates",
+      "appHearings": "App notification for court dates",
+      "newTaskNotif": "New task assigned",
+      "paymentNotif": "Payment received",
+      "saveChanges": "Save changes",
+      "changePassword": "Change password",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm password",
+      "dangerZone": "Danger zone",
+      "deleteAccount": "Delete account",
+      "deleteHelp": "Contact support to delete your account"
+    },
+    "feedback": {
+      "invited": "Invitation sent",
+      "roleChanged": "Role changed",
+      "deactivated": "Member deactivated",
+      "reactivated": "Member reactivated",
+      "removed": "Member removed",
+      "cancelled": "Invitation cancelled",
+      "joined": "Joined firm"
+    },
+    "confirm": {
+      "deactivateTitle": "Deactivate {{name}}?",
+      "deactivate1": "They can no longer log in",
+      "deactivate2": "Their assigned tasks and cases remain",
+      "deactivate3": "Can be reactivated anytime",
+      "removeTitle": "Remove {{name}} from firm permanently?",
+      "removeWarn": "This cannot be undone.",
+      "removeReassign": "Reassign their work to?",
+      "roleChangeWarn": "Changing the role immediately changes their access.",
+      "confirm": "Confirm"
+    },
+    "permission": {
+      "title": "Permissions",
+      "casesView": "View cases",
+      "casesManage": "Manage cases",
+      "clientsView": "View clients",
+      "clientsManage": "Manage clients",
+      "billingView": "View billing",
+      "billingManage": "Manage billing",
+      "documentsDelete": "Delete documents",
+      "teamManage": "Manage team",
+      "reportsView": "View reports"
+    },
+    "role": {
+      "owner": "Owner",
+      "senior_lawyer": "Senior lawyer",
+      "junior_lawyer": "Junior lawyer",
+      "clerk": "Clerk",
+      "intern": "Intern"
+    },
+    "picker": {
+      "select": "Select member",
+      "searchMember": "Search member...",
+      "noMembers": "No members"
+    }
   }
 }

@@ -1763,5 +1763,174 @@
       "overdueBanner": "মেয়াদ উত্তীর্ণ",
       "payInstructions": "পেমেন্ট পদ্ধতি"
     }
+  },
+  "team": {
+    "page": {
+      "title": "টিম",
+      "subtitle": "আপনার ফার্মের সদস্য পরিচালনা করুন"
+    },
+    "tabs": {
+      "members": "সদস্য",
+      "workload": "কাজের চাপ",
+      "activity": "কার্যকলাপ"
+    },
+    "stats": {
+      "totalMembers": "মোট সদস্য",
+      "activeCases": "সক্রিয় মামলা",
+      "pendingTasks": "বাকি টাস্ক",
+      "thisMonthActivity": "এই মাসের কার্যকলাপ"
+    },
+    "filter": {
+      "all": "সকল",
+      "lawyers": "আইনজীবী",
+      "clerks": "ক্লার্ক",
+      "interns": "ইন্টার্ন",
+      "pending": "অপেক্ষমান",
+      "inactive": "নিষ্ক্রিয়"
+    },
+    "search": {
+      "placeholder": "নাম, ফোন বা ইমেইল খুঁজুন..."
+    },
+    "member": {
+      "invite": "সদস্য আমন্ত্রণ করুন",
+      "inviteViaPhone": "ফোন/ইমেইলে",
+      "inviteViaLink": "লিংক দিয়ে",
+      "changeRole": "ভূমিকা পরিবর্তন",
+      "viewProfile": "প্রোফাইল দেখুন",
+      "deactivate": "নিষ্ক্রিয় করুন",
+      "reactivate": "পুনরায় সক্রিয় করুন",
+      "remove": "ফার্ম থেকে সরান",
+      "pending": "অপেক্ষমান আমন্ত্রণ",
+      "inviteSentOn": "আমন্ত্রণ পাঠানো হয়েছে: {{date}}",
+      "resendInvite": "পুনরায় পাঠান",
+      "role": "ভূমিকা",
+      "online": "অনলাইন",
+      "lastActive": "শেষ সক্রিয়: {{time}}"
+    },
+    "invite": {
+      "personalNote": "ব্যক্তিগত বার্তা (ঐচ্ছিক)",
+      "whatsappMessage": "আপনাকে {{firm_name}}-এ CaseDiary-তে যোগ দেওয়ার আমন্ত্রণ: {{link}}",
+      "linkCreated": "আমন্ত্রণ লিংক তৈরি হয়েছে",
+      "linkCopied": "লিংক কপি হয়েছে",
+      "expiresIn": "{{count}} দিন বাকি",
+      "expired": "এই আমন্ত্রণের মেয়াদ শেষ হয়েছে",
+      "expiry24h": "২৪ ঘণ্টা",
+      "expiry7d": "৭ দিন",
+      "expiry30d": "৩০ দিন",
+      "expiryOnce": "একবার ব্যবহারযোগ্য",
+      "permissionsDetails": "অনুমতির বিবরণ দেখুন",
+      "createLink": "লিংক তৈরি করুন",
+      "send": "আমন্ত্রণ পাঠান",
+      "shareVia": "শেয়ার করুন",
+      "via_whatsapp": "WhatsApp",
+      "via_sms": "SMS",
+      "via_copy": "লিংক কপি",
+      "joinedTitle": "আপনাকে {{firm_name}}-এ যোগ দেওয়ার আমন্ত্রণ জানানো হয়েছে",
+      "invitedBy": "আমন্ত্রণকারী",
+      "joinNewAccount": "নতুন অ্যাকাউন্ট তৈরি করুন",
+      "joinExisting": "বিদ্যমান অ্যাকাউন্ট দিয়ে যোগ দিন",
+      "tryYourOwn": "CaseDiary-এ নিজে অ্যাকাউন্ট তৈরি করুন"
+    },
+    "workload": {
+      "title": "কাজের চাপের তুলনা",
+      "overloaded": "অতিরিক্ত চাপ",
+      "balanced": "সুষম",
+      "light": "হালকা",
+      "activeCases": "সক্রিয় মামলা",
+      "pendingTasks": "বাকি টাস্ক",
+      "overdueTasks": "মেয়াদ পেরোনো",
+      "upcomingHearings": "আসন্ন শুনানি",
+      "summary": "টিমে মোট: {{cases}} মামলা • {{tasks}} টাস্ক • {{hearings}} শুনানি",
+      "redistribute": "{{overloaded}} অনেক বেশি কাজ করছেন। {{light}}-কে কিছু কাজ দিলে ভালো হয়।",
+      "redistributeBtn": "টাস্ক পুনরায় বিতরণ করুন",
+      "reassignTasks": "টাস্ক পুনরায় অ্যাসাইন",
+      "reassignTo": "কাকে দেবেন?",
+      "confirmReassign": "পুনরায় অ্যাসাইন করুন"
+    },
+    "activity": {
+      "title": "টিম কার্যকলাপ",
+      "actionType": "কাজের ধরন",
+      "filterByMember": "সদস্য অনুযায়ী",
+      "empty": "এখনো কোনো কার্যকলাপ নেই"
+    },
+    "performance": {
+      "title": "কর্মক্ষমতা",
+      "casesHandled": "মামলা পরিচালিত",
+      "tasksCompleted": "টাস্ক সম্পন্ন",
+      "onTimeRate": "সময়মতো হার",
+      "hearingsAttended": "শুনানিতে উপস্থিত",
+      "documentsUploaded": "ডকুমেন্ট আপলোড",
+      "voiceNotes": "ভয়েস নোট",
+      "last3Months": "গত ৩ মাস",
+      "trend": "৬-মাসের ট্রেন্ড",
+      "myAchievements": "আপনার এই মাসের অর্জন"
+    },
+    "profile": {
+      "title": "আমার প্রোফাইল",
+      "personalInfo": "ব্যক্তিগত তথ্য",
+      "practiceAreas": "প্রাকটিস এরিয়া",
+      "notificationPrefs": "বিজ্ঞপ্তি পছন্দ",
+      "appearance": "চেহারা",
+      "language": "ভাষা",
+      "theme": "থিম",
+      "lightMode": "লাইট মোড",
+      "darkModeSoon": "ডার্ক মোড শীঘ্রই আসছে",
+      "smsHearings": "শুনানির জন্য SMS",
+      "appHearings": "শুনানির জন্য অ্যাপ বিজ্ঞপ্তি",
+      "newTaskNotif": "নতুন টাস্ক অ্যাসাইন",
+      "paymentNotif": "পেমেন্ট প্রাপ্ত",
+      "saveChanges": "পরিবর্তন সেভ করুন",
+      "changePassword": "পাসওয়ার্ড পরিবর্তন",
+      "currentPassword": "বর্তমান পাসওয়ার্ড",
+      "newPassword": "নতুন পাসওয়ার্ড",
+      "confirmPassword": "পাসওয়ার্ড নিশ্চিত করুন",
+      "dangerZone": "বিপদজনক এলাকা",
+      "deleteAccount": "অ্যাকাউন্ট মুছুন",
+      "deleteHelp": "অ্যাকাউন্ট মুছতে সাপোর্টে যোগাযোগ করুন"
+    },
+    "feedback": {
+      "invited": "আমন্ত্রণ পাঠানো হয়েছে",
+      "roleChanged": "ভূমিকা পরিবর্তিত হয়েছে",
+      "deactivated": "সদস্য নিষ্ক্রিয় করা হয়েছে",
+      "reactivated": "সদস্য পুনরায় সক্রিয় হয়েছে",
+      "removed": "সদস্য সরানো হয়েছে",
+      "cancelled": "আমন্ত্রণ বাতিল",
+      "joined": "ফার্মে যোগ দিয়েছেন"
+    },
+    "confirm": {
+      "deactivateTitle": "{{name}}-কে নিষ্ক্রিয় করবেন?",
+      "deactivate1": "তারা আর লগিন করতে পারবেন না",
+      "deactivate2": "তাদের অ্যাসাইন করা টাস্ক ও মামলা থাকবে",
+      "deactivate3": "যেকোনো সময় পুনরায় সক্রিয় করা যাবে",
+      "removeTitle": "{{name}}-কে ফার্ম থেকে সম্পূর্ণ সরাবেন?",
+      "removeWarn": "এই কাজটি পূর্বাবস্থায় ফেরানো যাবে না।",
+      "removeReassign": "তাদের কাজ কাকে দেবেন?",
+      "roleChangeWarn": "ভূমিকা পরিবর্তন করলে তাদের অ্যাক্সেস তাৎক্ষণিকভাবে পরিবর্তন হবে।",
+      "confirm": "নিশ্চিত করুন"
+    },
+    "permission": {
+      "title": "অনুমতি",
+      "casesView": "মামলা দেখা",
+      "casesManage": "মামলা পরিচালনা",
+      "clientsView": "ক্লায়েন্ট দেখা",
+      "clientsManage": "ক্লায়েন্ট পরিচালনা",
+      "billingView": "বিলিং দেখা",
+      "billingManage": "বিলিং পরিচালনা",
+      "documentsDelete": "ডকুমেন্ট মুছা",
+      "teamManage": "টিম পরিচালনা",
+      "reportsView": "রিপোর্ট দেখা"
+    },
+    "role": {
+      "owner": "মালিক",
+      "senior_lawyer": "সিনিয়র আইনজীবী",
+      "junior_lawyer": "জুনিয়র আইনজীবী",
+      "clerk": "ক্লার্ক",
+      "intern": "ইন্টার্ন"
+    },
+    "picker": {
+      "select": "সদস্য নির্বাচন করুন",
+      "searchMember": "সদস্য খুঁজুন...",
+      "noMembers": "কোনো সদস্য নেই"
+    }
   }
 }
