@@ -1440,7 +1440,8 @@
       "placeholder": "Write or speak a comment...",
       "recordVoice": "Voice comment",
       "empty": "No comments yet",
-      "send": "Send"
+      "send": "Send",
+      "voiceComment": "Voice note"
     },
     "attachments": {
       "title": "Attachments",
@@ -1503,6 +1504,21 @@
       "completed": "Task completed! 🎉",
       "deleted": "Task deleted",
       "commentAdded": "Comment added"
+    },
+    "focusMode": {
+      "title": "Focus Mode",
+      "focus": "Focus",
+      "break": "Break",
+      "start": "Start",
+      "pause": "Pause",
+      "round": "Round {{n}}",
+      "focusStart": "Focus time — let's go!",
+      "breakStart": "Take a short break ☕",
+      "hint": "25 min focus · 5 min break"
+    },
+    "batch": {
+      "selected": "selected",
+      "confirmDelete": "Delete {{count}} tasks?"
     },
     "empty": {
       "title": "No Tasks",
