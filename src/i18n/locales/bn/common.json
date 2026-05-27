@@ -2179,5 +2179,82 @@
       "inboxEmpty": "কোনো বার্তা নেই",
       "selectClient": "মক্কেল নির্বাচন করুন"
     }
+  },
+  "ai": {
+    "page": {
+      "title": "AI সহকারী",
+      "drafts": "ড্রাফট"
+    },
+    "modes": {
+      "selectMode": "কী সাহায্য চান?",
+      "qa": "আইনি প্রশ্ন করুন",
+      "qaDesc": "আইন, ধারা, অধিকার সম্পর্কে জানুন",
+      "drafting": "নথি ড্রাফট করুন",
+      "draftingDesc": "আর্জি, নোটিশ, চুক্তি তৈরি করুন",
+      "caseAnalysis": "মামলা বিশ্লেষণ",
+      "caseAnalysisDesc": "মামলার শক্তি-দুর্বলতা ও কৌশল জানুন",
+      "summary": "নথির সারসংক্ষেপ",
+      "summaryDesc": "দীর্ঘ নথি থেকে মূল তথ্য বের করুন"
+    },
+    "quickPrompts": {
+      "title": "দ্রুত শুরু করুন"
+    },
+    "input": {
+      "placeholder": "আপনার প্রশ্ন লিখুন...",
+      "qaPlaceholder": "আইনি প্রশ্ন করুন...",
+      "draftingPlaceholder": "কোন নথি ড্রাফট করবো?",
+      "case_analysisPlaceholder": "মামলার তথ্য দিন...",
+      "doc_summaryPlaceholder": "নথির লেখা পেস্ট করুন...",
+      "generalPlaceholder": "প্রশ্ন লিখুন..."
+    },
+    "actions": {
+      "newChat": "নতুন চ্যাট",
+      "rename": "নাম বদলান",
+      "star": "স্টার",
+      "delete": "মুছুন",
+      "copy": "কপি",
+      "saveDraft": "ড্রাফট সেভ",
+      "readAloud": "পড়ে শোনাও",
+      "regenerate": "আবার তৈরি"
+    },
+    "draft": {
+      "saveTitle": "ড্রাফট সেভ করুন",
+      "titleLabel": "শিরোনাম",
+      "typeLabel": "ধরন",
+      "saveAsDraft": "শুধু ড্রাফট হিসেবে সেভ",
+      "saveAsDocument": "মক্কেলের নথিতেও সেভ করুন",
+      "save": "সেভ করুন",
+      "edit": "সম্পাদনা",
+      "printPdf": "প্রিন্ট/PDF",
+      "regenerate": "আবার তৈরি",
+      "refine": "পরিমার্জনা",
+      "approve": "অনুমোদন করুন",
+      "use": "ব্যবহৃত চিহ্নিত করুন"
+    },
+    "drafts": {
+      "title": "AI ড্রাফট লাইব্রেরি",
+      "pending": "অমীমাংসিত",
+      "approved": "অনুমোদিত",
+      "used": "ব্যবহৃত",
+      "empty": "কোনো ড্রাফট নেই"
+    },
+    "stats": {
+      "todayMessages": "{{count}} বার্তা আজ",
+      "almostLimit": "সীমার কাছাকাছি",
+      "limitReached": "আজকের সীমা পূর্ণ — আগামীকাল ব্যবহার করুন"
+    },
+    "status": {
+      "thinking": "AI লিখছে..."
+    },
+    "errors": {
+      "failed": "AI প্রতিক্রিয়া দিতে পারেনি"
+    },
+    "feedback": {
+      "copied": "কপি হয়েছে",
+      "draftSaved": "ড্রাফট সেভ হয়েছে"
+    },
+    "mini": {
+      "openFull": "পূর্ণ স্ক্রীন"
+    }
   }
 }
