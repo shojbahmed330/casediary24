@@ -24,6 +24,7 @@ import { Route as PortalLoginRouteImport } from './routes/portal.login'
 import { Route as PortalAppRouteImport } from './routes/portal._app'
 import { Route as JoinTokenRouteImport } from './routes/join.$token'
 import { Route as InvoiceTokenRouteImport } from './routes/invoice.$token'
+import { Route as ApiAiChatRouteImport } from './routes/api/ai-chat'
 import { Route as AuthenticatedTeamRouteImport } from './routes/_authenticated/team'
 import { Route as AuthenticatedTasksRouteImport } from './routes/_authenticated/tasks'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
@@ -51,6 +52,7 @@ import { Route as AuthenticatedClientsClientIdRouteImport } from './routes/_auth
 import { Route as AuthenticatedCasesCaseIdRouteImport } from './routes/_authenticated/cases.$caseId'
 import { Route as AuthenticatedCalendarRemindersRouteImport } from './routes/_authenticated/calendar.reminders'
 import { Route as AuthenticatedBillingInvoiceIdRouteImport } from './routes/_authenticated/billing.$invoiceId'
+import { Route as AuthenticatedAiAssistantDraftsRouteImport } from './routes/_authenticated/ai-assistant.drafts'
 import { Route as PortalAppCasesIdRouteImport } from './routes/portal._app.cases.$id'
 import { Route as AuthenticatedDocumentsTemplatesNewRouteImport } from './routes/_authenticated/documents.templates.new'
 import { Route as AuthenticatedDocumentsTemplatesIdRouteImport } from './routes/_authenticated/documents.templates.$id'
@@ -126,6 +128,11 @@ const JoinTokenRoute = JoinTokenRouteImport.update({
 const InvoiceTokenRoute = InvoiceTokenRouteImport.update({
   id: '/invoice/$token',
   path: '/invoice/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAiChatRoute = ApiAiChatRouteImport.update({
+  id: '/api/ai-chat',
+  path: '/api/ai-chat',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedTeamRoute = AuthenticatedTeamRouteImport.update({
@@ -273,6 +280,12 @@ const AuthenticatedBillingInvoiceIdRoute =
     path: '/$invoiceId',
     getParentRoute: () => AuthenticatedBillingRoute,
   } as any)
+const AuthenticatedAiAssistantDraftsRoute =
+  AuthenticatedAiAssistantDraftsRouteImport.update({
+    id: '/drafts',
+    path: '/drafts',
+    getParentRoute: () => AuthenticatedAiAssistantRoute,
+  } as any)
 const PortalAppCasesIdRoute = PortalAppCasesIdRouteImport.update({
   id: '/$id',
   path: '/$id',
@@ -299,7 +312,7 @@ export interface FileRoutesByFullPath {
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
   '/verify-email': typeof VerifyEmailRoute
-  '/ai-assistant': typeof AuthenticatedAiAssistantRoute
+  '/ai-assistant': typeof AuthenticatedAiAssistantRouteWithChildren
   '/billing': typeof AuthenticatedBillingRouteWithChildren
   '/calendar': typeof AuthenticatedCalendarRouteWithChildren
   '/cases': typeof AuthenticatedCasesRouteWithChildren
@@ -310,12 +323,14 @@ export interface FileRoutesByFullPath {
   '/settings': typeof AuthenticatedSettingsRoute
   '/tasks': typeof AuthenticatedTasksRoute
   '/team': typeof AuthenticatedTeamRouteWithChildren
+  '/api/ai-chat': typeof ApiAiChatRoute
   '/invoice/$token': typeof InvoiceTokenRoute
   '/join/$token': typeof JoinTokenRoute
   '/portal/login': typeof PortalLoginRoute
   '/portal/verify': typeof PortalVerifyRoute
   '/shared/$token': typeof SharedTokenRoute
   '/portal/': typeof PortalIndexRoute
+  '/ai-assistant/drafts': typeof AuthenticatedAiAssistantDraftsRoute
   '/billing/$invoiceId': typeof AuthenticatedBillingInvoiceIdRoute
   '/calendar/reminders': typeof AuthenticatedCalendarRemindersRoute
   '/cases/$caseId': typeof AuthenticatedCasesCaseIdRoute
@@ -343,7 +358,7 @@ export interface FileRoutesByTo {
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
   '/verify-email': typeof VerifyEmailRoute
-  '/ai-assistant': typeof AuthenticatedAiAssistantRoute
+  '/ai-assistant': typeof AuthenticatedAiAssistantRouteWithChildren
   '/billing': typeof AuthenticatedBillingRouteWithChildren
   '/calendar': typeof AuthenticatedCalendarRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -352,12 +367,14 @@ export interface FileRoutesByTo {
   '/settings': typeof AuthenticatedSettingsRoute
   '/tasks': typeof AuthenticatedTasksRoute
   '/team': typeof AuthenticatedTeamRouteWithChildren
+  '/api/ai-chat': typeof ApiAiChatRoute
   '/invoice/$token': typeof InvoiceTokenRoute
   '/join/$token': typeof JoinTokenRoute
   '/portal': typeof PortalIndexRoute
   '/portal/login': typeof PortalLoginRoute
   '/portal/verify': typeof PortalVerifyRoute
   '/shared/$token': typeof SharedTokenRoute
+  '/ai-assistant/drafts': typeof AuthenticatedAiAssistantDraftsRoute
   '/billing/$invoiceId': typeof AuthenticatedBillingInvoiceIdRoute
   '/calendar/reminders': typeof AuthenticatedCalendarRemindersRoute
   '/cases/$caseId': typeof AuthenticatedCasesCaseIdRoute
@@ -388,7 +405,7 @@ export interface FileRoutesById {
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
   '/verify-email': typeof VerifyEmailRoute
-  '/_authenticated/ai-assistant': typeof AuthenticatedAiAssistantRoute
+  '/_authenticated/ai-assistant': typeof AuthenticatedAiAssistantRouteWithChildren
   '/_authenticated/billing': typeof AuthenticatedBillingRouteWithChildren
   '/_authenticated/calendar': typeof AuthenticatedCalendarRouteWithChildren
   '/_authenticated/cases': typeof AuthenticatedCasesRouteWithChildren
@@ -399,6 +416,7 @@ export interface FileRoutesById {
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/tasks': typeof AuthenticatedTasksRoute
   '/_authenticated/team': typeof AuthenticatedTeamRouteWithChildren
+  '/api/ai-chat': typeof ApiAiChatRoute
   '/invoice/$token': typeof InvoiceTokenRoute
   '/join/$token': typeof JoinTokenRoute
   '/portal/_app': typeof PortalAppRouteWithChildren
@@ -406,6 +424,7 @@ export interface FileRoutesById {
   '/portal/verify': typeof PortalVerifyRoute
   '/shared/$token': typeof SharedTokenRoute
   '/portal/': typeof PortalIndexRoute
+  '/_authenticated/ai-assistant/drafts': typeof AuthenticatedAiAssistantDraftsRoute
   '/_authenticated/billing/$invoiceId': typeof AuthenticatedBillingInvoiceIdRoute
   '/_authenticated/calendar/reminders': typeof AuthenticatedCalendarRemindersRoute
   '/_authenticated/cases/$caseId': typeof AuthenticatedCasesCaseIdRoute
@@ -447,12 +466,14 @@ export interface FileRouteTypes {
     | '/settings'
     | '/tasks'
     | '/team'
+    | '/api/ai-chat'
     | '/invoice/$token'
     | '/join/$token'
     | '/portal/login'
     | '/portal/verify'
     | '/shared/$token'
     | '/portal/'
+    | '/ai-assistant/drafts'
     | '/billing/$invoiceId'
     | '/calendar/reminders'
     | '/cases/$caseId'
@@ -489,12 +510,14 @@ export interface FileRouteTypes {
     | '/settings'
     | '/tasks'
     | '/team'
+    | '/api/ai-chat'
     | '/invoice/$token'
     | '/join/$token'
     | '/portal'
     | '/portal/login'
     | '/portal/verify'
     | '/shared/$token'
+    | '/ai-assistant/drafts'
     | '/billing/$invoiceId'
     | '/calendar/reminders'
     | '/cases/$caseId'
@@ -535,6 +558,7 @@ export interface FileRouteTypes {
     | '/_authenticated/settings'
     | '/_authenticated/tasks'
     | '/_authenticated/team'
+    | '/api/ai-chat'
     | '/invoice/$token'
     | '/join/$token'
     | '/portal/_app'
@@ -542,6 +566,7 @@ export interface FileRouteTypes {
     | '/portal/verify'
     | '/shared/$token'
     | '/portal/'
+    | '/_authenticated/ai-assistant/drafts'
     | '/_authenticated/billing/$invoiceId'
     | '/_authenticated/calendar/reminders'
     | '/_authenticated/cases/$caseId'
@@ -572,6 +597,7 @@ export interface RootRouteChildren {
   RegisterRoute: typeof RegisterRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   VerifyEmailRoute: typeof VerifyEmailRoute
+  ApiAiChatRoute: typeof ApiAiChatRoute
   InvoiceTokenRoute: typeof InvoiceTokenRoute
   JoinTokenRoute: typeof JoinTokenRoute
   SharedTokenRoute: typeof SharedTokenRoute
@@ -682,6 +708,13 @@ declare module '@tanstack/react-router' {
       path: '/invoice/$token'
       fullPath: '/invoice/$token'
       preLoaderRoute: typeof InvoiceTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/ai-chat': {
+      id: '/api/ai-chat'
+      path: '/api/ai-chat'
+      fullPath: '/api/ai-chat'
+      preLoaderRoute: typeof ApiAiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/team': {
@@ -873,6 +906,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedBillingInvoiceIdRouteImport
       parentRoute: typeof AuthenticatedBillingRoute
     }
+    '/_authenticated/ai-assistant/drafts': {
+      id: '/_authenticated/ai-assistant/drafts'
+      path: '/drafts'
+      fullPath: '/ai-assistant/drafts'
+      preLoaderRoute: typeof AuthenticatedAiAssistantDraftsRouteImport
+      parentRoute: typeof AuthenticatedAiAssistantRoute
+    }
     '/portal/_app/cases/$id': {
       id: '/portal/_app/cases/$id'
       path: '/$id'
@@ -896,6 +936,20 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface AuthenticatedAiAssistantRouteChildren {
+  AuthenticatedAiAssistantDraftsRoute: typeof AuthenticatedAiAssistantDraftsRoute
+}
+
+const AuthenticatedAiAssistantRouteChildren: AuthenticatedAiAssistantRouteChildren =
+  {
+    AuthenticatedAiAssistantDraftsRoute: AuthenticatedAiAssistantDraftsRoute,
+  }
+
+const AuthenticatedAiAssistantRouteWithChildren =
+  AuthenticatedAiAssistantRoute._addFileChildren(
+    AuthenticatedAiAssistantRouteChildren,
+  )
 
 interface AuthenticatedBillingRouteChildren {
   AuthenticatedBillingInvoiceIdRoute: typeof AuthenticatedBillingInvoiceIdRoute
@@ -996,7 +1050,7 @@ const AuthenticatedTeamRouteWithChildren =
   AuthenticatedTeamRoute._addFileChildren(AuthenticatedTeamRouteChildren)
 
 interface AuthenticatedRouteChildren {
-  AuthenticatedAiAssistantRoute: typeof AuthenticatedAiAssistantRoute
+  AuthenticatedAiAssistantRoute: typeof AuthenticatedAiAssistantRouteWithChildren
   AuthenticatedBillingRoute: typeof AuthenticatedBillingRouteWithChildren
   AuthenticatedCalendarRoute: typeof AuthenticatedCalendarRouteWithChildren
   AuthenticatedCasesRoute: typeof AuthenticatedCasesRouteWithChildren
@@ -1010,7 +1064,7 @@ interface AuthenticatedRouteChildren {
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
-  AuthenticatedAiAssistantRoute: AuthenticatedAiAssistantRoute,
+  AuthenticatedAiAssistantRoute: AuthenticatedAiAssistantRouteWithChildren,
   AuthenticatedBillingRoute: AuthenticatedBillingRouteWithChildren,
   AuthenticatedCalendarRoute: AuthenticatedCalendarRouteWithChildren,
   AuthenticatedCasesRoute: AuthenticatedCasesRouteWithChildren,
@@ -1087,6 +1141,7 @@ const rootRouteChildren: RootRouteChildren = {
   RegisterRoute: RegisterRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   VerifyEmailRoute: VerifyEmailRoute,
+  ApiAiChatRoute: ApiAiChatRoute,
   InvoiceTokenRoute: InvoiceTokenRoute,
   JoinTokenRoute: JoinTokenRoute,
   SharedTokenRoute: SharedTokenRoute,
