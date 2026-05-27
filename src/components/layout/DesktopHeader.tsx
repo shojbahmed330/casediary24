@@ -1,9 +1,10 @@
-import { Bell, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Avatar } from "@/components/cd/Avatar";
 import { useAuth } from "@/contexts/AuthContext";
 import { useRouterState } from "@tanstack/react-router";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { NotificationBell } from "@/components/notifications/NotificationBell";
 import {
   mainNav,
   financialNav,
@@ -13,7 +14,9 @@ import {
 
 const all = [...mainNav, ...financialNav, ...toolsNav, settingsItem];
 
-export function DesktopHeader() {
+interface Props { onBellClick: () => void; }
+
+export function DesktopHeader({ onBellClick }: Props) {
   const { user } = useAuth();
   const { t } = useTranslation();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -27,10 +30,7 @@ export function DesktopHeader() {
         <button aria-label="Search" className="p-2 text-text-secondary hover:text-foreground">
           <Search className="h-5 w-5" />
         </button>
-        <button aria-label="Notifications" className="relative p-2 text-text-secondary hover:text-foreground">
-          <Bell className="h-5 w-5" />
-          <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-destructive" />
-        </button>
+        <NotificationBell onClick={onBellClick} variant="desktop" />
         <Avatar name={user?.full_name ?? user?.email ?? "U"} size="sm" />
       </div>
     </header>
