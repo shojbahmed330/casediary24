@@ -37,7 +37,7 @@ export function TaskDetailSheet({
 
   const sendComment = async () => {
     if (!comment.trim()) return;
-    try { await addComment.mutateAsync(comment.trim()); setComment(""); }
+    try { await addComment.mutateAsync({ content: comment.trim() }); setComment(""); }
     catch (e: any) { toast.error(e.message); }
   };
   const addSubtask = async () => {
