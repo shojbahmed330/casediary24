@@ -8,6 +8,7 @@ import { HearingReminderBanner } from "@/components/notifications/HearingReminde
 import { TaskReminderBanner } from "@/components/tasks/TaskReminderBanner";
 import { NotificationCenter } from "@/components/notifications/NotificationCenter";
 import { PushPermissionSheet } from "@/components/notifications/PushPermissionSheet";
+import { AISpeedDialFab } from "@/components/ai/AISpeedDialFab";
 import { useReminderProcessor } from "@/hooks/useReminderProcessor";
 import { useAuth } from "@/contexts/AuthContext";
 import { useUnreadCount } from "@/hooks/useNotifications";
@@ -61,6 +62,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
         </main>
       </div>
       <BottomNav onMoreClick={() => setMoreOpen(true)} />
+      <AISpeedDialFab />
       <MoreSheet open={moreOpen} onClose={() => setMoreOpen(false)} />
       <NotificationCenter open={notifOpen} onClose={() => setNotifOpen(false)} />
       <PushPermissionSheet />
