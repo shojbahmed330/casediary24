@@ -200,6 +200,47 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
+CREATE OR REPLACE FUNCTION get_client_summary(p_client_id UUID, p_firm_id UUID)
+RETURNS JSONB AS $$
+BEGIN
+  RETURN jsonb_build_object(
+    'active_cases', (SELECT COUNT(*) FROM cases WHERE client_id = p_client_id AND firm_id = p_firm_id AND status IN ('active','pending','hearing','judgement_pending')),
+    'total_cases', (SELECT COUNT(*) FROM cases WHERE client_id = p_client_id AND firm_id = p_firm_id),
+    'next_hearing', (
+      SELECT MIN(cd.hearing_date) FROM court_dates cd
+      JOIN cases c ON c.id = cd.case_id
+      WHERE c.client_id = p_client_id AND c.firm_id = p_firm_id
+        AND cd.hearing_date >= CURRENT_DATE AND cd.status != 'cancelled'
+    ),
+    'total_billed', (SELECT COALESCE(SUM(amount),0) FROM invoices WHERE client_id = p_client_id AND firm_id = p_firm_id),
+    'total_paid', (SELECT COALESCE(SUM(paid_amount),0) FROM invoices WHERE client_id = p_client_id AND firm_id = p_firm_id),
+    'document_count', (SELECT COUNT(*) FROM client_documents WHERE client_id = p_client_id AND firm_id = p_firm_id AND COALESCE(is_deleted,false) = false),
+    'last_activity', (SELECT MAX(created_at) FROM activity_log WHERE entity_id = p_client_id AND firm_id = p_firm_id)
+  );
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+CREATE OR REPLACE FUNCTION get_dashboard_summary(p_firm_id UUID, p_user_id UUID)
+RETURNS JSONB AS $$
+DECLARE week_to DATE := CURRENT_DATE + 7;
+BEGIN
+  RETURN jsonb_build_object(
+    'active_cases', (SELECT COUNT(*) FROM cases WHERE firm_id = p_firm_id AND status IN ('active','pending','hearing','judgement_pending')),
+    'total_clients', (SELECT COUNT(*) FROM clients WHERE firm_id = p_firm_id AND status != 'archived'),
+    'today_hearings', (SELECT COUNT(*) FROM court_dates WHERE firm_id = p_firm_id AND hearing_date = CURRENT_DATE AND status != 'cancelled'),
+    'week_hearings', (SELECT COUNT(*) FROM court_dates WHERE firm_id = p_firm_id AND hearing_date BETWEEN CURRENT_DATE AND week_to AND status != 'cancelled'),
+    'pending_tasks', (SELECT COUNT(*) FROM tasks WHERE firm_id = p_firm_id AND status IN ('todo','in_progress') AND (assigned_to = p_user_id OR created_by = p_user_id)),
+    'overdue_tasks', (SELECT COUNT(*) FROM tasks WHERE firm_id = p_firm_id AND status IN ('todo','in_progress') AND due_date < CURRENT_DATE AND (assigned_to = p_user_id OR created_by = p_user_id)),
+    'unpaid_invoices', (SELECT COUNT(*) FROM invoices WHERE firm_id = p_firm_id AND status IN ('unpaid','partial','overdue')),
+    'month_income', (SELECT COALESCE(SUM(paid_amount),0) FROM invoices WHERE firm_id = p_firm_id AND status IN ('paid','partial') AND created_at >= date_trunc('month', NOW()))
+  );
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+GRANT EXECUTE ON FUNCTION get_case_summary(UUID) TO authenticated;
+GRANT EXECUTE ON FUNCTION get_client_summary(UUID, UUID) TO authenticated;
+GRANT EXECUTE ON FUNCTION get_dashboard_summary(UUID, UUID) TO authenticated;
+
 -- Trigger: bump cases.updated_at when court_dates changes
 CREATE OR REPLACE FUNCTION update_case_timestamp()
 RETURNS TRIGGER AS $$
