@@ -3,10 +3,12 @@ import { Menu } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import { bottomNavItems } from "./navItems";
+import { useNavBadges, badgeFor } from "@/hooks/useNavBadges";
 
 export function BottomNav({ onMoreClick }: { onMoreClick: () => void }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { t } = useTranslation();
+  const { data: badges } = useNavBadges();
 
   return (
     <nav
@@ -16,6 +18,7 @@ export function BottomNav({ onMoreClick }: { onMoreClick: () => void }) {
       {bottomNavItems.map((item) => {
         const Icon = item.icon;
         const active = pathname === item.path;
+        const count = badgeFor(item.path, badges);
         return (
           <Link
             key={item.path}
@@ -27,6 +30,11 @@ export function BottomNav({ onMoreClick }: { onMoreClick: () => void }) {
               {t(item.labelKey)}
             </span>
             {active && <span className="absolute bottom-1 w-1 h-1 rounded-full bg-primary" />}
+            {count > 0 && (
+              <span className="absolute top-1 right-3 min-w-[16px] h-[16px] px-1 rounded-full bg-destructive text-white text-[9px] font-bold flex items-center justify-center">
+                {count > 99 ? "99+" : count}
+              </span>
+            )}
           </Link>
         );
       })}
