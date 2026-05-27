@@ -28,7 +28,7 @@ const ICONS: Record<string, { emoji: string; bg: string }> = {
   system: { emoji: "⚙️", bg: "bg-gray-500 text-white" },
 };
 
-function relativeTime(iso: string, t: (k: string, def?: string) => string) {
+function relativeTime(iso: string, t: (k: string, def: string) => string) {
   const diff = (Date.now() - new Date(iso).getTime()) / 1000;
   if (diff < 60) return t("common.time.justNow", "just now");
   if (diff < 3600) return `${Math.floor(diff / 60)} ${t("common.time.minAgo", "min ago")}`;
@@ -91,7 +91,7 @@ export function NotificationItem({ notification: n, onClose, onSnooze }: Props) 
         <div className="flex-1 min-w-0">
           <p className={`text-sm truncate ${n.is_read ? "text-foreground" : "font-semibold text-foreground"}`}>{n.title}</p>
           <p className="text-[13px] text-text-secondary line-clamp-2">{n.body}</p>
-          <p className="text-[11px] text-muted-foreground mt-0.5">{relativeTime(n.created_at, t)}</p>
+          <p className="text-[11px] text-muted-foreground mt-0.5">{relativeTime(n.created_at, t as unknown as (k: string, def: string) => string)}</p>
         </div>
         {!n.is_read && <div className="w-2 h-2 rounded-full bg-primary mt-2 shrink-0" />}
       </div>
