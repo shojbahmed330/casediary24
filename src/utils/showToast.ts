@@ -2,6 +2,29 @@ import { toast } from "sonner";
 import confetti from "canvas-confetti";
 import i18n from "@/i18n";
 
+function playTone(freq: number, duration = 0.15, type: OscillatorType = "sine") {
+  if (typeof window === "undefined") return;
+  try {
+    const AC: typeof AudioContext =
+      (window as any).AudioContext || (window as any).webkitAudioContext;
+    if (!AC) return;
+    const ctx = new AC();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.value = 0.08;
+    osc.connect(gain).connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + duration);
+    setTimeout(() => ctx.close(), duration * 1000 + 100);
+  } catch { /* ignore */ }
+}
+
+function chime(notes: Array<[number, number]>) {
+  notes.forEach(([f, delay], i) => setTimeout(() => playTone(f, 0.18, "triangle"), delay));
+}
+
 export function showSuccessToast(message: string, subtitle?: string) {
   toast.success(message, { description: subtitle, duration: 3000 });
 }
@@ -24,6 +47,7 @@ export function showHearingReminderToast(args: {
   url?: string;
   speak?: boolean;
 }) {
+  chime([[880, 0], [1175, 180]]);
   if (args.speak && typeof window !== "undefined" && "speechSynthesis" in window) {
     try {
       const u = new SpeechSynthesisUtterance(
@@ -45,6 +69,7 @@ export function showHearingReminderToast(args: {
 }
 
 export function showPaymentToast(amount: string | number, clientName: string) {
+  chime([[523, 0], [659, 120], [784, 240]]);
   try {
     confetti({
       particleCount: 80,

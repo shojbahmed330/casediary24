@@ -5,8 +5,10 @@ import { Calendar, X } from "lucide-react";
 import { useTodayAndTomorrowHearings } from "@/hooks/useCalendar";
 import { formatTime } from "@/utils/formatLocale";
 import { toISODate, addDays } from "@/utils/bengaliCalendar";
+import { showHearingReminderToast } from "@/utils/showToast";
 
 const STORAGE_KEY = "casediary_dismissed_hearings";
+const SPOKE_KEY = "casediary_spoke_hearings";
 
 function getDismissed(): Set<string> {
   if (typeof window === "undefined") return new Set();
@@ -24,6 +26,22 @@ export function HearingReminderBanner() {
   const todayISO = toISODate(new Date());
   const tomISO = toISODate(addDays(new Date(), 1));
   const items = (data ?? []).filter((h: any) => !dismissed.has(h.id));
+  const firstToday: any = items.find((h: any) => h.hearing_date === todayISO);
+
+  useEffect(() => {
+    if (!firstToday || typeof window === "undefined") return;
+    const spoke = sessionStorage.getItem(SPOKE_KEY);
+    if (spoke === firstToday.id) return;
+    sessionStorage.setItem(SPOKE_KEY, firstToday.id);
+    showHearingReminderToast({
+      caseTitle: firstToday.cases?.case_title ?? "",
+      court: firstToday.court_name ?? "",
+      date: firstToday.hearing_time ? formatTime(firstToday.hearing_time) : todayISO,
+      url: firstToday.case_id ? `/cases/${firstToday.case_id}` : undefined,
+      speak: true,
+    });
+  }, [firstToday, todayISO]);
+
   if (items.length === 0) return null;
 
   const first: any = items[0];
