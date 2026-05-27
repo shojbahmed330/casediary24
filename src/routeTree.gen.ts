@@ -24,6 +24,7 @@ import { Route as PortalLoginRouteImport } from './routes/portal.login'
 import { Route as PortalAppRouteImport } from './routes/portal._app'
 import { Route as JoinTokenRouteImport } from './routes/join.$token'
 import { Route as InvoiceTokenRouteImport } from './routes/invoice.$token'
+import { Route as ApiAiChatRouteImport } from './routes/api/ai-chat'
 import { Route as AuthenticatedTeamRouteImport } from './routes/_authenticated/team'
 import { Route as AuthenticatedTasksRouteImport } from './routes/_authenticated/tasks'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
@@ -126,6 +127,11 @@ const JoinTokenRoute = JoinTokenRouteImport.update({
 const InvoiceTokenRoute = InvoiceTokenRouteImport.update({
   id: '/invoice/$token',
   path: '/invoice/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAiChatRoute = ApiAiChatRouteImport.update({
+  id: '/api/ai-chat',
+  path: '/api/ai-chat',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedTeamRoute = AuthenticatedTeamRouteImport.update({
@@ -310,6 +316,7 @@ export interface FileRoutesByFullPath {
   '/settings': typeof AuthenticatedSettingsRoute
   '/tasks': typeof AuthenticatedTasksRoute
   '/team': typeof AuthenticatedTeamRouteWithChildren
+  '/api/ai-chat': typeof ApiAiChatRoute
   '/invoice/$token': typeof InvoiceTokenRoute
   '/join/$token': typeof JoinTokenRoute
   '/portal/login': typeof PortalLoginRoute
@@ -352,6 +359,7 @@ export interface FileRoutesByTo {
   '/settings': typeof AuthenticatedSettingsRoute
   '/tasks': typeof AuthenticatedTasksRoute
   '/team': typeof AuthenticatedTeamRouteWithChildren
+  '/api/ai-chat': typeof ApiAiChatRoute
   '/invoice/$token': typeof InvoiceTokenRoute
   '/join/$token': typeof JoinTokenRoute
   '/portal': typeof PortalIndexRoute
@@ -399,6 +407,7 @@ export interface FileRoutesById {
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/tasks': typeof AuthenticatedTasksRoute
   '/_authenticated/team': typeof AuthenticatedTeamRouteWithChildren
+  '/api/ai-chat': typeof ApiAiChatRoute
   '/invoice/$token': typeof InvoiceTokenRoute
   '/join/$token': typeof JoinTokenRoute
   '/portal/_app': typeof PortalAppRouteWithChildren
@@ -447,6 +456,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/tasks'
     | '/team'
+    | '/api/ai-chat'
     | '/invoice/$token'
     | '/join/$token'
     | '/portal/login'
@@ -489,6 +499,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/tasks'
     | '/team'
+    | '/api/ai-chat'
     | '/invoice/$token'
     | '/join/$token'
     | '/portal'
@@ -535,6 +546,7 @@ export interface FileRouteTypes {
     | '/_authenticated/settings'
     | '/_authenticated/tasks'
     | '/_authenticated/team'
+    | '/api/ai-chat'
     | '/invoice/$token'
     | '/join/$token'
     | '/portal/_app'
@@ -572,6 +584,7 @@ export interface RootRouteChildren {
   RegisterRoute: typeof RegisterRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   VerifyEmailRoute: typeof VerifyEmailRoute
+  ApiAiChatRoute: typeof ApiAiChatRoute
   InvoiceTokenRoute: typeof InvoiceTokenRoute
   JoinTokenRoute: typeof JoinTokenRoute
   SharedTokenRoute: typeof SharedTokenRoute
@@ -682,6 +695,13 @@ declare module '@tanstack/react-router' {
       path: '/invoice/$token'
       fullPath: '/invoice/$token'
       preLoaderRoute: typeof InvoiceTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/ai-chat': {
+      id: '/api/ai-chat'
+      path: '/api/ai-chat'
+      fullPath: '/api/ai-chat'
+      preLoaderRoute: typeof ApiAiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/team': {
@@ -1087,6 +1107,7 @@ const rootRouteChildren: RootRouteChildren = {
   RegisterRoute: RegisterRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   VerifyEmailRoute: VerifyEmailRoute,
+  ApiAiChatRoute: ApiAiChatRoute,
   InvoiceTokenRoute: InvoiceTokenRoute,
   JoinTokenRoute: JoinTokenRoute,
   SharedTokenRoute: SharedTokenRoute,
