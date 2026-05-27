@@ -48,8 +48,14 @@ ALTER TABLE client_notes
   ADD COLUMN IF NOT EXISTS is_private BOOLEAN DEFAULT false,
   ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ DEFAULT NOW();
 
+ALTER TABLE clients
+  ADD COLUMN IF NOT EXISTS portal_invite_sent_at TIMESTAMPTZ;
+
 ALTER TABLE client_documents
   ADD COLUMN IF NOT EXISTS is_deleted BOOLEAN DEFAULT false;
+
+ALTER TABLE activity_log
+  ADD COLUMN IF NOT EXISTS description TEXT;
 
 -- Expand cases table
 ALTER TABLE cases
