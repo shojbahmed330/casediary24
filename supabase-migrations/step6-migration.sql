@@ -152,6 +152,8 @@ BEGIN
   );
 END; $$ LANGUAGE plpgsql SECURITY DEFINER;
 
+GRANT EXECUTE ON FUNCTION get_calendar_events(UUID, UUID, DATE, DATE) TO authenticated;
+
 -- Conflict check RPC
 CREATE OR REPLACE FUNCTION check_hearing_conflicts(
   p_firm_id UUID, p_date DATE, p_lawyer_id UUID, p_exclude_id UUID DEFAULT NULL
@@ -181,3 +183,5 @@ BEGIN
     'holiday_name', (SELECT holiday_name_bn FROM court_holidays WHERE holiday_date = p_date LIMIT 1)
   );
 END; $$ LANGUAGE plpgsql SECURITY DEFINER;
+
+GRANT EXECUTE ON FUNCTION check_hearing_conflicts(UUID, DATE, UUID, UUID) TO authenticated;
