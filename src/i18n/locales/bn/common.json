@@ -1552,5 +1552,216 @@
       "kanban": "কানবান",
       "timeline": "টাইমলাইন"
     }
+  },
+  "billing": {
+    "page": {
+      "title": "বিলিং ও পেমেন্ট",
+      "subtitle": "আর্থিক লেনদেন ও ইনভয়েস পরিচালনা করুন",
+      "searchPlaceholder": "ইনভয়েস বা মক্কেল খুঁজুন..."
+    },
+    "stats": {
+      "monthIncome": "এই মাসে আয়",
+      "totalOutstanding": "মোট বকেয়া",
+      "paidThisMonth": "এই মাসে পরিশোধিত",
+      "overdueCount": "{{count}}টি অতিরিক্ত মেয়াদী",
+      "totalBilled": "মোট বিল করা হয়েছে",
+      "allPaid": "সব পরিশোধিত"
+    },
+    "invoice": {
+      "title": "ইনভয়েস",
+      "number": "ইনভয়েস নম্বর",
+      "date": "ইনভয়েস তারিখ",
+      "dueDate": "পরিশোধের শেষ তারিখ",
+      "items": "আইটেম",
+      "subtotal": "উপমোট",
+      "discount": "ছাড়",
+      "tax": "ভ্যাট/কর",
+      "total": "মোট",
+      "paid": "পরিশোধিত",
+      "balance": "বাকি",
+      "notes": "নোট",
+      "terms": "শর্তাবলী",
+      "thankYou": "আপনার আস্থার জন্য ধন্যবাদ",
+      "quantity": "পরিমাণ",
+      "unitPrice": "একক মূল্য",
+      "billTo": "বিল প্রাপক",
+      "description": "বিবরণ"
+    },
+    "status": {
+      "draft": "ড্রাফট",
+      "unpaid": "অপরিশোধিত",
+      "partial": "আংশিক পরিশোধিত",
+      "paid": "পরিশোধিত",
+      "overdue": "মেয়াদ উত্তীর্ণ",
+      "cancelled": "বাতিল"
+    },
+    "feeType": {
+      "flat": "ফ্ল্যাট ফি",
+      "hourly": "ঘণ্টা হিসেবে",
+      "contingency": "কেসের ফলাফলে",
+      "retainer": "রিটেইনার"
+    },
+    "payment": {
+      "title": "পেমেন্ট রেকর্ড",
+      "method": "পেমেন্ট পদ্ধতি",
+      "amount": "পরিমাণ",
+      "date": "তারিখ",
+      "reference": "রেফারেন্স নম্বর",
+      "note": "নোট",
+      "history": "পেমেন্ট ইতিহাস",
+      "recordedBy": "রেকর্ড করেছেন",
+      "methods": {
+        "cash": "নগদ",
+        "bkash": "বিকাশ",
+        "nagad": "নগদ",
+        "rocket": "রকেট",
+        "bank_transfer": "ব্যাংক ট্রান্সফার",
+        "cheque": "চেক",
+        "card": "কার্ড",
+        "other": "অন্যান্য"
+      }
+    },
+    "actions": {
+      "createInvoice": "ইনভয়েস তৈরি করুন",
+      "sendInvoice": "ইনভয়েস পাঠান",
+      "recordPayment": "পেমেন্ট রেকর্ড করুন",
+      "downloadPdf": "PDF ডাউনলোড করুন",
+      "markPaid": "পরিশোধিত চিহ্নিত করুন",
+      "sendReminder": "রিমাইন্ডার পাঠান",
+      "duplicate": "অনুলিপি করুন",
+      "void": "বাতিল করুন",
+      "addItem": "আইটেম যোগ করুন",
+      "fromTimeLog": "টাইম লগ থেকে আমদানি",
+      "fromExpenses": "খরচ থেকে আমদানি",
+      "saveDraft": "ড্রাফট সংরক্ষণ",
+      "saveAndSend": "সংরক্ষণ ও পাঠান"
+    },
+    "timeTracking": {
+      "title": "সময় ট্র্যাকিং",
+      "unbilled": "অবিলকৃত সময়",
+      "billableHours": "বিলযোগ্য ঘণ্টা",
+      "hourlyRate": "ঘণ্টাপ্রতি রেট",
+      "importToInvoice": "ইনভয়েসে যোগ করুন",
+      "noUnbilled": "কোনো অবিলকৃত টাস্ক নেই",
+      "selectAll": "সব নির্বাচন করুন"
+    },
+    "expense": {
+      "title": "খরচ",
+      "add": "খরচ যোগ করুন",
+      "type": "খরচের ধরন",
+      "amount": "পরিমাণ",
+      "description": "বিবরণ",
+      "billable": "এই খরচ মক্কেলের কাছে বিল করা হবে",
+      "noUnbilled": "কোনো অবিলকৃত খরচ নেই",
+      "billed": "বিল হয়েছে",
+      "unbilled": "বিল হয়নি",
+      "billableLabel": "বিলযোগ্য",
+      "nonBillable": "অবিলযোগ্য",
+      "receipt": "রসিদ",
+      "types": {
+        "court_fee": "কোর্ট ফি",
+        "filing_fee": "দাখিল ফি",
+        "travel": "ভ্রমণ খরচ",
+        "document": "নথি খরচ",
+        "other": "অন্যান্য"
+      }
+    },
+    "filter": {
+      "all": "সকল",
+      "unpaid": "অপরিশোধিত",
+      "overdue": "মেয়াদ উত্তীর্ণ",
+      "partial": "আংশিক",
+      "paid": "পরিশোধিত",
+      "draft": "ড্রাফট",
+      "thisMonth": "এই মাসে",
+      "lastMonth": "গত মাসে"
+    },
+    "sort": {
+      "newest": "নতুন আগে",
+      "amountDesc": "পরিমাণ (বেশি→কম)",
+      "dueDate": "শেষ তারিখ",
+      "clientName": "মক্কেলের নাম"
+    },
+    "report": {
+      "title": "আর্থিক প্রতিবেদন",
+      "incomeByMonth": "মাস অনুযায়ী আয়",
+      "incomeByCase": "মামলা অনুযায়ী আয়",
+      "incomeByClient": "মক্কেল অনুযায়ী আয়",
+      "outstanding": "বকেয়া বিশ্লেষণ",
+      "topClients": "শীর্ষ মক্কেল",
+      "collectionRate": "সংগ্রহের হার",
+      "billed": "বিল করা হয়েছে",
+      "collected": "সংগ্রহ হয়েছে",
+      "export": "এক্সপোর্ট",
+      "range3": "৩ মাস",
+      "range6": "৬ মাস",
+      "range12": "১ বছর",
+      "rangeCustom": "কাস্টম"
+    },
+    "reminder": {
+      "overdueBanner": "{{count}}টি ইনভয়েসের মেয়াদ উত্তীর্ণ",
+      "sendWhatsApp": "WhatsApp-এ রিমাইন্ডার পাঠান",
+      "message": "{{client}}, আপনার {{amount}} টাকার ইনভয়েস (নং: {{number}}) পরিশোধ করা বাকি আছে। অনুগ্রহ করে শীঘ্রই পরিশোধ করুন। — {{firm}}"
+    },
+    "send": {
+      "whatsapp": "WhatsApp",
+      "email": "ইমেইল",
+      "link": "শেয়ার লিংক",
+      "sendBtn": "পাঠান",
+      "copyLink": "লিংক কপি করুন",
+      "linkCopied": "লিংক কপি হয়েছে ✓",
+      "messagePrefill": "আস্সালামুয়ালাইকুম {{client}},\n\nআপনার ইনভয়েস (নং: {{number}}) তৈরি হয়েছে।\n\nমোট পরিমাণ: ৳{{amount}}\nপরিশোধের শেষ তারিখ: {{due}}\n\nধন্যবাদ,\n{{lawyer}}\n{{firm}}"
+    },
+    "settings": {
+      "title": "বিলিং সেটিংস",
+      "invoiceCustomization": "ইনভয়েস কাস্টমাইজেশন",
+      "logo": "ফার্মের লোগো",
+      "prefix": "ইনভয়েস প্রিফিক্স",
+      "startingNumber": "শুরু নম্বর",
+      "footerText": "ফুটার টেক্সট",
+      "defaultTerms": "ডিফল্ট শর্তাবলী",
+      "defaultTax": "ডিফল্ট কর %",
+      "defaultRates": "ডিফল্ট রেট",
+      "defaultHourlyRate": "ডিফল্ট ঘণ্টাপ্রতি রেট",
+      "paymentTerms": "পেমেন্ট টার্ম (দিন)",
+      "paymentDetails": "পেমেন্ট বিবরণ",
+      "bankName": "ব্যাংকের নাম",
+      "accountNumber": "অ্যাকাউন্ট নম্বর",
+      "routing": "রাউটিং/IFSC",
+      "bkashNumber": "বিকাশ নম্বর",
+      "nagadNumber": "নগদ নম্বর",
+      "rocketNumber": "রকেট নম্বর",
+      "save": "সেটিংস সেভ করুন"
+    },
+    "empty": {
+      "title": "কোনো ইনভয়েস নেই",
+      "subtitle": "প্রথম ইনভয়েস তৈরি করুন",
+      "noPayments": "কোনো পেমেন্ট রেকর্ড নেই"
+    },
+    "feedback": {
+      "created": "ইনভয়েস তৈরি হয়েছে ✓",
+      "sent": "ইনভয়েস পাঠানো হয়েছে ✓",
+      "paymentRecorded": "পেমেন্ট রেকর্ড হয়েছে ✓",
+      "markedPaid": "সম্পূর্ণ পরিশোধিত চিহ্নিত হয়েছে ✓",
+      "fullyPaid": "🎉 সম্পূর্ণ পরিশোধিত!",
+      "settingsSaved": "সেটিংস সেভ হয়েছে ✓",
+      "voided": "ইনভয়েস বাতিল হয়েছে",
+      "expenseAdded": "খরচ যোগ হয়েছে ✓"
+    },
+    "agreedFee": {
+      "prompt": "এই মামলার সম্মত ফি: ৳{{amount}}। স্বয়ংক্রিয়ভাবে যোগ করবেন?",
+      "yes": "হ্যাঁ",
+      "no": "না"
+    },
+    "due": {
+      "endsToday": "আজ শেষ তারিখ",
+      "overdueBy": "{{count}} দিন বিলম্ব"
+    },
+    "outstanding": "বকেয়া",
+    "public": {
+      "paidBanner": "পরিশোধিত ✓",
+      "overdueBanner": "মেয়াদ উত্তীর্ণ",
+      "payInstructions": "পেমেন্ট পদ্ধতি"
+    }
   }
 }
