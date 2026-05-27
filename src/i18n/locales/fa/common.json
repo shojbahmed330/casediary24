@@ -1916,5 +1916,90 @@
       "searchMember": "Search member...",
       "noMembers": "No members"
     }
+  },
+  "notifications": {
+    "center": {
+      "title": "Notifications",
+      "markAllRead": "Mark all read",
+      "settings": "Settings"
+    },
+    "types": {
+      "hearings": "Hearings",
+      "tasks": "Tasks",
+      "billing": "Billing",
+      "team": "Team",
+      "system": "System"
+    },
+    "categories": {
+      "hearings": "Hearing reminders",
+      "tasks": "Tasks",
+      "billing": "Billing",
+      "team": "Team",
+      "client": "Client portal"
+    },
+    "empty": {
+      "allRead": "All caught up!",
+      "allReadSubtext": "No new notifications.",
+      "none": "No notifications yet",
+      "noneSubtext": "Updates will appear here."
+    },
+    "actions": {
+      "markRead": "Mark as read",
+      "snooze": "Snooze",
+      "recordOutcome": "Record outcome",
+      "viewCase": "View case",
+      "completeTask": "Complete task",
+      "reschedule": "Reschedule",
+      "recordPayment": "Record payment",
+      "viewDocument": "View document",
+      "verify": "Verify"
+    },
+    "push": {
+      "permissionTitle": "Enable notifications",
+      "permissionBody": "Get hearing, task and payment updates directly in your browser.",
+      "enable": "Enable",
+      "enabled": "Enabled",
+      "blocked": "Blocked",
+      "notAsked": "Not enabled yet",
+      "deniedHint": "Allow notifications in your browser settings."
+    },
+    "toasts": {
+      "hearingReminder": "Hearing reminder",
+      "taskAssigned": "New task assigned",
+      "paymentReceived": "Payment received!"
+    },
+    "preferences": {
+      "title": "Notification preferences"
+    },
+    "prefs": {
+      "taskAssigned": "Task assigned",
+      "taskDueToday": "Task due today",
+      "taskOverdue": "Overdue task",
+      "invoiceOverdue": "Invoice overdue",
+      "paymentReceived": "Payment received",
+      "teamActivity": "Team activity",
+      "memberJoined": "New member joined",
+      "clientUpload": "Client upload",
+      "quietHours": "Quiet hours",
+      "quietStart": "Start time",
+      "quietEnd": "End time",
+      "app": "App",
+      "push": "Push"
+    },
+    "snooze": {
+      "title": "Snooze for…",
+      "min30": "30 minutes",
+      "hour1": "1 hour",
+      "afternoon": "This afternoon",
+      "tomorrow": "Tomorrow morning",
+      "nextWeek": "Next Monday"
+    },
+    "auto": {
+      "taskAssigned": "New task assigned",
+      "taskCompleted": "Task completed",
+      "invoiceCreated": "Invoice created",
+      "paymentReceived": "Payment received",
+      "caseStatusChanged": "Case status changed"
+    }
   }
 }
