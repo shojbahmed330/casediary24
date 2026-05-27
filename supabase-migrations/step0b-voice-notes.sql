@@ -24,3 +24,23 @@ DROP POLICY IF EXISTS voice_notes_all ON voice_notes;
 CREATE POLICY voice_notes_all ON voice_notes FOR ALL TO authenticated
   USING (firm_id = public.current_firm_id())
   WITH CHECK (firm_id IS NULL OR firm_id = public.current_firm_id());
+
+-- =========================================================
+-- Helper function aliases (step5/6/7/8 expect these names)
+-- =========================================================
+CREATE OR REPLACE FUNCTION public.get_user_firm_id()
+RETURNS UUID
+LANGUAGE SQL STABLE SECURITY DEFINER SET search_path = public
+AS $$
+  SELECT firm_id FROM public.user_profiles WHERE id = auth.uid()
+$$;
+
+CREATE OR REPLACE FUNCTION public.get_user_role()
+RETURNS TEXT
+LANGUAGE SQL STABLE SECURITY DEFINER SET search_path = public
+AS $$
+  SELECT role FROM public.user_profiles WHERE id = auth.uid()
+$$;
+
+GRANT EXECUTE ON FUNCTION public.get_user_firm_id() TO authenticated, anon;
+GRANT EXECUTE ON FUNCTION public.get_user_role()    TO authenticated, anon;
