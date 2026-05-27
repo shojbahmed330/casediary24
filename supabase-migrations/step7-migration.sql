@@ -124,6 +124,8 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
+GRANT EXECUTE ON FUNCTION search_firm_documents(UUID, TEXT, TEXT, UUID, UUID, INTEGER, INTEGER) TO authenticated;
+
 CREATE OR REPLACE FUNCTION get_storage_stats(p_firm_id UUID) RETURNS JSONB AS $$
 BEGIN
   RETURN jsonb_build_object(
@@ -134,6 +136,8 @@ BEGIN
   );
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
+
+GRANT EXECUTE ON FUNCTION get_storage_stats(UUID) TO authenticated;
 
 -- Seed Bangladesh legal templates
 INSERT INTO document_templates (firm_id, template_name, template_name_bn, template_category, description_bn, template_content, variables, language) VALUES
