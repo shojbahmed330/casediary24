@@ -77,6 +77,8 @@ BEGIN
   );
 END; $$ LANGUAGE plpgsql SECURITY DEFINER;
 
+GRANT EXECUTE ON FUNCTION get_task_board_summary(UUID, UUID) TO authenticated;
+
 CREATE OR REPLACE FUNCTION create_next_recurring_task(p_task_id UUID)
 RETURNS UUID AS $$
 DECLARE source_task tasks%ROWTYPE; new_due_date DATE; new_task_id UUID;
