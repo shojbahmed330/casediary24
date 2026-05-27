@@ -87,7 +87,7 @@ CREATE POLICY "Firm members insert template usage" ON template_usage FOR INSERT
 
 CREATE INDEX IF NOT EXISTS idx_documents_search ON client_documents USING gin(
   to_tsvector('simple',
-    COALESCE(document_name,'') || ' ' || COALESCE(text_content,'') || ' ' || COALESCE(description,''))
+    COALESCE(file_name,'') || ' ' || COALESCE(text_content,'') || ' ' || COALESCE(description,''))
 );
 
 CREATE OR REPLACE FUNCTION search_firm_documents(
@@ -102,19 +102,19 @@ CREATE OR REPLACE FUNCTION search_firm_documents(
 ) AS $$
 BEGIN
   RETURN QUERY
-  SELECT cd.id, cd.document_name, cd.category, cd.file_url, cd.mime_type, cd.file_size_bytes,
+  SELECT cd.id, cd.file_name, cd.category, cd.file_path, cd.file_type, cd.file_size,
     c.id, c.full_name, cs.id, cs.case_title, cd.uploaded_by_client, cd.is_verified,
     cd.expiry_date, cd.created_at,
     CASE WHEN p_query = '' THEN 0::real
       ELSE ts_rank(to_tsvector('simple',
-        COALESCE(cd.document_name,'') || ' ' || COALESCE(cd.text_content,'') || ' ' || COALESCE(cd.description,'')),
+        COALESCE(cd.file_name,'') || ' ' || COALESCE(cd.text_content,'') || ' ' || COALESCE(cd.description,'')),
         plainto_tsquery('simple', p_query)) END
   FROM client_documents cd
   LEFT JOIN clients c ON c.id = cd.client_id
   LEFT JOIN cases cs ON cs.id = cd.case_id
   WHERE cd.firm_id = p_firm_id AND COALESCE(cd.is_deleted, false) = false
     AND (p_query = '' OR to_tsvector('simple',
-      COALESCE(cd.document_name,'') || ' ' || COALESCE(cd.text_content,'') || ' ' || COALESCE(cd.description,''))
+      COALESCE(cd.file_name,'') || ' ' || COALESCE(cd.text_content,'') || ' ' || COALESCE(cd.description,''))
       @@ plainto_tsquery('simple', p_query))
     AND (p_category IS NULL OR cd.category = p_category)
     AND (p_client_id IS NULL OR cd.client_id = p_client_id)
@@ -128,7 +128,7 @@ CREATE OR REPLACE FUNCTION get_storage_stats(p_firm_id UUID) RETURNS JSONB AS $$
 BEGIN
   RETURN jsonb_build_object(
     'total_documents', (SELECT COUNT(*) FROM client_documents WHERE firm_id = p_firm_id AND COALESCE(is_deleted,false) = false),
-    'total_size_bytes', (SELECT COALESCE(SUM(file_size_bytes),0) FROM client_documents WHERE firm_id = p_firm_id AND COALESCE(is_deleted,false) = false),
+    'total_size_bytes', (SELECT COALESCE(SUM(file_size),0) FROM client_documents WHERE firm_id = p_firm_id AND COALESCE(is_deleted,false) = false),
     'client_uploads', (SELECT COUNT(*) FROM client_documents WHERE firm_id = p_firm_id AND COALESCE(is_deleted,false) = false AND uploaded_by_client = true),
     'expiring_soon', (SELECT COUNT(*) FROM client_documents WHERE firm_id = p_firm_id AND COALESCE(is_deleted,false) = false AND expiry_date IS NOT NULL AND expiry_date BETWEEN CURRENT_DATE AND CURRENT_DATE + 30)
   );
