@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { MoreVertical, Scale, Repeat } from "lucide-react";
@@ -14,12 +14,21 @@ const PRIORITY_DOT: Record<string, string> = {
   urgent: "bg-red-500", high: "bg-orange-500", normal: "bg-primary", low: "bg-muted-foreground",
 };
 
-export function TaskItem({ task, onOpen }: { task: TaskRow; onOpen: (id: string) => void }) {
+export function TaskItem({
+  task, onOpen, selected, onToggleSelect, selectionActive,
+}: {
+  task: TaskRow;
+  onOpen: (id: string) => void;
+  selected?: boolean;
+  onToggleSelect?: (id: string) => void;
+  selectionActive?: boolean;
+}) {
   const { t } = useTranslation();
   const complete = useCompleteTask();
   const update = useUpdateTask();
   const del = useDeleteTask();
   const [menu, setMenu] = useState(false);
+  const pressTimer = useRef<number | null>(null);
 
   const done = task.status === "done";
   const today = new Date().toISOString().slice(0, 10);
@@ -40,10 +49,27 @@ export function TaskItem({ task, onOpen }: { task: TaskRow; onOpen: (id: string)
     else complete.mutate(task.id);
   };
 
+  const startLongPress = () => {
+    if (!onToggleSelect) return;
+    pressTimer.current = window.setTimeout(() => onToggleSelect(task.id), 500);
+  };
+  const cancelLongPress = () => {
+    if (pressTimer.current) { window.clearTimeout(pressTimer.current); pressTimer.current = null; }
+  };
+
+  const handleClick = () => {
+    if (selectionActive && onToggleSelect) onToggleSelect(task.id);
+    else onOpen(task.id);
+  };
+
   return (
     <div
-      className={`flex items-start gap-3 rounded-xl border border-border bg-card p-3 hover:shadow-sm transition cursor-pointer ${done ? "opacity-60" : ""}`}
-      onClick={() => onOpen(task.id)}
+      className={`flex items-start gap-3 rounded-xl border ${selected ? "border-primary bg-primary/5" : "border-border bg-card"} p-3 hover:shadow-sm transition cursor-pointer ${done ? "opacity-60" : ""}`}
+      onClick={handleClick}
+      onPointerDown={startLongPress}
+      onPointerUp={cancelLongPress}
+      onPointerLeave={cancelLongPress}
+      onContextMenu={(e) => { if (onToggleSelect) { e.preventDefault(); onToggleSelect(task.id); } }}
     >
       <button
         type="button"

@@ -8,6 +8,8 @@ import { EmptyState } from "@/components/cd/EmptyState";
 import { Button } from "@/components/cd/Button";
 import { TaskItem } from "@/components/tasks/TaskItem";
 import { TaskKanban } from "@/components/tasks/TaskKanban";
+import { TaskTimeline } from "@/components/tasks/TaskTimeline";
+import { TaskBatchBar } from "@/components/tasks/TaskBatchBar";
 import { AddTaskSheet } from "@/components/tasks/AddTaskSheet";
 import { TaskDetailSheet } from "@/components/tasks/TaskDetailSheet";
 import {
@@ -20,7 +22,7 @@ export const Route = createFileRoute("/_authenticated/tasks")({
   component: TasksPage,
 });
 
-type View = "list" | "kanban";
+type View = "list" | "kanban" | "timeline";
 
 function TasksPage() {
   const { t } = useTranslation();
@@ -30,6 +32,11 @@ function TasksPage() {
   const [addOpen, setAddOpen] = useState(false);
   const [editId, setEditId] = useState<string | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+
+  const toggleSelect = (id: string) =>
+    setSelectedIds((s) => s.includes(id) ? s.filter((x) => x !== id) : [...s, id]);
+  const selectionActive = selectedIds.length > 0;
 
   const effective = { ...filter, search };
   const list = useTasksList(effective);
@@ -87,7 +94,7 @@ function TasksPage() {
 
       {/* View toggle */}
       <div className="flex items-center gap-1 rounded-full bg-secondary p-1">
-        {(["list", "kanban"] as View[]).map((v) => (
+        {(["list", "kanban", "timeline"] as View[]).map((v) => (
           <button key={v} onClick={() => setView(v)}
             className={`flex-1 h-9 text-sm rounded-full transition ${view === v ? "bg-card shadow-sm font-semibold" : "text-muted-foreground"}`}>
             {t(`tasks.views.${v}`)}
@@ -102,6 +109,8 @@ function TasksPage() {
         <EmptyState icon={null} title={t("tasks.empty.title")} description={t("tasks.empty.subtitle")} />
       ) : view === "kanban" ? (
         <TaskKanban board={kanban.board} onOpen={setOpenId} />
+      ) : view === "timeline" ? (
+        <TaskTimeline rows={list.data?.rows ?? []} onOpen={setOpenId} />
       ) : (
         <div className="space-y-4">
           {groupKeys.map((g) => {
@@ -114,7 +123,14 @@ function TasksPage() {
                   <span className="text-xs text-muted-foreground">{localeDigits(items.length)}</span>
                 </div>
                 <div className="space-y-2">
-                  {items.map((task) => <TaskItem key={task.id} task={task} onOpen={setOpenId} />)}
+                  {items.map((task) => (
+                    <TaskItem
+                      key={task.id} task={task} onOpen={setOpenId}
+                      selected={selectedIds.includes(task.id)}
+                      onToggleSelect={toggleSelect}
+                      selectionActive={selectionActive}
+                    />
+                  ))}
                 </div>
               </section>
             );
@@ -128,6 +144,7 @@ function TasksPage() {
         onOpenChange={(b) => { if (!b) setOpenId(null); }}
         onEdit={(id) => { setOpenId(null); setEditId(id); setAddOpen(true); }}
       />
+      <TaskBatchBar selectedIds={selectedIds} onClear={() => setSelectedIds([])} />
     </div>
   );
 }

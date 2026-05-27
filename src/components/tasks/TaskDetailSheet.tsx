@@ -1,12 +1,18 @@
 import { useState } from "react";
+import { Focus, Mic, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/cd/Button";
 import { VoiceToText } from "@/components/voice/VoiceToText";
+import { AudioRecorder, type RecordedAudio } from "@/components/voice/AudioRecorder";
+import { TaskAttachmentsTab } from "@/components/tasks/TaskAttachmentsTab";
+import { FocusMode } from "@/components/tasks/FocusMode";
+import { useAuth } from "@/contexts/AuthContext";
 import {
   useTaskDetail, useUpdateTask, useCompleteTask, useDeleteTask,
   useSubtasks, useTaskComments, useAddTaskComment, useAddTask,
+  uploadTaskVoiceNote, useVoiceNote,
 } from "@/hooks/useTasks";
 import { useFirmLawyers } from "@/hooks/useClients";
 
@@ -19,6 +25,7 @@ export function TaskDetailSheet({
   onEdit: (id: string) => void;
 }) {
   const { t } = useTranslation();
+  const { user } = useAuth();
   const { data: task } = useTaskDetail(taskId ?? undefined);
   const { data: subtasks } = useSubtasks(taskId ?? undefined);
   const { data: comments } = useTaskComments(taskId ?? undefined);
@@ -28,17 +35,35 @@ export function TaskDetailSheet({
   const del = useDeleteTask();
   const addComment = useAddTaskComment(taskId ?? "");
   const addSub = useAddTask();
-  const [tab, setTab] = useState<"comments" | "activity">("comments");
+  const [tab, setTab] = useState<"comments" | "attachments" | "activity">("comments");
   const [comment, setComment] = useState("");
   const [subTitle, setSubTitle] = useState("");
+  const [recordOpen, setRecordOpen] = useState(false);
+  const [focusOpen, setFocusOpen] = useState(false);
+  const [uploading, setUploading] = useState(false);
 
   if (!task) return null;
   const done = task.status === "done";
 
   const sendComment = async () => {
     if (!comment.trim()) return;
-    try { await addComment.mutateAsync(comment.trim()); setComment(""); }
+    try { await addComment.mutateAsync({ content: comment.trim() }); setComment(""); toast.success(t("tasks.feedback.commentAdded")); }
     catch (e: any) { toast.error(e.message); }
+  };
+
+  const sendVoiceComment = async (rec: RecordedAudio) => {
+    if (!taskId || !user?.firm_id) return;
+    setUploading(true);
+    try {
+      const vnId = await uploadTaskVoiceNote({
+        firmId: user.firm_id, userId: user.id, taskId, caseId: task.case_id,
+        blob: rec.blob, durationSeconds: rec.duration,
+      });
+      await addComment.mutateAsync({ content: `🎤 ${t("tasks.comments.voiceComment")}`, voice_note_id: vnId });
+      toast.success(t("tasks.feedback.commentAdded"));
+      setRecordOpen(false);
+    } catch (e: any) { toast.error(e.message); }
+    finally { setUploading(false); }
   };
   const addSubtask = async () => {
     if (!subTitle.trim() || !taskId) return;
@@ -52,7 +77,14 @@ export function TaskDetailSheet({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="bottom" className="h-[92vh] overflow-y-auto p-0 rounded-t-2xl">
         <SheetHeader className="sticky top-0 bg-card z-10 px-4 py-3 border-b">
-          <SheetTitle className={done ? "line-through text-muted-foreground" : ""}>{task.title}</SheetTitle>
+          <div className="flex items-center justify-between gap-2">
+            <SheetTitle className={done ? "line-through text-muted-foreground" : ""}>{task.title}</SheetTitle>
+            {!done && (
+              <button onClick={() => setFocusOpen(true)} className="inline-flex items-center gap-1 px-3 h-9 rounded-full bg-primary text-primary-foreground text-xs font-semibold">
+                <Focus className="h-3.5 w-3.5" /> {t("tasks.focusMode.title")}
+              </button>
+            )}
+          </div>
         </SheetHeader>
         <div className="p-4 space-y-5 pb-8">
           {/* Status & priority pills */}
@@ -118,7 +150,7 @@ export function TaskDetailSheet({
           {/* Tabs: comments / activity */}
           <div>
             <div className="flex gap-1 rounded-full bg-secondary p-1 mb-3">
-              {(["comments", "activity"] as const).map((k) => (
+              {(["comments", "attachments", "activity"] as const).map((k) => (
                 <button key={k} onClick={() => setTab(k)}
                   className={`flex-1 h-9 text-sm rounded-full ${tab === k ? "bg-card font-semibold" : "text-muted-foreground"}`}>
                   {t(`tasks.tabs.${k}`)}
@@ -132,17 +164,33 @@ export function TaskDetailSheet({
                   <div key={c.id} className="rounded-lg border border-border p-2 text-sm">
                     <p className="text-xs text-muted-foreground mb-0.5">{c.author?.full_name ?? "—"}</p>
                     <p>{c.content}</p>
+                    {c.voice_note_id && <VoiceCommentPlayer voiceNoteId={c.voice_note_id} />}
                   </div>
                 ))}
                 <textarea rows={2} value={comment} onChange={(e) => setComment(e.target.value)}
                   placeholder={t("tasks.comments.placeholder")}
                   className="w-full rounded-lg border border-border bg-card p-2 text-sm" />
                 <VoiceToText onTranscript={(txt) => setComment(txt)} />
-                <Button size="sm" onClick={sendComment} disabled={!comment.trim()} loading={addComment.isPending}>
-                  {t("tasks.comments.send")}
-                </Button>
+                <div className="flex gap-2">
+                  <Button size="sm" onClick={sendComment} disabled={!comment.trim()} loading={addComment.isPending}>
+                    {t("tasks.comments.send")}
+                  </Button>
+                  <Button size="sm" variant="ghost" onClick={() => setRecordOpen((v) => !v)}>
+                    <Mic className="h-4 w-4" />{t("tasks.comments.recordVoice")}
+                  </Button>
+                </div>
+                {recordOpen && (
+                  <div className="relative">
+                    <button onClick={() => setRecordOpen(false)} className="absolute right-2 top-2 z-10 p-1 rounded-full bg-card border border-border">
+                      <X className="h-3 w-3" />
+                    </button>
+                    <AudioRecorder onComplete={sendVoiceComment} maxSeconds={180} />
+                    {uploading && <p className="text-xs text-muted-foreground mt-1">…</p>}
+                  </div>
+                )}
               </div>
             )}
+            {tab === "attachments" && taskId && <TaskAttachmentsTab taskId={taskId} />}
             {tab === "activity" && (
               <p className="text-xs text-muted-foreground">—</p>
             )}
@@ -156,6 +204,13 @@ export function TaskDetailSheet({
           </div>
         </div>
       </SheetContent>
+      {focusOpen && <FocusMode taskId={taskId} onClose={() => setFocusOpen(false)} />}
     </Sheet>
   );
+}
+
+function VoiceCommentPlayer({ voiceNoteId }: { voiceNoteId: string }) {
+  const { data } = useVoiceNote(voiceNoteId);
+  if (!data?.url) return null;
+  return <audio controls src={data.url} className="w-full mt-2 h-8" />;
 }
