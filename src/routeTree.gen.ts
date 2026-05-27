@@ -17,6 +17,7 @@ import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SharedTokenRouteImport } from './routes/shared.$token'
+import { Route as JoinTokenRouteImport } from './routes/join.$token'
 import { Route as InvoiceTokenRouteImport } from './routes/invoice.$token'
 import { Route as AuthenticatedTeamRouteImport } from './routes/_authenticated/team'
 import { Route as AuthenticatedTasksRouteImport } from './routes/_authenticated/tasks'
@@ -78,6 +79,11 @@ const IndexRoute = IndexRouteImport.update({
 const SharedTokenRoute = SharedTokenRouteImport.update({
   id: '/shared/$token',
   path: '/shared/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JoinTokenRoute = JoinTokenRouteImport.update({
+  id: '/join/$token',
+  path: '/join/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InvoiceTokenRoute = InvoiceTokenRouteImport.update({
@@ -226,6 +232,7 @@ export interface FileRoutesByFullPath {
   '/tasks': typeof AuthenticatedTasksRoute
   '/team': typeof AuthenticatedTeamRouteWithChildren
   '/invoice/$token': typeof InvoiceTokenRoute
+  '/join/$token': typeof JoinTokenRoute
   '/shared/$token': typeof SharedTokenRoute
   '/billing/$invoiceId': typeof AuthenticatedBillingInvoiceIdRoute
   '/calendar/reminders': typeof AuthenticatedCalendarRemindersRoute
@@ -256,6 +263,7 @@ export interface FileRoutesByTo {
   '/tasks': typeof AuthenticatedTasksRoute
   '/team': typeof AuthenticatedTeamRouteWithChildren
   '/invoice/$token': typeof InvoiceTokenRoute
+  '/join/$token': typeof JoinTokenRoute
   '/shared/$token': typeof SharedTokenRoute
   '/billing/$invoiceId': typeof AuthenticatedBillingInvoiceIdRoute
   '/calendar/reminders': typeof AuthenticatedCalendarRemindersRoute
@@ -290,6 +298,7 @@ export interface FileRoutesById {
   '/_authenticated/tasks': typeof AuthenticatedTasksRoute
   '/_authenticated/team': typeof AuthenticatedTeamRouteWithChildren
   '/invoice/$token': typeof InvoiceTokenRoute
+  '/join/$token': typeof JoinTokenRoute
   '/shared/$token': typeof SharedTokenRoute
   '/_authenticated/billing/$invoiceId': typeof AuthenticatedBillingInvoiceIdRoute
   '/_authenticated/calendar/reminders': typeof AuthenticatedCalendarRemindersRoute
@@ -324,6 +333,7 @@ export interface FileRouteTypes {
     | '/tasks'
     | '/team'
     | '/invoice/$token'
+    | '/join/$token'
     | '/shared/$token'
     | '/billing/$invoiceId'
     | '/calendar/reminders'
@@ -354,6 +364,7 @@ export interface FileRouteTypes {
     | '/tasks'
     | '/team'
     | '/invoice/$token'
+    | '/join/$token'
     | '/shared/$token'
     | '/billing/$invoiceId'
     | '/calendar/reminders'
@@ -387,6 +398,7 @@ export interface FileRouteTypes {
     | '/_authenticated/tasks'
     | '/_authenticated/team'
     | '/invoice/$token'
+    | '/join/$token'
     | '/shared/$token'
     | '/_authenticated/billing/$invoiceId'
     | '/_authenticated/calendar/reminders'
@@ -410,6 +422,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   VerifyEmailRoute: typeof VerifyEmailRoute
   InvoiceTokenRoute: typeof InvoiceTokenRoute
+  JoinTokenRoute: typeof JoinTokenRoute
   SharedTokenRoute: typeof SharedTokenRoute
 }
 
@@ -469,6 +482,13 @@ declare module '@tanstack/react-router' {
       path: '/shared/$token'
       fullPath: '/shared/$token'
       preLoaderRoute: typeof SharedTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/join/$token': {
+      id: '/join/$token'
+      path: '/join/$token'
+      fullPath: '/join/$token'
+      preLoaderRoute: typeof JoinTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/invoice/$token': {
@@ -772,6 +792,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   VerifyEmailRoute: VerifyEmailRoute,
   InvoiceTokenRoute: InvoiceTokenRoute,
+  JoinTokenRoute: JoinTokenRoute,
   SharedTokenRoute: SharedTokenRoute,
 }
 export const routeTree = rootRouteImport
