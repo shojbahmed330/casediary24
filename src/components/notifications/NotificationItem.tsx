@@ -1,4 +1,3 @@
-import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { Check, Trash2, Clock } from "lucide-react";
 import { useState } from "react";
@@ -44,7 +43,6 @@ interface Props {
 
 export function NotificationItem({ notification: n, onClose, onSnooze }: Props) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const markRead = useMarkAsRead();
   const dismiss = useDismissNotification();
   const [swiped, setSwiped] = useState(false);
@@ -54,7 +52,7 @@ export function NotificationItem({ notification: n, onClose, onSnooze }: Props) 
     if (!n.is_read) await markRead.mutateAsync(n.id);
     if (n.action_url) {
       onClose();
-      navigate({ to: n.action_url });
+      window.location.href = n.action_url;
     }
   };
 
