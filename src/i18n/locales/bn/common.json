@@ -1440,7 +1440,8 @@
       "placeholder": "মন্তব্য লিখুন বা বলুন...",
       "recordVoice": "ভয়েস মন্তব্য",
       "empty": "কোনো মন্তব্য নেই",
-      "send": "পাঠান"
+      "send": "পাঠান",
+      "voiceComment": "ভয়েস নোট"
     },
     "attachments": {
       "title": "সংযুক্তি",
@@ -1503,6 +1504,21 @@
       "completed": "টাস্ক সম্পন্ন! 🎉",
       "deleted": "টাস্ক মুছে ফেলা হয়েছে",
       "commentAdded": "মন্তব্য যোগ হয়েছে"
+    },
+    "focusMode": {
+      "title": "ফোকাস মোড",
+      "focus": "ফোকাস",
+      "break": "বিরতি",
+      "start": "শুরু",
+      "pause": "থামান",
+      "round": "রাউন্ড {{n}}",
+      "focusStart": "ফোকাস সময় শুরু!",
+      "breakStart": "একটু বিরতি নিন ☕",
+      "hint": "২৫ মিনিট ফোকাস · ৫ মিনিট বিরতি"
+    },
+    "batch": {
+      "selected": "নির্বাচিত",
+      "confirmDelete": "{{count}} টি টাস্ক মুছবেন?"
     },
     "empty": {
       "title": "কোনো টাস্ক নেই",
