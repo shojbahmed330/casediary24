@@ -3,7 +3,15 @@
 
 ALTER TABLE client_documents
   ADD COLUMN IF NOT EXISTS case_id UUID REFERENCES cases(id) ON DELETE SET NULL,
+  ADD COLUMN IF NOT EXISTS file_path TEXT,
+  ADD COLUMN IF NOT EXISTS file_type TEXT,
+  ADD COLUMN IF NOT EXISTS file_size BIGINT,
   ADD COLUMN IF NOT EXISTS is_firm_document BOOLEAN DEFAULT false,
+  ADD COLUMN IF NOT EXISTS uploaded_by_client BOOLEAN DEFAULT false,
+  ADD COLUMN IF NOT EXISTS is_verified BOOLEAN DEFAULT false,
+  ADD COLUMN IF NOT EXISTS verified_by UUID REFERENCES user_profiles(id) ON DELETE SET NULL,
+  ADD COLUMN IF NOT EXISTS verified_at TIMESTAMPTZ,
+  ADD COLUMN IF NOT EXISTS is_deleted BOOLEAN DEFAULT false,
   ADD COLUMN IF NOT EXISTS expiry_date DATE,
   ADD COLUMN IF NOT EXISTS expiry_alert_days INTEGER DEFAULT 30,
   ADD COLUMN IF NOT EXISTS expiry_alerted BOOLEAN DEFAULT false,
@@ -14,6 +22,14 @@ ALTER TABLE client_documents
   ADD COLUMN IF NOT EXISTS share_token TEXT UNIQUE,
   ADD COLUMN IF NOT EXISTS share_expires_at TIMESTAMPTZ,
   ADD COLUMN IF NOT EXISTS text_content TEXT;
+
+ALTER TABLE client_documents ALTER COLUMN storage_path DROP NOT NULL;
+
+UPDATE client_documents
+SET file_path = COALESCE(file_path, storage_path),
+    file_type = COALESCE(file_type, mime_type),
+    file_size = COALESCE(file_size, size_bytes)
+WHERE file_path IS NULL OR file_type IS NULL OR file_size IS NULL;
 
 CREATE TABLE IF NOT EXISTS document_templates (
   id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
@@ -45,6 +61,10 @@ CREATE TABLE IF NOT EXISTS template_usage (
   variables_used JSONB DEFAULT '{}',
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON document_templates, template_usage TO authenticated;
+GRANT ALL ON document_templates, template_usage TO service_role;
+GRANT SELECT ON document_templates TO anon;
 
 ALTER TABLE document_templates ENABLE ROW LEVEL SECURITY;
 ALTER TABLE template_usage ENABLE ROW LEVEL SECURITY;
