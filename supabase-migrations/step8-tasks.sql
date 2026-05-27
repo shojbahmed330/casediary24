@@ -41,6 +41,9 @@ CREATE TABLE IF NOT EXISTS task_attachments (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
+GRANT SELECT, INSERT, UPDATE, DELETE ON task_comments, task_attachments TO authenticated;
+GRANT ALL ON task_comments, task_attachments TO service_role;
+
 ALTER TABLE task_comments ENABLE ROW LEVEL SECURITY;
 ALTER TABLE task_attachments ENABLE ROW LEVEL SECURITY;
 
