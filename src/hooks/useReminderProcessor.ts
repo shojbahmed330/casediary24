@@ -65,7 +65,7 @@ async function processInvoiceReminders(firmId: string, userId: string) {
     .eq("firm_id", firmId)
     .eq("status", "overdue")
     .is("reminder_sent_at", null);
-  for (const inv of (data ?? []) as Array<{ id: string; total_amount: number; clients: { full_name: string } | null }>) {
+  for (const inv of (data ?? []) as unknown as Array<{ id: string; total_amount: number; clients: { full_name: string } | null }>) {
     await supabase.from("notifications").insert({
       firm_id: firmId,
       recipient_id: userId,
