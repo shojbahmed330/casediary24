@@ -227,13 +227,13 @@ CREATE TABLE IF NOT EXISTS activity_log (
 GRANT SELECT, INSERT, UPDATE, DELETE ON
   firm_profiles, user_profiles, clients, client_notes,
   cases, court_dates, case_notes, case_team,
-  client_documents, tasks, invoices, activity_log
+  client_documents, tasks, invoices, activity_log, voice_notes
   TO authenticated;
 
 GRANT ALL ON
   firm_profiles, user_profiles, clients, client_notes,
   cases, court_dates, case_notes, case_team,
-  client_documents, tasks, invoices, activity_log
+  client_documents, tasks, invoices, activity_log, voice_notes
   TO service_role;
 
 -- =========================================================
@@ -251,6 +251,7 @@ ALTER TABLE client_documents ENABLE ROW LEVEL SECURITY;
 ALTER TABLE tasks            ENABLE ROW LEVEL SECURITY;
 ALTER TABLE invoices         ENABLE ROW LEVEL SECURITY;
 ALTER TABLE activity_log     ENABLE ROW LEVEL SECURITY;
+ALTER TABLE voice_notes      ENABLE ROW LEVEL SECURITY;
 
 -- Helper: return current user's firm_id
 CREATE OR REPLACE FUNCTION public.current_firm_id()
@@ -288,7 +289,7 @@ DECLARE t TEXT;
 BEGIN
   FOR t IN SELECT unnest(ARRAY[
     'clients','client_notes','cases','court_dates','case_notes','case_team',
-    'client_documents','tasks','invoices','activity_log'
+    'client_documents','tasks','invoices','activity_log','voice_notes'
   ])
   LOOP
     EXECUTE format('DROP POLICY IF EXISTS %I_all ON %I', t, t);
