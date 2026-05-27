@@ -179,4 +179,4 @@ CREATE POLICY "Anon insert client messages" ON client_messages
 
 DROP POLICY IF EXISTS "Anon read own client messages" ON client_messages;
 CREATE POLICY "Anon read own client messages" ON client_messages
-  FOR SELECT TO anon WITH CHECK (true);
+  FOR SELECT TO anon USING (true);
