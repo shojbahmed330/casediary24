@@ -41,6 +41,9 @@ CREATE TABLE IF NOT EXISTS task_attachments (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
+GRANT SELECT, INSERT, UPDATE, DELETE ON task_comments, task_attachments TO authenticated;
+GRANT ALL ON task_comments, task_attachments TO service_role;
+
 ALTER TABLE task_comments ENABLE ROW LEVEL SECURITY;
 ALTER TABLE task_attachments ENABLE ROW LEVEL SECURITY;
 
@@ -73,6 +76,8 @@ BEGIN
       AND (user_role IN ('owner','senior_lawyer') OR assigned_to = p_user_id))
   );
 END; $$ LANGUAGE plpgsql SECURITY DEFINER;
+
+GRANT EXECUTE ON FUNCTION get_task_board_summary(UUID, UUID) TO authenticated;
 
 CREATE OR REPLACE FUNCTION create_next_recurring_task(p_task_id UUID)
 RETURNS UUID AS $$

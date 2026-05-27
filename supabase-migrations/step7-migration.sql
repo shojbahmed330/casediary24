@@ -3,7 +3,15 @@
 
 ALTER TABLE client_documents
   ADD COLUMN IF NOT EXISTS case_id UUID REFERENCES cases(id) ON DELETE SET NULL,
+  ADD COLUMN IF NOT EXISTS file_path TEXT,
+  ADD COLUMN IF NOT EXISTS file_type TEXT,
+  ADD COLUMN IF NOT EXISTS file_size BIGINT,
   ADD COLUMN IF NOT EXISTS is_firm_document BOOLEAN DEFAULT false,
+  ADD COLUMN IF NOT EXISTS uploaded_by_client BOOLEAN DEFAULT false,
+  ADD COLUMN IF NOT EXISTS is_verified BOOLEAN DEFAULT false,
+  ADD COLUMN IF NOT EXISTS verified_by UUID REFERENCES user_profiles(id) ON DELETE SET NULL,
+  ADD COLUMN IF NOT EXISTS verified_at TIMESTAMPTZ,
+  ADD COLUMN IF NOT EXISTS is_deleted BOOLEAN DEFAULT false,
   ADD COLUMN IF NOT EXISTS expiry_date DATE,
   ADD COLUMN IF NOT EXISTS expiry_alert_days INTEGER DEFAULT 30,
   ADD COLUMN IF NOT EXISTS expiry_alerted BOOLEAN DEFAULT false,
@@ -14,6 +22,14 @@ ALTER TABLE client_documents
   ADD COLUMN IF NOT EXISTS share_token TEXT UNIQUE,
   ADD COLUMN IF NOT EXISTS share_expires_at TIMESTAMPTZ,
   ADD COLUMN IF NOT EXISTS text_content TEXT;
+
+ALTER TABLE client_documents ALTER COLUMN storage_path DROP NOT NULL;
+
+UPDATE client_documents
+SET file_path = COALESCE(file_path, storage_path),
+    file_type = COALESCE(file_type, mime_type),
+    file_size = COALESCE(file_size, size_bytes)
+WHERE file_path IS NULL OR file_type IS NULL OR file_size IS NULL;
 
 CREATE TABLE IF NOT EXISTS document_templates (
   id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
@@ -46,6 +62,10 @@ CREATE TABLE IF NOT EXISTS template_usage (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
+GRANT SELECT, INSERT, UPDATE, DELETE ON document_templates, template_usage TO authenticated;
+GRANT ALL ON document_templates, template_usage TO service_role;
+GRANT SELECT ON document_templates TO anon;
+
 ALTER TABLE document_templates ENABLE ROW LEVEL SECURITY;
 ALTER TABLE template_usage ENABLE ROW LEVEL SECURITY;
 
@@ -67,7 +87,7 @@ CREATE POLICY "Firm members insert template usage" ON template_usage FOR INSERT
 
 CREATE INDEX IF NOT EXISTS idx_documents_search ON client_documents USING gin(
   to_tsvector('simple',
-    COALESCE(document_name,'') || ' ' || COALESCE(text_content,'') || ' ' || COALESCE(description,''))
+    COALESCE(file_name,'') || ' ' || COALESCE(text_content,'') || ' ' || COALESCE(description,''))
 );
 
 CREATE OR REPLACE FUNCTION search_firm_documents(
@@ -76,25 +96,25 @@ CREATE OR REPLACE FUNCTION search_firm_documents(
   p_limit INTEGER DEFAULT 30, p_offset INTEGER DEFAULT 0
 ) RETURNS TABLE (
   id UUID, document_name TEXT, category TEXT, file_url TEXT,
-  mime_type TEXT, file_size_bytes INTEGER, client_id UUID, client_name TEXT,
+  mime_type TEXT, file_size_bytes BIGINT, client_id UUID, client_name TEXT,
   case_id UUID, case_title TEXT, uploaded_by_client BOOLEAN, is_verified BOOLEAN,
   expiry_date DATE, created_at TIMESTAMPTZ, rank REAL
 ) AS $$
 BEGIN
   RETURN QUERY
-  SELECT cd.id, cd.document_name, cd.category, cd.file_url, cd.mime_type, cd.file_size_bytes,
+  SELECT cd.id, cd.file_name, cd.category, cd.file_path, cd.file_type, cd.file_size,
     c.id, c.full_name, cs.id, cs.case_title, cd.uploaded_by_client, cd.is_verified,
     cd.expiry_date, cd.created_at,
     CASE WHEN p_query = '' THEN 0::real
       ELSE ts_rank(to_tsvector('simple',
-        COALESCE(cd.document_name,'') || ' ' || COALESCE(cd.text_content,'') || ' ' || COALESCE(cd.description,'')),
+        COALESCE(cd.file_name,'') || ' ' || COALESCE(cd.text_content,'') || ' ' || COALESCE(cd.description,'')),
         plainto_tsquery('simple', p_query)) END
   FROM client_documents cd
   LEFT JOIN clients c ON c.id = cd.client_id
   LEFT JOIN cases cs ON cs.id = cd.case_id
   WHERE cd.firm_id = p_firm_id AND COALESCE(cd.is_deleted, false) = false
     AND (p_query = '' OR to_tsvector('simple',
-      COALESCE(cd.document_name,'') || ' ' || COALESCE(cd.text_content,'') || ' ' || COALESCE(cd.description,''))
+      COALESCE(cd.file_name,'') || ' ' || COALESCE(cd.text_content,'') || ' ' || COALESCE(cd.description,''))
       @@ plainto_tsquery('simple', p_query))
     AND (p_category IS NULL OR cd.category = p_category)
     AND (p_client_id IS NULL OR cd.client_id = p_client_id)
@@ -104,16 +124,20 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
+GRANT EXECUTE ON FUNCTION search_firm_documents(UUID, TEXT, TEXT, UUID, UUID, INTEGER, INTEGER) TO authenticated;
+
 CREATE OR REPLACE FUNCTION get_storage_stats(p_firm_id UUID) RETURNS JSONB AS $$
 BEGIN
   RETURN jsonb_build_object(
     'total_documents', (SELECT COUNT(*) FROM client_documents WHERE firm_id = p_firm_id AND COALESCE(is_deleted,false) = false),
-    'total_size_bytes', (SELECT COALESCE(SUM(file_size_bytes),0) FROM client_documents WHERE firm_id = p_firm_id AND COALESCE(is_deleted,false) = false),
+    'total_size_bytes', (SELECT COALESCE(SUM(file_size),0) FROM client_documents WHERE firm_id = p_firm_id AND COALESCE(is_deleted,false) = false),
     'client_uploads', (SELECT COUNT(*) FROM client_documents WHERE firm_id = p_firm_id AND COALESCE(is_deleted,false) = false AND uploaded_by_client = true),
     'expiring_soon', (SELECT COUNT(*) FROM client_documents WHERE firm_id = p_firm_id AND COALESCE(is_deleted,false) = false AND expiry_date IS NOT NULL AND expiry_date BETWEEN CURRENT_DATE AND CURRENT_DATE + 30)
   );
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
+
+GRANT EXECUTE ON FUNCTION get_storage_stats(UUID) TO authenticated;
 
 -- Seed Bangladesh legal templates
 INSERT INTO document_templates (firm_id, template_name, template_name_bn, template_category, description_bn, template_content, variables, language) VALUES

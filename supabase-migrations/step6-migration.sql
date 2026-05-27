@@ -57,6 +57,10 @@ CREATE TABLE IF NOT EXISTS calendar_events (
 );
 CREATE INDEX IF NOT EXISTS calendar_events_firm_date_idx ON calendar_events(firm_id, event_date);
 
+GRANT SELECT ON court_holidays TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON hearing_reminders, calendar_events TO authenticated;
+GRANT ALL ON court_holidays, hearing_reminders, calendar_events TO service_role;
+
 -- RLS
 ALTER TABLE court_holidays    ENABLE ROW LEVEL SECURITY;
 ALTER TABLE hearing_reminders ENABLE ROW LEVEL SECURITY;
@@ -148,6 +152,8 @@ BEGIN
   );
 END; $$ LANGUAGE plpgsql SECURITY DEFINER;
 
+GRANT EXECUTE ON FUNCTION get_calendar_events(UUID, UUID, DATE, DATE) TO authenticated;
+
 -- Conflict check RPC
 CREATE OR REPLACE FUNCTION check_hearing_conflicts(
   p_firm_id UUID, p_date DATE, p_lawyer_id UUID, p_exclude_id UUID DEFAULT NULL
@@ -177,3 +183,5 @@ BEGIN
     'holiday_name', (SELECT holiday_name_bn FROM court_holidays WHERE holiday_date = p_date LIMIT 1)
   );
 END; $$ LANGUAGE plpgsql SECURITY DEFINER;
+
+GRANT EXECUTE ON FUNCTION check_hearing_conflicts(UUID, DATE, UUID, UUID) TO authenticated;
