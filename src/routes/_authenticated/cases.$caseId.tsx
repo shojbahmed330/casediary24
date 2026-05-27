@@ -16,6 +16,7 @@ import { CaseStatusChangeSheet } from "@/components/cases/CaseStatusChangeSheet"
 import { HearingOutcomeSheet } from "@/components/cases/HearingOutcomeSheet";
 import { CaseTimeline } from "@/components/cases/CaseTimeline";
 import { CaseDocumentsTab } from "@/components/cases/CaseDocumentsTab";
+import { CaseTasksTab } from "@/components/tasks/CaseTasksTab";
 import {
   useCaseDetail, useCaseHearings, useCaseNotes, useCaseTeam, useCaseActivity,
   useAddCaseNote, useDeleteCaseNote, useTogglePinCaseNote,
@@ -87,6 +88,7 @@ function CaseDetailPage() {
           <TabsTrigger value="hearings">{t("cases.tabs.hearings")} ({summary.total_hearings})</TabsTrigger>
           <TabsTrigger value="timeline">{t("cases.tabs.timeline")}</TabsTrigger>
           <TabsTrigger value="documents">{t("cases.tabs.documents")} ({summary.document_count})</TabsTrigger>
+          <TabsTrigger value="tasks">{t("tasks.case.sectionTitle")}</TabsTrigger>
           <TabsTrigger value="notes">{t("cases.tabs.notes")}</TabsTrigger>
           <TabsTrigger value="team">{t("cases.tabs.team")}</TabsTrigger>
           <TabsTrigger value="activity">{t("cases.tabs.activity")}</TabsTrigger>
@@ -134,6 +136,10 @@ function CaseDetailPage() {
 
         <TabsContent value="documents" className="mt-3">
           <CaseDocumentsTab caseId={caseId} clientId={c.client_id ?? null} />
+        </TabsContent>
+
+        <TabsContent value="tasks" className="mt-3">
+          <CaseTasksTab caseId={caseId} />
         </TabsContent>
 
         <TabsContent value="notes" className="mt-3">
