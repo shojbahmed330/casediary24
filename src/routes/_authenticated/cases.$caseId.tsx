@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, useNavigate, useParams, Link } from "@tanstack/react-router";
-import { ArrowLeft, Edit, Plus, Calendar, FileText, Users, Activity, Pin, Trash2, CheckCircle2, Clock } from "lucide-react";
+import { ArrowLeft, Edit, Plus, Calendar, FileText, Users, Activity, Pin, Trash2, CheckCircle2, Clock, Sparkles } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -67,6 +67,22 @@ function CaseDetailPage() {
           {summary.days_since_filing > 0 && (
             <span className="text-xs opacity-80">{t("cases.daysRunning", { n: summary.days_since_filing })}</span>
           )}
+          <button
+            onClick={() =>
+              navigate({
+                to: "/ai-assistant",
+                search: {
+                  mode: "case_analysis",
+                  caseId: c.id,
+                  context: `${c.case_title}${c.case_number ? ` (${c.case_number})` : ""}${c.court_name ? ` — ${c.court_name}` : ""}`,
+                },
+              })
+            }
+            className="ml-auto inline-flex items-center gap-1 px-3 h-8 min-h-[32px] rounded-full bg-accent/20 text-accent-foreground text-xs font-medium hover:bg-accent/30"
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            {t("ai.context.analyzeCase")}
+          </button>
         </div>
       </div>
 

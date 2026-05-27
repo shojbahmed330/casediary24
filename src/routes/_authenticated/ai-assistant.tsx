@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, useSearch, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { Send, Sparkles, FileText, AlertTriangle } from "lucide-react";
+import { Send, Sparkles, FileText, AlertTriangle, History, Plus } from "lucide-react";
 import i18n from "@/i18n";
 import { ModeSelector } from "@/components/ai/ModeSelector";
 import { MessageBubble } from "@/components/ai/MessageBubble";
 import { SaveDraftSheet } from "@/components/ai/SaveDraftSheet";
-import { useAIChat, useDailyUsage } from "@/hooks/useAI";
+import { ConversationHistorySheet } from "@/components/ai/ConversationHistorySheet";
+import { useAIChat, useDailyUsage, useConversation } from "@/hooks/useAI";
 import type { AIMode } from "@/lib/ai-gateway.server";
 import { Button } from "@/components/ui/button";
 
@@ -28,15 +29,23 @@ function Page() {
   const [mode, setMode] = useState<AIMode | null>(search.mode ?? null);
   const [input, setInput] = useState("");
   const [saveContent, setSaveContent] = useState<string | null>(null);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const usage = useDailyUsage();
+  const loaded = useConversation(selectedId);
   const chat = useAIChat({
-    conversationId: null,
+    conversationId: selectedId,
     mode: mode ?? "general",
     contextCaseId: search.caseId ?? null,
     contextText: search.context,
+    initialMessages: loaded.data?.messages ?? undefined,
   });
+
+  useEffect(() => {
+    if (loaded.data?.mode) setMode(loaded.data.mode);
+  }, [loaded.data?.mode]);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
@@ -56,10 +65,19 @@ function Page() {
     return (
       <div className="flex flex-col h-[calc(100vh-8rem)]">
         <div className="flex items-center justify-between p-3 border-b">
-          <h1 className="text-base font-semibold flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-accent" />
-            {t("ai.page.title")}
-          </h1>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setHistoryOpen(true)}
+              aria-label={t("ai.history.title")}
+              className="p-2 -ml-2 min-w-[44px] min-h-[44px] flex items-center justify-center"
+            >
+              <History className="h-5 w-5 text-text-secondary" />
+            </button>
+            <h1 className="text-base font-semibold flex items-center gap-2">
+              <Sparkles className="h-4 w-4 text-accent" />
+              {t("ai.page.title")}
+            </h1>
+          </div>
           <Link to="/ai-assistant/drafts" className="text-xs text-primary flex items-center gap-1">
             <FileText className="h-3.5 w-3.5" />
             {t("ai.page.drafts")}
@@ -72,6 +90,12 @@ function Page() {
             setTimeout(() => chat.send(p), 50);
           }}
         />
+        <ConversationHistorySheet
+          open={historyOpen}
+          onClose={() => setHistoryOpen(false)}
+          onSelect={(id) => setSelectedId(id)}
+          activeId={selectedId}
+        />
       </div>
     );
   }
@@ -79,12 +103,31 @@ function Page() {
   return (
     <div className="flex flex-col h-[calc(100vh-8rem)]">
       <div className="flex items-center justify-between p-3 border-b">
-        <button onClick={() => { setMode(null); }} className="text-sm text-text-secondary">
+        <button
+          onClick={() => { setMode(null); setSelectedId(null); }}
+          className="text-sm text-text-secondary flex items-center gap-1"
+        >
           ← {t("ai.page.title")}
         </button>
-        <span className="text-xs text-text-secondary">
-          {usage.data ? t("ai.stats.todayMessages", { count: usage.data.todayCount }) : ""}
-        </span>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => setHistoryOpen(true)}
+            aria-label={t("ai.history.title")}
+            className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center"
+          >
+            <History className="h-5 w-5 text-text-secondary" />
+          </button>
+          <button
+            onClick={() => { setSelectedId(null); setMode(null); }}
+            aria-label={t("ai.history.newChat")}
+            className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center"
+          >
+            <Plus className="h-5 w-5 text-text-secondary" />
+          </button>
+          <span className="text-xs text-text-secondary">
+            {usage.data ? t("ai.stats.todayMessages", { count: usage.data.todayCount }) : ""}
+          </span>
+        </div>
       </div>
 
       {search.context && (
@@ -157,6 +200,12 @@ function Page() {
         content={saveContent ?? ""}
         conversationId={chat.activeId}
         caseId={search.caseId}
+      />
+      <ConversationHistorySheet
+        open={historyOpen}
+        onClose={() => setHistoryOpen(false)}
+        onSelect={(id) => setSelectedId(id)}
+        activeId={selectedId}
       />
     </div>
   );
