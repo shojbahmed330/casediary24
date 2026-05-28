@@ -109,7 +109,8 @@ function DocumentsPage() {
         <div className="flex justify-center py-12"><LoadingSpinner /></div>
       ) : rows.length === 0 ? (
         <EmptyState icon={<FileText className="h-7 w-7" />}
-          title={t("common.empty", { defaultValue: "Nothing yet" })}
+          title={t("documents.emptyTitle", { defaultValue: "No documents yet" })}
+          description={t("documents.emptyDesc", { defaultValue: "Upload your first file to get started." })}
           action={<Button onClick={() => setOpen(true)}><Plus className="h-4 w-4" />{t("documents.upload.title")}</Button>} />
       ) : (
         <div className="space-y-2">
