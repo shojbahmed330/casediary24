@@ -65,7 +65,7 @@ export function FinancialTab({
           value={formatChartAmount(d.total_outstanding)}
           icon={<AlertCircle className="w-4 h-4" />}
           accent="danger"
-          hint={t("reports.fin.overdueCount", { count: Number(bnDigits(d.overdue_count)) as any, val: bnDigits(d.overdue_count) }) as string}
+          hint={t("reports.fin.overdueCount", { val: bnDigits(d.overdue_count) }) as string}
         />
         <KPICard
           label={t("reports.fin.collectionRate")}
