@@ -33,7 +33,21 @@
     },
     "misc": {
       "all": "Todos"
-    }
+    },
+    "empty": {
+      "noResults": "No results found",
+      "clearSearch": "Clear search"
+    },
+    "validation": {
+      "required": "This field is required",
+      "phone": "Enter a valid phone number",
+      "email": "Enter a valid email",
+      "minLength": "Minimum {{min}} characters",
+      "nid": "Invalid NID number",
+      "positiveNumber": "Enter a positive number",
+      "futureDate": "Date must be in the future"
+    },
+    "scrollTop": "Scroll to top"
   },
   "nav": {
     "dashboard": "Panel",
@@ -2552,6 +2566,86 @@
       "release": "Soltar para actualizar",
       "pull": "Tira para actualizar",
       "refreshing": "Actualizando..."
+    }
+  },
+  "error": {
+    "boundary": {
+      "title": "Something went wrong",
+      "subtitle": "The app hit an unexpected problem.",
+      "retry": "Try again",
+      "home": "Go to dashboard",
+      "details": "Error details"
+    },
+    "network": {
+      "fetch": "Cannot reach the server. Check your internet."
+    },
+    "auth": {
+      "expired": "Session expired. Please log in again."
+    },
+    "db": {
+      "duplicate": "This record already exists.",
+      "permission": "You don't have permission to do this.",
+      "notFound": "Record not found."
+    }
+  },
+  "legal": {
+    "privacy": {
+      "metaTitle": "Privacy Policy — CaseDiary",
+      "title": "Privacy Policy",
+      "updated": "Last updated: May 28, 2026",
+      "sections": {
+        "collection": {
+          "title": "Data Collection",
+          "body": "We collect only the information you provide: firm details, case data, client records, documents and billing information. We never sell your data."
+        },
+        "usage": {
+          "title": "Data Usage",
+          "body": "Your data is used solely to operate CaseDiary for your firm. Aggregate, anonymized usage helps us improve the product."
+        },
+        "security": {
+          "title": "Data Security",
+          "body": "All data is encrypted in transit (TLS) and at rest. Documents are stored in private buckets accessible only by your firm."
+        },
+        "client": {
+          "title": "Client Data Protection",
+          "body": "Client records and documents are private to your firm. We never share them with third parties. Client portal access is OTP-protected."
+        },
+        "rights": {
+          "title": "Your Rights",
+          "body": "You may export or delete your data at any time from Settings. Bangladesh data protection norms are observed."
+        },
+        "contact": {
+          "title": "Contact",
+          "body": "For privacy questions email support@casediary.app."
+        }
+      }
+    },
+    "terms": {
+      "metaTitle": "Terms of Service — CaseDiary",
+      "title": "Terms of Service",
+      "updated": "Last updated: May 28, 2026",
+      "sections": {
+        "service": {
+          "title": "Terms of Service",
+          "body": "By using CaseDiary you agree to these terms. The service is provided as-is, for legal practice management."
+        },
+        "subscription": {
+          "title": "Subscription & Payment",
+          "body": "Paid plans are billed monthly or yearly. Trials may convert automatically; cancel any time from Settings."
+        },
+        "prohibited": {
+          "title": "Prohibited Use",
+          "body": "You may not use CaseDiary for unlawful activity, to harass others, or to bypass security controls."
+        },
+        "liability": {
+          "title": "Limitation of Liability",
+          "body": "CaseDiary is a tool; you remain responsible for the legal accuracy of records and filings."
+        },
+        "amendments": {
+          "title": "Changes to Terms",
+          "body": "We may update these terms with reasonable notice. Continued use means you accept the updated terms."
+        }
+      }
     }
   }
 }
