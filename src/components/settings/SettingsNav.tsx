@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import {
   User, Shield, Bell, Languages, Building2, Gavel, CreditCard,
   MessageSquare, Globe, Crown, Download, AlertTriangle, ChevronRight, Lock,
+  Activity, Mail,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
@@ -28,6 +29,8 @@ const FIRM: Row[] = [
   { to: "/settings/cases", icon: Gavel, tk: "settings.nav.caseSettings", ownerOnly: true },
   { to: "/settings/billing", icon: CreditCard, tk: "settings.nav.billingSettings", ownerOnly: true },
   { to: "/settings/sms", icon: MessageSquare, tk: "settings.nav.smsIntegration", ownerOnly: true },
+  { to: "/settings/email-templates", icon: Mail, tk: "settings.nav.emailTemplates", ownerOnly: true },
+  { to: "/settings/audit", icon: Activity, tk: "settings.nav.auditLog", ownerOnly: true },
   { to: "/settings/portal", icon: Globe, tk: "settings.nav.portalSettings", ownerOnly: true },
 ];
 

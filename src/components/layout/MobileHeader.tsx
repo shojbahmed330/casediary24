@@ -1,8 +1,9 @@
-import { Scale } from "lucide-react";
+import { Scale, Search } from "lucide-react";
 import { Avatar } from "@/components/cd/Avatar";
 import { useAuth } from "@/contexts/AuthContext";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
+import { triggerGlobalSearch } from "@/components/search/GlobalSearch";
 
 interface Props { onBellClick: () => void; }
 
@@ -10,7 +11,9 @@ export function MobileHeader({ onBellClick }: Props) {
   const { user } = useAuth();
   return (
     <header className="md:hidden sticky top-0 z-30 h-14 bg-card border-b border-border flex items-center justify-between px-4">
-      <div className="w-10" />
+      <button aria-label="Search" onClick={triggerGlobalSearch} className="w-10 h-10 flex items-center justify-center text-text-secondary">
+        <Search className="h-5 w-5" />
+      </button>
       <div className="flex items-center gap-1.5">
         <Scale className="h-5 w-5 text-primary" />
         <span className="font-bold text-primary">

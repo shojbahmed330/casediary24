@@ -3,6 +3,7 @@ import { Phone, Star } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Avatar } from "@/components/cd/Avatar";
 import { Badge } from "@/components/cd/Badge";
+import { WhatsAppButton } from "@/components/clients/WhatsAppButton";
 import type { ClientRow } from "@/hooks/useClients";
 
 export function ClientCard({ c }: { c: ClientRow }) {
@@ -25,6 +26,7 @@ export function ClientCard({ c }: { c: ClientRow }) {
         </p>
       </div>
       <div className="flex flex-col items-end gap-1">
+        <WhatsAppButton phone={c.phone} />
         {c.status === "active" ? (
           <Badge variant="active">{t("clients.status.active")}</Badge>
         ) : c.status === "inactive" ? (

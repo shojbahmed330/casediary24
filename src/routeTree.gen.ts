@@ -31,6 +31,7 @@ import { Route as AuthenticatedTeamRouteImport } from './routes/_authenticated/t
 import { Route as AuthenticatedTasksRouteImport } from './routes/_authenticated/tasks'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
+import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as AuthenticatedDocumentsRouteImport } from './routes/_authenticated/documents'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedClientsRouteImport } from './routes/_authenticated/clients'
@@ -56,9 +57,11 @@ import { Route as AuthenticatedSettingsNotificationsRouteImport } from './routes
 import { Route as AuthenticatedSettingsLanguageRouteImport } from './routes/_authenticated/settings.language'
 import { Route as AuthenticatedSettingsFirmRouteImport } from './routes/_authenticated/settings.firm'
 import { Route as AuthenticatedSettingsExportRouteImport } from './routes/_authenticated/settings.export'
+import { Route as AuthenticatedSettingsEmailTemplatesRouteImport } from './routes/_authenticated/settings.email-templates'
 import { Route as AuthenticatedSettingsDangerRouteImport } from './routes/_authenticated/settings.danger'
 import { Route as AuthenticatedSettingsCasesRouteImport } from './routes/_authenticated/settings.cases'
 import { Route as AuthenticatedSettingsBillingRouteImport } from './routes/_authenticated/settings.billing'
+import { Route as AuthenticatedSettingsAuditRouteImport } from './routes/_authenticated/settings.audit'
 import { Route as AuthenticatedDocumentsTemplatesRouteImport } from './routes/_authenticated/documents.templates'
 import { Route as AuthenticatedDocumentsExpiringRouteImport } from './routes/_authenticated/documents.expiring'
 import { Route as AuthenticatedClientsMessagesRouteImport } from './routes/_authenticated/clients.messages'
@@ -177,6 +180,11 @@ const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
 const AuthenticatedReportsRoute = AuthenticatedReportsRouteImport.update({
   id: '/reports',
   path: '/reports',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
 const AuthenticatedDocumentsRoute = AuthenticatedDocumentsRouteImport.update({
@@ -316,6 +324,12 @@ const AuthenticatedSettingsExportRoute =
     path: '/export',
     getParentRoute: () => AuthenticatedSettingsRoute,
   } as any)
+const AuthenticatedSettingsEmailTemplatesRoute =
+  AuthenticatedSettingsEmailTemplatesRouteImport.update({
+    id: '/email-templates',
+    path: '/email-templates',
+    getParentRoute: () => AuthenticatedSettingsRoute,
+  } as any)
 const AuthenticatedSettingsDangerRoute =
   AuthenticatedSettingsDangerRouteImport.update({
     id: '/danger',
@@ -332,6 +346,12 @@ const AuthenticatedSettingsBillingRoute =
   AuthenticatedSettingsBillingRouteImport.update({
     id: '/billing',
     path: '/billing',
+    getParentRoute: () => AuthenticatedSettingsRoute,
+  } as any)
+const AuthenticatedSettingsAuditRoute =
+  AuthenticatedSettingsAuditRouteImport.update({
+    id: '/audit',
+    path: '/audit',
     getParentRoute: () => AuthenticatedSettingsRoute,
   } as any)
 const AuthenticatedDocumentsTemplatesRoute =
@@ -417,6 +437,7 @@ export interface FileRoutesByFullPath {
   '/clients': typeof AuthenticatedClientsRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/documents': typeof AuthenticatedDocumentsRouteWithChildren
+  '/onboarding': typeof AuthenticatedOnboardingRoute
   '/reports': typeof AuthenticatedReportsRoute
   '/settings': typeof AuthenticatedSettingsRouteWithChildren
   '/tasks': typeof AuthenticatedTasksRoute
@@ -436,9 +457,11 @@ export interface FileRoutesByFullPath {
   '/clients/messages': typeof AuthenticatedClientsMessagesRoute
   '/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
   '/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
+  '/settings/audit': typeof AuthenticatedSettingsAuditRoute
   '/settings/billing': typeof AuthenticatedSettingsBillingRoute
   '/settings/cases': typeof AuthenticatedSettingsCasesRoute
   '/settings/danger': typeof AuthenticatedSettingsDangerRoute
+  '/settings/email-templates': typeof AuthenticatedSettingsEmailTemplatesRoute
   '/settings/export': typeof AuthenticatedSettingsExportRoute
   '/settings/firm': typeof AuthenticatedSettingsFirmRoute
   '/settings/language': typeof AuthenticatedSettingsLanguageRoute
@@ -475,6 +498,7 @@ export interface FileRoutesByTo {
   '/calendar': typeof AuthenticatedCalendarRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/documents': typeof AuthenticatedDocumentsRouteWithChildren
+  '/onboarding': typeof AuthenticatedOnboardingRoute
   '/reports': typeof AuthenticatedReportsRoute
   '/settings': typeof AuthenticatedSettingsRouteWithChildren
   '/tasks': typeof AuthenticatedTasksRoute
@@ -494,9 +518,11 @@ export interface FileRoutesByTo {
   '/clients/messages': typeof AuthenticatedClientsMessagesRoute
   '/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
   '/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
+  '/settings/audit': typeof AuthenticatedSettingsAuditRoute
   '/settings/billing': typeof AuthenticatedSettingsBillingRoute
   '/settings/cases': typeof AuthenticatedSettingsCasesRoute
   '/settings/danger': typeof AuthenticatedSettingsDangerRoute
+  '/settings/email-templates': typeof AuthenticatedSettingsEmailTemplatesRoute
   '/settings/export': typeof AuthenticatedSettingsExportRoute
   '/settings/firm': typeof AuthenticatedSettingsFirmRoute
   '/settings/language': typeof AuthenticatedSettingsLanguageRoute
@@ -538,6 +564,7 @@ export interface FileRoutesById {
   '/_authenticated/clients': typeof AuthenticatedClientsRouteWithChildren
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/documents': typeof AuthenticatedDocumentsRouteWithChildren
+  '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/_authenticated/reports': typeof AuthenticatedReportsRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRouteWithChildren
   '/_authenticated/tasks': typeof AuthenticatedTasksRoute
@@ -558,9 +585,11 @@ export interface FileRoutesById {
   '/_authenticated/clients/messages': typeof AuthenticatedClientsMessagesRoute
   '/_authenticated/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
   '/_authenticated/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
+  '/_authenticated/settings/audit': typeof AuthenticatedSettingsAuditRoute
   '/_authenticated/settings/billing': typeof AuthenticatedSettingsBillingRoute
   '/_authenticated/settings/cases': typeof AuthenticatedSettingsCasesRoute
   '/_authenticated/settings/danger': typeof AuthenticatedSettingsDangerRoute
+  '/_authenticated/settings/email-templates': typeof AuthenticatedSettingsEmailTemplatesRoute
   '/_authenticated/settings/export': typeof AuthenticatedSettingsExportRoute
   '/_authenticated/settings/firm': typeof AuthenticatedSettingsFirmRoute
   '/_authenticated/settings/language': typeof AuthenticatedSettingsLanguageRoute
@@ -602,6 +631,7 @@ export interface FileRouteTypes {
     | '/clients'
     | '/dashboard'
     | '/documents'
+    | '/onboarding'
     | '/reports'
     | '/settings'
     | '/tasks'
@@ -621,9 +651,11 @@ export interface FileRouteTypes {
     | '/clients/messages'
     | '/documents/expiring'
     | '/documents/templates'
+    | '/settings/audit'
     | '/settings/billing'
     | '/settings/cases'
     | '/settings/danger'
+    | '/settings/email-templates'
     | '/settings/export'
     | '/settings/firm'
     | '/settings/language'
@@ -660,6 +692,7 @@ export interface FileRouteTypes {
     | '/calendar'
     | '/dashboard'
     | '/documents'
+    | '/onboarding'
     | '/reports'
     | '/settings'
     | '/tasks'
@@ -679,9 +712,11 @@ export interface FileRouteTypes {
     | '/clients/messages'
     | '/documents/expiring'
     | '/documents/templates'
+    | '/settings/audit'
     | '/settings/billing'
     | '/settings/cases'
     | '/settings/danger'
+    | '/settings/email-templates'
     | '/settings/export'
     | '/settings/firm'
     | '/settings/language'
@@ -722,6 +757,7 @@ export interface FileRouteTypes {
     | '/_authenticated/clients'
     | '/_authenticated/dashboard'
     | '/_authenticated/documents'
+    | '/_authenticated/onboarding'
     | '/_authenticated/reports'
     | '/_authenticated/settings'
     | '/_authenticated/tasks'
@@ -742,9 +778,11 @@ export interface FileRouteTypes {
     | '/_authenticated/clients/messages'
     | '/_authenticated/documents/expiring'
     | '/_authenticated/documents/templates'
+    | '/_authenticated/settings/audit'
     | '/_authenticated/settings/billing'
     | '/_authenticated/settings/cases'
     | '/_authenticated/settings/danger'
+    | '/_authenticated/settings/email-templates'
     | '/_authenticated/settings/export'
     | '/_authenticated/settings/firm'
     | '/_authenticated/settings/language'
@@ -941,6 +979,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedReportsRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/onboarding': {
+      id: '/_authenticated/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof AuthenticatedOnboardingRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/documents': {
       id: '/_authenticated/documents'
       path: '/documents'
@@ -1116,6 +1161,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSettingsExportRouteImport
       parentRoute: typeof AuthenticatedSettingsRoute
     }
+    '/_authenticated/settings/email-templates': {
+      id: '/_authenticated/settings/email-templates'
+      path: '/email-templates'
+      fullPath: '/settings/email-templates'
+      preLoaderRoute: typeof AuthenticatedSettingsEmailTemplatesRouteImport
+      parentRoute: typeof AuthenticatedSettingsRoute
+    }
     '/_authenticated/settings/danger': {
       id: '/_authenticated/settings/danger'
       path: '/danger'
@@ -1135,6 +1187,13 @@ declare module '@tanstack/react-router' {
       path: '/billing'
       fullPath: '/settings/billing'
       preLoaderRoute: typeof AuthenticatedSettingsBillingRouteImport
+      parentRoute: typeof AuthenticatedSettingsRoute
+    }
+    '/_authenticated/settings/audit': {
+      id: '/_authenticated/settings/audit'
+      path: '/audit'
+      fullPath: '/settings/audit'
+      preLoaderRoute: typeof AuthenticatedSettingsAuditRouteImport
       parentRoute: typeof AuthenticatedSettingsRoute
     }
     '/_authenticated/documents/templates': {
@@ -1319,9 +1378,11 @@ const AuthenticatedDocumentsRouteWithChildren =
   )
 
 interface AuthenticatedSettingsRouteChildren {
+  AuthenticatedSettingsAuditRoute: typeof AuthenticatedSettingsAuditRoute
   AuthenticatedSettingsBillingRoute: typeof AuthenticatedSettingsBillingRoute
   AuthenticatedSettingsCasesRoute: typeof AuthenticatedSettingsCasesRoute
   AuthenticatedSettingsDangerRoute: typeof AuthenticatedSettingsDangerRoute
+  AuthenticatedSettingsEmailTemplatesRoute: typeof AuthenticatedSettingsEmailTemplatesRoute
   AuthenticatedSettingsExportRoute: typeof AuthenticatedSettingsExportRoute
   AuthenticatedSettingsFirmRoute: typeof AuthenticatedSettingsFirmRoute
   AuthenticatedSettingsLanguageRoute: typeof AuthenticatedSettingsLanguageRoute
@@ -1334,9 +1395,12 @@ interface AuthenticatedSettingsRouteChildren {
 }
 
 const AuthenticatedSettingsRouteChildren: AuthenticatedSettingsRouteChildren = {
+  AuthenticatedSettingsAuditRoute: AuthenticatedSettingsAuditRoute,
   AuthenticatedSettingsBillingRoute: AuthenticatedSettingsBillingRoute,
   AuthenticatedSettingsCasesRoute: AuthenticatedSettingsCasesRoute,
   AuthenticatedSettingsDangerRoute: AuthenticatedSettingsDangerRoute,
+  AuthenticatedSettingsEmailTemplatesRoute:
+    AuthenticatedSettingsEmailTemplatesRoute,
   AuthenticatedSettingsExportRoute: AuthenticatedSettingsExportRoute,
   AuthenticatedSettingsFirmRoute: AuthenticatedSettingsFirmRoute,
   AuthenticatedSettingsLanguageRoute: AuthenticatedSettingsLanguageRoute,
@@ -1374,6 +1438,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedClientsRoute: typeof AuthenticatedClientsRouteWithChildren
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedDocumentsRoute: typeof AuthenticatedDocumentsRouteWithChildren
+  AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
   AuthenticatedReportsRoute: typeof AuthenticatedReportsRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRouteWithChildren
   AuthenticatedTasksRoute: typeof AuthenticatedTasksRoute
@@ -1388,6 +1453,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedClientsRoute: AuthenticatedClientsRouteWithChildren,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedDocumentsRoute: AuthenticatedDocumentsRouteWithChildren,
+  AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
   AuthenticatedReportsRoute: AuthenticatedReportsRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRouteWithChildren,
   AuthenticatedTasksRoute: AuthenticatedTasksRoute,

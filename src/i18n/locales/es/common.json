@@ -2388,6 +2388,8 @@
       "caseSettings": "Case Settings",
       "billingSettings": "Billing",
       "smsIntegration": "SMS Integration",
+      "emailTemplates": "Plantillas de correo",
+      "auditLog": "Registro de auditoría",
       "portalSettings": "Portal",
       "subscription": "Subscription",
       "dataExport": "Data Export",

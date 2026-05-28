@@ -15,6 +15,7 @@ import { InstallBanner } from "@/components/pwa/InstallBanner";
 import { IOSInstallSheet } from "@/components/pwa/IOSInstallSheet";
 import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import { ErrorBoundary } from "@/components/error/ErrorBoundary";
+import { GlobalSearch, useGlobalSearch } from "@/components/search/GlobalSearch";
 import { useReminderProcessor } from "@/hooks/useReminderProcessor";
 import { useAuth } from "@/contexts/AuthContext";
 import { useUnreadCount } from "@/hooks/useNotifications";
@@ -25,6 +26,7 @@ import { supabase } from "@/lib/supabase";
 export function AppLayout({ children }: { children: ReactNode }) {
   const [moreOpen, setMoreOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
+  const { open: searchOpen, setOpen: setSearchOpen } = useGlobalSearch();
   const { user } = useAuth();
   useReminderProcessor();
   useUnreadCount(); // mounts realtime subscription firm-wide
@@ -77,6 +79,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
       <PushPermissionSheet />
       <InstallBanner />
       <IOSInstallSheet />
+      <GlobalSearch open={searchOpen} onClose={() => setSearchOpen(false)} />
     </div>
   );
 }
