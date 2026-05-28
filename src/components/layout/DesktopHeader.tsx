@@ -5,6 +5,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useRouterState } from "@tanstack/react-router";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
+import { triggerGlobalSearch } from "@/components/search/GlobalSearch";
 import {
   mainNav,
   financialNav,
@@ -27,8 +28,14 @@ export function DesktopHeader({ onBellClick }: Props) {
       <h1 className="text-lg font-semibold text-foreground">{current ? t(current.labelKey) : ""}</h1>
       <div className="flex items-center gap-3">
         <LanguageSwitcher />
-        <button aria-label="Search" className="p-2 text-text-secondary hover:text-foreground">
-          <Search className="h-5 w-5" />
+        <button
+          aria-label={t("search.open", { defaultValue: "Search" })}
+          onClick={triggerGlobalSearch}
+          className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-border text-text-secondary hover:text-foreground hover:bg-muted text-xs"
+        >
+          <Search className="h-4 w-4" />
+          <span>{t("search.open", { defaultValue: "Search" })}</span>
+          <kbd className="ml-1 text-[10px] px-1 py-0.5 rounded border border-border">⌘K</kbd>
         </button>
         <NotificationBell onClick={onBellClick} variant="desktop" />
         <Avatar name={user?.full_name ?? user?.email ?? "U"} size="sm" />
