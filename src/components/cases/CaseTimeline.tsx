@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Calendar, FileText, Edit3, Users, StickyNote, Activity as ActivityIcon, FilePlus, Gavel } from "lucide-react";
 import { useCaseActivity } from "@/hooks/useCases";
@@ -22,16 +23,19 @@ const ICON: Record<string, any> = {
 export function CaseTimeline({ caseId }: { caseId: string }) {
   const { t } = useTranslation();
   const activity = useCaseActivity(caseId);
+  const [limit, setLimit] = useState(20);
   if (activity.isLoading) return <div className="flex justify-center py-8"><LoadingSpinner /></div>;
   const items = activity.data ?? [];
   if (items.length === 0) {
     return <EmptyState icon={<ActivityIcon className="h-6 w-6" />} title={t("cases.timeline.empty")} />;
   }
+  const visible = items.slice(0, limit);
+  const hasMore = items.length > limit;
   return (
     <div className="relative pl-6">
       <div className="absolute left-3 top-0 bottom-0 w-px bg-border" />
       <ul className="space-y-3">
-        {items.map((a: any) => {
+        {visible.map((a: any) => {
           const Icon = ICON[a.action_type] ?? ActivityIcon;
           const label = t(`cases.timeline.${shortKey(a.action_type)}`, { defaultValue: a.action_type });
           return (
@@ -61,6 +65,16 @@ export function CaseTimeline({ caseId }: { caseId: string }) {
           );
         })}
       </ul>
+      {hasMore && (
+        <div className="mt-4 flex justify-center">
+          <button
+            onClick={() => setLimit((n) => n + 20)}
+            className="px-4 h-9 min-h-[36px] rounded-full bg-secondary text-text-secondary text-xs font-medium hover:bg-secondary/80"
+          >
+            {t("common.loadMore", { defaultValue: "Load more" })} ({items.length - limit})
+          </button>
+        </div>
+      )}
     </div>
   );
 }
