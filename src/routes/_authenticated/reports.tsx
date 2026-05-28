@@ -6,8 +6,9 @@ import i18n from "@/i18n";
 import { PageHeader } from "@/components/cd/PageHeader";
 import { LoadingSpinner } from "@/components/cd/LoadingSpinner";
 import { DateRangeSelector } from "@/components/reports/DateRangeSelector";
-import { ExportSheet } from "@/components/reports/ExportSheet";
+import { ExportSheet, type CSVDataset } from "@/components/reports/ExportSheet";
 import { computePreviousRange, computeRange, type RangePreset } from "@/utils/chartHelpers";
+import { useCaseReport, useClientReport, useFinancialReport, useHearingReport, useTeamReport } from "@/hooks/useReports";
 
 const OverviewTab = lazy(() => import("@/components/reports/OverviewTab").then((m) => ({ default: m.OverviewTab })));
 const FinancialTab = lazy(() => import("@/components/reports/FinancialTab").then((m) => ({ default: m.FinancialTab })));
@@ -37,9 +38,47 @@ function Page() {
   const [preset, setPreset] = useState<RangePreset>("last6Months");
   const [tab, setTab] = useState<TabKey>("overview");
   const [exportOpen, setExportOpen] = useState(false);
+  const [customRange, setCustomRange] = useState<{ start: string; end: string } | null>(null);
 
-  const range = useMemo(() => computeRange(preset), [preset]);
+  const range = useMemo(
+    () => (preset === "custom" && customRange ? customRange : computeRange(preset)),
+    [preset, customRange],
+  );
   const prevRange = useMemo(() => computePreviousRange(range.start, range.end), [range]);
+
+  // Fetch all reports so we can offer CSV export for the active tab without
+  // requiring tab-switch round-trips. Each hook is staleTime-protected (10 min).
+  const fin = useFinancialReport(range);
+  const cas = useCaseReport(range);
+  const hea = useHearingReport(range);
+  const team = useTeamReport(range);
+  const cli = useClientReport(range);
+
+  const csvDatasets = useMemo<CSVDataset[]>(() => {
+    const tag = `${range.start}_${range.end}`;
+    const list: CSVDataset[] = [];
+    if (fin.data) {
+      list.push({ filename: `financial-monthly_${tag}.csv`, rows: fin.data.monthly_breakdown ?? [] });
+      list.push({ filename: `overdue-invoices_${tag}.csv`, rows: fin.data.overdue_list ?? [] });
+      list.push({ filename: `top-clients-payment_${tag}.csv`, rows: fin.data.top_clients_by_payment ?? [] });
+    }
+    if (cas.data) {
+      list.push({ filename: `cases-by-status_${tag}.csv`, rows: cas.data.by_status ?? [] });
+      list.push({ filename: `cases-by-lawyer_${tag}.csv`, rows: cas.data.by_lawyer ?? [] });
+    }
+    if (hea.data) {
+      list.push({ filename: `hearings-monthly_${tag}.csv`, rows: hea.data.monthly_hearings ?? [] });
+      list.push({ filename: `hearings-by-court_${tag}.csv`, rows: hea.data.by_court ?? [] });
+    }
+    if (team.data) {
+      list.push({ filename: `team-performance_${tag}.csv`, rows: team.data.members ?? [] });
+    }
+    if (cli.data) {
+      list.push({ filename: `clients-by-district_${tag}.csv`, rows: cli.data.by_district ?? [] });
+      list.push({ filename: `clients-top-cases_${tag}.csv`, rows: cli.data.top_by_cases ?? [] });
+    }
+    return list;
+  }, [range, fin.data, cas.data, hea.data, team.data, cli.data]);
 
   return (
     <div className="pb-16 print:pb-0">
@@ -58,7 +97,12 @@ function Page() {
       />
 
       <div className="mb-3 print:hidden">
-        <DateRangeSelector value={preset} onChange={setPreset} />
+        <DateRangeSelector
+          value={preset}
+          onChange={setPreset}
+          customRange={customRange ?? undefined}
+          onCustomChange={setCustomRange}
+        />
       </div>
 
       <div className="flex gap-1 overflow-x-auto -mx-1 px-1 pb-2 mb-4 border-b border-border print:hidden">
@@ -89,7 +133,7 @@ function Page() {
         {tab === "clients" && <ClientsTab range={range} />}
       </Suspense>
 
-      <ExportSheet open={exportOpen} onClose={() => setExportOpen(false)} />
+      <ExportSheet open={exportOpen} onClose={() => setExportOpen(false)} csvDatasets={csvDatasets} />
     </div>
   );
 }
