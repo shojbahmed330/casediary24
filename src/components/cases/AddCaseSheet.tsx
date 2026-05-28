@@ -28,7 +28,15 @@ export function AddCaseSheet({
   const save = useSaveCase();
   const navigate = useNavigate();
   const { data: clients } = useFirmClients();
-  const { data: lawyers } = useFirmLawyers();
+  const { data: lawyersData } = useFirmLawyers();
+  // Always include current user so the dropdown is never empty
+  const lawyers = (() => {
+    const arr = lawyersData ?? [];
+    if (user?.id && !arr.some((l: any) => l.id === user.id)) {
+      return [{ id: user.id, full_name: user.full_name ?? "Me" }, ...arr];
+    }
+    return arr;
+  })();
   const [form, setForm] = useState<any>({});
   const [openSection, setOpenSection] = useState<string>("basic");
 
