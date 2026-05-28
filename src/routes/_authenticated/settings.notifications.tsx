@@ -9,6 +9,7 @@ import { useNotificationPreferences } from "@/hooks/useNotifications";
 import { usePushSubscription } from "@/hooks/usePushSubscription";
 import { Button } from "@/components/cd/Button";
 import { Input } from "@/components/cd/Input";
+import { WhatsAppBusinessCard } from "@/components/settings/WhatsAppBusinessCard";
 
 export const Route = createFileRoute("/_authenticated/settings/notifications")({
   head: () => ({ meta: [{ title: i18n.t("settings.nav.notifications") }] }),
@@ -99,6 +100,8 @@ function Page() {
           })}
         </div>
       </SettingsCard>
+
+      <WhatsAppBusinessCard />
     </SettingsPageShell>
   );
 }
