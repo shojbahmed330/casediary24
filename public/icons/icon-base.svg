@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1B3A6B"/>
+      <stop offset="1" stop-color="#0F1F3D"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#g)"/>
+  <g transform="translate(256 230)" fill="none" stroke="#C9A84C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="0" y1="-90" x2="0" y2="120"/>
+    <line x1="-60" y1="-90" x2="60" y2="-90"/>
+    <circle cx="0" cy="-90" r="10" fill="#C9A84C"/>
+    <path d="M -90 -10 L -60 -90 L -30 -10 Z" fill="#C9A84C" fill-opacity="0.15"/>
+    <path d="M 30 -10 L 60 -90 L 90 -10 Z" fill="#C9A84C" fill-opacity="0.15"/>
+    <rect x="-30" y="120" width="60" height="14" rx="3" fill="#C9A84C"/>
+  </g>
+  <text x="256" y="430" font-family="Inter,sans-serif" font-weight="800" font-size="56" text-anchor="middle" fill="#FFFFFF" letter-spacing="2">CD</text>
+</svg>
