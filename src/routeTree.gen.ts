@@ -68,7 +68,6 @@ import { Route as AuthenticatedCalendarRemindersRouteImport } from './routes/_au
 import { Route as AuthenticatedBillingInvoiceIdRouteImport } from './routes/_authenticated/billing.$invoiceId'
 import { Route as AuthenticatedAiAssistantDraftsRouteImport } from './routes/_authenticated/ai-assistant.drafts'
 import { Route as PortalAppCasesIdRouteImport } from './routes/portal._app.cases.$id'
-import { Route as ApiPublicCalendarFirmIdRouteImport } from './routes/api/public/calendar.$firmId'
 import { Route as AuthenticatedDocumentsTemplatesNewRouteImport } from './routes/_authenticated/documents.templates.new'
 import { Route as AuthenticatedDocumentsTemplatesIdRouteImport } from './routes/_authenticated/documents.templates.$id'
 
@@ -388,11 +387,6 @@ const PortalAppCasesIdRoute = PortalAppCasesIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => PortalAppCasesRoute,
 } as any)
-const ApiPublicCalendarFirmIdRoute = ApiPublicCalendarFirmIdRouteImport.update({
-  id: '/api/public/calendar/$firmId',
-  path: '/api/public/calendar/$firmId',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AuthenticatedDocumentsTemplatesNewRoute =
   AuthenticatedDocumentsTemplatesNewRouteImport.update({
     id: '/new',
@@ -465,7 +459,6 @@ export interface FileRoutesByFullPath {
   '/clients/': typeof AuthenticatedClientsIndexRoute
   '/documents/templates/$id': typeof AuthenticatedDocumentsTemplatesIdRoute
   '/documents/templates/new': typeof AuthenticatedDocumentsTemplatesNewRoute
-  '/api/public/calendar/$firmId': typeof ApiPublicCalendarFirmIdRoute
   '/portal/cases/$id': typeof PortalAppCasesIdRoute
 }
 export interface FileRoutesByTo {
@@ -524,7 +517,6 @@ export interface FileRoutesByTo {
   '/clients': typeof AuthenticatedClientsIndexRoute
   '/documents/templates/$id': typeof AuthenticatedDocumentsTemplatesIdRoute
   '/documents/templates/new': typeof AuthenticatedDocumentsTemplatesNewRoute
-  '/api/public/calendar/$firmId': typeof ApiPublicCalendarFirmIdRoute
   '/portal/cases/$id': typeof PortalAppCasesIdRoute
 }
 export interface FileRoutesById {
@@ -589,7 +581,6 @@ export interface FileRoutesById {
   '/_authenticated/clients/': typeof AuthenticatedClientsIndexRoute
   '/_authenticated/documents/templates/$id': typeof AuthenticatedDocumentsTemplatesIdRoute
   '/_authenticated/documents/templates/new': typeof AuthenticatedDocumentsTemplatesNewRoute
-  '/api/public/calendar/$firmId': typeof ApiPublicCalendarFirmIdRoute
   '/portal/_app/cases/$id': typeof PortalAppCasesIdRoute
 }
 export interface FileRouteTypes {
@@ -653,7 +644,6 @@ export interface FileRouteTypes {
     | '/clients/'
     | '/documents/templates/$id'
     | '/documents/templates/new'
-    | '/api/public/calendar/$firmId'
     | '/portal/cases/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -712,7 +702,6 @@ export interface FileRouteTypes {
     | '/clients'
     | '/documents/templates/$id'
     | '/documents/templates/new'
-    | '/api/public/calendar/$firmId'
     | '/portal/cases/$id'
   id:
     | '__root__'
@@ -776,7 +765,6 @@ export interface FileRouteTypes {
     | '/_authenticated/clients/'
     | '/_authenticated/documents/templates/$id'
     | '/_authenticated/documents/templates/new'
-    | '/api/public/calendar/$firmId'
     | '/portal/_app/cases/$id'
   fileRoutesById: FileRoutesById
 }
@@ -795,7 +783,6 @@ export interface RootRouteChildren {
   InvoiceTokenRoute: typeof InvoiceTokenRoute
   JoinTokenRoute: typeof JoinTokenRoute
   SharedTokenRoute: typeof SharedTokenRoute
-  ApiPublicCalendarFirmIdRoute: typeof ApiPublicCalendarFirmIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1213,13 +1200,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortalAppCasesIdRouteImport
       parentRoute: typeof PortalAppCasesRoute
     }
-    '/api/public/calendar/$firmId': {
-      id: '/api/public/calendar/$firmId'
-      path: '/api/public/calendar/$firmId'
-      fullPath: '/api/public/calendar/$firmId'
-      preLoaderRoute: typeof ApiPublicCalendarFirmIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_authenticated/documents/templates/new': {
       id: '/_authenticated/documents/templates/new'
       path: '/new'
@@ -1484,7 +1464,6 @@ const rootRouteChildren: RootRouteChildren = {
   InvoiceTokenRoute: InvoiceTokenRoute,
   JoinTokenRoute: JoinTokenRoute,
   SharedTokenRoute: SharedTokenRoute,
-  ApiPublicCalendarFirmIdRoute: ApiPublicCalendarFirmIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

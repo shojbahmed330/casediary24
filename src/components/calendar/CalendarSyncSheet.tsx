@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { X, Download, Copy, Check } from "lucide-react";
+import { X, Download } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/contexts/AuthContext";
 import { buildICS, downloadICS } from "@/utils/icsExport";
@@ -12,14 +12,6 @@ export function CalendarSyncSheet({ open, onClose }: Props) {
   const { t } = useTranslation();
   const { user } = useAuth();
   const [busy, setBusy] = useState(false);
-  const [copied, setCopied] = useState(false);
-
-  // Public stable feed URL — published TSS route returns ICS for the firm token.
-  const feedUrl = user?.firm_id
-    ? `${typeof window !== "undefined" ? window.location.origin : ""}/api/public/calendar/${user.firm_id}.ics`
-    : "";
-
-  useEffect(() => { if (!open) setCopied(false); }, [open]);
 
   const handleDownload = async () => {
     if (!user?.firm_id) return;
@@ -51,14 +43,6 @@ export function CalendarSyncSheet({ open, onClose }: Props) {
     }
   };
 
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(feedUrl);
-      setCopied(true);
-      showSuccessToast(t("settings.payment.copied"));
-    } catch { /* noop */ }
-  };
-
   if (!open) return null;
 
   return (
@@ -72,19 +56,8 @@ export function CalendarSyncSheet({ open, onClose }: Props) {
 
         <div className="space-y-4 text-sm">
           <div className="rounded-xl border border-border p-3">
-            <p className="font-medium mb-2">{t("calendar.sync.subscribe", "Subscribe (live updates)")}</p>
-            <p className="text-xs text-text-secondary mb-2">{t("calendar.sync.subscribeHint", "Add this URL in Google Calendar → Other calendars → From URL.")}</p>
-            <div className="flex gap-2">
-              <input readOnly value={feedUrl} className="flex-1 cd-input text-xs" />
-              <button onClick={handleCopy} className="h-10 px-3 rounded-lg bg-primary text-primary-foreground inline-flex items-center gap-1">
-                {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-              </button>
-            </div>
-          </div>
-
-          <div className="rounded-xl border border-border p-3">
             <p className="font-medium mb-2">{t("calendar.sync.oneOff", "One-time download (.ics)")}</p>
-            <p className="text-xs text-text-secondary mb-2">{t("calendar.sync.oneOffHint", "Import into Google / Apple / Outlook Calendar.")}</p>
+            <p className="text-xs text-text-secondary mb-2">{t("calendar.sync.oneOffHint", "Import into Google / Apple / Outlook Calendar — supports recurring hearings.")}</p>
             <button
               onClick={handleDownload}
               disabled={busy}
