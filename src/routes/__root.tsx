@@ -11,6 +11,7 @@ import {
 import appCss from "../styles.css?url";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { Toaster } from "@/components/ui/sonner";
+import { ErrorBoundary } from "@/components/error/ErrorBoundary";
 import "@/i18n";
 
 function NotFoundComponent() {
@@ -85,6 +86,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "CaseDiary" },
       { property: "og:description", content: "আইনজীবীদের ডিজিটাল সহকারী" },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "/og-image.png" },
+      { property: "og:site_name", content: "CaseDiary" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "CaseDiary" },
+      { name: "twitter:description", content: "আইনজীবীদের ডিজিটাল সহকারী" },
+      { name: "twitter:image", content: "/og-image.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -92,6 +99,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/icons/icon-192.png", type: "image/png" },
       { rel: "apple-touch-icon", href: "/icons/icon-192.png" },
       { rel: "apple-touch-icon", sizes: "152x152", href: "/icons/icon-152.png" },
+      { rel: "dns-prefetch", href: "https://jkvsclmllkxpzpcvmhyt.supabase.co" },
+      { rel: "preconnect", href: "https://jkvsclmllkxpzpcvmhyt.supabase.co", crossOrigin: "anonymous" },
     ],
   }),
   shellComponent: RootShell,
@@ -120,7 +129,9 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
-        <Outlet />
+        <ErrorBoundary>
+          <Outlet />
+        </ErrorBoundary>
         <Toaster position="top-center" richColors />
       </AuthProvider>
     </QueryClientProvider>
