@@ -21,17 +21,6 @@ export type LangCode = (typeof SUPPORTED_LANGUAGES)[number]["code"];
 
 const LANG_STORAGE_KEY = "casediary_lang";
 
-function detectInitialLang(): string {
-  if (typeof window === "undefined") return "bn";
-  try {
-    const stored = window.localStorage.getItem(LANG_STORAGE_KEY);
-    if (stored && SUPPORTED_LANGUAGES.some((l) => l.code === stored)) return stored;
-  } catch {
-    /* ignore */
-  }
-  return "bn";
-}
-
 if (!i18n.isInitialized) {
   i18n
     .use(initReactI18next)
@@ -44,7 +33,9 @@ if (!i18n.isInitialized) {
         fa: { common: fa },
         de: { common: de },
       },
-      lng: detectInitialLang(),
+      // Always init with "bn" so SSR and first client render match (no hydration mismatch).
+      // Stored preference is applied post-hydration in the effect below.
+      lng: "bn",
       fallbackLng: ["bn", "en"],
       supportedLngs: SUPPORTED_LANGUAGES.map((l) => l.code),
       defaultNS: "common",
@@ -76,5 +67,18 @@ i18n.on("languageChanged", (lng) => {
   try { window.localStorage.setItem(LANG_STORAGE_KEY, lng); } catch { /* ignore */ }
 });
 if (typeof document !== "undefined") applyDirection(i18n.language || "bn");
+
+// After hydration, switch to the user's stored language preference.
+if (typeof window !== "undefined") {
+  // Defer to next tick so React hydration completes first.
+  setTimeout(() => {
+    try {
+      const stored = window.localStorage.getItem(LANG_STORAGE_KEY);
+      if (stored && stored !== i18n.language && SUPPORTED_LANGUAGES.some((l) => l.code === stored)) {
+        i18n.changeLanguage(stored);
+      }
+    } catch { /* ignore */ }
+  }, 0);
+}
 
 export default i18n;
