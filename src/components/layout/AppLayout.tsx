@@ -13,6 +13,8 @@ import { AISpeedDialFab } from "@/components/ai/AISpeedDialFab";
 import { OfflineBanner } from "@/components/layout/OfflineBanner";
 import { InstallBanner } from "@/components/pwa/InstallBanner";
 import { IOSInstallSheet } from "@/components/pwa/IOSInstallSheet";
+import { ScrollToTop } from "@/components/ui/ScrollToTop";
+import { ErrorBoundary } from "@/components/error/ErrorBoundary";
 import { useReminderProcessor } from "@/hooks/useReminderProcessor";
 import { useAuth } from "@/contexts/AuthContext";
 import { useUnreadCount } from "@/hooks/useNotifications";
@@ -64,11 +66,12 @@ export function AppLayout({ children }: { children: ReactNode }) {
           className="flex-1 p-4 md:p-6"
           style={{ paddingBottom: "calc(80px + env(safe-area-inset-bottom))" }}
         >
-          {children}
+          <ErrorBoundary>{children}</ErrorBoundary>
         </main>
       </div>
       <BottomNav onMoreClick={() => setMoreOpen(true)} />
       <AISpeedDialFab />
+      <ScrollToTop />
       <MoreSheet open={moreOpen} onClose={() => setMoreOpen(false)} />
       <NotificationCenter open={notifOpen} onClose={() => setNotifOpen(false)} />
       <PushPermissionSheet />
