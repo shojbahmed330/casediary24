@@ -2418,6 +2418,8 @@
       "caseSettings": "মামলার সেটিংস",
       "billingSettings": "বিলিং সেটিংস",
       "smsIntegration": "SMS ইন্টিগ্রেশন",
+      "emailTemplates": "ইমেইল টেমপ্লেট",
+      "auditLog": "অডিট লগ",
       "portalSettings": "পোর্টাল সেটিংস",
       "subscription": "সাবস্ক্রিপশন",
       "dataExport": "ডেটা এক্সপোর্ট",
