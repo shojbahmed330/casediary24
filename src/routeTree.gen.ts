@@ -50,6 +50,7 @@ import { Route as PortalAppDocumentsRouteImport } from './routes/portal._app.doc
 import { Route as PortalAppDashboardRouteImport } from './routes/portal._app.dashboard'
 import { Route as PortalAppCasesRouteImport } from './routes/portal._app.cases'
 import { Route as AuthenticatedTeamProfileRouteImport } from './routes/_authenticated/team.profile'
+import { Route as AuthenticatedSettingsTwoFactorRouteImport } from './routes/_authenticated/settings.two-factor'
 import { Route as AuthenticatedSettingsSubscriptionRouteImport } from './routes/_authenticated/settings.subscription'
 import { Route as AuthenticatedSettingsSmsRouteImport } from './routes/_authenticated/settings.sms'
 import { Route as AuthenticatedSettingsSecurityRouteImport } from './routes/_authenticated/settings.security'
@@ -63,6 +64,7 @@ import { Route as AuthenticatedSettingsEmailTemplatesRouteImport } from './route
 import { Route as AuthenticatedSettingsDangerRouteImport } from './routes/_authenticated/settings.danger'
 import { Route as AuthenticatedSettingsCasesRouteImport } from './routes/_authenticated/settings.cases'
 import { Route as AuthenticatedSettingsBillingRouteImport } from './routes/_authenticated/settings.billing'
+import { Route as AuthenticatedSettingsBackupRouteImport } from './routes/_authenticated/settings.backup'
 import { Route as AuthenticatedSettingsAuditRouteImport } from './routes/_authenticated/settings.audit'
 import { Route as AuthenticatedDocumentsTemplatesRouteImport } from './routes/_authenticated/documents.templates'
 import { Route as AuthenticatedDocumentsExpiringRouteImport } from './routes/_authenticated/documents.expiring'
@@ -282,6 +284,12 @@ const AuthenticatedTeamProfileRoute =
     path: '/profile',
     getParentRoute: () => AuthenticatedTeamRoute,
   } as any)
+const AuthenticatedSettingsTwoFactorRoute =
+  AuthenticatedSettingsTwoFactorRouteImport.update({
+    id: '/two-factor',
+    path: '/two-factor',
+    getParentRoute: () => AuthenticatedSettingsRoute,
+  } as any)
 const AuthenticatedSettingsSubscriptionRoute =
   AuthenticatedSettingsSubscriptionRouteImport.update({
     id: '/subscription',
@@ -358,6 +366,12 @@ const AuthenticatedSettingsBillingRoute =
   AuthenticatedSettingsBillingRouteImport.update({
     id: '/billing',
     path: '/billing',
+    getParentRoute: () => AuthenticatedSettingsRoute,
+  } as any)
+const AuthenticatedSettingsBackupRoute =
+  AuthenticatedSettingsBackupRouteImport.update({
+    id: '/backup',
+    path: '/backup',
     getParentRoute: () => AuthenticatedSettingsRoute,
   } as any)
 const AuthenticatedSettingsAuditRoute =
@@ -472,6 +486,7 @@ export interface FileRoutesByFullPath {
   '/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
   '/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
   '/settings/audit': typeof AuthenticatedSettingsAuditRoute
+  '/settings/backup': typeof AuthenticatedSettingsBackupRoute
   '/settings/billing': typeof AuthenticatedSettingsBillingRoute
   '/settings/cases': typeof AuthenticatedSettingsCasesRoute
   '/settings/danger': typeof AuthenticatedSettingsDangerRoute
@@ -485,6 +500,7 @@ export interface FileRoutesByFullPath {
   '/settings/security': typeof AuthenticatedSettingsSecurityRoute
   '/settings/sms': typeof AuthenticatedSettingsSmsRoute
   '/settings/subscription': typeof AuthenticatedSettingsSubscriptionRoute
+  '/settings/two-factor': typeof AuthenticatedSettingsTwoFactorRoute
   '/team/profile': typeof AuthenticatedTeamProfileRoute
   '/portal/cases': typeof PortalAppCasesRouteWithChildren
   '/portal/dashboard': typeof PortalAppDashboardRoute
@@ -535,6 +551,7 @@ export interface FileRoutesByTo {
   '/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
   '/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
   '/settings/audit': typeof AuthenticatedSettingsAuditRoute
+  '/settings/backup': typeof AuthenticatedSettingsBackupRoute
   '/settings/billing': typeof AuthenticatedSettingsBillingRoute
   '/settings/cases': typeof AuthenticatedSettingsCasesRoute
   '/settings/danger': typeof AuthenticatedSettingsDangerRoute
@@ -548,6 +565,7 @@ export interface FileRoutesByTo {
   '/settings/security': typeof AuthenticatedSettingsSecurityRoute
   '/settings/sms': typeof AuthenticatedSettingsSmsRoute
   '/settings/subscription': typeof AuthenticatedSettingsSubscriptionRoute
+  '/settings/two-factor': typeof AuthenticatedSettingsTwoFactorRoute
   '/team/profile': typeof AuthenticatedTeamProfileRoute
   '/portal/cases': typeof PortalAppCasesRouteWithChildren
   '/portal/dashboard': typeof PortalAppDashboardRoute
@@ -604,6 +622,7 @@ export interface FileRoutesById {
   '/_authenticated/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
   '/_authenticated/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
   '/_authenticated/settings/audit': typeof AuthenticatedSettingsAuditRoute
+  '/_authenticated/settings/backup': typeof AuthenticatedSettingsBackupRoute
   '/_authenticated/settings/billing': typeof AuthenticatedSettingsBillingRoute
   '/_authenticated/settings/cases': typeof AuthenticatedSettingsCasesRoute
   '/_authenticated/settings/danger': typeof AuthenticatedSettingsDangerRoute
@@ -617,6 +636,7 @@ export interface FileRoutesById {
   '/_authenticated/settings/security': typeof AuthenticatedSettingsSecurityRoute
   '/_authenticated/settings/sms': typeof AuthenticatedSettingsSmsRoute
   '/_authenticated/settings/subscription': typeof AuthenticatedSettingsSubscriptionRoute
+  '/_authenticated/settings/two-factor': typeof AuthenticatedSettingsTwoFactorRoute
   '/_authenticated/team/profile': typeof AuthenticatedTeamProfileRoute
   '/portal/_app/cases': typeof PortalAppCasesRouteWithChildren
   '/portal/_app/dashboard': typeof PortalAppDashboardRoute
@@ -672,6 +692,7 @@ export interface FileRouteTypes {
     | '/documents/expiring'
     | '/documents/templates'
     | '/settings/audit'
+    | '/settings/backup'
     | '/settings/billing'
     | '/settings/cases'
     | '/settings/danger'
@@ -685,6 +706,7 @@ export interface FileRouteTypes {
     | '/settings/security'
     | '/settings/sms'
     | '/settings/subscription'
+    | '/settings/two-factor'
     | '/team/profile'
     | '/portal/cases'
     | '/portal/dashboard'
@@ -735,6 +757,7 @@ export interface FileRouteTypes {
     | '/documents/expiring'
     | '/documents/templates'
     | '/settings/audit'
+    | '/settings/backup'
     | '/settings/billing'
     | '/settings/cases'
     | '/settings/danger'
@@ -748,6 +771,7 @@ export interface FileRouteTypes {
     | '/settings/security'
     | '/settings/sms'
     | '/settings/subscription'
+    | '/settings/two-factor'
     | '/team/profile'
     | '/portal/cases'
     | '/portal/dashboard'
@@ -803,6 +827,7 @@ export interface FileRouteTypes {
     | '/_authenticated/documents/expiring'
     | '/_authenticated/documents/templates'
     | '/_authenticated/settings/audit'
+    | '/_authenticated/settings/backup'
     | '/_authenticated/settings/billing'
     | '/_authenticated/settings/cases'
     | '/_authenticated/settings/danger'
@@ -816,6 +841,7 @@ export interface FileRouteTypes {
     | '/_authenticated/settings/security'
     | '/_authenticated/settings/sms'
     | '/_authenticated/settings/subscription'
+    | '/_authenticated/settings/two-factor'
     | '/_authenticated/team/profile'
     | '/portal/_app/cases'
     | '/portal/_app/dashboard'
@@ -1138,6 +1164,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTeamProfileRouteImport
       parentRoute: typeof AuthenticatedTeamRoute
     }
+    '/_authenticated/settings/two-factor': {
+      id: '/_authenticated/settings/two-factor'
+      path: '/two-factor'
+      fullPath: '/settings/two-factor'
+      preLoaderRoute: typeof AuthenticatedSettingsTwoFactorRouteImport
+      parentRoute: typeof AuthenticatedSettingsRoute
+    }
     '/_authenticated/settings/subscription': {
       id: '/_authenticated/settings/subscription'
       path: '/subscription'
@@ -1227,6 +1260,13 @@ declare module '@tanstack/react-router' {
       path: '/billing'
       fullPath: '/settings/billing'
       preLoaderRoute: typeof AuthenticatedSettingsBillingRouteImport
+      parentRoute: typeof AuthenticatedSettingsRoute
+    }
+    '/_authenticated/settings/backup': {
+      id: '/_authenticated/settings/backup'
+      path: '/backup'
+      fullPath: '/settings/backup'
+      preLoaderRoute: typeof AuthenticatedSettingsBackupRouteImport
       parentRoute: typeof AuthenticatedSettingsRoute
     }
     '/_authenticated/settings/audit': {
@@ -1419,6 +1459,7 @@ const AuthenticatedDocumentsRouteWithChildren =
 
 interface AuthenticatedSettingsRouteChildren {
   AuthenticatedSettingsAuditRoute: typeof AuthenticatedSettingsAuditRoute
+  AuthenticatedSettingsBackupRoute: typeof AuthenticatedSettingsBackupRoute
   AuthenticatedSettingsBillingRoute: typeof AuthenticatedSettingsBillingRoute
   AuthenticatedSettingsCasesRoute: typeof AuthenticatedSettingsCasesRoute
   AuthenticatedSettingsDangerRoute: typeof AuthenticatedSettingsDangerRoute
@@ -1432,10 +1473,12 @@ interface AuthenticatedSettingsRouteChildren {
   AuthenticatedSettingsSecurityRoute: typeof AuthenticatedSettingsSecurityRoute
   AuthenticatedSettingsSmsRoute: typeof AuthenticatedSettingsSmsRoute
   AuthenticatedSettingsSubscriptionRoute: typeof AuthenticatedSettingsSubscriptionRoute
+  AuthenticatedSettingsTwoFactorRoute: typeof AuthenticatedSettingsTwoFactorRoute
 }
 
 const AuthenticatedSettingsRouteChildren: AuthenticatedSettingsRouteChildren = {
   AuthenticatedSettingsAuditRoute: AuthenticatedSettingsAuditRoute,
+  AuthenticatedSettingsBackupRoute: AuthenticatedSettingsBackupRoute,
   AuthenticatedSettingsBillingRoute: AuthenticatedSettingsBillingRoute,
   AuthenticatedSettingsCasesRoute: AuthenticatedSettingsCasesRoute,
   AuthenticatedSettingsDangerRoute: AuthenticatedSettingsDangerRoute,
@@ -1452,6 +1495,7 @@ const AuthenticatedSettingsRouteChildren: AuthenticatedSettingsRouteChildren = {
   AuthenticatedSettingsSmsRoute: AuthenticatedSettingsSmsRoute,
   AuthenticatedSettingsSubscriptionRoute:
     AuthenticatedSettingsSubscriptionRoute,
+  AuthenticatedSettingsTwoFactorRoute: AuthenticatedSettingsTwoFactorRoute,
 }
 
 const AuthenticatedSettingsRouteWithChildren =
