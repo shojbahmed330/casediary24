@@ -2421,7 +2421,102 @@
         "solo": "Solo",
         "team": "Team",
         "enterprise": "Enterprise"
-      }
+      },
+      "yourUsage": "Ihre Nutzung",
+      "daysLeft": "{{days}} Tage übrig",
+      "billingEmail": "Rechnungs-E-Mail",
+      "manageBilling": "Abrechnung Verwalten",
+      "users": "Nutzer",
+      "cases": "Fälle",
+      "storage": "Speicher",
+      "aiMessages": "KI-Nachrichten"
+    },
+    "firm": {
+      "logo": "Logo",
+      "uploadLogo": "Logo Hochladen",
+      "removeLogo": "Entfernen",
+      "name": "Kanzleiname",
+      "address": "Adresse",
+      "phone": "Telefon",
+      "email": "E-Mail",
+      "district": "Bezirk",
+      "barAssoc": "Anwaltskammer",
+      "website": "Website",
+      "practiceAreas": "Fachgebiete",
+      "inviteCode": "Einladungscode",
+      "regenerate": "Neu Generieren",
+      "copy": "Kopieren",
+      "copied": "Kopiert",
+      "primaryCourt": "Hauptgericht"
+    },
+    "cases": {
+      "numberFormat": "Aktenzeichen-Format",
+      "prefix": "Präfix",
+      "counter": "Zähler",
+      "auto": "Auto-Nummerierung",
+      "formatHint": "z.B. {PREFIX}-{YYYY}-{####}",
+      "defaultPriority": "Standard-Priorität",
+      "defaultFee": "Standard-Honorar"
+    },
+    "billingX": {
+      "invoiceAuto": "Auto Rechnungsnummern",
+      "dueDays": "Fällig (Tage)",
+      "vatPercent": "MwSt (%)"
+    },
+    "sms": {
+      "provider": "Anbieter",
+      "apiKey": "API-Schlüssel",
+      "senderId": "Sender ID",
+      "accountSid": "Account SID",
+      "fromNumber": "Absendernummer",
+      "customUrl": "Benutzerdef. URL",
+      "enabled": "SMS Aktiv",
+      "courtTemplate": "Gerichts-Vorlage",
+      "clientTemplate": "Mandanten-Vorlage",
+      "invoiceTemplate": "Rechnungs-Vorlage",
+      "testSend": "Test Senden",
+      "templateHint": "Verwende {name} {date} {time} {court}"
+    },
+    "portal": {
+      "brandColor": "Markenfarbe",
+      "customMessage": "Nachricht",
+      "otpExpiry": "OTP Ablauf",
+      "sessionDays": "Sitzung (Tage)",
+      "allowUploads": "Uploads Erlauben",
+      "allowDownloads": "Downloads Erlauben",
+      "showInvoices": "Rechnungen Zeigen",
+      "allowMessages": "Nachrichten",
+      "minutes": "Min",
+      "days": "Tage"
+    },
+    "security": {
+      "changePassword": "Passwort Ändern",
+      "currentPwd": "Aktuelles Passwort",
+      "newPwd": "Neues Passwort",
+      "confirmPwd": "Bestätigen",
+      "passwordChanged": "Passwort geändert",
+      "mismatch": "Passwörter stimmen nicht überein",
+      "sessions": "Sitzungen",
+      "signOutAll": "Alle Geräte abmelden",
+      "weak": "Mindestens 8 Zeichen"
+    },
+    "exportX": {
+      "description": "Alle Daten als ZIP herunterladen",
+      "downloadAll": "Alles Exportieren",
+      "generating": "Erstelle...",
+      "includes": "Enthält: Fälle, Mandanten, Rechnungen, Metadaten"
+    },
+    "danger": {
+      "title": "Kanzlei Löschen",
+      "warning": "Dies ist unwiderruflich. Alle Daten werden gelöscht.",
+      "step1": "Schritt 1: Risiko bestätigen",
+      "step1Ack": "Ich verstehe, dass alle Daten gelöscht werden",
+      "step2": "Schritt 2: Kanzleiname eingeben",
+      "step2Hint": "Genau eingeben:",
+      "step3": "Schritt 3: Passwort eingeben",
+      "confirm": "Kanzlei Endgültig Löschen",
+      "deleting": "Lösche...",
+      "cancel": "Abbrechen"
     }
   }
 }

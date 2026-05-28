@@ -2451,7 +2451,102 @@
         "solo": "Solo",
         "team": "Team",
         "enterprise": "Enterprise"
-      }
+      },
+      "yourUsage": "Your Usage",
+      "daysLeft": "{{days}} days left",
+      "billingEmail": "Billing Email",
+      "manageBilling": "Manage Billing",
+      "users": "Users",
+      "cases": "Cases",
+      "storage": "Storage",
+      "aiMessages": "AI Messages"
+    },
+    "firm": {
+      "logo": "Logo",
+      "uploadLogo": "Upload Logo",
+      "removeLogo": "Remove",
+      "name": "Firm Name",
+      "address": "Address",
+      "phone": "Phone",
+      "email": "Email",
+      "district": "District",
+      "barAssoc": "Bar Association",
+      "website": "Website",
+      "practiceAreas": "Practice Areas",
+      "inviteCode": "Invite Code",
+      "regenerate": "Regenerate",
+      "copy": "Copy",
+      "copied": "Copied",
+      "primaryCourt": "Primary Court"
+    },
+    "cases": {
+      "numberFormat": "Case Number Format",
+      "prefix": "Prefix",
+      "counter": "Counter",
+      "auto": "Auto Numbering",
+      "formatHint": "e.g. {PREFIX}-{YYYY}-{####}",
+      "defaultPriority": "Default Priority",
+      "defaultFee": "Default Fee Type"
+    },
+    "billingX": {
+      "invoiceAuto": "Auto Invoice Numbering",
+      "dueDays": "Payment Due (days)",
+      "vatPercent": "VAT (%)"
+    },
+    "sms": {
+      "provider": "Provider",
+      "apiKey": "API Key",
+      "senderId": "Sender ID",
+      "accountSid": "Account SID",
+      "fromNumber": "From Number",
+      "customUrl": "Custom URL",
+      "enabled": "SMS Enabled",
+      "courtTemplate": "Court Template",
+      "clientTemplate": "Client Template",
+      "invoiceTemplate": "Invoice Template",
+      "testSend": "Send Test",
+      "templateHint": "Use {name} {date} {time} {court}"
+    },
+    "portal": {
+      "brandColor": "Brand Color",
+      "customMessage": "Custom Message",
+      "otpExpiry": "OTP Expiry",
+      "sessionDays": "Session (days)",
+      "allowUploads": "Allow Uploads",
+      "allowDownloads": "Allow Downloads",
+      "showInvoices": "Show Invoices",
+      "allowMessages": "Allow Messaging",
+      "minutes": "min",
+      "days": "days"
+    },
+    "security": {
+      "changePassword": "Change Password",
+      "currentPwd": "Current Password",
+      "newPwd": "New Password",
+      "confirmPwd": "Confirm Password",
+      "passwordChanged": "Password changed",
+      "mismatch": "Passwords don't match",
+      "sessions": "Sessions",
+      "signOutAll": "Sign out all devices",
+      "weak": "At least 8 characters"
+    },
+    "exportX": {
+      "description": "Download all your data as ZIP",
+      "downloadAll": "Export All Data",
+      "generating": "Generating...",
+      "includes": "Includes: cases, clients, invoices, document metadata"
+    },
+    "danger": {
+      "title": "Delete Firm",
+      "warning": "This is permanent. All data will be deleted.",
+      "step1": "Step 1: Acknowledge risk",
+      "step1Ack": "I understand all cases and data will be deleted",
+      "step2": "Step 2: Type firm name",
+      "step2Hint": "Type exactly:",
+      "step3": "Step 3: Enter password",
+      "confirm": "Permanently Delete Firm",
+      "deleting": "Deleting...",
+      "cancel": "Cancel"
     }
   }
 }

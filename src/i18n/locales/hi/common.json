@@ -2421,7 +2421,102 @@
         "solo": "Solo",
         "team": "Team",
         "enterprise": "Enterprise"
-      }
+      },
+      "yourUsage": "आपका उपयोग",
+      "daysLeft": "{{days}} दिन शेष",
+      "billingEmail": "बिलिंग ईमेल",
+      "manageBilling": "बिलिंग प्रबंधित करें",
+      "users": "उपयोगकर्ता",
+      "cases": "केस",
+      "storage": "स्टोरेज",
+      "aiMessages": "AI संदेश"
+    },
+    "firm": {
+      "logo": "लोगो",
+      "uploadLogo": "लोगो अपलोड",
+      "removeLogo": "हटाएं",
+      "name": "फर्म का नाम",
+      "address": "पता",
+      "phone": "फ़ोन",
+      "email": "ईमेल",
+      "district": "जिला",
+      "barAssoc": "बार एसोसिएशन",
+      "website": "वेबसाइट",
+      "practiceAreas": "प्रैक्टिस क्षेत्र",
+      "inviteCode": "इनवाइट कोड",
+      "regenerate": "रिजेनरेट",
+      "copy": "कॉपी",
+      "copied": "कॉपी हुआ",
+      "primaryCourt": "मुख्य कोर्ट"
+    },
+    "cases": {
+      "numberFormat": "केस नंबर फॉर्मेट",
+      "prefix": "प्रिफिक्स",
+      "counter": "काउंटर",
+      "auto": "ऑटो नंबरिंग",
+      "formatHint": "उदा: {PREFIX}-{YYYY}-{####}",
+      "defaultPriority": "डिफ़ॉल्ट प्राथमिकता",
+      "defaultFee": "डिफ़ॉल्ट फीस प्रकार"
+    },
+    "billingX": {
+      "invoiceAuto": "ऑटो इनवॉइस नंबरिंग",
+      "dueDays": "पेमेंट ड्यू (दिन)",
+      "vatPercent": "VAT (%)"
+    },
+    "sms": {
+      "provider": "प्रदाता",
+      "apiKey": "API की",
+      "senderId": "Sender ID",
+      "accountSid": "Account SID",
+      "fromNumber": "From Number",
+      "customUrl": "Custom URL",
+      "enabled": "SMS सक्षम",
+      "courtTemplate": "कोर्ट टेम्पलेट",
+      "clientTemplate": "क्लाइंट टेम्पलेट",
+      "invoiceTemplate": "इनवॉइस टेम्पलेट",
+      "testSend": "टेस्ट भेजें",
+      "templateHint": "{name} {date} {time} {court} का उपयोग करें"
+    },
+    "portal": {
+      "brandColor": "ब्रांड रंग",
+      "customMessage": "कस्टम संदेश",
+      "otpExpiry": "OTP समाप्ति",
+      "sessionDays": "सत्र (दिन)",
+      "allowUploads": "अपलोड अनुमति",
+      "allowDownloads": "डाउनलोड अनुमति",
+      "showInvoices": "इनवॉइस दिखाएं",
+      "allowMessages": "संदेश अनुमति",
+      "minutes": "मिनट",
+      "days": "दिन"
+    },
+    "security": {
+      "changePassword": "पासवर्ड बदलें",
+      "currentPwd": "वर्तमान पासवर्ड",
+      "newPwd": "नया पासवर्ड",
+      "confirmPwd": "पुष्टि करें",
+      "passwordChanged": "पासवर्ड बदला गया",
+      "mismatch": "पासवर्ड मेल नहीं खाते",
+      "sessions": "सत्र",
+      "signOutAll": "सभी डिवाइस से साइन आउट",
+      "weak": "कम से कम 8 अक्षर"
+    },
+    "exportX": {
+      "description": "अपना सारा डेटा ZIP में डाउनलोड करें",
+      "downloadAll": "सारा डेटा एक्सपोर्ट",
+      "generating": "बना रहे हैं...",
+      "includes": "शामिल: केस, क्लाइंट, इनवॉइस, दस्तावेज़ मेटाडेटा"
+    },
+    "danger": {
+      "title": "फर्म हटाएं",
+      "warning": "यह स्थायी है। सारा डेटा हट जाएगा।",
+      "step1": "चरण 1: जोखिम स्वीकार करें",
+      "step1Ack": "मैं समझता हूं सारे केस और डेटा हट जाएंगे",
+      "step2": "चरण 2: फर्म का नाम टाइप करें",
+      "step2Hint": "बिल्कुल वैसे ही टाइप करें:",
+      "step3": "चरण 3: पासवर्ड दर्ज करें",
+      "confirm": "फर्म स्थायी रूप से हटाएं",
+      "deleting": "हटा रहे हैं...",
+      "cancel": "रद्द"
     }
   }
 }

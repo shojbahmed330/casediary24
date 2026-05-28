@@ -45,7 +45,18 @@ import { Route as PortalAppDocumentsRouteImport } from './routes/portal._app.doc
 import { Route as PortalAppDashboardRouteImport } from './routes/portal._app.dashboard'
 import { Route as PortalAppCasesRouteImport } from './routes/portal._app.cases'
 import { Route as AuthenticatedTeamProfileRouteImport } from './routes/_authenticated/team.profile'
+import { Route as AuthenticatedSettingsSubscriptionRouteImport } from './routes/_authenticated/settings.subscription'
+import { Route as AuthenticatedSettingsSmsRouteImport } from './routes/_authenticated/settings.sms'
+import { Route as AuthenticatedSettingsSecurityRouteImport } from './routes/_authenticated/settings.security'
 import { Route as AuthenticatedSettingsProfileRouteImport } from './routes/_authenticated/settings.profile'
+import { Route as AuthenticatedSettingsPortalRouteImport } from './routes/_authenticated/settings.portal'
+import { Route as AuthenticatedSettingsNotificationsRouteImport } from './routes/_authenticated/settings.notifications'
+import { Route as AuthenticatedSettingsLanguageRouteImport } from './routes/_authenticated/settings.language'
+import { Route as AuthenticatedSettingsFirmRouteImport } from './routes/_authenticated/settings.firm'
+import { Route as AuthenticatedSettingsExportRouteImport } from './routes/_authenticated/settings.export'
+import { Route as AuthenticatedSettingsDangerRouteImport } from './routes/_authenticated/settings.danger'
+import { Route as AuthenticatedSettingsCasesRouteImport } from './routes/_authenticated/settings.cases'
+import { Route as AuthenticatedSettingsBillingRouteImport } from './routes/_authenticated/settings.billing'
 import { Route as AuthenticatedDocumentsTemplatesRouteImport } from './routes/_authenticated/documents.templates'
 import { Route as AuthenticatedDocumentsExpiringRouteImport } from './routes/_authenticated/documents.expiring'
 import { Route as AuthenticatedClientsMessagesRouteImport } from './routes/_authenticated/clients.messages'
@@ -239,10 +250,76 @@ const AuthenticatedTeamProfileRoute =
     path: '/profile',
     getParentRoute: () => AuthenticatedTeamRoute,
   } as any)
+const AuthenticatedSettingsSubscriptionRoute =
+  AuthenticatedSettingsSubscriptionRouteImport.update({
+    id: '/subscription',
+    path: '/subscription',
+    getParentRoute: () => AuthenticatedSettingsRoute,
+  } as any)
+const AuthenticatedSettingsSmsRoute =
+  AuthenticatedSettingsSmsRouteImport.update({
+    id: '/sms',
+    path: '/sms',
+    getParentRoute: () => AuthenticatedSettingsRoute,
+  } as any)
+const AuthenticatedSettingsSecurityRoute =
+  AuthenticatedSettingsSecurityRouteImport.update({
+    id: '/security',
+    path: '/security',
+    getParentRoute: () => AuthenticatedSettingsRoute,
+  } as any)
 const AuthenticatedSettingsProfileRoute =
   AuthenticatedSettingsProfileRouteImport.update({
     id: '/profile',
     path: '/profile',
+    getParentRoute: () => AuthenticatedSettingsRoute,
+  } as any)
+const AuthenticatedSettingsPortalRoute =
+  AuthenticatedSettingsPortalRouteImport.update({
+    id: '/portal',
+    path: '/portal',
+    getParentRoute: () => AuthenticatedSettingsRoute,
+  } as any)
+const AuthenticatedSettingsNotificationsRoute =
+  AuthenticatedSettingsNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => AuthenticatedSettingsRoute,
+  } as any)
+const AuthenticatedSettingsLanguageRoute =
+  AuthenticatedSettingsLanguageRouteImport.update({
+    id: '/language',
+    path: '/language',
+    getParentRoute: () => AuthenticatedSettingsRoute,
+  } as any)
+const AuthenticatedSettingsFirmRoute =
+  AuthenticatedSettingsFirmRouteImport.update({
+    id: '/firm',
+    path: '/firm',
+    getParentRoute: () => AuthenticatedSettingsRoute,
+  } as any)
+const AuthenticatedSettingsExportRoute =
+  AuthenticatedSettingsExportRouteImport.update({
+    id: '/export',
+    path: '/export',
+    getParentRoute: () => AuthenticatedSettingsRoute,
+  } as any)
+const AuthenticatedSettingsDangerRoute =
+  AuthenticatedSettingsDangerRouteImport.update({
+    id: '/danger',
+    path: '/danger',
+    getParentRoute: () => AuthenticatedSettingsRoute,
+  } as any)
+const AuthenticatedSettingsCasesRoute =
+  AuthenticatedSettingsCasesRouteImport.update({
+    id: '/cases',
+    path: '/cases',
+    getParentRoute: () => AuthenticatedSettingsRoute,
+  } as any)
+const AuthenticatedSettingsBillingRoute =
+  AuthenticatedSettingsBillingRouteImport.update({
+    id: '/billing',
+    path: '/billing',
     getParentRoute: () => AuthenticatedSettingsRoute,
   } as any)
 const AuthenticatedDocumentsTemplatesRoute =
@@ -345,7 +422,18 @@ export interface FileRoutesByFullPath {
   '/clients/messages': typeof AuthenticatedClientsMessagesRoute
   '/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
   '/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
+  '/settings/billing': typeof AuthenticatedSettingsBillingRoute
+  '/settings/cases': typeof AuthenticatedSettingsCasesRoute
+  '/settings/danger': typeof AuthenticatedSettingsDangerRoute
+  '/settings/export': typeof AuthenticatedSettingsExportRoute
+  '/settings/firm': typeof AuthenticatedSettingsFirmRoute
+  '/settings/language': typeof AuthenticatedSettingsLanguageRoute
+  '/settings/notifications': typeof AuthenticatedSettingsNotificationsRoute
+  '/settings/portal': typeof AuthenticatedSettingsPortalRoute
   '/settings/profile': typeof AuthenticatedSettingsProfileRoute
+  '/settings/security': typeof AuthenticatedSettingsSecurityRoute
+  '/settings/sms': typeof AuthenticatedSettingsSmsRoute
+  '/settings/subscription': typeof AuthenticatedSettingsSubscriptionRoute
   '/team/profile': typeof AuthenticatedTeamProfileRoute
   '/portal/cases': typeof PortalAppCasesRouteWithChildren
   '/portal/dashboard': typeof PortalAppDashboardRoute
@@ -390,7 +478,18 @@ export interface FileRoutesByTo {
   '/clients/messages': typeof AuthenticatedClientsMessagesRoute
   '/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
   '/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
+  '/settings/billing': typeof AuthenticatedSettingsBillingRoute
+  '/settings/cases': typeof AuthenticatedSettingsCasesRoute
+  '/settings/danger': typeof AuthenticatedSettingsDangerRoute
+  '/settings/export': typeof AuthenticatedSettingsExportRoute
+  '/settings/firm': typeof AuthenticatedSettingsFirmRoute
+  '/settings/language': typeof AuthenticatedSettingsLanguageRoute
+  '/settings/notifications': typeof AuthenticatedSettingsNotificationsRoute
+  '/settings/portal': typeof AuthenticatedSettingsPortalRoute
   '/settings/profile': typeof AuthenticatedSettingsProfileRoute
+  '/settings/security': typeof AuthenticatedSettingsSecurityRoute
+  '/settings/sms': typeof AuthenticatedSettingsSmsRoute
+  '/settings/subscription': typeof AuthenticatedSettingsSubscriptionRoute
   '/team/profile': typeof AuthenticatedTeamProfileRoute
   '/portal/cases': typeof PortalAppCasesRouteWithChildren
   '/portal/dashboard': typeof PortalAppDashboardRoute
@@ -441,7 +540,18 @@ export interface FileRoutesById {
   '/_authenticated/clients/messages': typeof AuthenticatedClientsMessagesRoute
   '/_authenticated/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
   '/_authenticated/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
+  '/_authenticated/settings/billing': typeof AuthenticatedSettingsBillingRoute
+  '/_authenticated/settings/cases': typeof AuthenticatedSettingsCasesRoute
+  '/_authenticated/settings/danger': typeof AuthenticatedSettingsDangerRoute
+  '/_authenticated/settings/export': typeof AuthenticatedSettingsExportRoute
+  '/_authenticated/settings/firm': typeof AuthenticatedSettingsFirmRoute
+  '/_authenticated/settings/language': typeof AuthenticatedSettingsLanguageRoute
+  '/_authenticated/settings/notifications': typeof AuthenticatedSettingsNotificationsRoute
+  '/_authenticated/settings/portal': typeof AuthenticatedSettingsPortalRoute
   '/_authenticated/settings/profile': typeof AuthenticatedSettingsProfileRoute
+  '/_authenticated/settings/security': typeof AuthenticatedSettingsSecurityRoute
+  '/_authenticated/settings/sms': typeof AuthenticatedSettingsSmsRoute
+  '/_authenticated/settings/subscription': typeof AuthenticatedSettingsSubscriptionRoute
   '/_authenticated/team/profile': typeof AuthenticatedTeamProfileRoute
   '/portal/_app/cases': typeof PortalAppCasesRouteWithChildren
   '/portal/_app/dashboard': typeof PortalAppDashboardRoute
@@ -491,7 +601,18 @@ export interface FileRouteTypes {
     | '/clients/messages'
     | '/documents/expiring'
     | '/documents/templates'
+    | '/settings/billing'
+    | '/settings/cases'
+    | '/settings/danger'
+    | '/settings/export'
+    | '/settings/firm'
+    | '/settings/language'
+    | '/settings/notifications'
+    | '/settings/portal'
     | '/settings/profile'
+    | '/settings/security'
+    | '/settings/sms'
+    | '/settings/subscription'
     | '/team/profile'
     | '/portal/cases'
     | '/portal/dashboard'
@@ -536,7 +657,18 @@ export interface FileRouteTypes {
     | '/clients/messages'
     | '/documents/expiring'
     | '/documents/templates'
+    | '/settings/billing'
+    | '/settings/cases'
+    | '/settings/danger'
+    | '/settings/export'
+    | '/settings/firm'
+    | '/settings/language'
+    | '/settings/notifications'
+    | '/settings/portal'
     | '/settings/profile'
+    | '/settings/security'
+    | '/settings/sms'
+    | '/settings/subscription'
     | '/team/profile'
     | '/portal/cases'
     | '/portal/dashboard'
@@ -586,7 +718,18 @@ export interface FileRouteTypes {
     | '/_authenticated/clients/messages'
     | '/_authenticated/documents/expiring'
     | '/_authenticated/documents/templates'
+    | '/_authenticated/settings/billing'
+    | '/_authenticated/settings/cases'
+    | '/_authenticated/settings/danger'
+    | '/_authenticated/settings/export'
+    | '/_authenticated/settings/firm'
+    | '/_authenticated/settings/language'
+    | '/_authenticated/settings/notifications'
+    | '/_authenticated/settings/portal'
     | '/_authenticated/settings/profile'
+    | '/_authenticated/settings/security'
+    | '/_authenticated/settings/sms'
+    | '/_authenticated/settings/subscription'
     | '/_authenticated/team/profile'
     | '/portal/_app/cases'
     | '/portal/_app/dashboard'
@@ -870,11 +1013,88 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTeamProfileRouteImport
       parentRoute: typeof AuthenticatedTeamRoute
     }
+    '/_authenticated/settings/subscription': {
+      id: '/_authenticated/settings/subscription'
+      path: '/subscription'
+      fullPath: '/settings/subscription'
+      preLoaderRoute: typeof AuthenticatedSettingsSubscriptionRouteImport
+      parentRoute: typeof AuthenticatedSettingsRoute
+    }
+    '/_authenticated/settings/sms': {
+      id: '/_authenticated/settings/sms'
+      path: '/sms'
+      fullPath: '/settings/sms'
+      preLoaderRoute: typeof AuthenticatedSettingsSmsRouteImport
+      parentRoute: typeof AuthenticatedSettingsRoute
+    }
+    '/_authenticated/settings/security': {
+      id: '/_authenticated/settings/security'
+      path: '/security'
+      fullPath: '/settings/security'
+      preLoaderRoute: typeof AuthenticatedSettingsSecurityRouteImport
+      parentRoute: typeof AuthenticatedSettingsRoute
+    }
     '/_authenticated/settings/profile': {
       id: '/_authenticated/settings/profile'
       path: '/profile'
       fullPath: '/settings/profile'
       preLoaderRoute: typeof AuthenticatedSettingsProfileRouteImport
+      parentRoute: typeof AuthenticatedSettingsRoute
+    }
+    '/_authenticated/settings/portal': {
+      id: '/_authenticated/settings/portal'
+      path: '/portal'
+      fullPath: '/settings/portal'
+      preLoaderRoute: typeof AuthenticatedSettingsPortalRouteImport
+      parentRoute: typeof AuthenticatedSettingsRoute
+    }
+    '/_authenticated/settings/notifications': {
+      id: '/_authenticated/settings/notifications'
+      path: '/notifications'
+      fullPath: '/settings/notifications'
+      preLoaderRoute: typeof AuthenticatedSettingsNotificationsRouteImport
+      parentRoute: typeof AuthenticatedSettingsRoute
+    }
+    '/_authenticated/settings/language': {
+      id: '/_authenticated/settings/language'
+      path: '/language'
+      fullPath: '/settings/language'
+      preLoaderRoute: typeof AuthenticatedSettingsLanguageRouteImport
+      parentRoute: typeof AuthenticatedSettingsRoute
+    }
+    '/_authenticated/settings/firm': {
+      id: '/_authenticated/settings/firm'
+      path: '/firm'
+      fullPath: '/settings/firm'
+      preLoaderRoute: typeof AuthenticatedSettingsFirmRouteImport
+      parentRoute: typeof AuthenticatedSettingsRoute
+    }
+    '/_authenticated/settings/export': {
+      id: '/_authenticated/settings/export'
+      path: '/export'
+      fullPath: '/settings/export'
+      preLoaderRoute: typeof AuthenticatedSettingsExportRouteImport
+      parentRoute: typeof AuthenticatedSettingsRoute
+    }
+    '/_authenticated/settings/danger': {
+      id: '/_authenticated/settings/danger'
+      path: '/danger'
+      fullPath: '/settings/danger'
+      preLoaderRoute: typeof AuthenticatedSettingsDangerRouteImport
+      parentRoute: typeof AuthenticatedSettingsRoute
+    }
+    '/_authenticated/settings/cases': {
+      id: '/_authenticated/settings/cases'
+      path: '/cases'
+      fullPath: '/settings/cases'
+      preLoaderRoute: typeof AuthenticatedSettingsCasesRouteImport
+      parentRoute: typeof AuthenticatedSettingsRoute
+    }
+    '/_authenticated/settings/billing': {
+      id: '/_authenticated/settings/billing'
+      path: '/billing'
+      fullPath: '/settings/billing'
+      preLoaderRoute: typeof AuthenticatedSettingsBillingRouteImport
       parentRoute: typeof AuthenticatedSettingsRoute
     }
     '/_authenticated/documents/templates': {
@@ -1059,11 +1279,35 @@ const AuthenticatedDocumentsRouteWithChildren =
   )
 
 interface AuthenticatedSettingsRouteChildren {
+  AuthenticatedSettingsBillingRoute: typeof AuthenticatedSettingsBillingRoute
+  AuthenticatedSettingsCasesRoute: typeof AuthenticatedSettingsCasesRoute
+  AuthenticatedSettingsDangerRoute: typeof AuthenticatedSettingsDangerRoute
+  AuthenticatedSettingsExportRoute: typeof AuthenticatedSettingsExportRoute
+  AuthenticatedSettingsFirmRoute: typeof AuthenticatedSettingsFirmRoute
+  AuthenticatedSettingsLanguageRoute: typeof AuthenticatedSettingsLanguageRoute
+  AuthenticatedSettingsNotificationsRoute: typeof AuthenticatedSettingsNotificationsRoute
+  AuthenticatedSettingsPortalRoute: typeof AuthenticatedSettingsPortalRoute
   AuthenticatedSettingsProfileRoute: typeof AuthenticatedSettingsProfileRoute
+  AuthenticatedSettingsSecurityRoute: typeof AuthenticatedSettingsSecurityRoute
+  AuthenticatedSettingsSmsRoute: typeof AuthenticatedSettingsSmsRoute
+  AuthenticatedSettingsSubscriptionRoute: typeof AuthenticatedSettingsSubscriptionRoute
 }
 
 const AuthenticatedSettingsRouteChildren: AuthenticatedSettingsRouteChildren = {
+  AuthenticatedSettingsBillingRoute: AuthenticatedSettingsBillingRoute,
+  AuthenticatedSettingsCasesRoute: AuthenticatedSettingsCasesRoute,
+  AuthenticatedSettingsDangerRoute: AuthenticatedSettingsDangerRoute,
+  AuthenticatedSettingsExportRoute: AuthenticatedSettingsExportRoute,
+  AuthenticatedSettingsFirmRoute: AuthenticatedSettingsFirmRoute,
+  AuthenticatedSettingsLanguageRoute: AuthenticatedSettingsLanguageRoute,
+  AuthenticatedSettingsNotificationsRoute:
+    AuthenticatedSettingsNotificationsRoute,
+  AuthenticatedSettingsPortalRoute: AuthenticatedSettingsPortalRoute,
   AuthenticatedSettingsProfileRoute: AuthenticatedSettingsProfileRoute,
+  AuthenticatedSettingsSecurityRoute: AuthenticatedSettingsSecurityRoute,
+  AuthenticatedSettingsSmsRoute: AuthenticatedSettingsSmsRoute,
+  AuthenticatedSettingsSubscriptionRoute:
+    AuthenticatedSettingsSubscriptionRoute,
 }
 
 const AuthenticatedSettingsRouteWithChildren =
