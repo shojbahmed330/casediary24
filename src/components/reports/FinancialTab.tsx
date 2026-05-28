@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { Link } from "@tanstack/react-router";
 import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis, Legend } from "recharts";
 import { Banknote, TrendingUp, AlertCircle, Percent } from "lucide-react";
 import { Card } from "@/components/cd/Card";
@@ -147,14 +148,20 @@ export function FinancialTab({
         <Card title={t("reports.fin.overdueInvoices")}>
           <ul className="divide-y divide-border">
             {d.overdue_list.slice(0, 10).map((o) => (
-              <li key={o.invoice_id} className="py-2.5 flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="text-sm font-medium truncate">{o.client_name}</p>
-                  <p className="text-[11px] text-text-secondary">
-                    {o.invoice_number ?? "—"} · {t("reports.fin.daysOverdue", { days: bnDigits(o.days_overdue) })}
-                  </p>
-                </div>
-                <span className="text-sm font-semibold text-red-600 tabular-nums shrink-0">{formatFullAmount(Number(o.amount))}</span>
+              <li key={o.invoice_id}>
+                <Link
+                  to="/billing/$invoiceId"
+                  params={{ invoiceId: o.invoice_id }}
+                  className="py-2.5 flex items-center justify-between gap-3 hover:bg-muted/50 -mx-2 px-2 rounded-md"
+                >
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium truncate">{o.client_name}</p>
+                    <p className="text-[11px] text-text-secondary">
+                      {o.invoice_number ?? "—"} · {t("reports.fin.daysOverdue", { days: bnDigits(o.days_overdue) })}
+                    </p>
+                  </div>
+                  <span className="text-sm font-semibold text-red-600 tabular-nums shrink-0">{formatFullAmount(Number(o.amount))}</span>
+                </Link>
               </li>
             ))}
           </ul>
