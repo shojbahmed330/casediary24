@@ -53,6 +53,7 @@ import { Route as AuthenticatedSettingsPortalRouteImport } from './routes/_authe
 import { Route as AuthenticatedSettingsNotificationsRouteImport } from './routes/_authenticated/settings.notifications'
 import { Route as AuthenticatedSettingsLanguageRouteImport } from './routes/_authenticated/settings.language'
 import { Route as AuthenticatedSettingsFirmRouteImport } from './routes/_authenticated/settings.firm'
+import { Route as AuthenticatedSettingsExportRouteImport } from './routes/_authenticated/settings.export'
 import { Route as AuthenticatedSettingsCasesRouteImport } from './routes/_authenticated/settings.cases'
 import { Route as AuthenticatedSettingsBillingRouteImport } from './routes/_authenticated/settings.billing'
 import { Route as AuthenticatedDocumentsTemplatesRouteImport } from './routes/_authenticated/documents.templates'
@@ -296,6 +297,12 @@ const AuthenticatedSettingsFirmRoute =
     path: '/firm',
     getParentRoute: () => AuthenticatedSettingsRoute,
   } as any)
+const AuthenticatedSettingsExportRoute =
+  AuthenticatedSettingsExportRouteImport.update({
+    id: '/export',
+    path: '/export',
+    getParentRoute: () => AuthenticatedSettingsRoute,
+  } as any)
 const AuthenticatedSettingsCasesRoute =
   AuthenticatedSettingsCasesRouteImport.update({
     id: '/cases',
@@ -410,6 +417,7 @@ export interface FileRoutesByFullPath {
   '/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
   '/settings/billing': typeof AuthenticatedSettingsBillingRoute
   '/settings/cases': typeof AuthenticatedSettingsCasesRoute
+  '/settings/export': typeof AuthenticatedSettingsExportRoute
   '/settings/firm': typeof AuthenticatedSettingsFirmRoute
   '/settings/language': typeof AuthenticatedSettingsLanguageRoute
   '/settings/notifications': typeof AuthenticatedSettingsNotificationsRoute
@@ -464,6 +472,7 @@ export interface FileRoutesByTo {
   '/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
   '/settings/billing': typeof AuthenticatedSettingsBillingRoute
   '/settings/cases': typeof AuthenticatedSettingsCasesRoute
+  '/settings/export': typeof AuthenticatedSettingsExportRoute
   '/settings/firm': typeof AuthenticatedSettingsFirmRoute
   '/settings/language': typeof AuthenticatedSettingsLanguageRoute
   '/settings/notifications': typeof AuthenticatedSettingsNotificationsRoute
@@ -524,6 +533,7 @@ export interface FileRoutesById {
   '/_authenticated/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
   '/_authenticated/settings/billing': typeof AuthenticatedSettingsBillingRoute
   '/_authenticated/settings/cases': typeof AuthenticatedSettingsCasesRoute
+  '/_authenticated/settings/export': typeof AuthenticatedSettingsExportRoute
   '/_authenticated/settings/firm': typeof AuthenticatedSettingsFirmRoute
   '/_authenticated/settings/language': typeof AuthenticatedSettingsLanguageRoute
   '/_authenticated/settings/notifications': typeof AuthenticatedSettingsNotificationsRoute
@@ -583,6 +593,7 @@ export interface FileRouteTypes {
     | '/documents/templates'
     | '/settings/billing'
     | '/settings/cases'
+    | '/settings/export'
     | '/settings/firm'
     | '/settings/language'
     | '/settings/notifications'
@@ -637,6 +648,7 @@ export interface FileRouteTypes {
     | '/documents/templates'
     | '/settings/billing'
     | '/settings/cases'
+    | '/settings/export'
     | '/settings/firm'
     | '/settings/language'
     | '/settings/notifications'
@@ -696,6 +708,7 @@ export interface FileRouteTypes {
     | '/_authenticated/documents/templates'
     | '/_authenticated/settings/billing'
     | '/_authenticated/settings/cases'
+    | '/_authenticated/settings/export'
     | '/_authenticated/settings/firm'
     | '/_authenticated/settings/language'
     | '/_authenticated/settings/notifications'
@@ -1043,6 +1056,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSettingsFirmRouteImport
       parentRoute: typeof AuthenticatedSettingsRoute
     }
+    '/_authenticated/settings/export': {
+      id: '/_authenticated/settings/export'
+      path: '/export'
+      fullPath: '/settings/export'
+      preLoaderRoute: typeof AuthenticatedSettingsExportRouteImport
+      parentRoute: typeof AuthenticatedSettingsRoute
+    }
     '/_authenticated/settings/cases': {
       id: '/_authenticated/settings/cases'
       path: '/cases'
@@ -1241,6 +1261,7 @@ const AuthenticatedDocumentsRouteWithChildren =
 interface AuthenticatedSettingsRouteChildren {
   AuthenticatedSettingsBillingRoute: typeof AuthenticatedSettingsBillingRoute
   AuthenticatedSettingsCasesRoute: typeof AuthenticatedSettingsCasesRoute
+  AuthenticatedSettingsExportRoute: typeof AuthenticatedSettingsExportRoute
   AuthenticatedSettingsFirmRoute: typeof AuthenticatedSettingsFirmRoute
   AuthenticatedSettingsLanguageRoute: typeof AuthenticatedSettingsLanguageRoute
   AuthenticatedSettingsNotificationsRoute: typeof AuthenticatedSettingsNotificationsRoute
@@ -1254,6 +1275,7 @@ interface AuthenticatedSettingsRouteChildren {
 const AuthenticatedSettingsRouteChildren: AuthenticatedSettingsRouteChildren = {
   AuthenticatedSettingsBillingRoute: AuthenticatedSettingsBillingRoute,
   AuthenticatedSettingsCasesRoute: AuthenticatedSettingsCasesRoute,
+  AuthenticatedSettingsExportRoute: AuthenticatedSettingsExportRoute,
   AuthenticatedSettingsFirmRoute: AuthenticatedSettingsFirmRoute,
   AuthenticatedSettingsLanguageRoute: AuthenticatedSettingsLanguageRoute,
   AuthenticatedSettingsNotificationsRoute:
