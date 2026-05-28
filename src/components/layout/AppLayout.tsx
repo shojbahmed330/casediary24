@@ -10,6 +10,9 @@ import { TrialBanner } from "@/components/settings/TrialBanner";
 import { NotificationCenter } from "@/components/notifications/NotificationCenter";
 import { PushPermissionSheet } from "@/components/notifications/PushPermissionSheet";
 import { AISpeedDialFab } from "@/components/ai/AISpeedDialFab";
+import { OfflineBanner } from "@/components/layout/OfflineBanner";
+import { InstallBanner } from "@/components/pwa/InstallBanner";
+import { IOSInstallSheet } from "@/components/pwa/IOSInstallSheet";
 import { useReminderProcessor } from "@/hooks/useReminderProcessor";
 import { useAuth } from "@/contexts/AuthContext";
 import { useUnreadCount } from "@/hooks/useNotifications";
@@ -53,6 +56,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
       <div className="md:ml-[260px] flex flex-col min-h-screen">
         <MobileHeader onBellClick={() => setNotifOpen(true)} />
         <DesktopHeader onBellClick={() => setNotifOpen(true)} />
+        <OfflineBanner />
         <HearingReminderBanner />
         <TaskReminderBanner />
         <TrialBanner />
@@ -68,6 +72,8 @@ export function AppLayout({ children }: { children: ReactNode }) {
       <MoreSheet open={moreOpen} onClose={() => setMoreOpen(false)} />
       <NotificationCenter open={notifOpen} onClose={() => setNotifOpen(false)} />
       <PushPermissionSheet />
+      <InstallBanner />
+      <IOSInstallSheet />
     </div>
   );
 }
