@@ -173,8 +173,18 @@ export function useGlobalSearch() {
         e.preventDefault(); setOpen(true);
       }
     };
+    const onOpen = () => setOpen(true);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("casediary:open-search", onOpen);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("casediary:open-search", onOpen);
+    };
   }, []);
   return { open, setOpen };
+}
+
+/** Trigger the global search palette from anywhere. */
+export function triggerGlobalSearch() {
+  if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("casediary:open-search"));
 }
