@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
 import { PageHeader } from "@/components/cd/PageHeader";
 import { SettingsNav } from "@/components/settings/SettingsNav";
+import { InstallCTACard } from "@/components/pwa/InstallCTACard";
 
 export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({ meta: [{ title: i18n.t("pages.settings.metaTitle") }] }),
@@ -14,6 +15,7 @@ function Page() {
   return (
     <div className="pb-12 max-w-3xl mx-auto">
       <PageHeader title={t("settings.title")} subtitle={t("settings.subtitle")} />
+      <InstallCTACard />
       <SettingsNav />
     </div>
   );
