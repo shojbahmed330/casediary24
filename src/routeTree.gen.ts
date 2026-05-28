@@ -59,6 +59,7 @@ import { Route as AuthenticatedSettingsExportRouteImport } from './routes/_authe
 import { Route as AuthenticatedSettingsDangerRouteImport } from './routes/_authenticated/settings.danger'
 import { Route as AuthenticatedSettingsCasesRouteImport } from './routes/_authenticated/settings.cases'
 import { Route as AuthenticatedSettingsBillingRouteImport } from './routes/_authenticated/settings.billing'
+import { Route as AuthenticatedSettingsAuditRouteImport } from './routes/_authenticated/settings.audit'
 import { Route as AuthenticatedDocumentsTemplatesRouteImport } from './routes/_authenticated/documents.templates'
 import { Route as AuthenticatedDocumentsExpiringRouteImport } from './routes/_authenticated/documents.expiring'
 import { Route as AuthenticatedClientsMessagesRouteImport } from './routes/_authenticated/clients.messages'
@@ -334,6 +335,12 @@ const AuthenticatedSettingsBillingRoute =
     path: '/billing',
     getParentRoute: () => AuthenticatedSettingsRoute,
   } as any)
+const AuthenticatedSettingsAuditRoute =
+  AuthenticatedSettingsAuditRouteImport.update({
+    id: '/audit',
+    path: '/audit',
+    getParentRoute: () => AuthenticatedSettingsRoute,
+  } as any)
 const AuthenticatedDocumentsTemplatesRoute =
   AuthenticatedDocumentsTemplatesRouteImport.update({
     id: '/templates',
@@ -436,6 +443,7 @@ export interface FileRoutesByFullPath {
   '/clients/messages': typeof AuthenticatedClientsMessagesRoute
   '/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
   '/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
+  '/settings/audit': typeof AuthenticatedSettingsAuditRoute
   '/settings/billing': typeof AuthenticatedSettingsBillingRoute
   '/settings/cases': typeof AuthenticatedSettingsCasesRoute
   '/settings/danger': typeof AuthenticatedSettingsDangerRoute
@@ -494,6 +502,7 @@ export interface FileRoutesByTo {
   '/clients/messages': typeof AuthenticatedClientsMessagesRoute
   '/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
   '/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
+  '/settings/audit': typeof AuthenticatedSettingsAuditRoute
   '/settings/billing': typeof AuthenticatedSettingsBillingRoute
   '/settings/cases': typeof AuthenticatedSettingsCasesRoute
   '/settings/danger': typeof AuthenticatedSettingsDangerRoute
@@ -558,6 +567,7 @@ export interface FileRoutesById {
   '/_authenticated/clients/messages': typeof AuthenticatedClientsMessagesRoute
   '/_authenticated/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
   '/_authenticated/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
+  '/_authenticated/settings/audit': typeof AuthenticatedSettingsAuditRoute
   '/_authenticated/settings/billing': typeof AuthenticatedSettingsBillingRoute
   '/_authenticated/settings/cases': typeof AuthenticatedSettingsCasesRoute
   '/_authenticated/settings/danger': typeof AuthenticatedSettingsDangerRoute
@@ -621,6 +631,7 @@ export interface FileRouteTypes {
     | '/clients/messages'
     | '/documents/expiring'
     | '/documents/templates'
+    | '/settings/audit'
     | '/settings/billing'
     | '/settings/cases'
     | '/settings/danger'
@@ -679,6 +690,7 @@ export interface FileRouteTypes {
     | '/clients/messages'
     | '/documents/expiring'
     | '/documents/templates'
+    | '/settings/audit'
     | '/settings/billing'
     | '/settings/cases'
     | '/settings/danger'
@@ -742,6 +754,7 @@ export interface FileRouteTypes {
     | '/_authenticated/clients/messages'
     | '/_authenticated/documents/expiring'
     | '/_authenticated/documents/templates'
+    | '/_authenticated/settings/audit'
     | '/_authenticated/settings/billing'
     | '/_authenticated/settings/cases'
     | '/_authenticated/settings/danger'
@@ -1137,6 +1150,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSettingsBillingRouteImport
       parentRoute: typeof AuthenticatedSettingsRoute
     }
+    '/_authenticated/settings/audit': {
+      id: '/_authenticated/settings/audit'
+      path: '/audit'
+      fullPath: '/settings/audit'
+      preLoaderRoute: typeof AuthenticatedSettingsAuditRouteImport
+      parentRoute: typeof AuthenticatedSettingsRoute
+    }
     '/_authenticated/documents/templates': {
       id: '/_authenticated/documents/templates'
       path: '/templates'
@@ -1319,6 +1339,7 @@ const AuthenticatedDocumentsRouteWithChildren =
   )
 
 interface AuthenticatedSettingsRouteChildren {
+  AuthenticatedSettingsAuditRoute: typeof AuthenticatedSettingsAuditRoute
   AuthenticatedSettingsBillingRoute: typeof AuthenticatedSettingsBillingRoute
   AuthenticatedSettingsCasesRoute: typeof AuthenticatedSettingsCasesRoute
   AuthenticatedSettingsDangerRoute: typeof AuthenticatedSettingsDangerRoute
@@ -1334,6 +1355,7 @@ interface AuthenticatedSettingsRouteChildren {
 }
 
 const AuthenticatedSettingsRouteChildren: AuthenticatedSettingsRouteChildren = {
+  AuthenticatedSettingsAuditRoute: AuthenticatedSettingsAuditRoute,
   AuthenticatedSettingsBillingRoute: AuthenticatedSettingsBillingRoute,
   AuthenticatedSettingsCasesRoute: AuthenticatedSettingsCasesRoute,
   AuthenticatedSettingsDangerRoute: AuthenticatedSettingsDangerRoute,
