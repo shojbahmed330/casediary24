@@ -72,15 +72,19 @@ export function WhatsAppBusinessCard() {
 
   return (
     <SettingsCard
-      title={
-        <span className="inline-flex items-center gap-2">
-          <MessageCircle className="w-4 h-4 text-green-600" />
-          WhatsApp Business API
-          {configured && <CheckCircle2 className="w-4 h-4 text-emerald-600" />}
-        </span>
-      }
+      title="WhatsApp Business API"
       description="Send hearing reminders, invoices and client messages through your verified WhatsApp Business number (Meta Cloud API)."
     >
+      <div className="flex items-center gap-2 -mt-1 mb-3 text-xs text-text-secondary">
+        <MessageCircle className="w-3.5 h-3.5 text-green-600" />
+        {configured ? (
+          <span className="inline-flex items-center gap-1 text-emerald-700">
+            <CheckCircle2 className="w-3.5 h-3.5" /> Connected
+          </span>
+        ) : (
+          <span>Not configured</span>
+        )}
+      </div>
       {!loaded ? (
         <div className="flex items-center gap-2 text-sm text-text-secondary">
           <Loader2 className="w-4 h-4 animate-spin" /> Loading…
