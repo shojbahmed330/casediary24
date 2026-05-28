@@ -74,6 +74,7 @@ export function AddCaseSheet({
   };
 
   return (
+    <>
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="bottom" className="h-[92vh] overflow-y-auto p-0 rounded-t-2xl">
         <SheetHeader className="sticky top-0 bg-card z-10 px-4 py-3 border-b">
