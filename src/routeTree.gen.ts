@@ -57,6 +57,7 @@ import { Route as AuthenticatedSettingsNotificationsRouteImport } from './routes
 import { Route as AuthenticatedSettingsLanguageRouteImport } from './routes/_authenticated/settings.language'
 import { Route as AuthenticatedSettingsFirmRouteImport } from './routes/_authenticated/settings.firm'
 import { Route as AuthenticatedSettingsExportRouteImport } from './routes/_authenticated/settings.export'
+import { Route as AuthenticatedSettingsEmailTemplatesRouteImport } from './routes/_authenticated/settings.email-templates'
 import { Route as AuthenticatedSettingsDangerRouteImport } from './routes/_authenticated/settings.danger'
 import { Route as AuthenticatedSettingsCasesRouteImport } from './routes/_authenticated/settings.cases'
 import { Route as AuthenticatedSettingsBillingRouteImport } from './routes/_authenticated/settings.billing'
@@ -323,6 +324,12 @@ const AuthenticatedSettingsExportRoute =
     path: '/export',
     getParentRoute: () => AuthenticatedSettingsRoute,
   } as any)
+const AuthenticatedSettingsEmailTemplatesRoute =
+  AuthenticatedSettingsEmailTemplatesRouteImport.update({
+    id: '/email-templates',
+    path: '/email-templates',
+    getParentRoute: () => AuthenticatedSettingsRoute,
+  } as any)
 const AuthenticatedSettingsDangerRoute =
   AuthenticatedSettingsDangerRouteImport.update({
     id: '/danger',
@@ -454,6 +461,7 @@ export interface FileRoutesByFullPath {
   '/settings/billing': typeof AuthenticatedSettingsBillingRoute
   '/settings/cases': typeof AuthenticatedSettingsCasesRoute
   '/settings/danger': typeof AuthenticatedSettingsDangerRoute
+  '/settings/email-templates': typeof AuthenticatedSettingsEmailTemplatesRoute
   '/settings/export': typeof AuthenticatedSettingsExportRoute
   '/settings/firm': typeof AuthenticatedSettingsFirmRoute
   '/settings/language': typeof AuthenticatedSettingsLanguageRoute
@@ -514,6 +522,7 @@ export interface FileRoutesByTo {
   '/settings/billing': typeof AuthenticatedSettingsBillingRoute
   '/settings/cases': typeof AuthenticatedSettingsCasesRoute
   '/settings/danger': typeof AuthenticatedSettingsDangerRoute
+  '/settings/email-templates': typeof AuthenticatedSettingsEmailTemplatesRoute
   '/settings/export': typeof AuthenticatedSettingsExportRoute
   '/settings/firm': typeof AuthenticatedSettingsFirmRoute
   '/settings/language': typeof AuthenticatedSettingsLanguageRoute
@@ -580,6 +589,7 @@ export interface FileRoutesById {
   '/_authenticated/settings/billing': typeof AuthenticatedSettingsBillingRoute
   '/_authenticated/settings/cases': typeof AuthenticatedSettingsCasesRoute
   '/_authenticated/settings/danger': typeof AuthenticatedSettingsDangerRoute
+  '/_authenticated/settings/email-templates': typeof AuthenticatedSettingsEmailTemplatesRoute
   '/_authenticated/settings/export': typeof AuthenticatedSettingsExportRoute
   '/_authenticated/settings/firm': typeof AuthenticatedSettingsFirmRoute
   '/_authenticated/settings/language': typeof AuthenticatedSettingsLanguageRoute
@@ -645,6 +655,7 @@ export interface FileRouteTypes {
     | '/settings/billing'
     | '/settings/cases'
     | '/settings/danger'
+    | '/settings/email-templates'
     | '/settings/export'
     | '/settings/firm'
     | '/settings/language'
@@ -705,6 +716,7 @@ export interface FileRouteTypes {
     | '/settings/billing'
     | '/settings/cases'
     | '/settings/danger'
+    | '/settings/email-templates'
     | '/settings/export'
     | '/settings/firm'
     | '/settings/language'
@@ -770,6 +782,7 @@ export interface FileRouteTypes {
     | '/_authenticated/settings/billing'
     | '/_authenticated/settings/cases'
     | '/_authenticated/settings/danger'
+    | '/_authenticated/settings/email-templates'
     | '/_authenticated/settings/export'
     | '/_authenticated/settings/firm'
     | '/_authenticated/settings/language'
@@ -1148,6 +1161,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSettingsExportRouteImport
       parentRoute: typeof AuthenticatedSettingsRoute
     }
+    '/_authenticated/settings/email-templates': {
+      id: '/_authenticated/settings/email-templates'
+      path: '/email-templates'
+      fullPath: '/settings/email-templates'
+      preLoaderRoute: typeof AuthenticatedSettingsEmailTemplatesRouteImport
+      parentRoute: typeof AuthenticatedSettingsRoute
+    }
     '/_authenticated/settings/danger': {
       id: '/_authenticated/settings/danger'
       path: '/danger'
@@ -1362,6 +1382,7 @@ interface AuthenticatedSettingsRouteChildren {
   AuthenticatedSettingsBillingRoute: typeof AuthenticatedSettingsBillingRoute
   AuthenticatedSettingsCasesRoute: typeof AuthenticatedSettingsCasesRoute
   AuthenticatedSettingsDangerRoute: typeof AuthenticatedSettingsDangerRoute
+  AuthenticatedSettingsEmailTemplatesRoute: typeof AuthenticatedSettingsEmailTemplatesRoute
   AuthenticatedSettingsExportRoute: typeof AuthenticatedSettingsExportRoute
   AuthenticatedSettingsFirmRoute: typeof AuthenticatedSettingsFirmRoute
   AuthenticatedSettingsLanguageRoute: typeof AuthenticatedSettingsLanguageRoute
@@ -1378,6 +1399,8 @@ const AuthenticatedSettingsRouteChildren: AuthenticatedSettingsRouteChildren = {
   AuthenticatedSettingsBillingRoute: AuthenticatedSettingsBillingRoute,
   AuthenticatedSettingsCasesRoute: AuthenticatedSettingsCasesRoute,
   AuthenticatedSettingsDangerRoute: AuthenticatedSettingsDangerRoute,
+  AuthenticatedSettingsEmailTemplatesRoute:
+    AuthenticatedSettingsEmailTemplatesRoute,
   AuthenticatedSettingsExportRoute: AuthenticatedSettingsExportRoute,
   AuthenticatedSettingsFirmRoute: AuthenticatedSettingsFirmRoute,
   AuthenticatedSettingsLanguageRoute: AuthenticatedSettingsLanguageRoute,
