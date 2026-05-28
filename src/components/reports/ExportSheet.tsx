@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Printer, FileText, FileSpreadsheet, X } from "lucide-react";
 import { downloadCSV, toCSV } from "@/utils/csvExport";
+import { downloadPDFReport, type PDFTableSection } from "@/utils/pdfExport";
 
 export type CSVDataset = {
   filename: string;
@@ -11,16 +12,44 @@ export function ExportSheet({
   open,
   onClose,
   csvDatasets,
+  pdfTitle,
+  pdfSubtitle,
 }: {
   open: boolean;
   onClose: () => void;
   csvDatasets?: CSVDataset[];
+  pdfTitle?: string;
+  pdfSubtitle?: string;
 }) {
   const { t } = useTranslation();
   if (!open) return null;
 
   const handleCsv = (ds: CSVDataset) => {
     downloadCSV(ds.filename, toCSV(ds.rows));
+    onClose();
+  };
+
+  const handlePdf = () => {
+    const sections: PDFTableSection[] = (csvDatasets ?? [])
+      .filter((ds) => ds.rows.length)
+      .map((ds) => {
+        const cols = Object.keys(ds.rows[0] ?? {});
+        return {
+          title: ds.filename.replace(/\.csv$/i, ""),
+          columns: cols,
+          rows: ds.rows.map((r) => cols.map((c) => {
+            const v = (r as Record<string, unknown>)[c];
+            return v == null ? "" : typeof v === "object" ? JSON.stringify(v) : String(v);
+          })),
+        };
+      });
+    if (!sections.length) { window.print(); onClose(); return; }
+    downloadPDFReport({
+      title: pdfTitle || t("reports.title"),
+      subtitle: pdfSubtitle || new Date().toLocaleDateString(),
+      sections,
+      footer: "CaseDiary",
+    }, `casediary-report-${new Date().toISOString().slice(0, 10)}.pdf`);
     onClose();
   };
 
@@ -44,7 +73,7 @@ export function ExportSheet({
             </div>
           </button>
           <button
-            onClick={() => { window.print(); onClose(); }}
+            onClick={handlePdf}
             className="w-full min-h-[52px] flex items-center gap-3 px-4 rounded-xl border border-border hover:bg-muted text-left"
           >
             <FileText className="w-5 h-5 text-primary" />

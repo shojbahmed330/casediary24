@@ -4,6 +4,7 @@ import { Bell } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { usePushNotifications } from "@/hooks/usePushNotifications";
+import { usePushSubscription } from "@/hooks/usePushSubscription";
 import { showSuccessToast } from "@/utils/showToast";
 
 const STORAGE_KEY = "casediary_push_asked";
@@ -11,7 +12,8 @@ const DELAY_DAYS = 3;
 
 export function PushPermissionSheet() {
   const { t } = useTranslation();
-  const { permission, requestPermission, isSupported } = usePushNotifications();
+  const { permission, isSupported } = usePushNotifications();
+  const { subscribe } = usePushSubscription();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -27,7 +29,7 @@ export function PushPermissionSheet() {
   }, [isSupported, permission]);
 
   const handleEnable = async () => {
-    const ok = await requestPermission();
+    const ok = await subscribe();
     localStorage.setItem(STORAGE_KEY, String(Date.now()));
     setOpen(false);
     if (ok) showSuccessToast(t("notifications.push.enabled"));

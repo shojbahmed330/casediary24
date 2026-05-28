@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { ChevronLeft, ChevronRight, Plus, Bell } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus, Bell, CalendarPlus } from "lucide-react";
 import i18n from "@/i18n";
 import { Button } from "@/components/cd/Button";
 import { MonthlyCalendar } from "@/components/calendar/MonthlyCalendar";
@@ -11,6 +11,7 @@ import { DayDetailSheet } from "@/components/calendar/DayDetailSheet";
 import { AddPersonalEventSheet } from "@/components/calendar/AddPersonalEventSheet";
 import { AddHearingSheet } from "@/components/cases/AddHearingSheet";
 import { WheelMonthYearPicker } from "@/components/calendar/WheelMonthYearPicker";
+import { CalendarSyncSheet } from "@/components/calendar/CalendarSyncSheet";
 import { useCalendarMonth, useCalendarStats } from "@/hooks/useCalendar";
 import { addDays, localeDigits, startOfWeek } from "@/utils/bengaliCalendar";
 import { formatLocaleDate } from "@/utils/formatLocale";
@@ -37,6 +38,7 @@ function CalendarPage() {
   const [hearingSheet, setHearingSheet] = useState<{ open: boolean; date?: string }>({ open: false });
   const [eventSheet, setEventSheet] = useState<{ open: boolean; date?: string }>({ open: false });
   const [wheelOpen, setWheelOpen] = useState(false);
+  const [syncOpen, setSyncOpen] = useState(false);
 
   const year = cursor.getFullYear();
   const month0 = cursor.getMonth();
@@ -119,9 +121,14 @@ function CalendarPage() {
       )}
       {view === "agenda" && <AgendaView filter={agendaFilter} onFilterChange={setAgendaFilter} />}
 
-      <a href="/calendar/reminders" className="inline-flex items-center gap-1 text-sm text-primary mt-2">
-        <Bell className="h-4 w-4" /> {t("calendar.reminders.openPage")}
-      </a>
+      <div className="flex items-center justify-between mt-2">
+        <a href="/calendar/reminders" className="inline-flex items-center gap-1 text-sm text-primary">
+          <Bell className="h-4 w-4" /> {t("calendar.reminders.openPage")}
+        </a>
+        <button onClick={() => setSyncOpen(true)} className="inline-flex items-center gap-1 text-sm text-primary">
+          <CalendarPlus className="h-4 w-4" /> {t("calendar.sync.title", "Sync to Google Calendar")}
+        </button>
+      </div>
 
       <DayDetailSheet
         open={!!selectedISO}
@@ -155,6 +162,8 @@ function CalendarPage() {
         month0={month0}
         onApply={goMonth}
       />
+
+      <CalendarSyncSheet open={syncOpen} onClose={() => setSyncOpen(false)} />
     </div>
   );
 }
