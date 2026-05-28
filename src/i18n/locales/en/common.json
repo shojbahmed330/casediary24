@@ -2548,5 +2548,40 @@
       "deleting": "Deleting...",
       "cancel": "Cancel"
     }
+  },
+  "pwa": {
+    "offline": {
+      "message": "No internet. Showing cached data.",
+      "backOnline": "Back online. Refreshing...",
+      "retry": "Retry",
+      "stale": "Cached",
+      "lastUpdated": "Last updated: {{when}}"
+    },
+    "install": {
+      "title": "Install as app",
+      "subtitle": "Add to your home screen for quick access",
+      "button": "Install",
+      "dismiss": "Later",
+      "success": "CaseDiary installed!",
+      "iosTitle": "Add to Home Screen",
+      "step1": "Tap the Share button at the bottom of Safari",
+      "step2": "Select \"Add to Home Screen\"",
+      "step3": "Tap \"Add\" — you'll see it on your home screen!",
+      "benefit1": "View some data even without internet",
+      "benefit2": "Receive push notifications",
+      "benefit3": "Full-screen app experience",
+      "understood": "Got it",
+      "neverShow": "Don't show again",
+      "fromSettings": "Install CaseDiary as an app",
+      "alreadyInstalled": "CaseDiary is installed"
+    },
+    "splash": {
+      "loading": "Loading..."
+    },
+    "pullRefresh": {
+      "release": "Release to refresh",
+      "pull": "Pull to refresh",
+      "refreshing": "Refreshing..."
+    }
   }
 }
