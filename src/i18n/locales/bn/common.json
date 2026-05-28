@@ -2383,5 +2383,75 @@
       "topByCases": "শীর্ষ মক্কেল (মামলা অনুযায়ী)",
       "byDistrict": "জেলা অনুযায়ী"
     }
+  },
+  "settings": {
+    "title": "সেটিংস",
+    "subtitle": "অ্যাকাউন্ট ও ফার্ম কনফিগারেশন",
+    "back": "ফিরে যান",
+    "save": "পরিবর্তন সেভ করুন",
+    "comingSoon": "শীঘ্রই আসছে",
+    "section": {
+      "personal": "ব্যক্তিগত",
+      "firm": "ফার্ম",
+      "account": "অ্যাকাউন্ট"
+    },
+    "nav": {
+      "profile": "প্রোফাইল",
+      "security": "নিরাপত্তা",
+      "notifications": "নোটিফিকেশন",
+      "language": "ভাষা",
+      "firmProfile": "ফার্ম প্রোফাইল",
+      "caseSettings": "মামলার সেটিংস",
+      "billingSettings": "বিলিং সেটিংস",
+      "smsIntegration": "SMS ইন্টিগ্রেশন",
+      "portalSettings": "পোর্টাল সেটিংস",
+      "subscription": "সাবস্ক্রিপশন",
+      "dataExport": "ডেটা এক্সপোর্ট",
+      "dangerZone": "ডেঞ্জার জোন"
+    },
+    "profile": {
+      "personal": "ব্যক্তিগত তথ্য",
+      "fullName": "পূর্ণ নাম",
+      "phone": "ফোন নম্বর",
+      "email": "ইমেইল",
+      "emailChangeHint": "ইমেইল পরিবর্তনে সাপোর্টে যোগাযোগ করুন",
+      "barCouncil": "বার কাউন্সিল আইডি",
+      "years": "অভিজ্ঞতা",
+      "yearsUnit": "বছর",
+      "avatarTooLarge": "ছবি ২MB-এর কম হতে হবে"
+    },
+    "appearance": {
+      "title": "চেহারা",
+      "language": "ভাষা",
+      "theme": "থিম",
+      "light": "লাইট",
+      "dark": "ডার্ক",
+      "system": "সিস্টেম",
+      "themeSoon": "ডার্ক মোড শীঘ্রই আসছে"
+    },
+    "notifications": {
+      "quick": "দ্রুত নোটিফিকেশন",
+      "all": "সব নোটিফিকেশন সেটিংস"
+    },
+    "trial": {
+      "normal": "{{days}} দিন বাকি ট্রায়ালে। আপগ্রেড করুন।",
+      "soon": "ট্রায়াল শেষ হচ্ছে — {{days}} দিন বাকি।",
+      "urgent": "ট্রায়াল কাল শেষ হবে! মাত্র {{days}} দিন।",
+      "expiredTitle": "ট্রায়াল শেষ হয়েছে",
+      "expiredDesc": "আপগ্রেড করুন অথবা আপনার তথ্য এক্সপোর্ট করুন।",
+      "upgrade": "আপগ্রেড",
+      "exportData": "তথ্য এক্সপোর্ট"
+    },
+    "subscription": {
+      "trial": "ট্রায়াল",
+      "popular": "জনপ্রিয়",
+      "currentPlan": "বর্তমান পরিকল্পনা",
+      "select": "নির্বাচন করুন",
+      "plan": {
+        "solo": "Solo",
+        "team": "Team",
+        "enterprise": "Enterprise"
+      }
+    }
   }
 }

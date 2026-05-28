@@ -6,6 +6,7 @@ import { MobileHeader } from "./MobileHeader";
 import { DesktopHeader } from "./DesktopHeader";
 import { HearingReminderBanner } from "@/components/notifications/HearingReminderBanner";
 import { TaskReminderBanner } from "@/components/tasks/TaskReminderBanner";
+import { TrialBanner } from "@/components/settings/TrialBanner";
 import { NotificationCenter } from "@/components/notifications/NotificationCenter";
 import { PushPermissionSheet } from "@/components/notifications/PushPermissionSheet";
 import { AISpeedDialFab } from "@/components/ai/AISpeedDialFab";
@@ -54,6 +55,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
         <DesktopHeader onBellClick={() => setNotifOpen(true)} />
         <HearingReminderBanner />
         <TaskReminderBanner />
+        <TrialBanner />
         <main
           className="flex-1 p-4 md:p-6"
           style={{ paddingBottom: "calc(80px + env(safe-area-inset-bottom))" }}
