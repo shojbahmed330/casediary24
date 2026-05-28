@@ -152,7 +152,7 @@ export function StatsWidget() {
   const { t } = useTranslation();
   const { data, isLoading } = useDashboardSummary();
   if (isLoading) return <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">{[0, 1, 2, 3].map(i => <Sk key={i} className="h-24" />)}</div>;
-  const s = data!;
+  const s = data ?? null;
   const overdue = s?.overdue_tasks ?? 0;
   return (
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
