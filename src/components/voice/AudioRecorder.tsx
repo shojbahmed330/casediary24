@@ -11,10 +11,11 @@ export interface RecordedAudio {
 interface Props {
   onComplete?: (audio: RecordedAudio) => void;
   maxSeconds?: number;
+  maxSizeMB?: number;
 }
 
 /** Mic recorder using MediaRecorder. Returns a Blob the caller can upload. */
-export function AudioRecorder({ onComplete, maxSeconds = 300 }: Props) {
+export function AudioRecorder({ onComplete, maxSeconds = 300, maxSizeMB = 25 }: Props) {
   const { t } = useTranslation();
   const [state, setState] = useState<"idle" | "recording" | "paused" | "done">("idle");
   const [seconds, setSeconds] = useState(0);
@@ -56,6 +57,14 @@ export function AudioRecorder({ onComplete, maxSeconds = 300 }: Props) {
       rec.ondataavailable = (e) => e.data.size > 0 && chunksRef.current.push(e.data);
       rec.onstop = () => {
         const blob = new Blob(chunksRef.current, { type: "audio/webm" });
+        const sizeMB = blob.size / (1024 * 1024);
+        if (sizeMB > maxSizeMB) {
+          setError(t("voice.tooLarge", { defaultValue: "Recording exceeds {{n}} MB limit. Please record a shorter clip.", n: maxSizeMB }));
+          cleanup();
+          setState("idle");
+          setSeconds(0);
+          return;
+        }
         const out: RecordedAudio = { blob, url: URL.createObjectURL(blob), duration: seconds };
         setAudio(out);
         setState("done");

@@ -37,6 +37,16 @@ if (!i18n.isInitialized) {
       defaultNS: "common",
       ns: ["common"],
       interpolation: { escapeValue: false },
+      // Polish: when a key is missing in the active locale, humanize the last
+      // segment instead of leaking dotted keys to users (e.g. "audit.empty" → "Empty").
+      parseMissingKeyHandler: (key: string, defaultValue?: string) => {
+        if (defaultValue) return defaultValue;
+        const tail = key.split(".").pop() ?? key;
+        return tail
+          .replace(/[_-]+/g, " ")
+          .replace(/([a-z])([A-Z])/g, "$1 $2")
+          .replace(/\b\w/g, (c) => c.toUpperCase());
+      },
     });
 }
 
