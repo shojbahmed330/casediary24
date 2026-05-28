@@ -50,6 +50,8 @@ import { Route as AuthenticatedSettingsProfileRouteImport } from './routes/_auth
 import { Route as AuthenticatedSettingsNotificationsRouteImport } from './routes/_authenticated/settings.notifications'
 import { Route as AuthenticatedSettingsLanguageRouteImport } from './routes/_authenticated/settings.language'
 import { Route as AuthenticatedSettingsFirmRouteImport } from './routes/_authenticated/settings.firm'
+import { Route as AuthenticatedSettingsCasesRouteImport } from './routes/_authenticated/settings.cases'
+import { Route as AuthenticatedSettingsBillingRouteImport } from './routes/_authenticated/settings.billing'
 import { Route as AuthenticatedDocumentsTemplatesRouteImport } from './routes/_authenticated/documents.templates'
 import { Route as AuthenticatedDocumentsExpiringRouteImport } from './routes/_authenticated/documents.expiring'
 import { Route as AuthenticatedClientsMessagesRouteImport } from './routes/_authenticated/clients.messages'
@@ -273,6 +275,18 @@ const AuthenticatedSettingsFirmRoute =
     path: '/firm',
     getParentRoute: () => AuthenticatedSettingsRoute,
   } as any)
+const AuthenticatedSettingsCasesRoute =
+  AuthenticatedSettingsCasesRouteImport.update({
+    id: '/cases',
+    path: '/cases',
+    getParentRoute: () => AuthenticatedSettingsRoute,
+  } as any)
+const AuthenticatedSettingsBillingRoute =
+  AuthenticatedSettingsBillingRouteImport.update({
+    id: '/billing',
+    path: '/billing',
+    getParentRoute: () => AuthenticatedSettingsRoute,
+  } as any)
 const AuthenticatedDocumentsTemplatesRoute =
   AuthenticatedDocumentsTemplatesRouteImport.update({
     id: '/templates',
@@ -373,6 +387,8 @@ export interface FileRoutesByFullPath {
   '/clients/messages': typeof AuthenticatedClientsMessagesRoute
   '/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
   '/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
+  '/settings/billing': typeof AuthenticatedSettingsBillingRoute
+  '/settings/cases': typeof AuthenticatedSettingsCasesRoute
   '/settings/firm': typeof AuthenticatedSettingsFirmRoute
   '/settings/language': typeof AuthenticatedSettingsLanguageRoute
   '/settings/notifications': typeof AuthenticatedSettingsNotificationsRoute
@@ -422,6 +438,8 @@ export interface FileRoutesByTo {
   '/clients/messages': typeof AuthenticatedClientsMessagesRoute
   '/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
   '/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
+  '/settings/billing': typeof AuthenticatedSettingsBillingRoute
+  '/settings/cases': typeof AuthenticatedSettingsCasesRoute
   '/settings/firm': typeof AuthenticatedSettingsFirmRoute
   '/settings/language': typeof AuthenticatedSettingsLanguageRoute
   '/settings/notifications': typeof AuthenticatedSettingsNotificationsRoute
@@ -477,6 +495,8 @@ export interface FileRoutesById {
   '/_authenticated/clients/messages': typeof AuthenticatedClientsMessagesRoute
   '/_authenticated/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
   '/_authenticated/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
+  '/_authenticated/settings/billing': typeof AuthenticatedSettingsBillingRoute
+  '/_authenticated/settings/cases': typeof AuthenticatedSettingsCasesRoute
   '/_authenticated/settings/firm': typeof AuthenticatedSettingsFirmRoute
   '/_authenticated/settings/language': typeof AuthenticatedSettingsLanguageRoute
   '/_authenticated/settings/notifications': typeof AuthenticatedSettingsNotificationsRoute
@@ -531,6 +551,8 @@ export interface FileRouteTypes {
     | '/clients/messages'
     | '/documents/expiring'
     | '/documents/templates'
+    | '/settings/billing'
+    | '/settings/cases'
     | '/settings/firm'
     | '/settings/language'
     | '/settings/notifications'
@@ -580,6 +602,8 @@ export interface FileRouteTypes {
     | '/clients/messages'
     | '/documents/expiring'
     | '/documents/templates'
+    | '/settings/billing'
+    | '/settings/cases'
     | '/settings/firm'
     | '/settings/language'
     | '/settings/notifications'
@@ -634,6 +658,8 @@ export interface FileRouteTypes {
     | '/_authenticated/clients/messages'
     | '/_authenticated/documents/expiring'
     | '/_authenticated/documents/templates'
+    | '/_authenticated/settings/billing'
+    | '/_authenticated/settings/cases'
     | '/_authenticated/settings/firm'
     | '/_authenticated/settings/language'
     | '/_authenticated/settings/notifications'
@@ -957,6 +983,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSettingsFirmRouteImport
       parentRoute: typeof AuthenticatedSettingsRoute
     }
+    '/_authenticated/settings/cases': {
+      id: '/_authenticated/settings/cases'
+      path: '/cases'
+      fullPath: '/settings/cases'
+      preLoaderRoute: typeof AuthenticatedSettingsCasesRouteImport
+      parentRoute: typeof AuthenticatedSettingsRoute
+    }
+    '/_authenticated/settings/billing': {
+      id: '/_authenticated/settings/billing'
+      path: '/billing'
+      fullPath: '/settings/billing'
+      preLoaderRoute: typeof AuthenticatedSettingsBillingRouteImport
+      parentRoute: typeof AuthenticatedSettingsRoute
+    }
     '/_authenticated/documents/templates': {
       id: '/_authenticated/documents/templates'
       path: '/templates'
@@ -1139,6 +1179,8 @@ const AuthenticatedDocumentsRouteWithChildren =
   )
 
 interface AuthenticatedSettingsRouteChildren {
+  AuthenticatedSettingsBillingRoute: typeof AuthenticatedSettingsBillingRoute
+  AuthenticatedSettingsCasesRoute: typeof AuthenticatedSettingsCasesRoute
   AuthenticatedSettingsFirmRoute: typeof AuthenticatedSettingsFirmRoute
   AuthenticatedSettingsLanguageRoute: typeof AuthenticatedSettingsLanguageRoute
   AuthenticatedSettingsNotificationsRoute: typeof AuthenticatedSettingsNotificationsRoute
@@ -1147,6 +1189,8 @@ interface AuthenticatedSettingsRouteChildren {
 }
 
 const AuthenticatedSettingsRouteChildren: AuthenticatedSettingsRouteChildren = {
+  AuthenticatedSettingsBillingRoute: AuthenticatedSettingsBillingRoute,
+  AuthenticatedSettingsCasesRoute: AuthenticatedSettingsCasesRoute,
   AuthenticatedSettingsFirmRoute: AuthenticatedSettingsFirmRoute,
   AuthenticatedSettingsLanguageRoute: AuthenticatedSettingsLanguageRoute,
   AuthenticatedSettingsNotificationsRoute:
@@ -1271,3 +1315,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
