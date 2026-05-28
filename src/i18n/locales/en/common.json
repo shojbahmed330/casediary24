@@ -2383,5 +2383,75 @@
       "topByCases": "Top clients (by cases)",
       "byDistrict": "By district"
     }
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Account and firm configuration",
+    "back": "Back",
+    "save": "Save changes",
+    "comingSoon": "Coming soon",
+    "section": {
+      "personal": "Personal",
+      "firm": "Firm",
+      "account": "Account"
+    },
+    "nav": {
+      "profile": "Profile",
+      "security": "Security",
+      "notifications": "Notifications",
+      "language": "Language",
+      "firmProfile": "Firm Profile",
+      "caseSettings": "Case Settings",
+      "billingSettings": "Billing",
+      "smsIntegration": "SMS Integration",
+      "portalSettings": "Portal",
+      "subscription": "Subscription",
+      "dataExport": "Data Export",
+      "dangerZone": "Danger Zone"
+    },
+    "profile": {
+      "personal": "Personal info",
+      "fullName": "Full name",
+      "phone": "Phone",
+      "email": "Email",
+      "emailChangeHint": "Contact support to change email",
+      "barCouncil": "Bar Council ID",
+      "years": "Experience",
+      "yearsUnit": "yrs",
+      "avatarTooLarge": "Image must be under 2MB"
+    },
+    "appearance": {
+      "title": "Appearance",
+      "language": "Language",
+      "theme": "Theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System",
+      "themeSoon": "Dark mode coming soon"
+    },
+    "notifications": {
+      "quick": "Quick notifications",
+      "all": "All notification settings"
+    },
+    "trial": {
+      "normal": "{{days}} days left in trial. Upgrade now.",
+      "soon": "Trial ending — {{days}} days left.",
+      "urgent": "Trial ends tomorrow! Only {{days}} days left.",
+      "expiredTitle": "Trial expired",
+      "expiredDesc": "Upgrade or export your data.",
+      "upgrade": "Upgrade",
+      "exportData": "Export Data"
+    },
+    "subscription": {
+      "trial": "Trial",
+      "popular": "Popular",
+      "currentPlan": "Current plan",
+      "select": "Select",
+      "plan": {
+        "solo": "Solo",
+        "team": "Team",
+        "enterprise": "Enterprise"
+      }
+    }
   }
 }
