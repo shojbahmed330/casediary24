@@ -45,6 +45,7 @@ import { Route as PortalAppDocumentsRouteImport } from './routes/portal._app.doc
 import { Route as PortalAppDashboardRouteImport } from './routes/portal._app.dashboard'
 import { Route as PortalAppCasesRouteImport } from './routes/portal._app.cases'
 import { Route as AuthenticatedTeamProfileRouteImport } from './routes/_authenticated/team.profile'
+import { Route as AuthenticatedSettingsSmsRouteImport } from './routes/_authenticated/settings.sms'
 import { Route as AuthenticatedSettingsSecurityRouteImport } from './routes/_authenticated/settings.security'
 import { Route as AuthenticatedSettingsProfileRouteImport } from './routes/_authenticated/settings.profile'
 import { Route as AuthenticatedSettingsNotificationsRouteImport } from './routes/_authenticated/settings.notifications'
@@ -245,6 +246,12 @@ const AuthenticatedTeamProfileRoute =
     path: '/profile',
     getParentRoute: () => AuthenticatedTeamRoute,
   } as any)
+const AuthenticatedSettingsSmsRoute =
+  AuthenticatedSettingsSmsRouteImport.update({
+    id: '/sms',
+    path: '/sms',
+    getParentRoute: () => AuthenticatedSettingsRoute,
+  } as any)
 const AuthenticatedSettingsSecurityRoute =
   AuthenticatedSettingsSecurityRouteImport.update({
     id: '/security',
@@ -394,6 +401,7 @@ export interface FileRoutesByFullPath {
   '/settings/notifications': typeof AuthenticatedSettingsNotificationsRoute
   '/settings/profile': typeof AuthenticatedSettingsProfileRoute
   '/settings/security': typeof AuthenticatedSettingsSecurityRoute
+  '/settings/sms': typeof AuthenticatedSettingsSmsRoute
   '/team/profile': typeof AuthenticatedTeamProfileRoute
   '/portal/cases': typeof PortalAppCasesRouteWithChildren
   '/portal/dashboard': typeof PortalAppDashboardRoute
@@ -445,6 +453,7 @@ export interface FileRoutesByTo {
   '/settings/notifications': typeof AuthenticatedSettingsNotificationsRoute
   '/settings/profile': typeof AuthenticatedSettingsProfileRoute
   '/settings/security': typeof AuthenticatedSettingsSecurityRoute
+  '/settings/sms': typeof AuthenticatedSettingsSmsRoute
   '/team/profile': typeof AuthenticatedTeamProfileRoute
   '/portal/cases': typeof PortalAppCasesRouteWithChildren
   '/portal/dashboard': typeof PortalAppDashboardRoute
@@ -502,6 +511,7 @@ export interface FileRoutesById {
   '/_authenticated/settings/notifications': typeof AuthenticatedSettingsNotificationsRoute
   '/_authenticated/settings/profile': typeof AuthenticatedSettingsProfileRoute
   '/_authenticated/settings/security': typeof AuthenticatedSettingsSecurityRoute
+  '/_authenticated/settings/sms': typeof AuthenticatedSettingsSmsRoute
   '/_authenticated/team/profile': typeof AuthenticatedTeamProfileRoute
   '/portal/_app/cases': typeof PortalAppCasesRouteWithChildren
   '/portal/_app/dashboard': typeof PortalAppDashboardRoute
@@ -558,6 +568,7 @@ export interface FileRouteTypes {
     | '/settings/notifications'
     | '/settings/profile'
     | '/settings/security'
+    | '/settings/sms'
     | '/team/profile'
     | '/portal/cases'
     | '/portal/dashboard'
@@ -609,6 +620,7 @@ export interface FileRouteTypes {
     | '/settings/notifications'
     | '/settings/profile'
     | '/settings/security'
+    | '/settings/sms'
     | '/team/profile'
     | '/portal/cases'
     | '/portal/dashboard'
@@ -665,6 +677,7 @@ export interface FileRouteTypes {
     | '/_authenticated/settings/notifications'
     | '/_authenticated/settings/profile'
     | '/_authenticated/settings/security'
+    | '/_authenticated/settings/sms'
     | '/_authenticated/team/profile'
     | '/portal/_app/cases'
     | '/portal/_app/dashboard'
@@ -948,6 +961,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTeamProfileRouteImport
       parentRoute: typeof AuthenticatedTeamRoute
     }
+    '/_authenticated/settings/sms': {
+      id: '/_authenticated/settings/sms'
+      path: '/sms'
+      fullPath: '/settings/sms'
+      preLoaderRoute: typeof AuthenticatedSettingsSmsRouteImport
+      parentRoute: typeof AuthenticatedSettingsRoute
+    }
     '/_authenticated/settings/security': {
       id: '/_authenticated/settings/security'
       path: '/security'
@@ -1186,6 +1206,7 @@ interface AuthenticatedSettingsRouteChildren {
   AuthenticatedSettingsNotificationsRoute: typeof AuthenticatedSettingsNotificationsRoute
   AuthenticatedSettingsProfileRoute: typeof AuthenticatedSettingsProfileRoute
   AuthenticatedSettingsSecurityRoute: typeof AuthenticatedSettingsSecurityRoute
+  AuthenticatedSettingsSmsRoute: typeof AuthenticatedSettingsSmsRoute
 }
 
 const AuthenticatedSettingsRouteChildren: AuthenticatedSettingsRouteChildren = {
@@ -1197,6 +1218,7 @@ const AuthenticatedSettingsRouteChildren: AuthenticatedSettingsRouteChildren = {
     AuthenticatedSettingsNotificationsRoute,
   AuthenticatedSettingsProfileRoute: AuthenticatedSettingsProfileRoute,
   AuthenticatedSettingsSecurityRoute: AuthenticatedSettingsSecurityRoute,
+  AuthenticatedSettingsSmsRoute: AuthenticatedSettingsSmsRoute,
 }
 
 const AuthenticatedSettingsRouteWithChildren =
