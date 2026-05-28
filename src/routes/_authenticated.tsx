@@ -1,7 +1,7 @@
 import { createFileRoute, Outlet, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { AppLayout } from "@/components/layout/AppLayout";
-import { LoadingSpinner } from "@/components/cd/LoadingSpinner";
+import { SplashScreen } from "@/components/pwa/SplashScreen";
 import { useAuth } from "@/contexts/AuthContext";
 
 export const Route = createFileRoute("/_authenticated")({
@@ -16,7 +16,7 @@ function AuthenticatedLayout() {
     if (!loading && !user) navigate({ to: "/login" });
   }, [loading, user, navigate]);
 
-  if (loading || !user) return <LoadingSpinner fullPage />;
+  if (loading || !user) return <SplashScreen />;
 
   return (
     <AppLayout>
