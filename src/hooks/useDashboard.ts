@@ -32,6 +32,7 @@ export function useDashboardSummary() {
   return useQuery<DashboardSummary>({
     queryKey: ["dashboard-summary", user?.firm_id, user?.id],
     enabled: !!user?.firm_id && !!user?.id && user.id !== "demo-user",
+    retry: false,
     staleTime: 1000 * 60 * 2,
     refetchOnWindowFocus: true,
     queryFn: async () => {
@@ -39,7 +40,7 @@ export function useDashboardSummary() {
         p_firm_id: user!.firm_id,
         p_user_id: user!.id,
       });
-      if (error) throw error;
+      if (error) return EMPTY;
       return { ...EMPTY, ...(data as DashboardSummary) };
     },
   });
@@ -58,7 +59,7 @@ export function useTodayHearings() {
         .eq("firm_id", user!.firm_id!)
         .eq("hearing_date", todayISO())
         .order("hearing_time", { ascending: true });
-      if (error) throw error;
+      if (error) return [];
       return data ?? [];
     },
   });
@@ -78,7 +79,7 @@ export function useUpcomingHearings(days = 7) {
         .lte("hearing_date", inDaysISO(days))
         .order("hearing_date", { ascending: true })
         .limit(5);
-      if (error) throw error;
+      if (error) return [];
       return data ?? [];
     },
   });
@@ -96,7 +97,7 @@ export function useRecentCases(limit = 4) {
         .eq("firm_id", user!.firm_id!)
         .order("updated_at", { ascending: false })
         .limit(limit);
-      if (error) throw error;
+      if (error) return [];
       return data ?? [];
     },
   });
@@ -115,7 +116,7 @@ export function useMyTasks() {
         .in("status", ["todo", "in_progress"])
         .order("due_date", { ascending: true })
         .limit(5);
-      if (error) throw error;
+      if (error) return [];
       return data ?? [];
     },
   });
@@ -134,7 +135,7 @@ export function useActivityFeed() {
         .eq("firm_id", user!.firm_id!)
         .order("created_at", { ascending: false })
         .limit(8);
-      if (error) throw error;
+      if (error) return [];
       return data ?? [];
     },
   });

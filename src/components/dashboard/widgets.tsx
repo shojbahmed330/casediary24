@@ -38,6 +38,7 @@ export function GreetingWidget() {
       ? t("dashboard.status.weekHearings", { count: week })
       : t("dashboard.status.quietDay");
   const gk = greetingKey();
+  const roleLabel = user?.role ? t(`register.roles.${user.role}`, { defaultValue: user.role }) : "";
 
   return (
     <div className="rounded-2xl p-5 text-white shadow-[var(--shadow-card)]"
@@ -54,9 +55,9 @@ export function GreetingWidget() {
         </div>
         <div className="text-center">
           <Avatar name={user?.full_name ?? ""} src={user?.avatar_url ?? undefined} size="lg" />
-          {user?.role && (
+          {roleLabel && (
             <p className="text-[10px] mt-1 font-medium" style={{ color: "hsl(var(--accent))" }}>
-              {t(`register.roles.${user.role}`)}
+              {roleLabel}
             </p>
           )}
         </div>
@@ -121,7 +122,7 @@ export function TodayHearingsWidget() {
                 </div>
               </div>
               <span className={`self-start px-2 py-0.5 rounded-full text-[11px] font-medium ${STATUS_BADGE[h.status] ?? "bg-muted"}`}>
-                {t(`dashboard.hearingStatus.${h.status}`)}
+                {t(`dashboard.hearingStatus.${h.status}`, { defaultValue: h.status ?? "—" })}
               </span>
             </li>
           ))}
@@ -341,7 +342,7 @@ export function RecentCasesWidget() {
                 <div className="flex items-start justify-between gap-2 mb-1">
                   <p className="text-sm font-semibold truncate flex-1">{c.case_title}</p>
                   <span className={`px-2 py-0.5 rounded-full text-[10px] font-medium ${CASE_STATUS[c.status] ?? "bg-muted"}`}>
-                    {t(`dashboard.caseStatus.${c.status}`)}
+                    {t(`dashboard.caseStatus.${c.status}`, { defaultValue: c.status ?? "—" })}
                   </span>
                 </div>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
@@ -349,7 +350,7 @@ export function RecentCasesWidget() {
                   {c.court_name && <span className="flex items-center gap-1"><Building2 className="h-3 w-3" />{c.court_name}</span>}
                   <span className="flex items-center gap-1 ml-auto">
                     <span className={`h-1.5 w-1.5 rounded-full ${PRIORITY_DOT[c.priority] ?? "bg-gray-400"}`} />
-                    {t(`dashboard.priority.${c.priority}`)}
+                    {t(`dashboard.priority.${c.priority}`, { defaultValue: c.priority ?? "—" })}
                   </span>
                 </div>
               </li>

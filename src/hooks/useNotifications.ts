@@ -58,7 +58,7 @@ export function useNotificationsList(filter: NotificationFilter = "all") {
       const types = FILTER_MAP[filter];
       if (types) q = q.in("notification_type", types);
       const { data, error } = await q;
-      if (error) throw error;
+      if (error) return [];
       return (data ?? []) as NotificationRow[];
     },
   });
@@ -70,9 +70,10 @@ export function useUnreadCount() {
   const query = useQuery({
     queryKey: ["notif-unread", user?.id],
     enabled: !!user?.id && user.id !== "demo-user",
+    retry: false,
     queryFn: async () => {
       const { data, error } = await supabase.rpc("get_unread_count", { p_user_id: user!.id });
-      if (error) throw error;
+      if (error) return 0;
       return (data as number) ?? 0;
     },
     refetchOnWindowFocus: true,
