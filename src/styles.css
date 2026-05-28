@@ -179,3 +179,15 @@
   .shadow-\[var\(--shadow-card\)\] { box-shadow: none !important; border: 1px solid #e5e7eb; }
   main, .pb-16 { padding: 0 !important; }
 }
+
+.cd-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--background);
+  font-size: 14px;
+  color: var(--foreground);
+}
+.cd-input:focus { outline: 2px solid var(--primary); outline-offset: -1px; }
