@@ -7,8 +7,8 @@ const STALE = 10 * 60 * 1000;
 type Range = { start: string; end: string };
 
 function useReportRPC<T = any>(fn: string, range: Range, enabled = true) {
-  const { profile } = useAuth();
-  const firmId = profile?.firm_id ?? null;
+  const { user } = useAuth();
+  const firmId = user?.firm_id ?? null;
   return useQuery<T>({
     queryKey: [fn, firmId, range.start, range.end],
     enabled: !!firmId && enabled,
