@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { Link } from "@tanstack/react-router";
 import { Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis, Legend } from "recharts";
 import { Briefcase, Trophy, Clock, ListChecks } from "lucide-react";
 import { Card } from "@/components/cd/Card";
@@ -102,16 +103,22 @@ export function CasesTab({
         {d.by_lawyer.length === 0 ? <ChartEmpty /> : (
           <ul className="divide-y divide-border">
             {d.by_lawyer.map((l) => (
-              <li key={l.lawyer_name} className="py-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-medium truncate">{l.lawyer_name}</span>
-                  <span className="text-xs text-text-secondary">{bnDigits(l.total)} {t("reports.cases.total")}</span>
-                </div>
-                <div className="flex gap-3 mt-1 text-[11px] text-text-secondary">
-                  <span>{t("reports.cases.active")}: <b className="text-foreground">{bnDigits(l.active)}</b></span>
-                  <span className="text-emerald-600">{t("reports.status.won")}: <b>{bnDigits(l.won)}</b></span>
-                  <span className="text-red-600">{t("reports.status.lost")}: <b>{bnDigits(l.lost)}</b></span>
-                </div>
+              <li key={l.lawyer_name}>
+                <Link
+                  to="/cases"
+                  search={{ assignee: l.lawyer_name } as never}
+                  className="block py-2.5 hover:bg-muted/50 -mx-2 px-2 rounded-md"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-medium truncate">{l.lawyer_name}</span>
+                    <span className="text-xs text-text-secondary">{bnDigits(l.total)} {t("reports.cases.total")}</span>
+                  </div>
+                  <div className="flex gap-3 mt-1 text-[11px] text-text-secondary">
+                    <span>{t("reports.cases.active")}: <b className="text-foreground">{bnDigits(l.active)}</b></span>
+                    <span className="text-emerald-600">{t("reports.status.won")}: <b>{bnDigits(l.won)}</b></span>
+                    <span className="text-red-600">{t("reports.status.lost")}: <b>{bnDigits(l.lost)}</b></span>
+                  </div>
+                </Link>
               </li>
             ))}
           </ul>
