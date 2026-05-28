@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { haptic } from "@/utils/haptics";
+import { haptics } from "@/utils/haptics";
 
 const THRESHOLD = 70;
 const MAX = 120;
@@ -27,7 +27,7 @@ export function usePullToRefresh(onRefresh: () => Promise<unknown> | unknown) {
       setPull(damped);
       if (damped >= THRESHOLD && !triggered.current) {
         triggered.current = true;
-        haptic("light");
+        haptics.light();
       }
     };
     const te = async () => {
