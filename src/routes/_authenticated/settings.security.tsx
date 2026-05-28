@@ -19,7 +19,7 @@ export const Route = createFileRoute("/_authenticated/settings/security")({
 function Page() {
   const { t } = useTranslation();
   const { changePassword, saving } = useChangePassword();
-  const { signOut } = useAuth();
+  const { logout } = useAuth();
   const navigate = useNavigate();
   const [pwd, setPwd] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -36,7 +36,7 @@ function Page() {
 
   const signOutAll = async () => {
     await supabase.auth.signOut({ scope: "global" } as any);
-    if (signOut) await signOut();
+    if (logout) await logout();
     navigate({ to: "/login" });
   };
 
