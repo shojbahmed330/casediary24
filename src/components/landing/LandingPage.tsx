@@ -49,7 +49,7 @@ function Navbar() {
         </Link>
         <nav className="hidden md:flex items-center gap-7 text-sm text-text-secondary">
           <a href="#features" className="hover:text-primary">{t("landing.features")}</a>
-          <a href="#pricing" className="hover:text-primary">{t("landing.pricing")}</a>
+          <a href="#pricing" className="hover:text-primary">{t("landing.footer.pricing")}</a>
           <a href="#about" className="hover:text-primary">{t("landing.testimonials")}</a>
         </nav>
         <div className="hidden md:flex items-center gap-2">
@@ -67,7 +67,7 @@ function Navbar() {
       {open && (
         <div className="md:hidden border-t border-border bg-card px-4 py-4 space-y-3">
           <a href="#features" className="block text-sm" onClick={() => setOpen(false)}>{t("landing.features")}</a>
-          <a href="#pricing" className="block text-sm" onClick={() => setOpen(false)}>{t("landing.pricing")}</a>
+          <a href="#pricing" className="block text-sm" onClick={() => setOpen(false)}>{t("landing.footer.pricing")}</a>
           <a href="#about" className="block text-sm" onClick={() => setOpen(false)}>{t("landing.testimonials")}</a>
           <div className="flex flex-col gap-2 pt-2">
             <Link to="/login"><Button variant="secondary" fullWidth>{t("auth.signIn")}</Button></Link>
