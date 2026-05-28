@@ -217,3 +217,30 @@ html, body { overscroll-behavior: none; }
 @keyframes cd-splash-text { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 .cd-splash-logo { animation: cd-splash-logo .55s cubic-bezier(.34,1.56,.64,1) both; }
 .cd-splash-text { animation: cd-splash-text .5s ease-out .25s both; }
+
+/* Step 17 polish */
+@keyframes cd-page-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.cd-page-enter { animation: cd-page-enter 200ms ease-out both; }
+
+@keyframes cd-shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+.cd-shake-once { animation: cd-shake .55s ease-out both; }
+
+@keyframes cd-badge-pulse { 0%,100% { opacity: 1; } 50% { opacity: .5; } }
+.cd-badge-pulse { animation: cd-badge-pulse 2s ease-in-out infinite; }
+
+button:active, [role="button"]:active { transform: scale(.97); }
+button, [role="button"] { transition: transform 120ms ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+@media print {
+  nav, .bottom-nav, .sidebar, header, .floating-button, [data-no-print] { display: none !important; }
+  .print-only { display: block !important; }
+  .page-break { page-break-before: always; }
+  .no-break { page-break-inside: avoid; }
+  main { margin: 0 !important; padding: 0 !important; }
+  * { box-shadow: none !important; }
+  body { font-size: 12pt; color: #000; background: #fff; }
+}
