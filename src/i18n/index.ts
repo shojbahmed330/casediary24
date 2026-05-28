@@ -19,6 +19,19 @@ export const SUPPORTED_LANGUAGES = [
 
 export type LangCode = (typeof SUPPORTED_LANGUAGES)[number]["code"];
 
+const LANG_STORAGE_KEY = "casediary_lang";
+
+function detectInitialLang(): string {
+  if (typeof window === "undefined") return "bn";
+  try {
+    const stored = window.localStorage.getItem(LANG_STORAGE_KEY);
+    if (stored && SUPPORTED_LANGUAGES.some((l) => l.code === stored)) return stored;
+  } catch {
+    /* ignore */
+  }
+  return "bn";
+}
+
 if (!i18n.isInitialized) {
   i18n
     .use(initReactI18next)
@@ -31,7 +44,7 @@ if (!i18n.isInitialized) {
         fa: { common: fa },
         de: { common: de },
       },
-      lng: "bn",
+      lng: detectInitialLang(),
       fallbackLng: ["bn", "en"],
       supportedLngs: SUPPORTED_LANGUAGES.map((l) => l.code),
       defaultNS: "common",
@@ -58,6 +71,10 @@ export function applyDirection(lang: string) {
 }
 
 i18n.on("languageChanged", applyDirection);
+i18n.on("languageChanged", (lng) => {
+  if (typeof window === "undefined") return;
+  try { window.localStorage.setItem(LANG_STORAGE_KEY, lng); } catch { /* ignore */ }
+});
 if (typeof document !== "undefined") applyDirection(i18n.language || "bn");
 
 export default i18n;
