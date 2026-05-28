@@ -51,6 +51,32 @@ function BackupPage() {
     if (typeof window === "undefined") return null;
     return localStorage.getItem("casediary:last-backup");
   });
+  const [autoWeekly, setAutoWeekly] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    return localStorage.getItem("casediary:backup-auto") === "1";
+  });
+
+  // Weekly reminder: if auto enabled and last backup > 7 days, surface toast + browser notification.
+  useEffect(() => {
+    if (!autoWeekly || typeof window === "undefined") return;
+    const last = localStorage.getItem("casediary:last-backup");
+    const ms = last ? Date.now() - new Date(last).getTime() : Infinity;
+    const sevenDays = 7 * 24 * 60 * 60 * 1000;
+    if (ms > sevenDays) {
+      toast.warning("Weekly backup is due — please download a snapshot.");
+      if ("Notification" in window && Notification.permission === "granted") {
+        try { new Notification("CaseDiary — Weekly backup due", { body: "Your last backup is over 7 days old." }); } catch {}
+      }
+    }
+  }, [autoWeekly]);
+
+  const toggleAuto = (v: boolean) => {
+    setAutoWeekly(v);
+    if (typeof window !== "undefined") {
+      if (v) localStorage.setItem("casediary:backup-auto", "1");
+      else localStorage.removeItem("casediary:backup-auto");
+    }
+  };
 
   const handleDownload = async () => {
     if (!user?.firm_id) {
@@ -175,7 +201,16 @@ function BackupPage() {
         <AlertTriangle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
         <div className="text-sm text-amber-900">
           <p className="font-semibold mb-1">Schedule automatic backups</p>
-          <p>For automated daily backups, ask your administrator to enable Supabase's <strong>Point-in-Time Recovery</strong> (Pro plan). CaseDiary also runs nightly snapshots in our managed cloud — these download-on-demand backups are an extra layer for your peace of mind.</p>
+          <p className="mb-3">For automated daily backups, ask your administrator to enable <strong>Point-in-Time Recovery</strong> in Supabase (Pro plan). You can also enable weekly reminders below.</p>
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              checked={autoWeekly}
+              onChange={(e) => toggleAuto(e.target.checked)}
+              className="w-4 h-4 accent-amber-600"
+            />
+            <span>Remind me weekly to download a backup</span>
+          </label>
         </div>
       </section>
 
