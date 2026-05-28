@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
@@ -5,8 +6,8 @@ import { SettingsPageShell } from "@/components/settings/SettingsPageShell";
 import { SettingsCard } from "@/components/settings/SettingsCard";
 import { PlanCard, type Plan } from "@/components/settings/PlanCard";
 import { UsageMeter } from "@/components/settings/UsageMeter";
+import { PaymentSheet } from "@/components/settings/PaymentSheet";
 import { useSubscription } from "@/hooks/useSettings";
-import { showSuccessToast } from "@/utils/showToast";
 
 export const Route = createFileRoute("/_authenticated/settings/subscription")({
   head: () => ({ meta: [{ title: i18n.t("settings.nav.subscription") }] }),
@@ -22,6 +23,7 @@ const PLANS: Plan[] = [
 function Page() {
   const { t } = useTranslation();
   const { subscription, usage, trialDaysLeft, isLoading } = useSubscription();
+  const [selectedPlan, setSelectedPlan] = useState<Plan | null>(null);
   if (isLoading) return <SettingsPageShell title={t("settings.nav.subscription")}><div className="text-sm p-6">{t("common.loading")}</div></SettingsPageShell>;
 
   return (
@@ -42,9 +44,10 @@ function Page() {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {PLANS.map((p) => (
-          <PlanCard key={p.key} plan={p} isCurrent={subscription?.plan === p.key} onSelect={() => showSuccessToast(t("settings.comingSoon"))} />
+          <PlanCard key={p.key} plan={p} isCurrent={subscription?.plan === p.key} onSelect={() => setSelectedPlan(p)} />
         ))}
       </div>
+      <PaymentSheet open={!!selectedPlan} onOpenChange={(b) => !b && setSelectedPlan(null)} plan={selectedPlan} />
     </SettingsPageShell>
   );
 }
