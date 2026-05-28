@@ -34,8 +34,15 @@ function Page() {
     try {
       const { error: authErr } = await supabase.auth.signInWithPassword({ email: user.email, password: pwd });
       if (authErr) throw new Error(t("settings.security.mismatch"));
-      const { error } = await supabase.rpc("delete_firm_data");
-      if (error) throw error;
+      // Wipe firm-scoped rows (RLS-safe RPC), then call account-delete RPC if available.
+      const { error: wipeErr } = await supabase.rpc("delete_firm_data");
+      if (wipeErr) throw wipeErr;
+      // Optional: delete auth user via SECURITY DEFINER RPC (see step22 migration).
+      const { error: accErr } = await supabase.rpc("delete_my_account");
+      if (accErr && !/function .* does not exist/i.test(accErr.message)) {
+        // RPC missing is OK; row wipe + sign-out is the minimum
+        console.warn("delete_my_account RPC failed:", accErr.message);
+      }
       if (logout) await logout();
       navigate({ to: "/login" });
     } catch (e) {
