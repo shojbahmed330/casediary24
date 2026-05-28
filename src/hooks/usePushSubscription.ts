@@ -30,7 +30,10 @@ export function usePushSubscription() {
       let p256dh: string | null = null;
       let auth: string | null = null;
 
-      const vapid = (import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined) || "";
+      // Prefer firm-scoped VAPID key set in Settings → Notifications.
+      // Falls back to the build-time env var.
+      const stored = typeof window !== "undefined" ? window.localStorage.getItem("vapid_public_key") ?? "" : "";
+      const vapid = stored || (import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined) || "";
       if (reg && vapid) {
         try {
           const sub = await reg.pushManager.subscribe({
