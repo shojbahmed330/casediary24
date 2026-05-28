@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /cases
+Disallow: /clients
+Disallow: /documents
+Disallow: /calendar
+Disallow: /tasks
+Disallow: /billing
+Disallow: /reports
+Disallow: /settings
+Disallow: /ai-assistant
+Disallow: /team
+Disallow: /onboarding
+Disallow: /api/
+
+Sitemap: https://casediary.lovable.app/sitemap.xml
