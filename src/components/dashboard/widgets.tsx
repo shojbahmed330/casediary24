@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import {
   Scale, Users, Calendar, CheckCircle2, TrendingUp, AlertCircle,
   Plus, UserPlus, CalendarPlus, CheckSquare, Mic, FileText,
-  Building2, ArrowRight, Circle, ChevronRight, Clock,
+  Building2, ArrowRight, Circle, ChevronRight, Clock, Check,
 } from "lucide-react";
 import { Card } from "@/components/cd/Card";
 import { EmptyState } from "@/components/cd/EmptyState";
@@ -18,10 +18,20 @@ import {
   formatLocaleDate, formatLocaleNumber, formatLocaleCurrency, dayMonth, formatTime,
   greetingKey, relativeTime, daysUntil,
 } from "@/utils/formatLocale";
+import { haptics } from "@/utils/haptics";
 
-/* ------------------------------- Skeleton -------------------------------- */
-function Sk({ className = "" }: { className?: string }) {
-  return <div className={`animate-pulse bg-muted rounded-md ${className}`} />;
+/* ------------------------------- Skeleton (D10) -------------------------- */
+/** Branded shimmer block. Optionally renders a faint icon hint inside. */
+function Sk({ className = "", icon }: { className?: string; icon?: React.ReactNode }) {
+  return (
+    <div className={`cd-shimmer rounded-md relative overflow-hidden ${className}`}>
+      {icon && (
+        <div className="absolute inset-0 flex items-center justify-center opacity-25 text-muted-foreground">
+          {icon}
+        </div>
+      )}
+    </div>
+  );
 }
 
 /* ------------------------------- B1 Greeting ------------------------------ */
@@ -32,6 +42,7 @@ export function GreetingWidget() {
   const first = (user?.full_name || "").split(" ")[0] || "";
   const today = summary?.today_hearings ?? 0;
   const week = summary?.week_hearings ?? 0;
+  const pending = summary?.pending_tasks ?? 0;
   const status = today > 0
     ? t("dashboard.status.todayHearings", { count: today })
     : week > 0
@@ -41,27 +52,62 @@ export function GreetingWidget() {
   const roleLabel = user?.role ? t(`register.roles.${user.role}`, { defaultValue: user.role }) : "";
 
   return (
-    <div className="rounded-2xl p-5 text-white shadow-[var(--shadow-card)]"
-      style={{ background: "linear-gradient(135deg, hsl(var(--primary)) 0%, #2d5494 100%)" }}>
-      <div className="flex items-start justify-between gap-3">
+    // D1: design-token gradient (works in dark mode), avatar bottom-right corner,
+    // role as its own chip below name, inline glass stat chips.
+    <div
+      className="relative rounded-2xl p-5 text-primary-foreground shadow-[var(--shadow-card)] overflow-hidden"
+      style={{
+        background:
+          "linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 60%, var(--primary-dark) 130%)",
+      }}
+    >
+      {/* Decorative glow */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full opacity-20"
+        style={{ background: "radial-gradient(circle, var(--accent) 0%, transparent 70%)" }}
+      />
+      <div className="relative flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <h2 className="text-xl font-bold leading-tight">
+          <h2 className="text-xl md:text-2xl font-bold leading-tight">
             {t(`dashboard.greeting.${gk}`, { name: first })}
           </h2>
-          <p className="text-sm opacity-80 mt-1">{status}</p>
-          <p className="text-xs opacity-70 mt-2">
+          {roleLabel && (
+            <span
+              className="inline-flex items-center mt-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wide"
+              style={{
+                background: "color-mix(in oklab, var(--accent) 30%, transparent)",
+                color: "var(--accent-light)",
+              }}
+            >
+              {roleLabel}
+            </span>
+          )}
+          <p className="text-sm opacity-85 mt-2">{status}</p>
+          <p className="text-[11px] opacity-70 mt-1">
             {formatLocaleDate(new Date(), { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
           </p>
         </div>
-        <div className="text-center">
-          <Avatar name={user?.full_name ?? ""} src={user?.avatar_url ?? undefined} size="lg" />
-          {roleLabel && (
-            <p className="text-[10px] mt-1 font-medium" style={{ color: "hsl(var(--accent))" }}>
-              {roleLabel}
-            </p>
-          )}
-        </div>
+        <Avatar name={user?.full_name ?? ""} src={user?.avatar_url ?? undefined} size="md" />
       </div>
+      {/* Inline glass stat chips */}
+      <div className="relative mt-4 grid grid-cols-3 gap-2">
+        <GreetingChip label={t("dashboard.stats.today", { defaultValue: "Today" })} value={today} />
+        <GreetingChip label={t("dashboard.stats.week", { defaultValue: "Week" })} value={week} />
+        <GreetingChip label={t("dashboard.stats.tasks", { defaultValue: "Tasks" })} value={pending} />
+      </div>
+    </div>
+  );
+}
+
+function GreetingChip({ label, value }: { label: string; value: number }) {
+  return (
+    <div
+      className="rounded-lg px-2.5 py-1.5 backdrop-blur-sm"
+      style={{ background: "color-mix(in oklab, white 18%, transparent)" }}
+    >
+      <p className="text-lg font-bold leading-none tabular-nums">{formatLocaleNumber(value)}</p>
+      <p className="text-[10px] opacity-80 mt-0.5">{label}</p>
     </div>
   );
 }
@@ -89,41 +135,51 @@ export function TodayHearingsWidget() {
         <span className="text-xs text-muted-foreground">{formatLocaleDate(new Date())}</span>
       </div>
       {isLoading ? (
-        <div className="space-y-2"><Sk className="h-20" /><Sk className="h-20" /></div>
+        <div className="space-y-2">
+          <Sk className="h-20" icon={<Calendar className="h-6 w-6" />} />
+          <Sk className="h-20" icon={<Calendar className="h-6 w-6" />} />
+        </div>
       ) : !data || data.length === 0 ? (
         <EmptyState icon={<Calendar className="h-6 w-6" />} title={t("dashboard.today.empty")} action={
           <Link to="/calendar" className="text-sm font-medium text-primary">{t("dashboard.today.viewUpcoming")} →</Link>
         } />
       ) : (
+        // D3: full pressable rows, min-h 72px touch target
         <ul className="space-y-2">
           {data.map((h: any) => (
-            <li key={h.id} className="flex gap-3 rounded-lg border border-border bg-card p-3">
-              <div className={`w-1 rounded-full ${STATUS_BAR[h.status] ?? "bg-gray-300"}`} />
-              <div className="flex-1 min-w-0">
-                <p className="font-semibold truncate">{h.cases?.case_title ?? "—"}</p>
-                <p className="text-xs text-muted-foreground truncate">
-                  {[h.court_name, h.court_room].filter(Boolean).join(" • ")}
-                </p>
-                <div className="flex flex-wrap items-center gap-2 mt-1.5">
-                  {h.hearing_time && (
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-medium"
-                      style={{ background: "color-mix(in oklab, hsl(var(--accent)) 20%, transparent)", color: "hsl(var(--accent))" }}>
-                      {formatTime(h.hearing_time)}
-                    </span>
-                  )}
-                  {h.hearing_type && (
-                    <span className="px-2 py-0.5 rounded-full bg-muted text-[11px] text-muted-foreground">{h.hearing_type}</span>
-                  )}
-                  {h.cases?.clients?.full_name && (
-                    <span className="text-[11px] text-muted-foreground flex items-center gap-1">
-                      <Users className="h-3 w-3" />{h.cases.clients.full_name}
-                    </span>
-                  )}
+            <li key={h.id}>
+              <Link
+                to="/cases/$caseId"
+                params={{ caseId: h.cases?.id ?? "" }}
+                className="flex gap-3 rounded-lg border border-border bg-card p-3 min-h-[72px] active:scale-[0.98] transition-transform hover:border-primary/40"
+              >
+                <div className={`w-1.5 rounded-full ${STATUS_BAR[h.status] ?? "bg-gray-300"}`} />
+                <div className="flex-1 min-w-0">
+                  <p className="font-semibold truncate">{h.cases?.case_title ?? "—"}</p>
+                  <p className="text-xs text-muted-foreground truncate">
+                    {[h.court_name, h.court_room].filter(Boolean).join(" • ")}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2 mt-1.5">
+                    {h.hearing_time && (
+                      <span className="px-2 py-0.5 rounded-full text-[11px] font-medium"
+                        style={{ background: "color-mix(in oklab, var(--accent) 20%, transparent)", color: "var(--accent)" }}>
+                        {formatTime(h.hearing_time)}
+                      </span>
+                    )}
+                    {h.hearing_type && (
+                      <span className="px-2 py-0.5 rounded-full bg-muted text-[11px] text-muted-foreground">{h.hearing_type}</span>
+                    )}
+                    {h.cases?.clients?.full_name && (
+                      <span className="text-[11px] text-muted-foreground flex items-center gap-1 truncate">
+                        <Users className="h-3 w-3 shrink-0" />{h.cases.clients.full_name}
+                      </span>
+                    )}
+                  </div>
                 </div>
-              </div>
-              <span className={`self-start px-2 py-0.5 rounded-full text-[11px] font-medium ${STATUS_BADGE[h.status] ?? "bg-muted"}`}>
-                {t(`dashboard.hearingStatus.${h.status}`, { defaultValue: h.status ?? "—" })}
-              </span>
+                <span className={`self-start px-2 py-0.5 rounded-full text-[11px] font-medium ${STATUS_BADGE[h.status] ?? "bg-muted"}`}>
+                  {t(`dashboard.hearingStatus.${h.status}`, { defaultValue: h.status ?? "—" })}
+                </span>
+              </Link>
             </li>
           ))}
         </ul>
@@ -138,13 +194,19 @@ function StatCard({ to, icon, value, label, sub, accent, alert }: {
   accent: string; alert?: boolean;
 }) {
   return (
-    <Link to={to} className="block rounded-xl bg-card p-3 shadow-[var(--shadow-card)] active:scale-[0.97] transition-transform">
+    // D2: ring on icon, bigger press feedback, tabular-nums + truncate so big numbers don't overflow.
+    <Link
+      to={to}
+      onClick={() => haptics.light?.()}
+      className="block rounded-xl bg-card p-3 shadow-[var(--shadow-card)] border border-border/60 active:scale-[0.96] transition-all hover:border-primary/40 hover:shadow-md"
+    >
       <div className="flex items-center justify-between mb-2">
-        <div className={`h-9 w-9 rounded-full flex items-center justify-center ${accent}`}>{icon}</div>
+        <div className={`h-10 w-10 rounded-full flex items-center justify-center ring-2 ring-background ${accent}`}>{icon}</div>
+        {alert && <span className="h-2 w-2 rounded-full bg-red-500 cd-badge-pulse" />}
       </div>
-      <p className="text-2xl font-bold text-foreground leading-none">{value}</p>
-      <p className="text-xs text-muted-foreground mt-1.5">{label}</p>
-      {sub && <p className={`text-[11px] mt-0.5 font-medium ${alert ? "text-red-600" : "text-muted-foreground"}`}>{sub}</p>}
+      <p className="text-2xl font-bold text-foreground leading-none tabular-nums truncate">{value}</p>
+      <p className="text-xs text-muted-foreground mt-1.5 truncate">{label}</p>
+      {sub && <p className={`text-[11px] mt-0.5 font-medium truncate ${alert ? "text-red-600" : "text-muted-foreground"}`}>{sub}</p>}
     </Link>
   );
 }
@@ -152,7 +214,13 @@ function StatCard({ to, icon, value, label, sub, accent, alert }: {
 export function StatsWidget() {
   const { t } = useTranslation();
   const { data, isLoading } = useDashboardSummary();
-  if (isLoading) return <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">{[0, 1, 2, 3].map(i => <Sk key={i} className="h-24" />)}</div>;
+  if (isLoading) return (
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      {[Scale, Users, Calendar, CheckCircle2].map((I, i) => (
+        <Sk key={i} className="h-24" icon={<I className="h-7 w-7" />} />
+      ))}
+    </div>
+  );
   const s = data ?? null;
   const overdue = s?.overdue_tasks ?? 0;
   return (
@@ -161,8 +229,9 @@ export function StatsWidget() {
         value={formatLocaleNumber(s?.active_cases ?? 0)} label={t("dashboard.stats.activeCases")} />
       <StatCard to="/clients" icon={<Users className="h-4 w-4 text-blue-600" />} accent="bg-blue-100"
         value={formatLocaleNumber(s?.total_clients ?? 0)} label={t("dashboard.stats.clients")} />
-      <StatCard to="/calendar" icon={<Calendar className="h-4 w-4" style={{ color: "hsl(var(--accent))" }} />}
-        accent="" value={formatLocaleNumber(s?.week_hearings ?? 0)} label={t("dashboard.stats.weekHearings")} />
+      <StatCard to="/calendar" icon={<Calendar className="h-4 w-4" style={{ color: "var(--accent)" }} />}
+        accent="bg-[color-mix(in_oklab,var(--accent)_20%,transparent)]"
+        value={formatLocaleNumber(s?.week_hearings ?? 0)} label={t("dashboard.stats.weekHearings")} />
       <StatCard to="/tasks"
         icon={<CheckCircle2 className={`h-4 w-4 ${overdue ? "text-red-600" : "text-emerald-600"}`} />}
         accent={overdue ? "bg-red-100" : "bg-emerald-100"}
@@ -262,6 +331,7 @@ export function MyTasksWidget() {
   const complete = useCompleteTask();
 
   const onComplete = (id: string) => {
+    haptics.success?.();
     complete.mutate(id, {
       onSuccess: () => toast.success(t("dashboard.tasks.completed")),
     });
@@ -273,19 +343,20 @@ export function MyTasksWidget() {
         <h3 className="text-base font-semibold">✅ {t("dashboard.tasks.title")}</h3>
         <Link to="/tasks" className="text-xs text-primary font-medium">{t("dashboard.viewAll")} →</Link>
       </div>
-      {isLoading ? <div className="space-y-2">{[0, 1, 2].map(i => <Sk key={i} className="h-10" />)}</div>
+      {isLoading ? <div className="space-y-2">{[0, 1, 2].map(i => <Sk key={i} className="h-12" icon={<CheckSquare className="h-5 w-5" />} />)}</div>
         : !data || data.length === 0 ? <EmptyState icon={<CheckCircle2 className="h-5 w-5" />} title={t("dashboard.tasks.empty")} />
-          : <ul className="space-y-2">
+          : // D5: bigger checkbox (h-6), 48px row, priority dot with white ring for contrast.
+            <ul className="space-y-1">
             {data.map((task: any) => {
               const d = task.due_date ? daysUntil(task.due_date) : null;
               const dueLabel = d == null ? null : d < 0 ? t("dashboard.upcoming.overdue") : d === 0 ? t("dashboard.upcoming.today") : d === 1 ? t("dashboard.upcoming.tomorrow") : formatLocaleDate(task.due_date, { day: "numeric", month: "short" });
               const dueCls = d != null && d < 0 ? "text-red-600" : "text-muted-foreground";
               return (
-                <li key={task.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-muted/40">
+                <li key={task.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-muted/40 min-h-[48px]">
                   <button onClick={() => onComplete(task.id)}
-                    className={`h-5 w-5 rounded-full border-2 ${PRIORITY_BORDER[task.priority] ?? "border-gray-300"} hover:bg-emerald-100 transition-colors flex items-center justify-center`}
+                    className={`h-6 w-6 rounded-full border-2 shrink-0 ${PRIORITY_BORDER[task.priority] ?? "border-gray-300"} hover:bg-emerald-50 active:scale-90 transition-all flex items-center justify-center group`}
                     aria-label={t("dashboard.tasks.markDone")}>
-                    <Circle className="h-2 w-2 opacity-0" />
+                    <Check className="h-3.5 w-3.5 text-emerald-600 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </button>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium truncate">{task.title}</p>
@@ -295,9 +366,9 @@ export function MyTasksWidget() {
                       </p>
                     )}
                   </div>
-                  <div className="text-right">
+                  <div className="text-right flex flex-col items-end gap-1 shrink-0">
                     {dueLabel && <p className={`text-[11px] font-medium ${dueCls}`}>{dueLabel}</p>}
-                    <span className={`inline-block h-2 w-2 rounded-full ${PRIORITY_DOT[task.priority] ?? "bg-gray-300"} mt-1`} />
+                    <span className={`inline-block h-2.5 w-2.5 rounded-full ring-2 ring-background ${PRIORITY_DOT[task.priority] ?? "bg-gray-300"}`} />
                   </div>
                 </li>
               );
@@ -325,34 +396,41 @@ export function RecentCasesWidget() {
         <h3 className="text-base font-semibold">⚖️ {t("dashboard.recentCases.title")}</h3>
         <Link to="/cases" className="text-xs text-primary font-medium">{t("dashboard.viewAll")} →</Link>
       </div>
-      {isLoading ? <div className="space-y-2">{[0, 1].map(i => <Sk key={i} className="h-16" />)}</div>
+      {isLoading ? <div className="space-y-2">{[0, 1].map(i => <Sk key={i} className="h-16" icon={<Scale className="h-6 w-6" />} />)}</div>
         : !data || data.length === 0 ? (
           <div className="text-center py-6">
             <Scale className="h-10 w-10 mx-auto text-muted-foreground/50 mb-2" />
             <p className="text-sm text-muted-foreground mb-3">{t("dashboard.recentCases.empty")}</p>
             <Link to="/cases" className="inline-flex items-center gap-1 px-4 py-2 rounded-lg font-medium text-sm text-white"
-              style={{ background: "hsl(var(--accent))" }}>
+              style={{ background: "var(--accent)" }}>
               <Plus className="h-4 w-4" />{t("dashboard.recentCases.addNew")}
             </Link>
           </div>
         ) : (
+          // D5: card pressable, chevron on right, larger priority dot with ring.
           <ul className="space-y-2">
             {data.map((c: any) => (
-              <li key={c.id} className="rounded-lg border border-border p-3">
-                <div className="flex items-start justify-between gap-2 mb-1">
-                  <p className="text-sm font-semibold truncate flex-1">{c.case_title}</p>
-                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-medium ${CASE_STATUS[c.status] ?? "bg-muted"}`}>
-                    {t(`dashboard.caseStatus.${c.status}`, { defaultValue: c.status ?? "—" })}
-                  </span>
-                </div>
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
-                  {c.clients?.full_name && <span className="flex items-center gap-1"><Users className="h-3 w-3" />{c.clients.full_name}</span>}
-                  {c.court_name && <span className="flex items-center gap-1"><Building2 className="h-3 w-3" />{c.court_name}</span>}
-                  <span className="flex items-center gap-1 ml-auto">
-                    <span className={`h-1.5 w-1.5 rounded-full ${PRIORITY_DOT[c.priority] ?? "bg-gray-400"}`} />
-                    {t(`dashboard.priority.${c.priority}`, { defaultValue: c.priority ?? "—" })}
-                  </span>
-                </div>
+              <li key={c.id}>
+                <Link
+                  to="/cases/$caseId"
+                  params={{ caseId: c.id }}
+                  className="flex items-center gap-2 rounded-lg border border-border p-3 min-h-[64px] active:scale-[0.98] transition-transform hover:border-primary/40"
+                >
+                  <span className={`h-2.5 w-2.5 rounded-full ring-2 ring-background shrink-0 ${PRIORITY_DOT[c.priority] ?? "bg-gray-400"}`} />
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-start justify-between gap-2 mb-1">
+                      <p className="text-sm font-semibold truncate flex-1">{c.case_title}</p>
+                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-medium shrink-0 ${CASE_STATUS[c.status] ?? "bg-muted"}`}>
+                        {t(`dashboard.caseStatus.${c.status}`, { defaultValue: c.status ?? "—" })}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
+                      {c.clients?.full_name && <span className="flex items-center gap-1 truncate"><Users className="h-3 w-3 shrink-0" />{c.clients.full_name}</span>}
+                      {c.court_name && <span className="flex items-center gap-1 truncate"><Building2 className="h-3 w-3 shrink-0" />{c.court_name}</span>}
+                    </div>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
+                </Link>
               </li>
             ))}
           </ul>
@@ -365,7 +443,7 @@ export function RecentCasesWidget() {
 const QUICK_ACTIONS = [
   { key: "case", icon: Plus, color: "bg-primary/10 text-primary", to: "/cases" },
   { key: "client", icon: UserPlus, color: "bg-blue-100 text-blue-600", to: "/clients" },
-  { key: "court", icon: CalendarPlus, color: "bg-[hsl(var(--accent))]/20 text-[hsl(var(--accent))]", to: "/calendar" },
+  { key: "court", icon: CalendarPlus, color: "bg-[color-mix(in_oklab,var(--accent)_20%,transparent)] text-[color:var(--accent)]", to: "/calendar" },
   { key: "task", icon: CheckSquare, color: "bg-emerald-100 text-emerald-600", to: "/tasks" },
   { key: "voice", icon: Mic, color: "bg-purple-100 text-purple-600", to: "/ai-assistant" },
   { key: "invoice", icon: FileText, color: "bg-orange-100 text-orange-600", to: "/billing" },
@@ -376,12 +454,17 @@ export function QuickActionsWidget() {
   return (
     <Card>
       <h3 className="text-base font-semibold mb-3">⚡ {t("dashboard.quick.title")}</h3>
-      <div className="grid grid-cols-2 gap-2">
+      {/* D4: 3-col mobile compact tiles → no horizontal scroll, all in thumb reach. */}
+      <div className="grid grid-cols-3 md:grid-cols-3 lg:grid-cols-6 gap-2">
         {QUICK_ACTIONS.map(({ key, icon: Icon, color, to }) => (
-          <Link key={key} to={to} onClick={() => toast.info(t("common.comingSoonDesc"))}
-            className="flex items-center gap-2.5 p-3 rounded-xl bg-card border border-border active:scale-[0.97] transition-transform">
-            <div className={`h-8 w-8 rounded-full flex items-center justify-center ${color}`}><Icon className="h-4 w-4" /></div>
-            <span className="text-sm font-medium">{t(`dashboard.quick.${key}`)}</span>
+          <Link
+            key={key}
+            to={to}
+            onClick={() => haptics.light?.()}
+            className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-card border border-border min-h-[80px] active:scale-[0.94] transition-transform hover:border-primary/40 hover:shadow-sm"
+          >
+            <div className={`h-10 w-10 rounded-full flex items-center justify-center ${color}`}><Icon className="h-5 w-5" /></div>
+            <span className="text-[11px] font-medium text-center leading-tight line-clamp-2">{t(`dashboard.quick.${key}`)}</span>
           </Link>
         ))}
       </div>
@@ -393,7 +476,7 @@ export function QuickActionsWidget() {
 const ACTION_ICONS: Record<string, { emoji: string; cls: string }> = {
   case_created: { emoji: "⚖️", cls: "bg-primary/10" },
   client_added: { emoji: "👤", cls: "bg-blue-100" },
-  court_date_added: { emoji: "📅", cls: "bg-[hsl(var(--accent))]/20" },
+  court_date_added: { emoji: "📅", cls: "bg-[color-mix(in_oklab,var(--accent)_20%,transparent)]" },
   invoice_paid: { emoji: "💰", cls: "bg-emerald-100" },
   task_completed: { emoji: "✅", cls: "bg-teal-100" },
   document_uploaded: { emoji: "📄", cls: "bg-purple-100" },
@@ -401,35 +484,64 @@ const ACTION_ICONS: Record<string, { emoji: string; cls: string }> = {
   voice_note_added: { emoji: "🎤", cls: "bg-purple-100" },
 };
 
+function dayGroupKey(iso: string): "today" | "yesterday" | "earlier" {
+  const d = new Date(iso);
+  const now = new Date();
+  const startOfDay = (x: Date) => { const y = new Date(x); y.setHours(0,0,0,0); return y.getTime(); };
+  const diff = (startOfDay(now) - startOfDay(d)) / (1000 * 60 * 60 * 24);
+  if (diff <= 0) return "today";
+  if (diff === 1) return "yesterday";
+  return "earlier";
+}
+
 export function ActivityFeedWidget() {
   const { t } = useTranslation();
   const { data, isLoading } = useActivityFeed();
+
+  // D6: group by day, right-align timestamps.
+  const groups: Record<string, any[]> = { today: [], yesterday: [], earlier: [] };
+  (data ?? []).forEach((a: any) => { groups[dayGroupKey(a.created_at)].push(a); });
+
+  const groupTitle = (k: string) =>
+    k === "today" ? t("dashboard.activity.groups.today", { defaultValue: "Today" })
+    : k === "yesterday" ? t("dashboard.activity.groups.yesterday", { defaultValue: "Yesterday" })
+    : t("dashboard.activity.groups.earlier", { defaultValue: "Earlier" });
+
   return (
     <Card>
       <h3 className="text-base font-semibold mb-3 flex items-center gap-2">
         <Clock className="h-4 w-4" />{t("dashboard.activity.title")}
       </h3>
-      {isLoading ? <div className="space-y-2">{[0, 1, 2].map(i => <Sk key={i} className="h-10" />)}</div>
+      {isLoading ? <div className="space-y-2">{[0, 1, 2].map(i => <Sk key={i} className="h-10" icon={<Clock className="h-4 w-4" />} />)}</div>
         : !data || data.length === 0 ? <EmptyState icon={<Clock className="h-5 w-5" />} title={t("dashboard.activity.empty")} />
-          : <ul className="space-y-2.5">
-            {data.map((a: any) => {
-              const icon = ACTION_ICONS[a.action_type] ?? { emoji: "•", cls: "bg-muted" };
-              const actor = a.user_profiles?.full_name ?? "";
-              const desc = a.description
-                ?? t(`dashboard.activity.actions.${a.action_type}`, {
-                  defaultValue: a.action_type, userName: actor, entityName: a.entity_name ?? "",
-                });
-              return (
-                <li key={a.id} className="flex items-start gap-2.5">
-                  <div className={`h-8 w-8 rounded-full flex items-center justify-center text-sm ${icon.cls}`}>{icon.emoji}</div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-xs leading-snug">{desc}</p>
-                    <p className="text-[10px] text-muted-foreground mt-0.5">{relativeTime(a.created_at)}</p>
+          : <div className="space-y-3">
+              {(["today", "yesterday", "earlier"] as const).map((gk) =>
+                groups[gk].length === 0 ? null : (
+                  <div key={gk}>
+                    <p className="text-[10px] uppercase tracking-wider font-semibold text-muted-foreground mb-1.5">{groupTitle(gk)}</p>
+                    <ul className="space-y-2.5">
+                      {groups[gk].map((a: any) => {
+                        const icon = ACTION_ICONS[a.action_type] ?? { emoji: "•", cls: "bg-muted" };
+                        const actor = a.user_profiles?.full_name ?? "";
+                        const desc = a.description
+                          ?? t(`dashboard.activity.actions.${a.action_type}`, {
+                            defaultValue: a.action_type, userName: actor, entityName: a.entity_name ?? "",
+                          });
+                        return (
+                          <li key={a.id} className="flex items-start gap-2.5">
+                            <div className={`h-8 w-8 rounded-full flex items-center justify-center text-sm shrink-0 ${icon.cls}`}>{icon.emoji}</div>
+                            <div className="flex-1 min-w-0">
+                              <p className="text-xs leading-snug">{desc}</p>
+                            </div>
+                            <p className="text-[10px] text-muted-foreground shrink-0 tabular-nums">{relativeTime(a.created_at)}</p>
+                          </li>
+                        );
+                      })}
+                    </ul>
                   </div>
-                </li>
-              );
-            })}
-          </ul>}
+                )
+              )}
+            </div>}
     </Card>
   );
 }
