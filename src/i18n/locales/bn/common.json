@@ -2289,14 +2289,20 @@
       "last3Months": "৩ মাস",
       "last6Months": "৬ মাস",
       "thisYear": "এই বছর",
-      "custom": "কাস্টম"
+      "custom": "কাস্টম",
+      "customRange": "কাস্টম পরিসর",
+      "startDate": "শুরুর তারিখ",
+      "endDate": "শেষ তারিখ",
+      "apply": "প্রয়োগ করুন"
     },
     "export": {
       "title": "এক্সপোর্ট",
       "print": "প্রিন্ট করুন",
       "printHint": "ব্রাউজার প্রিন্ট ডায়ালগ খুলবে",
       "pdf": "PDF সংরক্ষণ করুন",
-      "pdfHint": "Save as PDF নির্বাচন করুন"
+      "pdfHint": "Save as PDF নির্বাচন করুন",
+      "csvSection": "CSV ডাউনলোড",
+      "rows": "সারি"
     },
     "fin": {
       "billed": "বিল করা হয়েছে",

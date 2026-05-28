@@ -2259,14 +2259,20 @@
       "last3Months": "3 Months",
       "last6Months": "6 Months",
       "thisYear": "This Year",
-      "custom": "Custom"
+      "custom": "Custom",
+      "customRange": "Custom Range",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "apply": "Apply"
     },
     "export": {
       "title": "Export",
       "print": "Print",
       "printHint": "Opens browser print dialog",
       "pdf": "Save as PDF",
-      "pdfHint": "Choose Save as PDF in print dialog"
+      "pdfHint": "Choose Save as PDF in print dialog",
+      "csvSection": "CSV downloads",
+      "rows": "rows"
     },
     "fin": {
       "billed": "Billed",
