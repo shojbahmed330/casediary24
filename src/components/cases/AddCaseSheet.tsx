@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
+import { useQueryClient } from "@tanstack/react-query";
+import { Plus } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/cd/Button";
 import { Input } from "@/components/cd/Input";
@@ -12,6 +14,7 @@ import {
 } from "@/hooks/useCases";
 import { useFirmLawyers } from "@/hooks/useClients";
 import { useAuth } from "@/contexts/AuthContext";
+import { AddClientSheet } from "@/components/clients/AddClientSheet";
 
 const PRIORITIES: NonNullable<CasePriority>[] = ["low", "normal", "high", "urgent"];
 const FEE_TYPES = ["flat", "hourly", "contingency", "retainer"];
@@ -27,7 +30,9 @@ export function AddCaseSheet({
   const { user } = useAuth();
   const save = useSaveCase();
   const navigate = useNavigate();
+  const qc = useQueryClient();
   const { data: clients } = useFirmClients();
+  const [addClientOpen, setAddClientOpen] = useState(false);
   const { data: lawyersData } = useFirmLawyers();
   // Always include current user so the dropdown is never empty
   const lawyers = (() => {
@@ -69,6 +74,7 @@ export function AddCaseSheet({
   };
 
   return (
+    <>
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="bottom" className="h-[92vh] overflow-y-auto p-0 rounded-t-2xl">
         <SheetHeader className="sticky top-0 bg-card z-10 px-4 py-3 border-b">
@@ -118,13 +124,21 @@ export function AddCaseSheet({
           <Accordion id="parties" open={openSection} setOpen={setOpenSection} title={t("cases.form.parties")}>
             <div className="space-y-3">
               <Field label={t("cases.form.client") + " *"}>
-                <select value={form.client_id ?? ""} onChange={(e) => set("client_id", e.target.value)}
-                  className="w-full h-12 rounded-xl border border-border bg-card px-3 text-sm">
-                  <option value="">—</option>
-                  {(clients ?? []).map((c: any) => (
-                    <option key={c.id} value={c.id}>{c.full_name}{c.phone ? ` (${c.phone})` : ""}</option>
-                  ))}
-                </select>
+                <div className="flex gap-2">
+                  <select value={form.client_id ?? ""} onChange={(e) => set("client_id", e.target.value)}
+                    className="flex-1 h-12 rounded-xl border border-border bg-card px-3 text-sm">
+                    <option value="">—</option>
+                    {(clients ?? []).map((c: any) => (
+                      <option key={c.id} value={c.id}>{c.full_name}{c.phone ? ` (${c.phone})` : ""}</option>
+                    ))}
+                  </select>
+                  <button type="button" onClick={() => setAddClientOpen(true)}
+                    className="h-12 px-3 rounded-xl border border-border bg-card text-sm flex items-center gap-1 hover:bg-accent"
+                    aria-label={t("clients.add", { defaultValue: "Add client" })}>
+                    <Plus className="h-4 w-4" />
+                    <span className="hidden sm:inline">{t("clients.add", { defaultValue: "Add" })}</span>
+                  </button>
+                </div>
               </Field>
               <Field label={t("cases.form.lawyer") + " *"}>
                 <select value={form.assigned_lawyer_id ?? ""} onChange={(e) => set("assigned_lawyer_id", e.target.value)}
@@ -203,6 +217,17 @@ export function AddCaseSheet({
         </form>
       </SheetContent>
     </Sheet>
+    <AddClientSheet
+      open={addClientOpen}
+      onOpenChange={(b) => {
+        setAddClientOpen(b);
+        if (!b) {
+          // Refresh client list when sheet closes (after save)
+          qc.invalidateQueries({ queryKey: ["firm-clients-lite"] });
+        }
+      }}
+    />
+    </>
   );
 }
 

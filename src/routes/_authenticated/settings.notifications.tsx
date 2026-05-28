@@ -1,9 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
 import i18n from "@/i18n";
 import { SettingsPageShell } from "@/components/settings/SettingsPageShell";
 import { SettingsCard } from "@/components/settings/SettingsCard";
 import { useNotificationPreferences } from "@/hooks/useNotifications";
+import { usePushSubscription } from "@/hooks/usePushSubscription";
+import { Button } from "@/components/cd/Button";
+import { Input } from "@/components/cd/Input";
 
 export const Route = createFileRoute("/_authenticated/settings/notifications")({
   head: () => ({ meta: [{ title: i18n.t("settings.nav.notifications") }] }),
@@ -21,8 +26,66 @@ const ROWS: { k: string; tk: string }[] = [
 function Page() {
   const { t } = useTranslation();
   const { data: prefs, save } = useNotificationPreferences();
+  const { permission, busy, subscribe, unsubscribe, isSupported } = usePushSubscription();
+  const [vapid, setVapid] = useState("");
+
+  useEffect(() => {
+    if (typeof window !== "undefined") setVapid(window.localStorage.getItem("vapid_public_key") ?? "");
+  }, []);
+
+  const saveVapid = () => {
+    if (typeof window === "undefined") return;
+    if (vapid.trim()) window.localStorage.setItem("vapid_public_key", vapid.trim());
+    else window.localStorage.removeItem("vapid_public_key");
+    toast.success(t("common.saved", { defaultValue: "Saved" }));
+  };
+
   return (
     <SettingsPageShell title={t("settings.nav.notifications")}>
+      <SettingsCard title={t("settings.notifications.browser", { defaultValue: "Browser push notifications" })}>
+        <div className="space-y-3">
+          <p className="text-xs text-text-secondary">
+            {t("settings.notifications.browserDesc", { defaultValue: "Allow this device to receive push notifications for hearings, tasks and client messages." })}
+          </p>
+          {!isSupported ? (
+            <p className="text-xs text-amber-600">
+              {t("settings.notifications.unsupported", { defaultValue: "This browser does not support push notifications." })}
+            </p>
+          ) : (
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-sm">
+                {t("settings.notifications.status", { defaultValue: "Status" })}:{" "}
+                <b className={permission === "granted" ? "text-green-600" : "text-amber-600"}>
+                  {permission}
+                </b>
+              </span>
+              {permission === "granted" ? (
+                <Button variant="ghost" onClick={unsubscribe} loading={busy}>
+                  {t("settings.notifications.disable", { defaultValue: "Disable" })}
+                </Button>
+              ) : (
+                <Button onClick={subscribe} loading={busy}>
+                  {t("settings.notifications.enable", { defaultValue: "Enable" })}
+                </Button>
+              )}
+            </div>
+          )}
+          <div className="pt-3 border-t border-border space-y-2">
+            <label className="block text-xs font-medium text-foreground">
+              {t("settings.notifications.vapid", { defaultValue: "VAPID public key (optional)" })}
+            </label>
+            <p className="text-[11px] text-text-secondary">
+              {t("settings.notifications.vapidDesc", { defaultValue: "Required only if you operate your own web-push server. Leave empty to use device-only notifications." })}
+            </p>
+            <div className="flex gap-2">
+              <Input value={vapid} onChange={(e) => setVapid(e.target.value)}
+                placeholder="BNc...long base64url key..." />
+              <Button onClick={saveVapid}>{t("common.save", { defaultValue: "Save" })}</Button>
+            </div>
+          </div>
+        </div>
+      </SettingsCard>
+
       <SettingsCard title={t("settings.notifications.all")}>
         <div className="divide-y divide-border">
           {ROWS.map((r) => {
