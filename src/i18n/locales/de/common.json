@@ -2518,5 +2518,40 @@
       "deleting": "Lösche...",
       "cancel": "Abbrechen"
     }
+  },
+  "pwa": {
+    "offline": {
+      "message": "Keine Internetverbindung. Zwischengespeicherte Daten.",
+      "backOnline": "Wieder online. Aktualisiere...",
+      "retry": "Erneut",
+      "stale": "Cache",
+      "lastUpdated": "Aktualisiert: {{when}}"
+    },
+    "install": {
+      "title": "Als App installieren",
+      "subtitle": "Zum Startbildschirm hinzufügen — schneller Zugriff",
+      "button": "Installieren",
+      "dismiss": "Später",
+      "success": "CaseDiary installiert!",
+      "iosTitle": "Zum Startbildschirm hinzufügen",
+      "step1": "Tippen Sie auf Teilen unten in Safari",
+      "step2": "Wählen Sie \"Zum Home-Bildschirm\"",
+      "step3": "Tippen Sie \"Hinzufügen\" — fertig!",
+      "benefit1": "Einige Daten auch ohne Internet sehen",
+      "benefit2": "Push-Benachrichtigungen erhalten",
+      "benefit3": "Vollbild-App-Erlebnis",
+      "understood": "Verstanden",
+      "neverShow": "Nicht mehr zeigen",
+      "fromSettings": "CaseDiary als App installieren",
+      "alreadyInstalled": "CaseDiary ist installiert"
+    },
+    "splash": {
+      "loading": "Lädt..."
+    },
+    "pullRefresh": {
+      "release": "Loslassen zum Aktualisieren",
+      "pull": "Ziehen zum Aktualisieren",
+      "refreshing": "Aktualisiere..."
+    }
   }
 }

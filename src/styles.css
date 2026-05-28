@@ -191,3 +191,24 @@
   color: var(--foreground);
 }
 .cd-input:focus { outline: 2px solid var(--primary); outline-offset: -1px; }
+
+/* PWA / mobile polish */
+:root {
+  --sat: env(safe-area-inset-top);
+  --sar: env(safe-area-inset-right);
+  --sab: env(safe-area-inset-bottom);
+  --sal: env(safe-area-inset-left);
+}
+* { -webkit-tap-highlight-color: transparent; }
+button, [role="button"], a { -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+html, body { overscroll-behavior: none; }
+.safe-top { padding-top: max(16px, var(--sat)); }
+.safe-bottom { padding-bottom: max(8px, var(--sab)); }
+.touch-target { min-height: 44px; min-width: 44px; }
+
+@keyframes cd-slide-down { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+@keyframes cd-slide-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes cd-fade-scale { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: scale(1); } }
+@keyframes cd-bounce-dot { 0%,80%,100% { transform: scale(0); } 40% { transform: scale(1); } }
+.cd-slide-down { animation: cd-slide-down .25s ease-out both; }
+.cd-slide-up { animation: cd-slide-up .25s ease-out both; }
