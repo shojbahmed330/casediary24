@@ -2421,7 +2421,102 @@
         "solo": "Solo",
         "team": "Team",
         "enterprise": "Enterprise"
-      }
+      },
+      "yourUsage": "Tu Uso",
+      "daysLeft": "{{days}} días restantes",
+      "billingEmail": "Email de Facturación",
+      "manageBilling": "Gestionar Facturación",
+      "users": "Usuarios",
+      "cases": "Casos",
+      "storage": "Almacenamiento",
+      "aiMessages": "Mensajes IA"
+    },
+    "firm": {
+      "logo": "Logo",
+      "uploadLogo": "Subir Logo",
+      "removeLogo": "Eliminar",
+      "name": "Nombre del Bufete",
+      "address": "Dirección",
+      "phone": "Teléfono",
+      "email": "Email",
+      "district": "Distrito",
+      "barAssoc": "Colegio",
+      "website": "Sitio Web",
+      "practiceAreas": "Áreas",
+      "inviteCode": "Código",
+      "regenerate": "Regenerar",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "primaryCourt": "Tribunal Principal"
+    },
+    "cases": {
+      "numberFormat": "Formato de Número",
+      "prefix": "Prefijo",
+      "counter": "Contador",
+      "auto": "Auto Numeración",
+      "formatHint": "ej: {PREFIX}-{YYYY}-{####}",
+      "defaultPriority": "Prioridad Predeterminada",
+      "defaultFee": "Tipo de Tarifa"
+    },
+    "billingX": {
+      "invoiceAuto": "Auto Numeración de Facturas",
+      "dueDays": "Vencimiento (días)",
+      "vatPercent": "IVA (%)"
+    },
+    "sms": {
+      "provider": "Proveedor",
+      "apiKey": "API Key",
+      "senderId": "Sender ID",
+      "accountSid": "Account SID",
+      "fromNumber": "Número Origen",
+      "customUrl": "URL Personalizada",
+      "enabled": "SMS Activado",
+      "courtTemplate": "Plantilla Tribunal",
+      "clientTemplate": "Plantilla Cliente",
+      "invoiceTemplate": "Plantilla Factura",
+      "testSend": "Enviar Prueba",
+      "templateHint": "Use {name} {date} {time} {court}"
+    },
+    "portal": {
+      "brandColor": "Color de Marca",
+      "customMessage": "Mensaje",
+      "otpExpiry": "OTP Expira",
+      "sessionDays": "Sesión (días)",
+      "allowUploads": "Permitir Subidas",
+      "allowDownloads": "Permitir Descargas",
+      "showInvoices": "Mostrar Facturas",
+      "allowMessages": "Permitir Mensajes",
+      "minutes": "min",
+      "days": "días"
+    },
+    "security": {
+      "changePassword": "Cambiar Contraseña",
+      "currentPwd": "Contraseña Actual",
+      "newPwd": "Nueva Contraseña",
+      "confirmPwd": "Confirmar",
+      "passwordChanged": "Contraseña cambiada",
+      "mismatch": "No coinciden",
+      "sessions": "Sesiones",
+      "signOutAll": "Cerrar todas las sesiones",
+      "weak": "Al menos 8 caracteres"
+    },
+    "exportX": {
+      "description": "Descarga todos tus datos en ZIP",
+      "downloadAll": "Exportar Todo",
+      "generating": "Generando...",
+      "includes": "Incluye: casos, clientes, facturas, metadatos"
+    },
+    "danger": {
+      "title": "Eliminar Bufete",
+      "warning": "Esto es permanente. Todos los datos se eliminarán.",
+      "step1": "Paso 1: Reconocer riesgo",
+      "step1Ack": "Entiendo que todos los datos se eliminarán",
+      "step2": "Paso 2: Escribir nombre del bufete",
+      "step2Hint": "Escriba exactamente:",
+      "step3": "Paso 3: Ingresar contraseña",
+      "confirm": "Eliminar Permanentemente",
+      "deleting": "Eliminando...",
+      "cancel": "Cancelar"
     }
   }
 }

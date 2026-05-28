@@ -2451,7 +2451,102 @@
         "solo": "Solo",
         "team": "Team",
         "enterprise": "Enterprise"
-      }
+      },
+      "yourUsage": "আপনার ব্যবহার",
+      "daysLeft": "{{days}} দিন বাকি",
+      "billingEmail": "বিলিং ইমেইল",
+      "manageBilling": "বিলিং ম্যানেজ করুন",
+      "users": "ইউজার",
+      "cases": "মামলা",
+      "storage": "স্টোরেজ",
+      "aiMessages": "AI মেসেজ"
+    },
+    "firm": {
+      "logo": "লোগো",
+      "uploadLogo": "লোগো আপলোড",
+      "removeLogo": "মুছুন",
+      "name": "ফার্মের নাম",
+      "address": "ঠিকানা",
+      "phone": "ফোন",
+      "email": "ইমেইল",
+      "district": "জেলা",
+      "barAssoc": "বার অ্যাসোসিয়েশন",
+      "website": "ওয়েবসাইট",
+      "practiceAreas": "প্র্যাকটিস এরিয়া",
+      "inviteCode": "ইনভাইট কোড",
+      "regenerate": "রিজেনারেট",
+      "copy": "কপি",
+      "copied": "কপি হয়েছে",
+      "primaryCourt": "প্রধান কোর্ট"
+    },
+    "cases": {
+      "numberFormat": "মামলা নম্বর ফরম্যাট",
+      "prefix": "প্রিফিক্স",
+      "counter": "কাউন্টার",
+      "auto": "অটো নম্বরিং",
+      "formatHint": "যেমন: {PREFIX}-{YYYY}-{####}",
+      "defaultPriority": "ডিফল্ট প্রায়োরিটি",
+      "defaultFee": "ডিফল্ট ফি টাইপ"
+    },
+    "billingX": {
+      "invoiceAuto": "অটো ইনভয়েস নম্বরিং",
+      "dueDays": "পেমেন্ট ডিউ (দিন)",
+      "vatPercent": "VAT (%)"
+    },
+    "sms": {
+      "provider": "প্রোভাইডার",
+      "apiKey": "API কী",
+      "senderId": "Sender ID",
+      "accountSid": "Account SID",
+      "fromNumber": "From Number",
+      "customUrl": "Custom URL",
+      "enabled": "SMS সক্রিয়",
+      "courtTemplate": "কোর্ট টেমপ্লেট",
+      "clientTemplate": "ক্লায়েন্ট টেমপ্লেট",
+      "invoiceTemplate": "ইনভয়েস টেমপ্লেট",
+      "testSend": "টেস্ট পাঠান",
+      "templateHint": "{name} {date} {time} {court} ব্যবহার করুন"
+    },
+    "portal": {
+      "brandColor": "ব্র্যান্ড কালার",
+      "customMessage": "কাস্টম মেসেজ",
+      "otpExpiry": "OTP মেয়াদ",
+      "sessionDays": "সেশন (দিন)",
+      "allowUploads": "আপলোড অনুমতি",
+      "allowDownloads": "ডাউনলোড অনুমতি",
+      "showInvoices": "ইনভয়েস দেখাও",
+      "allowMessages": "মেসেজিং অনুমতি",
+      "minutes": "মিনিট",
+      "days": "দিন"
+    },
+    "security": {
+      "changePassword": "পাসওয়ার্ড পরিবর্তন",
+      "currentPwd": "বর্তমান পাসওয়ার্ড",
+      "newPwd": "নতুন পাসওয়ার্ড",
+      "confirmPwd": "নিশ্চিত করুন",
+      "passwordChanged": "পাসওয়ার্ড পরিবর্তিত হয়েছে",
+      "mismatch": "পাসওয়ার্ড মিলছে না",
+      "sessions": "সেশন",
+      "signOutAll": "সব ডিভাইস থেকে সাইন আউট",
+      "weak": "কমপক্ষে ৮ অক্ষর"
+    },
+    "exportX": {
+      "description": "আপনার সব ডেটা ZIP-এ ডাউনলোড করুন",
+      "downloadAll": "সব ডেটা এক্সপোর্ট",
+      "generating": "তৈরি হচ্ছে...",
+      "includes": "অন্তর্ভুক্ত: মামলা, ক্লায়েন্ট, ইনভয়েস, ডকুমেন্ট মেটাডেটা"
+    },
+    "danger": {
+      "title": "ফার্ম মুছুন",
+      "warning": "এই কাজ অপরিবর্তনীয়। সব ডেটা মুছে যাবে।",
+      "step1": "ধাপ ১: ঝুঁকি স্বীকার করুন",
+      "step1Ack": "আমি বুঝি সব মামলা ও ডেটা মুছে যাবে",
+      "step2": "ধাপ ২: ফার্মের নাম টাইপ করুন",
+      "step2Hint": "হুবহু টাইপ করুন:",
+      "step3": "ধাপ ৩: পাসওয়ার্ড দিন",
+      "confirm": "ফার্ম স্থায়ীভাবে মুছুন",
+      "deleting": "মুছছে...",
+      "cancel": "বাতিল"
     }
   }
 }

@@ -2421,7 +2421,102 @@
         "solo": "Solo",
         "team": "Team",
         "enterprise": "Enterprise"
-      }
+      },
+      "yourUsage": "مصرف شما",
+      "daysLeft": "{{days}} روز باقی",
+      "billingEmail": "ایمیل صورتحساب",
+      "manageBilling": "مدیریت صورتحساب",
+      "users": "کاربران",
+      "cases": "پرونده‌ها",
+      "storage": "فضا",
+      "aiMessages": "پیام‌های AI"
+    },
+    "firm": {
+      "logo": "لوگو",
+      "uploadLogo": "بارگذاری لوگو",
+      "removeLogo": "حذف",
+      "name": "نام دفتر",
+      "address": "آدرس",
+      "phone": "تلفن",
+      "email": "ایمیل",
+      "district": "منطقه",
+      "barAssoc": "کانون وکلا",
+      "website": "وبسایت",
+      "practiceAreas": "حوزه‌ها",
+      "inviteCode": "کد دعوت",
+      "regenerate": "بازسازی",
+      "copy": "کپی",
+      "copied": "کپی شد",
+      "primaryCourt": "دادگاه اصلی"
+    },
+    "cases": {
+      "numberFormat": "قالب شماره پرونده",
+      "prefix": "پیشوند",
+      "counter": "شمارنده",
+      "auto": "شماره‌گذاری خودکار",
+      "formatHint": "مثال: {PREFIX}-{YYYY}-{####}",
+      "defaultPriority": "اولویت پیش‌فرض",
+      "defaultFee": "نوع حق‌الزحمه"
+    },
+    "billingX": {
+      "invoiceAuto": "شماره‌گذاری خودکار",
+      "dueDays": "سررسید (روز)",
+      "vatPercent": "مالیات (%)"
+    },
+    "sms": {
+      "provider": "ارائه‌دهنده",
+      "apiKey": "کلید API",
+      "senderId": "شناسه فرستنده",
+      "accountSid": "Account SID",
+      "fromNumber": "شماره مبدا",
+      "customUrl": "URL سفارشی",
+      "enabled": "SMS فعال",
+      "courtTemplate": "قالب دادگاه",
+      "clientTemplate": "قالب موکل",
+      "invoiceTemplate": "قالب فاکتور",
+      "testSend": "ارسال آزمایشی",
+      "templateHint": "از {name} {date} {time} {court} استفاده کنید"
+    },
+    "portal": {
+      "brandColor": "رنگ برند",
+      "customMessage": "پیام سفارشی",
+      "otpExpiry": "انقضای OTP",
+      "sessionDays": "جلسه (روز)",
+      "allowUploads": "اجازه آپلود",
+      "allowDownloads": "اجازه دانلود",
+      "showInvoices": "نمایش فاکتور",
+      "allowMessages": "اجازه پیام",
+      "minutes": "دقیقه",
+      "days": "روز"
+    },
+    "security": {
+      "changePassword": "تغییر رمز",
+      "currentPwd": "رمز فعلی",
+      "newPwd": "رمز جدید",
+      "confirmPwd": "تأیید",
+      "passwordChanged": "رمز تغییر کرد",
+      "mismatch": "رمزها مطابقت ندارند",
+      "sessions": "جلسات",
+      "signOutAll": "خروج از همه دستگاه‌ها",
+      "weak": "حداقل ۸ کاراکتر"
+    },
+    "exportX": {
+      "description": "دانلود تمام داده‌ها به صورت ZIP",
+      "downloadAll": "خروجی همه داده‌ها",
+      "generating": "در حال ایجاد...",
+      "includes": "شامل: پرونده‌ها، موکلان، فاکتورها، متادیتا"
+    },
+    "danger": {
+      "title": "حذف دفتر",
+      "warning": "این عمل دائمی است. تمام داده‌ها حذف می‌شود.",
+      "step1": "مرحله ۱: تأیید ریسک",
+      "step1Ack": "می‌دانم همه پرونده‌ها حذف خواهند شد",
+      "step2": "مرحله ۲: نام دفتر را تایپ کنید",
+      "step2Hint": "دقیقاً تایپ کنید:",
+      "step3": "مرحله ۳: رمز را وارد کنید",
+      "confirm": "حذف دائمی دفتر",
+      "deleting": "در حال حذف...",
+      "cancel": "انصراف"
     }
   }
 }
