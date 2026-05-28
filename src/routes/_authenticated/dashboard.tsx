@@ -6,6 +6,7 @@ import {
   QuickActionsWidget, UpcomingHearingsWidget, MyTasksWidget,
   RecentCasesWidget, ActivityFeedWidget,
 } from "@/components/dashboard/widgets";
+import { WidgetBoundary } from "@/components/error/WidgetBoundary";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({ meta: [{ title: i18n.t("pages.dashboard.metaTitle") }] }),
@@ -21,15 +22,15 @@ function DashboardPage() {
 
   return (
     <div className="flex flex-col gap-6 pb-20 pt-4">
-      <GreetingWidget />
-      <TodayHearingsWidget />
-      <StatsWidget />
-      {showFinancial && <FinancialWidget />}
-      <QuickActionsWidget />
-      <UpcomingHearingsWidget />
-      <MyTasksWidget />
-      {showAllCases && <RecentCasesWidget />}
-      {showActivity && <ActivityFeedWidget />}
+      <WidgetBoundary name="Greeting"><GreetingWidget /></WidgetBoundary>
+      <WidgetBoundary name="Today's hearings"><TodayHearingsWidget /></WidgetBoundary>
+      <WidgetBoundary name="Stats"><StatsWidget /></WidgetBoundary>
+      {showFinancial && <WidgetBoundary name="Financial"><FinancialWidget /></WidgetBoundary>}
+      <WidgetBoundary name="Quick actions"><QuickActionsWidget /></WidgetBoundary>
+      <WidgetBoundary name="Upcoming hearings"><UpcomingHearingsWidget /></WidgetBoundary>
+      <WidgetBoundary name="My tasks"><MyTasksWidget /></WidgetBoundary>
+      {showAllCases && <WidgetBoundary name="Recent cases"><RecentCasesWidget /></WidgetBoundary>}
+      {showActivity && <WidgetBoundary name="Activity"><ActivityFeedWidget /></WidgetBoundary>}
     </div>
   );
 }
