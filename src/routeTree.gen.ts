@@ -49,6 +49,7 @@ import { Route as AuthenticatedSettingsSecurityRouteImport } from './routes/_aut
 import { Route as AuthenticatedSettingsProfileRouteImport } from './routes/_authenticated/settings.profile'
 import { Route as AuthenticatedSettingsNotificationsRouteImport } from './routes/_authenticated/settings.notifications'
 import { Route as AuthenticatedSettingsLanguageRouteImport } from './routes/_authenticated/settings.language'
+import { Route as AuthenticatedSettingsFirmRouteImport } from './routes/_authenticated/settings.firm'
 import { Route as AuthenticatedDocumentsTemplatesRouteImport } from './routes/_authenticated/documents.templates'
 import { Route as AuthenticatedDocumentsExpiringRouteImport } from './routes/_authenticated/documents.expiring'
 import { Route as AuthenticatedClientsMessagesRouteImport } from './routes/_authenticated/clients.messages'
@@ -266,6 +267,12 @@ const AuthenticatedSettingsLanguageRoute =
     path: '/language',
     getParentRoute: () => AuthenticatedSettingsRoute,
   } as any)
+const AuthenticatedSettingsFirmRoute =
+  AuthenticatedSettingsFirmRouteImport.update({
+    id: '/firm',
+    path: '/firm',
+    getParentRoute: () => AuthenticatedSettingsRoute,
+  } as any)
 const AuthenticatedDocumentsTemplatesRoute =
   AuthenticatedDocumentsTemplatesRouteImport.update({
     id: '/templates',
@@ -366,6 +373,7 @@ export interface FileRoutesByFullPath {
   '/clients/messages': typeof AuthenticatedClientsMessagesRoute
   '/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
   '/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
+  '/settings/firm': typeof AuthenticatedSettingsFirmRoute
   '/settings/language': typeof AuthenticatedSettingsLanguageRoute
   '/settings/notifications': typeof AuthenticatedSettingsNotificationsRoute
   '/settings/profile': typeof AuthenticatedSettingsProfileRoute
@@ -414,6 +422,7 @@ export interface FileRoutesByTo {
   '/clients/messages': typeof AuthenticatedClientsMessagesRoute
   '/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
   '/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
+  '/settings/firm': typeof AuthenticatedSettingsFirmRoute
   '/settings/language': typeof AuthenticatedSettingsLanguageRoute
   '/settings/notifications': typeof AuthenticatedSettingsNotificationsRoute
   '/settings/profile': typeof AuthenticatedSettingsProfileRoute
@@ -468,6 +477,7 @@ export interface FileRoutesById {
   '/_authenticated/clients/messages': typeof AuthenticatedClientsMessagesRoute
   '/_authenticated/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
   '/_authenticated/documents/templates': typeof AuthenticatedDocumentsTemplatesRouteWithChildren
+  '/_authenticated/settings/firm': typeof AuthenticatedSettingsFirmRoute
   '/_authenticated/settings/language': typeof AuthenticatedSettingsLanguageRoute
   '/_authenticated/settings/notifications': typeof AuthenticatedSettingsNotificationsRoute
   '/_authenticated/settings/profile': typeof AuthenticatedSettingsProfileRoute
@@ -521,6 +531,7 @@ export interface FileRouteTypes {
     | '/clients/messages'
     | '/documents/expiring'
     | '/documents/templates'
+    | '/settings/firm'
     | '/settings/language'
     | '/settings/notifications'
     | '/settings/profile'
@@ -569,6 +580,7 @@ export interface FileRouteTypes {
     | '/clients/messages'
     | '/documents/expiring'
     | '/documents/templates'
+    | '/settings/firm'
     | '/settings/language'
     | '/settings/notifications'
     | '/settings/profile'
@@ -622,6 +634,7 @@ export interface FileRouteTypes {
     | '/_authenticated/clients/messages'
     | '/_authenticated/documents/expiring'
     | '/_authenticated/documents/templates'
+    | '/_authenticated/settings/firm'
     | '/_authenticated/settings/language'
     | '/_authenticated/settings/notifications'
     | '/_authenticated/settings/profile'
@@ -937,6 +950,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSettingsLanguageRouteImport
       parentRoute: typeof AuthenticatedSettingsRoute
     }
+    '/_authenticated/settings/firm': {
+      id: '/_authenticated/settings/firm'
+      path: '/firm'
+      fullPath: '/settings/firm'
+      preLoaderRoute: typeof AuthenticatedSettingsFirmRouteImport
+      parentRoute: typeof AuthenticatedSettingsRoute
+    }
     '/_authenticated/documents/templates': {
       id: '/_authenticated/documents/templates'
       path: '/templates'
@@ -1119,6 +1139,7 @@ const AuthenticatedDocumentsRouteWithChildren =
   )
 
 interface AuthenticatedSettingsRouteChildren {
+  AuthenticatedSettingsFirmRoute: typeof AuthenticatedSettingsFirmRoute
   AuthenticatedSettingsLanguageRoute: typeof AuthenticatedSettingsLanguageRoute
   AuthenticatedSettingsNotificationsRoute: typeof AuthenticatedSettingsNotificationsRoute
   AuthenticatedSettingsProfileRoute: typeof AuthenticatedSettingsProfileRoute
@@ -1126,6 +1147,7 @@ interface AuthenticatedSettingsRouteChildren {
 }
 
 const AuthenticatedSettingsRouteChildren: AuthenticatedSettingsRouteChildren = {
+  AuthenticatedSettingsFirmRoute: AuthenticatedSettingsFirmRoute,
   AuthenticatedSettingsLanguageRoute: AuthenticatedSettingsLanguageRoute,
   AuthenticatedSettingsNotificationsRoute:
     AuthenticatedSettingsNotificationsRoute,
