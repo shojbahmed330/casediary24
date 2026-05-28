@@ -66,8 +66,7 @@ export function useNotificationsList(filter: NotificationFilter = "all") {
 
 export function useUnreadCount() {
   const { user } = useAuth();
-  const qc = useQueryClient();
-  const query = useQuery({
+  return useQuery({
     queryKey: ["notif-unread", user?.id],
     enabled: !!user?.id && user.id !== "demo-user",
     retry: false,
@@ -79,7 +78,11 @@ export function useUnreadCount() {
     refetchOnWindowFocus: true,
     staleTime: 1000 * 30,
   });
+}
 
+export function useNotificationsRealtime() {
+  const { user } = useAuth();
+  const qc = useQueryClient();
   useEffect(() => {
     if (!user?.id || user.id === "demo-user") return;
     const ch = supabase
@@ -97,8 +100,6 @@ export function useUnreadCount() {
       supabase.removeChannel(ch);
     };
   }, [user?.id, qc]);
-
-  return query;
 }
 
 export function useMarkAsRead() {

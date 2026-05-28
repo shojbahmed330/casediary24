@@ -18,7 +18,7 @@ import { ErrorBoundary } from "@/components/error/ErrorBoundary";
 import { GlobalSearch, useGlobalSearch } from "@/components/search/GlobalSearch";
 import { useReminderProcessor } from "@/hooks/useReminderProcessor";
 import { useAuth } from "@/contexts/AuthContext";
-import { useUnreadCount } from "@/hooks/useNotifications";
+import { useNotificationsRealtime, useUnreadCount } from "@/hooks/useNotifications";
 import { usePushNotifications } from "@/hooks/usePushNotifications";
 import { supabase } from "@/lib/supabase";
 
@@ -46,6 +46,7 @@ function SafeChrome({ children }: { children: ReactNode }) {
 function LayoutDataBridge() {
   useReminderProcessor();
   useUnreadCount();
+  useNotificationsRealtime();
   return null;
 }
 

@@ -1,6 +1,5 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
-import LanguageDetector from "i18next-browser-languagedetector";
 
 import bn from "./locales/bn/common.json";
 import en from "./locales/en/common.json";
@@ -22,7 +21,6 @@ export type LangCode = (typeof SUPPORTED_LANGUAGES)[number]["code"];
 
 if (!i18n.isInitialized) {
   i18n
-    .use(LanguageDetector)
     .use(initReactI18next)
     .init({
       resources: {
@@ -33,16 +31,12 @@ if (!i18n.isInitialized) {
         fa: { common: fa },
         de: { common: de },
       },
+      lng: "bn",
       fallbackLng: ["bn", "en"],
       supportedLngs: SUPPORTED_LANGUAGES.map((l) => l.code),
       defaultNS: "common",
       ns: ["common"],
       interpolation: { escapeValue: false },
-      detection: {
-        order: ["localStorage", "navigator", "htmlTag"],
-        caches: ["localStorage"],
-        lookupLocalStorage: "casediary_lang",
-      },
     });
 }
 
