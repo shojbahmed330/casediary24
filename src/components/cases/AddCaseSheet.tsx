@@ -216,6 +216,17 @@ export function AddCaseSheet({
         </form>
       </SheetContent>
     </Sheet>
+    <AddClientSheet
+      open={addClientOpen}
+      onOpenChange={(b) => {
+        setAddClientOpen(b);
+        if (!b) {
+          // Refresh client list when sheet closes (after save)
+          qc.invalidateQueries({ queryKey: ["firm-clients-lite"] });
+        }
+      }}
+    />
+    </>
   );
 }
 
