@@ -2270,5 +2270,112 @@
     "context": {
       "analyzeCase": "AI দিয়ে বিশ্লেষণ"
     }
+  },
+  "reports": {
+    "title": "রিপোর্ট ও বিশ্লেষণ",
+    "subtitle": "ফার্মের পারফরম্যান্স ও আর্থিক বিশ্লেষণ",
+    "empty": "এই পরিসরে কোনো তথ্য নেই",
+    "tabs": {
+      "overview": "সংক্ষেপ",
+      "financial": "আর্থিক",
+      "cases": "মামলা",
+      "hearings": "শুনানি",
+      "team": "টিম",
+      "clients": "মক্কেল"
+    },
+    "range": {
+      "thisMonth": "এই মাস",
+      "lastMonth": "গত মাস",
+      "last3Months": "৩ মাস",
+      "last6Months": "৬ মাস",
+      "thisYear": "এই বছর",
+      "custom": "কাস্টম"
+    },
+    "export": {
+      "title": "এক্সপোর্ট",
+      "print": "প্রিন্ট করুন",
+      "printHint": "ব্রাউজার প্রিন্ট ডায়ালগ খুলবে",
+      "pdf": "PDF সংরক্ষণ করুন",
+      "pdfHint": "Save as PDF নির্বাচন করুন"
+    },
+    "fin": {
+      "billed": "বিল করা হয়েছে",
+      "collected": "সংগ্রহ হয়েছে",
+      "outstanding": "বকেয়া",
+      "collectionRate": "সংগ্রহের হার",
+      "billedVsCollected": "বিল বনাম সংগ্রহ",
+      "cashFlow": "ক্যাশ ফ্লো",
+      "byMethod": "পেমেন্ট মাধ্যম অনুযায়ী",
+      "topClients": "শীর্ষ মক্কেল",
+      "overdueInvoices": "বকেয়া ইনভয়েস",
+      "overdueCount": "{{val}} টি বকেয়া",
+      "daysOverdue": "{{days}} দিন বকেয়া"
+    },
+    "cases": {
+      "total": "মোট মামলা",
+      "active": "চলমান",
+      "winRate": "জয়ের হার",
+      "avgDuration": "গড় সময়",
+      "days": "দিন",
+      "byStatus": "স্ট্যাটাস অনুযায়ী",
+      "byType": "প্রকার অনুযায়ী",
+      "monthly": "মাসিক নতুন মামলা",
+      "byLawyer": "আইনজীবী অনুযায়ী"
+    },
+    "status": {
+      "active": "চলমান",
+      "pending": "অপেক্ষমাণ",
+      "hearing": "শুনানি",
+      "judgement_pending": "রায় অপেক্ষমাণ",
+      "won": "জিতেছি",
+      "lost": "হেরেছি",
+      "settled": "মীমাংসা",
+      "withdrawn": "প্রত্যাহার"
+    },
+    "method": {
+      "bkash": "বিকাশ",
+      "nagad": "নগদ",
+      "cash": "ক্যাশ",
+      "bank": "ব্যাংক",
+      "card": "কার্ড",
+      "other": "অন্যান্য"
+    },
+    "hearings": {
+      "total": "মোট শুনানি",
+      "completed": "সম্পন্ন",
+      "adjourned": "মুলতবি",
+      "upcoming": "আসন্ন (৩০ দিন)",
+      "monthly": "মাসিক শুনানি",
+      "byDay": "সপ্তাহের দিন অনুযায়ী",
+      "heatmap": "শুনানি ক্যালেন্ডার",
+      "byCourt": "আদালত অনুযায়ী"
+    },
+    "team": {
+      "members": "সদস্য পারফরম্যান্স",
+      "activeCases": "চলমান",
+      "closed": "বন্ধ",
+      "tasksDone": "টাস্ক",
+      "onTime": "সময়মতো",
+      "hearings": "শুনানি",
+      "docs": "ডকুমেন্ট",
+      "activityHeatmap": "অ্যাক্টিভিটি হিটম্যাপ",
+      "role": {
+        "owner": "মালিক",
+        "senior_lawyer": "সিনিয়র আইনজীবী",
+        "junior_lawyer": "জুনিয়র আইনজীবী",
+        "paralegal": "প্যারালিগাল",
+        "intern": "ইন্টার্ন"
+      }
+    },
+    "clients": {
+      "total": "মোট মক্কেল",
+      "new": "নতুন",
+      "withCases": "সক্রিয় মামলা সহ",
+      "portalEnabled": "পোর্টাল সক্রিয়",
+      "retention": "রিটেনশন",
+      "growth": "মাসিক বৃদ্ধি",
+      "topByCases": "শীর্ষ মক্কেল (মামলা অনুযায়ী)",
+      "byDistrict": "জেলা অনুযায়ী"
+    }
   }
 }

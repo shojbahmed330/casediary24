@@ -2240,5 +2240,112 @@
     "mini": {
       "openFull": "পূর্ণ স্ক্রীন"
     }
+  },
+  "reports": {
+    "title": "Reports & Analytics",
+    "subtitle": "Firm performance and financial insights",
+    "empty": "No data for this range",
+    "tabs": {
+      "overview": "Overview",
+      "financial": "Financial",
+      "cases": "Cases",
+      "hearings": "Hearings",
+      "team": "Team",
+      "clients": "Clients"
+    },
+    "range": {
+      "thisMonth": "This Month",
+      "lastMonth": "Last Month",
+      "last3Months": "3 Months",
+      "last6Months": "6 Months",
+      "thisYear": "This Year",
+      "custom": "Custom"
+    },
+    "export": {
+      "title": "Export",
+      "print": "Print",
+      "printHint": "Opens browser print dialog",
+      "pdf": "Save as PDF",
+      "pdfHint": "Choose Save as PDF in print dialog"
+    },
+    "fin": {
+      "billed": "Billed",
+      "collected": "Collected",
+      "outstanding": "Outstanding",
+      "collectionRate": "Collection rate",
+      "billedVsCollected": "Billed vs Collected",
+      "cashFlow": "Cash flow",
+      "byMethod": "By payment method",
+      "topClients": "Top clients",
+      "overdueInvoices": "Overdue invoices",
+      "overdueCount": "{{val}} overdue",
+      "daysOverdue": "{{days}} days overdue"
+    },
+    "cases": {
+      "total": "Total cases",
+      "active": "Active",
+      "winRate": "Win rate",
+      "avgDuration": "Avg duration",
+      "days": "days",
+      "byStatus": "By status",
+      "byType": "By case type",
+      "monthly": "Monthly new cases",
+      "byLawyer": "By lawyer"
+    },
+    "status": {
+      "active": "Active",
+      "pending": "Pending",
+      "hearing": "Hearing",
+      "judgement_pending": "Judgement pending",
+      "won": "Won",
+      "lost": "Lost",
+      "settled": "Settled",
+      "withdrawn": "Withdrawn"
+    },
+    "method": {
+      "bkash": "bKash",
+      "nagad": "Nagad",
+      "cash": "Cash",
+      "bank": "Bank",
+      "card": "Card",
+      "other": "Other"
+    },
+    "hearings": {
+      "total": "Total hearings",
+      "completed": "Completed",
+      "adjourned": "Adjourned",
+      "upcoming": "Upcoming (30 days)",
+      "monthly": "Monthly hearings",
+      "byDay": "By day of week",
+      "heatmap": "Hearing calendar",
+      "byCourt": "By court"
+    },
+    "team": {
+      "members": "Member performance",
+      "activeCases": "Active",
+      "closed": "Closed",
+      "tasksDone": "Tasks",
+      "onTime": "On time",
+      "hearings": "Hearings",
+      "docs": "Docs",
+      "activityHeatmap": "Activity heatmap",
+      "role": {
+        "owner": "Owner",
+        "senior_lawyer": "Senior Lawyer",
+        "junior_lawyer": "Junior Lawyer",
+        "paralegal": "Paralegal",
+        "intern": "Intern"
+      }
+    },
+    "clients": {
+      "total": "Total clients",
+      "new": "New",
+      "withCases": "With active cases",
+      "portalEnabled": "Portal enabled",
+      "retention": "retention",
+      "growth": "Monthly growth",
+      "topByCases": "Top clients (by cases)",
+      "byDistrict": "By district"
+    }
   }
 }
