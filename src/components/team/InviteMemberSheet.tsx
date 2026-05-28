@@ -56,6 +56,27 @@ export function InviteMemberSheet({
       });
       setCreated({ link: res.link });
       toast.success(t("team.feedback.invited"));
+
+      // Auto-deliver via the most direct channel
+      const message = t("team.invite.whatsappMessage", {
+        firm_name: user?.firm_name ?? "",
+        link: res.link,
+      });
+      try {
+        if (phone) {
+          const num = phone.replace(/\D/g, "");
+          if (num) {
+            const wa = `https://wa.me/${num.startsWith("88") ? num : `88${num.replace(/^0/, "")}`}?text=${encodeURIComponent(message)}`;
+            window.open(wa, "_blank", "noopener,noreferrer");
+          }
+        } else if (email) {
+          const subject = encodeURIComponent(`Join ${user?.firm_name ?? "our firm"} on CaseDiary`);
+          const body = encodeURIComponent(message);
+          window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+        }
+      } catch {
+        // best-effort
+      }
     } catch (e: any) {
       toast.error(e.message);
     }
