@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { Component, useEffect, useState, type ErrorInfo, type ReactNode } from "react";
 import { Sidebar } from "./Sidebar";
 import { BottomNav } from "./BottomNav";
 import { MoreSheet } from "./MoreSheet";
@@ -22,17 +22,37 @@ import { useUnreadCount } from "@/hooks/useNotifications";
 import { usePushNotifications } from "@/hooks/usePushNotifications";
 import { supabase } from "@/lib/supabase";
 
-/** Wrapper for all authenticated pages — provides sidebar + bottom nav shell. */
-export function AppLayout({ children }: { children: ReactNode }) {
-  const [moreOpen, setMoreOpen] = useState(false);
-  const [notifOpen, setNotifOpen] = useState(false);
-  const { open: searchOpen, setOpen: setSearchOpen } = useGlobalSearch();
-  const { user } = useAuth();
+class ChromeBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    if (import.meta.env.DEV) console.error("CaseDiary layout chrome error:", error, info);
+  }
+
+  render() {
+    if (this.state.hasError) return null;
+    return this.props.children;
+  }
+}
+
+function SafeChrome({ children }: { children: ReactNode }) {
+  return <ChromeBoundary>{children}</ChromeBoundary>;
+}
+
+function LayoutDataBridge() {
   useReminderProcessor();
-  useUnreadCount(); // mounts realtime subscription firm-wide
+  useUnreadCount();
+  return null;
+}
+
+function BrowserPushBridge() {
+  const { user } = useAuth();
   const { sendPush, permission } = usePushNotifications();
 
-  // Browser push on new notification
   useEffect(() => {
     if (!user?.id || user.id === "demo-user" || permission !== "granted") return;
     const ch = supabase
@@ -54,16 +74,27 @@ export function AppLayout({ children }: { children: ReactNode }) {
     return () => { supabase.removeChannel(ch); };
   }, [user?.id, permission, sendPush]);
 
+  return null;
+}
+
+/** Wrapper for all authenticated pages — provides sidebar + bottom nav shell. */
+export function AppLayout({ children }: { children: ReactNode }) {
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [notifOpen, setNotifOpen] = useState(false);
+  const { open: searchOpen, setOpen: setSearchOpen } = useGlobalSearch();
+
   return (
     <div className="min-h-screen bg-background">
-      <Sidebar />
+      <SafeChrome><LayoutDataBridge /></SafeChrome>
+      <SafeChrome><BrowserPushBridge /></SafeChrome>
+      <SafeChrome><Sidebar /></SafeChrome>
       <div className="md:ml-[260px] flex flex-col min-h-screen">
-        <MobileHeader onBellClick={() => setNotifOpen(true)} />
-        <DesktopHeader onBellClick={() => setNotifOpen(true)} />
-        <OfflineBanner />
-        <HearingReminderBanner />
-        <TaskReminderBanner />
-        <TrialBanner />
+        <SafeChrome><MobileHeader onBellClick={() => setNotifOpen(true)} /></SafeChrome>
+        <SafeChrome><DesktopHeader onBellClick={() => setNotifOpen(true)} /></SafeChrome>
+        <SafeChrome><OfflineBanner /></SafeChrome>
+        <SafeChrome><HearingReminderBanner /></SafeChrome>
+        <SafeChrome><TaskReminderBanner /></SafeChrome>
+        <SafeChrome><TrialBanner /></SafeChrome>
         <main
           className="flex-1 p-4 md:p-6"
           style={{ paddingBottom: "calc(80px + env(safe-area-inset-bottom))" }}
@@ -71,15 +102,15 @@ export function AppLayout({ children }: { children: ReactNode }) {
           <ErrorBoundary>{children}</ErrorBoundary>
         </main>
       </div>
-      <BottomNav onMoreClick={() => setMoreOpen(true)} />
-      <AISpeedDialFab />
-      <ScrollToTop />
-      <MoreSheet open={moreOpen} onClose={() => setMoreOpen(false)} />
-      <NotificationCenter open={notifOpen} onClose={() => setNotifOpen(false)} />
-      <PushPermissionSheet />
-      <InstallBanner />
-      <IOSInstallSheet />
-      <GlobalSearch open={searchOpen} onClose={() => setSearchOpen(false)} />
+      <SafeChrome><BottomNav onMoreClick={() => setMoreOpen(true)} /></SafeChrome>
+      <SafeChrome><AISpeedDialFab /></SafeChrome>
+      <SafeChrome><ScrollToTop /></SafeChrome>
+      <SafeChrome><MoreSheet open={moreOpen} onClose={() => setMoreOpen(false)} /></SafeChrome>
+      <SafeChrome><NotificationCenter open={notifOpen} onClose={() => setNotifOpen(false)} /></SafeChrome>
+      <SafeChrome><PushPermissionSheet /></SafeChrome>
+      <SafeChrome><InstallBanner /></SafeChrome>
+      <SafeChrome><IOSInstallSheet /></SafeChrome>
+      <SafeChrome><GlobalSearch open={searchOpen} onClose={() => setSearchOpen(false)} /></SafeChrome>
     </div>
   );
 }
