@@ -9,6 +9,7 @@ import { TaskReminderBanner } from "@/components/tasks/TaskReminderBanner";
 import { TrialBanner } from "@/components/settings/TrialBanner";
 import { NotificationCenter } from "@/components/notifications/NotificationCenter";
 import { PushPermissionSheet } from "@/components/notifications/PushPermissionSheet";
+import { FirstRunPrompt } from "@/components/pwa/FirstRunPrompt";
 import { AISpeedDialFab } from "@/components/ai/AISpeedDialFab";
 import { OfflineBanner } from "@/components/layout/OfflineBanner";
 import { InstallBanner } from "@/components/pwa/InstallBanner";
@@ -110,6 +111,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
       <SafeChrome><NotificationCenter open={notifOpen} onClose={() => setNotifOpen(false)} /></SafeChrome>
       <SafeChrome><PushPermissionSheet /></SafeChrome>
       <SafeChrome><InstallBanner /></SafeChrome>
+      <SafeChrome><FirstRunPrompt /></SafeChrome>
       <SafeChrome><IOSInstallSheet /></SafeChrome>
       <SafeChrome><GlobalSearch open={searchOpen} onClose={() => setSearchOpen(false)} /></SafeChrome>
     </div>
