@@ -1,0 +1,30 @@
+{
+  "packageId": "app.casediary.twa",
+  "host": "casediary.lovable.app",
+  "name": "CaseDiary",
+  "launcherName": "CaseDiary",
+  "display": "standalone",
+  "orientation": "portrait",
+  "themeColor": "#1B3A6B",
+  "navigationColor": "#1B3A6B",
+  "navigationColorDark": "#0F1F3D",
+  "backgroundColor": "#FFFFFF",
+  "enableNotifications": true,
+  "startUrl": "/dashboard",
+  "iconUrl": "https://casediary.lovable.app/icons/icon-512.png",
+  "maskableIconUrl": "https://casediary.lovable.app/icons/icon-512.png",
+  "monochromeIconUrl": "https://casediary.lovable.app/icons/icon-512.png",
+  "shortcuts": [
+    { "name": "New Case", "shortName": "Case", "url": "/cases", "iconUrl": "https://casediary.lovable.app/icons/icon-192.png" },
+    { "name": "Calendar", "shortName": "Calendar", "url": "/calendar", "iconUrl": "https://casediary.lovable.app/icons/icon-192.png" },
+    { "name": "AI Assistant", "shortName": "AI", "url": "/ai-assistant", "iconUrl": "https://casediary.lovable.app/icons/icon-192.png" }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://casediary.lovable.app/manifest.json",
+  "fallbackType": "customtabs",
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://casediary.lovable.app/",
+  "minSdkVersion": 21,
+  "orientationLandscape": false
+}

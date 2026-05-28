@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import {
   User, Shield, Bell, Languages, Building2, Gavel, CreditCard,
   MessageSquare, Globe, Crown, Download, AlertTriangle, ChevronRight, Lock,
-  Activity, Mail,
+  Activity, Mail, KeyRound, DatabaseBackup, HelpCircle,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
@@ -20,6 +20,7 @@ type Row = {
 const PERSONAL: Row[] = [
   { to: "/settings/profile", icon: User, tk: "settings.nav.profile" },
   { to: "/settings/security", icon: Shield, tk: "settings.nav.security" },
+  { to: "/settings/two-factor", icon: KeyRound, tk: "settings.nav.twoFactor" },
   { to: "/settings/notifications", icon: Bell, tk: "settings.nav.notifications" },
   { to: "/settings/language", icon: Languages, tk: "settings.nav.language" },
 ];
@@ -37,6 +38,8 @@ const FIRM: Row[] = [
 const ACCOUNT: Row[] = [
   { to: "/settings/subscription", icon: Crown, tk: "settings.nav.subscription", badge: "trial" },
   { to: "/settings/export", icon: Download, tk: "settings.nav.dataExport" },
+  { to: "/settings/backup", icon: DatabaseBackup, tk: "settings.nav.backup" },
+  { to: "/help", icon: HelpCircle, tk: "settings.nav.help" },
   { to: "/settings/danger", icon: AlertTriangle, tk: "settings.nav.dangerZone", badge: "danger" },
 ];
 
