@@ -966,6 +966,30 @@
       "desc": "Add your first case to start managing it.",
       "cta": "Add first case"
     },
+    "countdown": {
+      "overdue": "{{count}}d overdue",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "inDays": "in {{count}}d"
+    },
+    "view": {
+      "list": "List",
+      "kanban": "Kanban"
+    },
+    "filter": {
+      "open": "Filters",
+      "title": "Filter & sort",
+      "status": "Status",
+      "sortBy": "Sort by",
+      "apply": "Apply"
+    },
+    "bulk": {
+      "selected": "{{count}} selected",
+      "archive": "Archive",
+      "archivedToast": "Archived {{count}} cases",
+      "hint": "Tap cards to select. Long-press to start."
+    },
+    "offlineCached": "You're offline — showing cached cases.",
     "tabs": {
       "overview": "Overview",
       "hearings": "Hearings",
