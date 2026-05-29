@@ -63,7 +63,7 @@ function BackupPage() {
     const ms = last ? Date.now() - new Date(last).getTime() : Infinity;
     const sevenDays = 7 * 24 * 60 * 60 * 1000;
     if (ms > sevenDays) {
-      toast.warning("Weekly backup is due — please download a snapshot.");
+      toast.warning(t("common.backup.dueWarning"));
       if ("Notification" in window && Notification.permission === "granted") {
         try { new Notification("CaseDiary — Weekly backup due", { body: "Your last backup is over 7 days old." }); } catch {}
       }
@@ -80,11 +80,11 @@ function BackupPage() {
 
   const handleDownload = async () => {
     if (!user?.firm_id) {
-      toast.error("No firm selected");
+      toast.error(t("common.backup.noFirm"));
       return;
     }
     setBusy(true);
-    const tid = toast.loading("Building snapshot...");
+    const tid = toast.loading(t("common.backup.building"));
     try {
       const snapshot = await exportSnapshot(user.firm_id);
       const payload = {
@@ -108,9 +108,9 @@ function BackupPage() {
       const ts = new Date().toISOString();
       localStorage.setItem("casediary:last-backup", ts);
       setLastBackup(ts);
-      toast.success("Backup downloaded", { id: tid });
+      toast.success(t("common.backup.downloaded"), { id: tid });
     } catch (e: any) {
-      toast.error(e?.message ?? "Backup failed", { id: tid });
+      toast.error(e?.message ?? t("common.backup.failed"), { id: tid });
     } finally {
       setBusy(false);
     }
@@ -120,7 +120,7 @@ function BackupPage() {
     if (!restoreFile || !user?.firm_id) return;
     if (!confirm("Restore will INSERT all rows from this backup. Existing records with conflicting IDs will be skipped. Continue?")) return;
     setBusy(true);
-    const tid = toast.loading("Restoring...");
+    const tid = toast.loading(t("common.backup.restoring"));
     try {
       const text = await restoreFile.text();
       const parsed = JSON.parse(text);
@@ -134,10 +134,10 @@ function BackupPage() {
         const { error } = await supabase.from(table).upsert(scoped, { onConflict: "id", ignoreDuplicates: true });
         if (!error) total += scoped.length;
       }
-      toast.success(`Restored ${total} rows`, { id: tid });
+      toast.success(t("common.backup.restored", { count: total }), { id: tid });
       setRestoreFile(null);
     } catch (e: any) {
-      toast.error(e?.message ?? "Restore failed", { id: tid });
+      toast.error(e?.message ?? t("common.backup.restoreFailed"), { id: tid });
     } finally {
       setBusy(false);
     }
