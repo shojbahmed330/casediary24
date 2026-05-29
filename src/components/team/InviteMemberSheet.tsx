@@ -15,7 +15,7 @@ import {
 import { Copy, MessageCircle, Phone as PhoneIcon, Mail } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth, type UserRole } from "@/contexts/AuthContext";
-import { useInviteMember } from "@/hooks/useTeam";
+import { useInviteMember, sendTeamInviteEmail } from "@/hooks/useTeam";
 import { RolePermissionsTable } from "./RolePermissionsTable";
 import { cn } from "@/lib/utils";
 
@@ -69,10 +69,19 @@ export function InviteMemberSheet({
             const wa = `https://wa.me/${num.startsWith("88") ? num : `88${num.replace(/^0/, "")}`}?text=${encodeURIComponent(message)}`;
             window.open(wa, "_blank", "noopener,noreferrer");
           }
-        } else if (email) {
-          const subject = encodeURIComponent(`Join ${user?.firm_name ?? "our firm"} on CaseDiary`);
-          const body = encodeURIComponent(message);
-          window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+        }
+        if (email) {
+          // Real email delivery via Resend
+          sendTeamInviteEmail({
+            to: email,
+            firmName: user?.firm_name ?? "our firm",
+            lawyerName: user?.full_name ?? "A colleague",
+            role: t(`team.role.${role}`),
+            link: res.link,
+            personalNote: note || undefined,
+          })
+            .then(() => toast.success(t("team.feedback.emailSent", { defaultValue: "Invitation email sent" })))
+            .catch((err) => toast.error(err.message || "Email send failed"));
         }
       } catch {
         // best-effort
