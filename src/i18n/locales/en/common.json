@@ -1563,6 +1563,16 @@
       "subtitle": "Add a new task to get started",
       "filtered": "No tasks match this filter"
     },
+    "search": {
+      "placeholder": "Search tasks..."
+    },
+    "views": {
+      "list": "List",
+      "kanban": "Kanban",
+      "timeline": "Timeline"
+    },
+    "noDueDate": "No due date",
+    "unassigned": "Unassigned",
     "time": {
       "minutes": "minutes",
       "hours": "hours",
