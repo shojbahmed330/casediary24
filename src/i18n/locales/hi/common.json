@@ -15,7 +15,8 @@
       "delete": "हटाएं",
       "archive": "संग्रह",
       "view": "देखें",
-      "complete": "पूर्ण"
+      "complete": "पूर्ण",
+      "retry": "पुनः प्रयास"
     },
     "priority": {
       "urgent": "अति आवश्यक",
@@ -47,7 +48,8 @@
       "positiveNumber": "Enter a positive number",
       "futureDate": "Date must be in the future"
     },
-    "scrollTop": "Scroll to top"
+    "scrollTop": "Scroll to top",
+    "confirmDelete": "इस आइटम को हटाएं?"
   },
   "nav": {
     "dashboard": "डैशबोर्ड",
@@ -270,7 +272,16 @@
     "supabaseMissing": "Supabase कनेक्ट नहीं है।",
     "demoUser": "डेमो उपयोगकर्ता",
     "demoFirm": "डेमो लॉ फर्म",
-    "invalidInvite": "अमान्य आमंत्रण कोड"
+    "invalidInvite": "अमान्य आमंत्रण कोड",
+    "errors": {
+      "tooManyAttempts": "बहुत सारी असफल कोशिशें। कृपया कुछ देर बाद पुनः प्रयास करें।",
+      "loginSuccess": "सफलतापूर्वक साइन इन हुआ",
+      "notVerified": "खाता सत्यापित नहीं है",
+      "invalidCreds": "अमान्य ईमेल या पासवर्ड",
+      "googleFailed": "Google साइन-इन विफल",
+      "emailRequired": "ईमेल आवश्यक है",
+      "passwordRequired": "पासवर्ड आवश्यक है"
+    }
   },
   "register": {
     "step1Title": "व्यक्तिगत जानकारी",
@@ -1120,7 +1131,31 @@
       "title": "Documents",
       "empty": "No documents for this case yet",
       "add": "Add document"
-    }
+    },
+    "countdown": {
+      "overdue": "{{count}} दिन देरी",
+      "today": "आज",
+      "tomorrow": "कल",
+      "inDays": "{{count}} दिन में"
+    },
+    "view": {
+      "list": "सूची",
+      "kanban": "कानबन"
+    },
+    "filter": {
+      "open": "फ़िल्टर",
+      "title": "फ़िल्टर और क्रमबद्ध करें",
+      "status": "स्थिति",
+      "sortBy": "इसके अनुसार क्रमबद्ध करें",
+      "apply": "लागू करें"
+    },
+    "bulk": {
+      "selected": "{{count}} चयनित",
+      "archive": "संग्रहित करें",
+      "archivedToast": "{{count}} मामले संग्रहित किए गए",
+      "hint": "चुनने के लिए कार्ड टैप करें। शुरू करने के लिए लंबे समय तक दबाएं।"
+    },
+    "offlineCached": "आप ऑफ़लाइन हैं — कैश किए गए मामले दिखा रहे हैं।"
   },
   "documents": {
     "title": "Documents",
@@ -1454,7 +1489,8 @@
       "placeholder": "Write or speak a comment...",
       "recordVoice": "Voice comment",
       "empty": "No comments yet",
-      "send": "Send"
+      "send": "Send",
+      "voiceComment": "वॉइस नोट"
     },
     "attachments": {
       "title": "Attachments",
@@ -1549,6 +1585,21 @@
       "list": "List",
       "kanban": "Kanban",
       "timeline": "Timeline"
+    },
+    "focusMode": {
+      "title": "फ़ोकस मोड",
+      "focus": "फ़ोकस",
+      "break": "विराम",
+      "start": "शुरू करें",
+      "pause": "रोकें",
+      "round": "राउंड {{n}}",
+      "focusStart": "फ़ोकस टाइम — चलिए!",
+      "breakStart": "छोटा विराम लें ☕",
+      "hint": "25 मिनट फ़ोकस · 5 मिनट विराम"
+    },
+    "batch": {
+      "selected": "चयनित",
+      "confirmDelete": "{{count}} कार्य हटाएं?"
     }
   },
   "billing": {
@@ -2253,6 +2304,25 @@
     },
     "mini": {
       "openFull": "পূর্ণ স্ক্রীন"
+    },
+    "fab": {
+      "openMenu": "त्वरित कार्य",
+      "askAi": "AI से पूछें",
+      "voiceNote": "वॉइस नोट",
+      "case": "नया मामला",
+      "client": "नया क्लाइंट",
+      "hearing": "नई सुनवाई",
+      "task": "नया कार्य",
+      "invoice": "नया इनवॉइस"
+    },
+    "history": {
+      "title": "वार्तालाप इतिहास",
+      "empty": "कोई पिछली चैट नहीं",
+      "newChat": "नई चैट",
+      "deleted": "वार्तालाप हटा दी गई"
+    },
+    "context": {
+      "analyzeCase": "AI से विश्लेषण करें"
     }
   },
   "reports": {
@@ -2393,7 +2463,10 @@
       "portalSettings": "Portal",
       "subscription": "Subscription",
       "dataExport": "Data Export",
-      "dangerZone": "Danger Zone"
+      "dangerZone": "Danger Zone",
+      "twoFactor": "दो-कारक प्रमाणीकरण",
+      "backup": "बैकअप और पुनर्स्थापना",
+      "help": "सहायता केंद्र"
     },
     "profile": {
       "personal": "Personal info",

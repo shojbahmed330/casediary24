@@ -1,3 +1,5 @@
+import { formatLocaleNumber } from "@/utils/formatLocale";
+
 export function UsageMeter({
   label,
   used,
@@ -14,8 +16,8 @@ export function UsageMeter({
   const pct = Math.min(100, max > 0 ? Math.round((used / max) * 100) : 0);
   const color = pct >= 90 ? "bg-red-500" : pct >= 70 ? "bg-amber-500" : "bg-emerald-500";
   const fmt = (n: number) =>
-    format === "bytes" ? `${(n / 1024 / 1024 / 1024).toFixed(2)} GB` : new Intl.NumberFormat("bn-BD").format(n);
-  const maxFmt = format === "bytes" ? `${max} GB` : new Intl.NumberFormat("bn-BD").format(max);
+    format === "bytes" ? `${(n / 1024 / 1024 / 1024).toFixed(2)} GB` : formatLocaleNumber(n);
+  const maxFmt = format === "bytes" ? `${max} GB` : formatLocaleNumber(max);
 
   return (
     <div>

@@ -15,7 +15,8 @@
       "delete": "حذف",
       "archive": "بایگانی",
       "view": "مشاهده",
-      "complete": "تکمیل"
+      "complete": "تکمیل",
+      "retry": "تلاش مجدد"
     },
     "priority": {
       "urgent": "فوری",
@@ -47,7 +48,8 @@
       "positiveNumber": "Enter a positive number",
       "futureDate": "Date must be in the future"
     },
-    "scrollTop": "Scroll to top"
+    "scrollTop": "Scroll to top",
+    "confirmDelete": "این مورد حذف شود؟"
   },
   "nav": {
     "dashboard": "داشبورد",
@@ -270,7 +272,16 @@
     "supabaseMissing": "Supabase متصل نیست.",
     "demoUser": "کاربر آزمایشی",
     "demoFirm": "دفتر وکالت آزمایشی",
-    "invalidInvite": "کد دعوت نامعتبر"
+    "invalidInvite": "کد دعوت نامعتبر",
+    "errors": {
+      "tooManyAttempts": "تلاش‌های ناموفق زیاد. لطفاً چند دقیقه دیگر دوباره امتحان کنید.",
+      "loginSuccess": "ورود با موفقیت انجام شد",
+      "notVerified": "حساب تأیید نشده است",
+      "invalidCreds": "ایمیل یا گذرواژه نادرست",
+      "googleFailed": "ورود با گوگل ناموفق بود",
+      "emailRequired": "ایمیل الزامی است",
+      "passwordRequired": "گذرواژه الزامی است"
+    }
   },
   "register": {
     "step1Title": "اطلاعات شخصی",
@@ -1120,7 +1131,31 @@
       "title": "Documents",
       "empty": "No documents for this case yet",
       "add": "Add document"
-    }
+    },
+    "countdown": {
+      "overdue": "{{count}} روز تأخیر",
+      "today": "امروز",
+      "tomorrow": "فردا",
+      "inDays": "در {{count}} روز"
+    },
+    "view": {
+      "list": "فهرست",
+      "kanban": "کانبان"
+    },
+    "filter": {
+      "open": "فیلترها",
+      "title": "فیلتر و مرتب‌سازی",
+      "status": "وضعیت",
+      "sortBy": "مرتب‌سازی بر اساس",
+      "apply": "اعمال"
+    },
+    "bulk": {
+      "selected": "{{count}} انتخاب شد",
+      "archive": "بایگانی",
+      "archivedToast": "{{count}} پرونده بایگانی شد",
+      "hint": "برای انتخاب روی کارت‌ها بزنید. برای شروع طولانی نگه دارید."
+    },
+    "offlineCached": "شما آفلاین هستید — پرونده‌های ذخیره‌شده نمایش داده می‌شوند."
   },
   "documents": {
     "title": "Documents",
@@ -1454,7 +1489,8 @@
       "placeholder": "Write or speak a comment...",
       "recordVoice": "Voice comment",
       "empty": "No comments yet",
-      "send": "Send"
+      "send": "Send",
+      "voiceComment": "یادداشت صوتی"
     },
     "attachments": {
       "title": "Attachments",
@@ -1549,6 +1585,21 @@
       "list": "List",
       "kanban": "Kanban",
       "timeline": "Timeline"
+    },
+    "focusMode": {
+      "title": "حالت تمرکز",
+      "focus": "تمرکز",
+      "break": "استراحت",
+      "start": "شروع",
+      "pause": "توقف",
+      "round": "دور {{n}}",
+      "focusStart": "زمان تمرکز — شروع کنیم!",
+      "breakStart": "کمی استراحت کنید ☕",
+      "hint": "۲۵ دقیقه تمرکز · ۵ دقیقه استراحت"
+    },
+    "batch": {
+      "selected": "انتخاب شد",
+      "confirmDelete": "{{count}} وظیفه حذف شود؟"
     }
   },
   "billing": {
@@ -2253,6 +2304,25 @@
     },
     "mini": {
       "openFull": "পূর্ণ স্ক্রীন"
+    },
+    "fab": {
+      "openMenu": "اقدامات سریع",
+      "askAi": "از هوش مصنوعی بپرسید",
+      "voiceNote": "یادداشت صوتی",
+      "case": "پرونده جدید",
+      "client": "موکل جدید",
+      "hearing": "جلسه جدید",
+      "task": "وظیفه جدید",
+      "invoice": "فاکتور جدید"
+    },
+    "history": {
+      "title": "تاریخچه گفتگو",
+      "empty": "گفتگوی قبلی وجود ندارد",
+      "newChat": "گفتگوی جدید",
+      "deleted": "گفتگو حذف شد"
+    },
+    "context": {
+      "analyzeCase": "تحلیل با هوش مصنوعی"
     }
   },
   "reports": {
@@ -2393,7 +2463,10 @@
       "portalSettings": "Portal",
       "subscription": "Subscription",
       "dataExport": "Data Export",
-      "dangerZone": "Danger Zone"
+      "dangerZone": "Danger Zone",
+      "twoFactor": "احراز هویت دو عاملی",
+      "backup": "پشتیبان‌گیری و بازیابی",
+      "help": "مرکز راهنما"
     },
     "profile": {
       "personal": "Personal info",

@@ -10,7 +10,7 @@ const LOCALE_MAP: Record<string, string> = {
 };
 
 export function currentLocale(): string {
-  const lang = (i18n.language || "bn").split("-")[0];
+  const lang = (i18n.language || "en").split("-")[0];
   return LOCALE_MAP[lang] ?? "en-US";
 }
 

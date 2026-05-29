@@ -311,7 +311,7 @@ function DocumentsTab({ clientId }: { clientId: string }) {
                   )}
                   {user?.role === "owner" && (
                     <button title={t("clients.documentsTab.delete")} className="p-2 text-destructive"
-                      onClick={() => confirm("?") && del.mutate(d.id)}>
+                      onClick={() => confirm(t("common.confirmDelete")) && del.mutate(d.id)}>
                       <Trash2 className="h-4 w-4" />
                     </button>
                   )}
@@ -463,7 +463,7 @@ function NotesTab({ clientId }: { clientId: string }) {
                   <button onClick={() => pin.mutate({ id: n.id, pinned: !n.pinned })} className="p-1">
                     <Pin className={`h-4 w-4 ${n.pinned ? "text-accent" : "text-text-secondary"}`} />
                   </button>
-                  <button onClick={() => confirm("?") && del.mutate(n.id)} className="p-1 text-destructive">
+                  <button onClick={() => confirm(t("common.confirmDelete")) && del.mutate(n.id)} className="p-1 text-destructive">
                     <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
