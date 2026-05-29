@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
 import { useAuth } from "@/contexts/AuthContext";
 import {
   GreetingWidget, TodayHearingsWidget, StatsWidget, FinancialWidget,
-  QuickActionsWidget, UpcomingHearingsWidget, MyTasksWidget,
+  UpcomingHearingsWidget, MyTasksWidget,
   RecentCasesWidget, ActivityFeedWidget,
 } from "@/components/dashboard/widgets";
 import { WidgetBoundary } from "@/components/error/WidgetBoundary";
@@ -13,15 +13,16 @@ import { WidgetReorderSheet, type WidgetMeta } from "@/components/dashboard/Widg
 import { usePullToRefresh } from "@/hooks/usePullToRefresh";
 import { PullToRefreshIndicator } from "@/components/pwa/PullToRefreshIndicator";
 import { useInvalidateDashboard } from "@/hooks/useDashboard";
+import { useDashboardOrder } from "@/hooks/useDashboardOrder";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({ meta: [{ title: i18n.t("pages.dashboard.metaTitle") }] }),
   component: DashboardPage,
 });
 
-const ORDER_KEY = "casediary_dashboard_order";
+// "quick" intentionally removed — merged into AISpeedDialFab.
 const DEFAULT_ORDER = [
-  "greeting", "today", "stats", "financial", "quick",
+  "greeting", "today", "stats", "financial",
   "upcoming", "tasks", "recent", "activity",
 ] as const;
 type WidgetKey = (typeof DEFAULT_ORDER)[number];
@@ -34,31 +35,8 @@ function DashboardPage() {
   const showAllCases = role !== "intern";
   const showActivity = role !== "intern";
 
-  // D8: persisted widget order
-  const [order, setOrder] = useState<string[]>(DEFAULT_ORDER as unknown as string[]);
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    try {
-      const raw = window.localStorage.getItem(ORDER_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as string[];
-        // Merge: keep stored order, append any new widget keys at end.
-        const merged = [
-          ...parsed.filter((k) => (DEFAULT_ORDER as readonly string[]).includes(k)),
-          ...DEFAULT_ORDER.filter((k) => !parsed.includes(k)),
-        ];
-        setOrder(merged);
-      }
-    } catch { /* ignore */ }
-  }, []);
-  const persistOrder = (next: string[]) => {
-    setOrder(next);
-    try { window.localStorage.setItem(ORDER_KEY, JSON.stringify(next)); } catch { /* ignore */ }
-  };
-  const resetOrder = () => {
-    setOrder(DEFAULT_ORDER as unknown as string[]);
-    try { window.localStorage.removeItem(ORDER_KEY); } catch { /* ignore */ }
-  };
+  // D8: widget order persisted to user_profiles.dashboard_widget_order (DB) with LS fallback.
+  const { order, setOrder: persistOrder, reset: resetOrder } = useDashboardOrder(DEFAULT_ORDER);
 
   // D9: pull-to-refresh
   const invalidate = useInvalidateDashboard();
@@ -76,8 +54,6 @@ function DashboardPage() {
       node: <WidgetBoundary name="Stats"><StatsWidget /></WidgetBoundary>, visible: true },
     financial: { label: t("dashboard.widgets.financial", { defaultValue: "Financial" }),
       node: <WidgetBoundary name="Financial"><FinancialWidget /></WidgetBoundary>, visible: showFinancial },
-    quick: { label: t("dashboard.widgets.quick", { defaultValue: "Quick actions" }),
-      node: <WidgetBoundary name="Quick actions"><QuickActionsWidget /></WidgetBoundary>, visible: true },
     upcoming: { label: t("dashboard.widgets.upcoming", { defaultValue: "Upcoming hearings" }),
       node: <WidgetBoundary name="Upcoming hearings"><UpcomingHearingsWidget /></WidgetBoundary>, visible: true },
     tasks: { label: t("dashboard.widgets.tasks", { defaultValue: "My tasks" }),
