@@ -3,7 +3,12 @@ import remarkGfm from "remark-gfm";
 import type { UIMessage } from "ai";
 import { Copy, Save, RotateCcw, Volume2, Scale } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import i18n from "@/i18n";
 import { showSuccessToast } from "@/utils/showToast";
+
+const TTS_LOCALES: Record<string, string> = {
+  bn: "bn-BD", en: "en-US", hi: "hi-IN", es: "es-ES", fa: "fa-IR", de: "de-DE",
+};
 
 function highlightCitations(text: string) {
   return text.replace(
@@ -29,13 +34,13 @@ export function MessageBubble({ message, onSaveDraft, onRegenerate }: Props) {
   const speak = () => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = "bn-BD";
+    u.lang = TTS_LOCALES[(i18n.language || "en").split("-")[0]] ?? "en-US";
     window.speechSynthesis.speak(u);
   };
 
   const copy = async () => {
     await navigator.clipboard.writeText(text);
-    showSuccessToast(t("ai.feedback.copied", "কপি হয়েছে"));
+    showSuccessToast(t("ai.feedback.copied", { defaultValue: "Copied" }));
   };
 
   if (isUser) {
