@@ -31,25 +31,25 @@ function LoginPage() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const errs: typeof errors = {};
-    if (!email.trim()) errs.email = "ইমেইল প্রয়োজন";
-    if (!password) errs.password = "পাসওয়ার্ড প্রয়োজন";
+    if (!email.trim()) errs.email = t("auth.errors.emailRequired");
+    if (!password) errs.password = t("auth.errors.passwordRequired");
     setErrors(errs);
     if (Object.keys(errs).length) return;
     if (attempts >= 3) {
-      toast.error("অনেকবার ভুল হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন");
+      toast.error(t("auth.errors.tooManyAttempts"));
       return;
     }
     setBusy(true);
     try {
       await login(email, password);
-      toast.success("সফলভাবে লগইন হয়েছে");
+      toast.success(t("auth.errors.loginSuccess"));
       navigate({ to: "/dashboard" });
     } catch (err: any) {
       const msg = String(err?.message ?? "");
       if (msg.toLowerCase().includes("email not confirmed")) {
-        toast.error("অ্যাকাউন্ট ভেরিফাই করা হয়নি");
+        toast.error(t("auth.errors.notVerified"));
       } else {
-        toast.error(msg || "ভুল ইমেইল বা পাসওয়ার্ড");
+        toast.error(msg || t("auth.errors.invalidCreds"));
       }
       setAttempts((a) => a + 1);
     } finally {
@@ -59,7 +59,7 @@ function LoginPage() {
 
   const handleGoogle = async () => {
     try { await loginWithGoogle(); }
-    catch (e: any) { toast.error(e?.message ?? "Google লগইন ব্যর্থ হয়েছে"); }
+    catch (e: any) { toast.error(e?.message ?? t("auth.errors.googleFailed")); }
   };
 
   return (
