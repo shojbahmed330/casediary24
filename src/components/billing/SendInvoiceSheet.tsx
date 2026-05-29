@@ -7,7 +7,7 @@ import { Button } from "@/components/cd/Button";
 import { useAuth } from "@/contexts/AuthContext";
 import { useUpdateInvoice, type InvoiceRow } from "@/hooks/useBilling";
 import { formatLocaleCurrency, formatLocaleDate } from "@/utils/formatLocale";
-import { sendEmail, brandedEmail } from "@/lib/email/send";
+import { sendEmail as sendEmailViaResend, brandedEmail } from "@/lib/email/send";
 
 export function SendInvoiceSheet({
   open,
@@ -64,7 +64,7 @@ export function SendInvoiceSheet({
       footer: user?.firm_name ?? "",
     });
     try {
-      await sendEmail({ to, subject, html, reply_to: user?.email ?? undefined });
+      await sendEmailViaResend({ to, subject, html, reply_to: user?.email ?? undefined });
       await markSent("email");
       toast.success(t("billing.feedback.sent"));
     } catch (e: any) {
