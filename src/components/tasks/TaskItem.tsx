@@ -13,6 +13,13 @@ const PRIORITY_RING: Record<string, string> = {
 const PRIORITY_DOT: Record<string, string> = {
   urgent: "bg-red-500", high: "bg-orange-500", normal: "bg-primary", low: "bg-muted-foreground",
 };
+// T4: thicker, color-blind-friendly left bar
+const PRIORITY_BAR: Record<string, string> = {
+  urgent: "bg-red-500",
+  high: "bg-orange-500",
+  normal: "bg-primary",
+  low: "bg-muted-foreground/50",
+};
 
 export function TaskItem({
   task, onOpen, selected, onToggleSelect, selectionActive,
@@ -64,13 +71,18 @@ export function TaskItem({
 
   return (
     <div
-      className={`flex items-start gap-3 rounded-xl border ${selected ? "border-primary bg-primary/5" : "border-border bg-card"} p-3 hover:shadow-sm transition cursor-pointer ${done ? "opacity-60" : ""}`}
+      className={`relative flex items-start gap-3 rounded-xl border ${selected ? "border-primary bg-primary/5" : "border-border bg-card"} min-h-[64px] pl-4 pr-3 py-3 hover:shadow-sm transition cursor-pointer overflow-hidden ${done ? "opacity-60" : ""}`}
       onClick={handleClick}
       onPointerDown={startLongPress}
       onPointerUp={cancelLongPress}
       onPointerLeave={cancelLongPress}
       onContextMenu={(e) => { if (onToggleSelect) { e.preventDefault(); onToggleSelect(task.id); } }}
     >
+      {/* T4: 6px priority bar with urgent corner ribbon */}
+      <span className={`absolute left-0 top-0 bottom-0 w-1.5 ${PRIORITY_BAR[task.priority]}`} aria-hidden />
+      {task.priority === "urgent" && (
+        <span className="absolute top-0 right-0 w-0 h-0 border-t-[22px] border-l-[22px] border-t-red-500 border-l-transparent" aria-hidden />
+      )}
       <button
         type="button"
         onClick={toggleComplete}
