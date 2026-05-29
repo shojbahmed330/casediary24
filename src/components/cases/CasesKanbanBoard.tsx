@@ -75,13 +75,17 @@ export function CasesKanbanBoard({ data }: { data: Record<string, any[]> }) {
 function Column({ status, label, count, children }: { status: string; label: string; count: number; children: React.ReactNode }) {
   const { setNodeRef, isOver } = useDroppable({ id: status });
   return (
+    // C4: column header sticks to the top inside its scrollable parent so the
+    //     user never loses context as they scroll the column vertically.
     <div className="shrink-0 w-[280px] md:w-[300px] snap-start">
-      <div className="bg-secondary/60 rounded-t-xl px-3 py-2 flex items-center justify-between">
+      <div className="sticky top-0 z-10 bg-secondary/95 backdrop-blur-sm rounded-t-xl px-3 py-2.5 flex items-center justify-between border-b border-border/40 shadow-sm">
         <span className="font-semibold text-sm text-foreground">{label}</span>
-        <span className="text-xs text-text-secondary">{count}</span>
+        <span className="text-xs font-semibold text-text-secondary tabular-nums px-1.5 rounded-full bg-background/60">{count}</span>
       </div>
-      <div ref={setNodeRef}
-        className={`bg-secondary/30 rounded-b-xl p-2 min-h-[200px] space-y-2 transition ${isOver ? "ring-2 ring-primary" : ""}`}>
+      <div
+        ref={setNodeRef}
+        className={`bg-secondary/30 rounded-b-xl p-2 min-h-[200px] space-y-2 transition ${isOver ? "ring-2 ring-primary" : ""}`}
+      >
         {children}
       </div>
     </div>
