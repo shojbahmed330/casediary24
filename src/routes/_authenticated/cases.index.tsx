@@ -73,6 +73,11 @@ function CasesListPage() {
         <div className="mb-3 flex items-center gap-2 px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs">
           <WifiOff className="h-3.5 w-3.5 shrink-0" />
           <span className="flex-1">{t("cases.offlineCached", { defaultValue: "You're offline — showing cached cases." })}</span>
+          {list.dataUpdatedAt ? (
+            <span className="opacity-70 tabular-nums">
+              {t("cases.cachedAt", { defaultValue: "as of" })} {new Date(list.dataUpdatedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+            </span>
+          ) : null}
         </div>
       )}
 
@@ -123,19 +128,19 @@ function CasesListPage() {
         <div className="inline-flex border border-border rounded-full overflow-hidden bg-card">
           <button
             onClick={() => setViewPersist("list")}
-            className={`h-10 px-3.5 inline-flex items-center gap-1.5 text-xs font-semibold transition ${view === "list" ? "bg-primary text-primary-foreground" : "text-foreground"}`}
+            className={`h-12 px-4 inline-flex items-center gap-1.5 text-sm font-semibold transition active:scale-95 ${view === "list" ? "bg-primary text-primary-foreground" : "text-foreground"}`}
             aria-pressed={view === "list"}
           >
             <List className="h-4 w-4" />
-            <span className="hidden xs:inline sm:inline">{t("cases.view.list", { defaultValue: "List" })}</span>
+            <span>{t("cases.view.list", { defaultValue: "List" })}</span>
           </button>
           <button
             onClick={() => setViewPersist("kanban")}
-            className={`h-10 px-3.5 inline-flex items-center gap-1.5 text-xs font-semibold transition ${view === "kanban" ? "bg-primary text-primary-foreground" : "text-foreground"}`}
+            className={`h-12 px-4 inline-flex items-center gap-1.5 text-sm font-semibold transition active:scale-95 ${view === "kanban" ? "bg-primary text-primary-foreground" : "text-foreground"}`}
             aria-pressed={view === "kanban"}
           >
             <LayoutGrid className="h-4 w-4" />
-            <span className="hidden xs:inline sm:inline">{t("cases.view.kanban", { defaultValue: "Kanban" })}</span>
+            <span>{t("cases.view.kanban", { defaultValue: "Kanban" })}</span>
           </button>
         </div>
       </div>
