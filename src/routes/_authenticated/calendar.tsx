@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { ChevronLeft, ChevronRight, Plus, Bell, CalendarPlus, CalendarDays, WifiOff } from "lucide-react";
 import i18n from "@/i18n";
