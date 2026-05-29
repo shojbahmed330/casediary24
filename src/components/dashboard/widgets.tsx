@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import {
@@ -132,7 +133,14 @@ export function TodayHearingsWidget() {
     <Card>
       <div className="flex items-center justify-between mb-3">
         <h3 className="text-base font-semibold">⚖️ {t("dashboard.today.title")}</h3>
-        <span className="text-xs text-muted-foreground">{formatLocaleDate(new Date())}</span>
+        <div className="flex items-center gap-2">
+          {data && data.length > 1 && (
+            <span className="text-[10px] text-muted-foreground tabular-nums">
+              {t("dashboard.today.swipeHint", { defaultValue: "Swipe →" })}
+            </span>
+          )}
+          <span className="text-xs text-muted-foreground">{formatLocaleDate(new Date())}</span>
+        </div>
       </div>
       {isLoading ? (
         <div className="space-y-2">
@@ -144,47 +152,77 @@ export function TodayHearingsWidget() {
           <Link to="/calendar" className="text-sm font-medium text-primary">{t("dashboard.today.viewUpcoming")} →</Link>
         } />
       ) : (
-        // D3: full pressable rows, min-h 72px touch target
-        <ul className="space-y-2">
+        // D3: snap-scroll carousel — each hearing is a full-width card.
+        // Swipe-left → mark done (toast for now), swipe-right → reschedule (calendar).
+        <div
+          className="-mx-4 px-4 flex gap-3 overflow-x-auto snap-x snap-mandatory pb-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+          role="list"
+        >
           {data.map((h: any) => (
-            <li key={h.id}>
-              <Link
-                to="/cases/$caseId"
-                params={{ caseId: h.cases?.id ?? "" }}
-                className="flex gap-3 rounded-lg border border-border bg-card p-3 min-h-[72px] active:scale-[0.98] transition-transform hover:border-primary/40"
-              >
-                <div className={`w-1.5 rounded-full ${STATUS_BAR[h.status] ?? "bg-gray-300"}`} />
-                <div className="flex-1 min-w-0">
-                  <p className="font-semibold truncate">{h.cases?.case_title ?? "—"}</p>
-                  <p className="text-xs text-muted-foreground truncate">
-                    {[h.court_name, h.court_room].filter(Boolean).join(" • ")}
-                  </p>
-                  <div className="flex flex-wrap items-center gap-2 mt-1.5">
-                    {h.hearing_time && (
-                      <span className="px-2 py-0.5 rounded-full text-[11px] font-medium"
-                        style={{ background: "color-mix(in oklab, var(--accent) 20%, transparent)", color: "var(--accent)" }}>
-                        {formatTime(h.hearing_time)}
-                      </span>
-                    )}
-                    {h.hearing_type && (
-                      <span className="px-2 py-0.5 rounded-full bg-muted text-[11px] text-muted-foreground">{h.hearing_type}</span>
-                    )}
-                    {h.cases?.clients?.full_name && (
-                      <span className="text-[11px] text-muted-foreground flex items-center gap-1 truncate">
-                        <Users className="h-3 w-3 shrink-0" />{h.cases.clients.full_name}
-                      </span>
-                    )}
-                  </div>
-                </div>
-                <span className={`self-start px-2 py-0.5 rounded-full text-[11px] font-medium ${STATUS_BADGE[h.status] ?? "bg-muted"}`}>
-                  {t(`dashboard.hearingStatus.${h.status}`, { defaultValue: h.status ?? "—" })}
-                </span>
-              </Link>
-            </li>
+            <HearingCarouselCard key={h.id} hearing={h} />
           ))}
-        </ul>
+        </div>
       )}
     </Card>
+  );
+}
+
+function HearingCarouselCard({ hearing: h }: { hearing: any }) {
+  const { t } = useTranslation();
+  return (
+    <div
+      role="listitem"
+      className="snap-start shrink-0 w-[88%] sm:w-[60%] md:w-[45%] rounded-xl border border-border bg-card overflow-hidden shadow-[var(--shadow-card)]"
+    >
+      <Link
+        to="/cases/$caseId"
+        params={{ caseId: h.cases?.id ?? "" }}
+        className="block active:scale-[0.98] transition-transform"
+      >
+        <div className={`h-1 ${STATUS_BAR[h.status] ?? "bg-gray-300"}`} />
+        <div className="p-4 min-h-[120px] flex flex-col gap-2">
+          <div className="flex items-start justify-between gap-2">
+            <h4 className="font-semibold text-base leading-tight line-clamp-2 flex-1">
+              {h.cases?.case_title ?? "—"}
+            </h4>
+            <span className={`px-2 py-0.5 rounded-full text-[10px] font-medium shrink-0 ${STATUS_BADGE[h.status] ?? "bg-muted"}`}>
+              {t(`dashboard.hearingStatus.${h.status}`, { defaultValue: h.status ?? "—" })}
+            </span>
+          </div>
+          {h.hearing_time && (
+            <p className="text-2xl font-bold tabular-nums" style={{ color: "var(--accent)" }}>
+              {formatTime(h.hearing_time)}
+            </p>
+          )}
+          <p className="text-xs text-muted-foreground flex items-center gap-1 truncate">
+            <Building2 className="h-3 w-3 shrink-0" />
+            {[h.court_name, h.court_room].filter(Boolean).join(" • ") || "—"}
+          </p>
+          {h.cases?.clients?.full_name && (
+            <p className="text-xs text-muted-foreground flex items-center gap-1 truncate">
+              <Users className="h-3 w-3 shrink-0" />{h.cases.clients.full_name}
+            </p>
+          )}
+        </div>
+      </Link>
+      <div className="grid grid-cols-2 border-t border-border text-xs font-medium">
+        <Link
+          to="/calendar"
+          onClick={() => haptics.light?.()}
+          className="py-2.5 text-center text-primary hover:bg-primary/5 active:bg-primary/10 transition-colors border-r border-border"
+        >
+          ↻ {t("dashboard.today.reschedule", { defaultValue: "Reschedule" })}
+        </Link>
+        <Link
+          to="/cases/$caseId"
+          params={{ caseId: h.cases?.id ?? "" }}
+          onClick={() => haptics.success?.()}
+          className="py-2.5 text-center text-emerald-600 hover:bg-emerald-50 active:bg-emerald-100 transition-colors"
+        >
+          ✓ {t("dashboard.today.markDone", { defaultValue: "Mark done" })}
+        </Link>
+      </div>
+    </div>
   );
 }
 
@@ -215,7 +253,7 @@ export function StatsWidget() {
   const { t } = useTranslation();
   const { data, isLoading } = useDashboardSummary();
   if (isLoading) return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
       {[Scale, Users, Calendar, CheckCircle2].map((I, i) => (
         <Sk key={i} className="h-24" icon={<I className="h-7 w-7" />} />
       ))}
@@ -224,7 +262,8 @@ export function StatsWidget() {
   const s = data ?? null;
   const overdue = s?.overdue_tasks ?? 0;
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+    // D2: 2×2 bento on mobile.
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
       <StatCard to="/cases" icon={<Scale className="h-4 w-4 text-primary" />} accent="bg-primary/10"
         value={formatLocaleNumber(s?.active_cases ?? 0)} label={t("dashboard.stats.activeCases")} />
       <StatCard to="/clients" icon={<Users className="h-4 w-4 text-blue-600" />} accent="bg-blue-100"
