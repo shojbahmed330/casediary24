@@ -99,15 +99,16 @@ function CaseDetailPage() {
       </div>
 
       <Tabs defaultValue="overview" className="mt-4">
-        <TabsList className="w-full overflow-x-auto flex justify-start">
-          <TabsTrigger value="overview">{t("cases.tabs.overview")}</TabsTrigger>
-          <TabsTrigger value="hearings">{t("cases.tabs.hearings")} ({summary.total_hearings})</TabsTrigger>
-          <TabsTrigger value="timeline">{t("cases.tabs.timeline")}</TabsTrigger>
-          <TabsTrigger value="documents">{t("cases.tabs.documents")} ({summary.document_count})</TabsTrigger>
-          <TabsTrigger value="tasks">{t("tasks.case.sectionTitle")}</TabsTrigger>
-          <TabsTrigger value="notes">{t("cases.tabs.notes")}</TabsTrigger>
-          <TabsTrigger value="team">{t("cases.tabs.team")}</TabsTrigger>
-          <TabsTrigger value="activity">{t("cases.tabs.activity")}</TabsTrigger>
+        {/* C6: sticky tab bar with bolder underline so it stays accessible while scrolling. */}
+        <TabsList className="sticky top-0 z-20 w-full overflow-x-auto flex justify-start bg-background/95 backdrop-blur-sm border-b border-border data-[state=active]:shadow-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <TabsTrigger value="overview"   className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary rounded-none px-3.5 min-h-[44px] font-semibold">{t("cases.tabs.overview")}</TabsTrigger>
+          <TabsTrigger value="hearings"   className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary rounded-none px-3.5 min-h-[44px] font-semibold">{t("cases.tabs.hearings")} ({summary.total_hearings})</TabsTrigger>
+          <TabsTrigger value="timeline"   className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary rounded-none px-3.5 min-h-[44px] font-semibold">{t("cases.tabs.timeline")}</TabsTrigger>
+          <TabsTrigger value="documents"  className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary rounded-none px-3.5 min-h-[44px] font-semibold">{t("cases.tabs.documents")} ({summary.document_count})</TabsTrigger>
+          <TabsTrigger value="tasks"      className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary rounded-none px-3.5 min-h-[44px] font-semibold">{t("tasks.case.sectionTitle")}</TabsTrigger>
+          <TabsTrigger value="notes"      className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary rounded-none px-3.5 min-h-[44px] font-semibold">{t("cases.tabs.notes")}</TabsTrigger>
+          <TabsTrigger value="team"       className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary rounded-none px-3.5 min-h-[44px] font-semibold">{t("cases.tabs.team")}</TabsTrigger>
+          <TabsTrigger value="activity"   className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary rounded-none px-3.5 min-h-[44px] font-semibold">{t("cases.tabs.activity")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="overview" className="mt-3 space-y-3">
