@@ -61,7 +61,8 @@ create table if not exists public.email_reminder_log (
 grant select, insert on public.email_reminder_log to authenticated;
 grant all on public.email_reminder_log to service_role;
 alter table public.email_reminder_log enable row level security;
-create policy if not exists "firm reads its email reminder log"
+drop policy if exists "firm reads its email reminder log" on public.email_reminder_log;
+create policy "firm reads its email reminder log"
   on public.email_reminder_log for select to authenticated
   using (firm_id in (select firm_id from public.user_profiles where id = auth.uid()));
 

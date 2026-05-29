@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, useNavigate, useParams, Link } from "@tanstack/react-router";
-import { ArrowLeft, Edit, Plus, Calendar, FileText, Users, Activity, Pin, Trash2, CheckCircle2, Clock, Sparkles } from "lucide-react";
+import { ArrowLeft, Edit, Plus, Calendar, FileText, Users, Activity, Pin, Trash2, CheckCircle2, Clock, Sparkles, Info, ListChecks, StickyNote, GitBranch } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -100,15 +100,26 @@ function CaseDetailPage() {
 
       <Tabs defaultValue="overview" className="mt-4">
         {/* C6: sticky tab bar with bolder underline so it stays accessible while scrolling. */}
-        <TabsList className="sticky top-0 z-20 w-full overflow-x-auto flex justify-start bg-background/95 backdrop-blur-sm border-b border-border data-[state=active]:shadow-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <TabsTrigger value="overview"   className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary rounded-none px-3.5 min-h-[44px] font-semibold">{t("cases.tabs.overview")}</TabsTrigger>
-          <TabsTrigger value="hearings"   className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary rounded-none px-3.5 min-h-[44px] font-semibold">{t("cases.tabs.hearings")} ({summary.total_hearings})</TabsTrigger>
-          <TabsTrigger value="timeline"   className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary rounded-none px-3.5 min-h-[44px] font-semibold">{t("cases.tabs.timeline")}</TabsTrigger>
-          <TabsTrigger value="documents"  className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary rounded-none px-3.5 min-h-[44px] font-semibold">{t("cases.tabs.documents")} ({summary.document_count})</TabsTrigger>
-          <TabsTrigger value="tasks"      className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary rounded-none px-3.5 min-h-[44px] font-semibold">{t("tasks.case.sectionTitle")}</TabsTrigger>
-          <TabsTrigger value="notes"      className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary rounded-none px-3.5 min-h-[44px] font-semibold">{t("cases.tabs.notes")}</TabsTrigger>
-          <TabsTrigger value="team"       className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary rounded-none px-3.5 min-h-[44px] font-semibold">{t("cases.tabs.team")}</TabsTrigger>
-          <TabsTrigger value="activity"   className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary rounded-none px-3.5 min-h-[44px] font-semibold">{t("cases.tabs.activity")}</TabsTrigger>
+        <TabsList className="sticky top-0 z-20 w-full overflow-x-auto flex justify-start gap-1 bg-background/95 backdrop-blur-sm border-b border-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x">
+          {([
+            ["overview",   Info,         t("cases.tabs.overview")],
+            ["hearings",   Calendar,     `${t("cases.tabs.hearings")} (${summary.total_hearings})`],
+            ["timeline",   GitBranch,    t("cases.tabs.timeline")],
+            ["documents",  FileText,     `${t("cases.tabs.documents")} (${summary.document_count})`],
+            ["tasks",      ListChecks,   t("tasks.case.sectionTitle")],
+            ["notes",      StickyNote,   t("cases.tabs.notes")],
+            ["team",       Users,        t("cases.tabs.team")],
+            ["activity",   Activity,     t("cases.tabs.activity")],
+          ] as const).map(([val, Icon, label]) => (
+            <TabsTrigger
+              key={val}
+              value={val}
+              className="snap-start relative inline-flex items-center gap-1.5 rounded-none px-3.5 min-h-[48px] font-semibold text-xs whitespace-nowrap text-text-secondary data-[state=active]:text-primary data-[state=active]:scale-[1.02] transition-all after:content-[''] after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[2.5px] after:rounded-full after:bg-primary after:scale-x-0 data-[state=active]:after:scale-x-100 after:transition-transform after:duration-200 after:origin-center"
+            >
+              <Icon className="h-3.5 w-3.5" />
+              {label}
+            </TabsTrigger>
+          ))}
         </TabsList>
 
         <TabsContent value="overview" className="mt-3 space-y-3">

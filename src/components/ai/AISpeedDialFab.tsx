@@ -65,7 +65,8 @@ export function AISpeedDialFab() {
         aria-label={t("ai.fab.openMenu")}
         onClick={() => { haptics.light?.(); setOpen((v) => !v); }}
         className={cn(
-          "h-14 w-14 rounded-full bg-primary text-primary-foreground shadow-xl flex items-center justify-center transition-transform",
+          "relative h-14 w-14 rounded-full bg-primary text-primary-foreground shadow-xl flex items-center justify-center transition-transform active:scale-90",
+          "before:content-[''] before:absolute before:inset-0 before:rounded-full before:bg-primary-foreground/30 before:opacity-0 before:scale-50 active:before:opacity-100 active:before:scale-110 before:transition-all before:duration-300",
           open && "rotate-45",
         )}
       >

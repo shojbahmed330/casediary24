@@ -46,8 +46,17 @@ export function CaseCard({
       params={{ caseId: c.id }}
       onClick={handleClick}
       onContextMenu={(e) => { e.preventDefault(); onToggleSelect?.(c.id); }}
-      className={`relative block bg-card rounded-xl border border-l-[5px] ${PRIORITY_BORDER[priority]} ${selected ? "border-primary ring-2 ring-primary/40" : "border-border"} shadow-[var(--shadow-card)] p-3 active:scale-[0.99] transition`}
+      className={`relative block bg-card rounded-xl border border-l-[6px] overflow-hidden ${PRIORITY_BORDER[priority]} ${selected ? "border-primary ring-2 ring-primary/40" : "border-border"} shadow-[var(--shadow-card)] p-3 active:scale-[0.99] transition`}
     >
+      {/* C1: corner ribbon for urgent cases — visible to color-blind users too */}
+      {priority === "urgent" && !selectable && (
+        <span
+          className="absolute -top-px -right-px bg-red-600 text-white text-[9px] font-bold tracking-wide px-2 py-0.5 rounded-bl-md shadow"
+          aria-label={t("cases.priority.urgent") as string}
+        >
+          {t("cases.priority.urgent", { defaultValue: "URGENT" }).toString().toUpperCase()}
+        </span>
+      )}
       {/* C10: selection checkbox overlay */}
       {selectable && (
         <span
