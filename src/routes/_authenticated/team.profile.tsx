@@ -58,7 +58,7 @@ function ProfilePage() {
   };
 
   const changePassword = async () => {
-    if (newPwd !== confirmPwd) { toast.error("Passwords do not match"); return; }
+    if (newPwd !== confirmPwd) { toast.error(t("common.team.passwordMismatch")); return; }
     const { error } = await supabase.auth.updateUser({ password: newPwd });
     if (error) { toast.error(error.message); return; }
     toast.success(t("common.feedback.saved", "Saved"));
