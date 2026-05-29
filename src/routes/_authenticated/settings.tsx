@@ -14,7 +14,7 @@ export const Route = createFileRoute("/_authenticated/settings")({
 function Page() {
   const { t } = useTranslation();
   return (
-    <div className="pb-12 max-w-3xl mx-auto">
+    <div className="pb-28 max-w-3xl mx-auto">
       <PageHeader title={t("settings.title")} subtitle={t("settings.subtitle")} />
       <MigrationWarning />
       <InstallCTACard />
