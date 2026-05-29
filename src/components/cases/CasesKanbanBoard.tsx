@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import {
   DndContext, DragOverlay, PointerSensor, TouchSensor, useSensor, useSensors,
   useDraggable, useDroppable, type DragEndEvent, type DragStartEvent,
@@ -53,8 +53,38 @@ export function CasesKanbanBoard({ data }: { data: Record<string, any[]> }) {
 
   return (
     <DndContext sensors={sensors} onDragStart={onStart} onDragEnd={onEnd}>
-      <div className="flex gap-3 overflow-x-auto pb-4 snap-x">
-        {KANBAN_COLUMNS.map((col) => {
+      <KanbanScroller columns={KANBAN_COLUMNS} data={data} t={t} />
+      <DragOverlay>
+        {active ? (
+          <div className="opacity-90 w-[280px] cursor-grabbing"><CaseKanbanCard c={active} /></div>
+        ) : null}
+      </DragOverlay>
+    </DndContext>
+  );
+}
+
+function KanbanScroller({ columns, data, t }: { columns: typeof KANBAN_COLUMNS; data: Record<string, any[]>; t: any }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    const onScroll = () => {
+      const w = el.clientWidth;
+      setActive(Math.round(el.scrollLeft / Math.max(1, w * 0.85)));
+    };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => el.removeEventListener("scroll", onScroll);
+  }, []);
+  return (
+    <>
+      {/* C4: column position dot indicator at top */}
+      <div className="flex justify-center gap-1.5 mb-2 md:hidden">
+        {columns.map((_, i) => (
+          <span key={i} className={`h-1.5 rounded-full transition-all ${i === active ? "w-5 bg-primary" : "w-1.5 bg-muted-foreground/40"}`} />
+        ))}
+      </div>
+      <div ref={ref} className="flex gap-3 overflow-x-auto pb-4 snap-x">
+        {columns.map((col) => {
           const items = data[col.status] ?? [];
           return (
             <Column key={col.status} status={col.status} label={t(`cases.kanban.${col.key}`)} count={items.length}>
@@ -63,12 +93,7 @@ export function CasesKanbanBoard({ data }: { data: Record<string, any[]> }) {
           );
         })}
       </div>
-      <DragOverlay>
-        {active ? (
-          <div className="opacity-90 w-[280px] cursor-grabbing"><CaseKanbanCard c={active} /></div>
-        ) : null}
-      </DragOverlay>
-    </DndContext>
+    </>
   );
 }
 
