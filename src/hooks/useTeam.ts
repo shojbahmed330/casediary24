@@ -216,6 +216,31 @@ export function useTeamActivity(params: { memberId?: string | null; type?: strin
   return q;
 }
 
+/**
+ * Count of activity_log rows in the current month for the firm.
+ * Used by the team page "This month" stat.
+ */
+export function useTeamMonthActivityCount() {
+  const { user } = useAuth();
+  const firmId = user?.firm_id;
+  return useQuery({
+    queryKey: ["team", "activity-month-count", firmId],
+    enabled: !!firmId,
+    queryFn: async () => {
+      const start = new Date();
+      start.setDate(1);
+      start.setHours(0, 0, 0, 0);
+      const { count, error } = await supabase
+        .from("activity_log")
+        .select("id", { count: "exact", head: true })
+        .eq("firm_id", firmId!)
+        .gte("created_at", start.toISOString());
+      if (error) throw error;
+      return count ?? 0;
+    },
+  });
+}
+
 export function useInviteMember() {
   const { user } = useAuth();
   const qc = useQueryClient();
