@@ -36,7 +36,12 @@ export function OnboardingWizard() {
           .eq("id", user.firm_id);
       }
       if (seedSample && user?.firm_id) {
-        await seedSampleData(user.firm_id, user.id);
+        // Idempotency guard: never seed twice for the same firm.
+        const seedFlag = `casediary:sample-seeded:${user.firm_id}`;
+        if (typeof window === "undefined" || !localStorage.getItem(seedFlag)) {
+          await seedSampleData(user.firm_id, user.id);
+          if (typeof window !== "undefined") localStorage.setItem(seedFlag, "1");
+        }
       }
       await updateProfile({ onboarding_completed: true });
       await refresh();

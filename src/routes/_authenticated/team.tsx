@@ -14,7 +14,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import { useTeamMembers, useCancelInvitation, useInviteMember, buildInviteUrl, type MemberFilter, type MemberRow } from "@/hooks/useTeam";
+import { useTeamMembers, useCancelInvitation, useInviteMember, useTeamMonthActivityCount, buildInviteUrl, type MemberFilter, type MemberRow } from "@/hooks/useTeam";
 import { usePermissions } from "@/hooks/usePermissions";
 import { MemberCard } from "@/components/team/MemberCard";
 import { InviteMemberSheet } from "@/components/team/InviteMemberSheet";
@@ -41,6 +41,7 @@ function Page() {
   const [detailOpen, setDetailOpen] = useState(false);
 
   const { data, isLoading } = useTeamMembers({ filter, search });
+  const { data: monthActivity = 0 } = useTeamMonthActivityCount();
   const cancelInvite = useCancelInvitation();
   const inviteAgain = useInviteMember();
 
@@ -50,9 +51,9 @@ function Page() {
       members: members.length,
       cases: members.reduce((s, m) => s + (m.active_cases ?? 0), 0),
       tasks: members.reduce((s, m) => s + (m.pending_tasks ?? 0), 0),
-      activity: 0,
+      activity: monthActivity,
     };
-  }, [data]);
+  }, [data, monthActivity]);
 
   return (
     <div className="space-y-4">

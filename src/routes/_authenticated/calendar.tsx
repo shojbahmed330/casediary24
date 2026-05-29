@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { ChevronLeft, ChevronRight, Plus, Bell, CalendarPlus, CalendarDays, WifiOff } from "lucide-react";
 import i18n from "@/i18n";
@@ -27,6 +27,7 @@ const VIEW_STORAGE = "casediary_calendar_view";
 
 function CalendarPage() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const [cursor, setCursor] = useState<Date>(() => new Date());
   const [view, setView] = useState<View>(() => {
     if (typeof window === "undefined") return "agenda";
@@ -94,7 +95,7 @@ function CalendarPage() {
         </button>
         {/* CAL10: header icon buttons for Reminders + Sync */}
         <button
-          onClick={() => (window.location.href = "/calendar/reminders")}
+          onClick={() => navigate({ to: "/calendar/reminders" })}
           className="h-11 w-11 rounded-lg hover:bg-secondary flex items-center justify-center text-primary"
           aria-label={t("calendar.reminders.openPage")}
         >

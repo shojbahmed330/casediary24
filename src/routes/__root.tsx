@@ -8,6 +8,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
+import { useTranslation } from "react-i18next";
 
 import appCss from "../styles.css?url";
 import { AuthProvider } from "@/contexts/AuthContext";
@@ -127,8 +128,18 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { i18n } = useTranslation();
 
   useEffect(() => { registerProductionSW(); }, []);
+
+  // Sync <html lang> and dir for Persian (RTL). Runs on locale change.
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const lng = i18n.language || "en";
+    const isRTL = lng.startsWith("fa") || lng.startsWith("ar") || lng.startsWith("he") || lng.startsWith("ur");
+    document.documentElement.lang = lng;
+    document.documentElement.dir = isRTL ? "rtl" : "ltr";
+  }, [i18n.language]);
 
   return (
     <QueryClientProvider client={queryClient}>
