@@ -8,7 +8,7 @@ export function toBengaliDigits(input: string | number): string {
 
 /** Locale-aware digit conversion (Bengali → digits when lang=bn, otherwise plain). */
 export function localeDigits(input: string | number): string {
-  const lang = (i18n.language || "bn").split("-")[0];
+  const lang = (i18n.language || "en").split("-")[0];
   if (lang === "bn") return toBengaliDigits(input);
   return String(input);
 }
