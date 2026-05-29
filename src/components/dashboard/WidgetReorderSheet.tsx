@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { ArrowUp, ArrowDown, RotateCcw, Settings2 } from "lucide-react";
+import { ArrowUp, ArrowDown, RotateCcw, Settings2, GripVertical } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
 export interface WidgetMeta { key: string; label: string; }
@@ -43,6 +43,7 @@ export function WidgetReorderSheet({ widgets, order, onReorder, onReset }: Props
         <ul className="mt-4 space-y-2">
           {order.map((key, i) => (
             <li key={key} className="flex items-center gap-2 p-3 rounded-lg border border-border bg-card">
+              <GripVertical className="h-4 w-4 text-muted-foreground/60 shrink-0" aria-hidden />
               <span className="text-xs font-mono text-muted-foreground w-5">{i + 1}.</span>
               <span className="flex-1 text-sm font-medium truncate">{labelFor(key)}</span>
               <button
@@ -60,6 +61,9 @@ export function WidgetReorderSheet({ widgets, order, onReorder, onReset }: Props
             </li>
           ))}
         </ul>
+        <p className="text-[11px] text-muted-foreground mt-3 px-1">
+          {t("dashboard.reorderHint", { defaultValue: "Order is saved to your account and syncs across devices." })}
+        </p>
         <button
           onClick={onReset}
           className="mt-4 inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary"
