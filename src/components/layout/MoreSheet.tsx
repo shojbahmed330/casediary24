@@ -41,7 +41,7 @@ export function MoreSheet({ open, onClose }: { open: boolean; onClose: () => voi
           <h3 className="text-base font-semibold">{t("nav.more")}</h3>
           <div className="flex items-center gap-2">
             <LanguageSwitcher compact />
-          <button onClick={onClose} aria-label="Close" className="p-1 text-muted-foreground">
+          <button onClick={onClose} aria-label={t("common.aria.close")} className="p-1 text-muted-foreground">
             <X className="h-5 w-5" />
           </button>
           </div>
