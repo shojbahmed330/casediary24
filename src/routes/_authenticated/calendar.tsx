@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { ChevronLeft, ChevronRight, Plus, Bell, CalendarPlus } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus, Bell, CalendarPlus, CalendarDays, WifiOff } from "lucide-react";
 import i18n from "@/i18n";
 import { Button } from "@/components/cd/Button";
 import { MonthlyCalendar } from "@/components/calendar/MonthlyCalendar";
@@ -15,6 +15,7 @@ import { CalendarSyncSheet } from "@/components/calendar/CalendarSyncSheet";
 import { useCalendarMonth, useCalendarStats } from "@/hooks/useCalendar";
 import { addDays, localeDigits, startOfWeek } from "@/utils/bengaliCalendar";
 import { formatLocaleDate } from "@/utils/formatLocale";
+import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 
 export const Route = createFileRoute("/_authenticated/calendar")({
   head: () => ({ meta: [{ title: i18n.t("pages.calendar.metaTitle") }] }),
@@ -45,6 +46,7 @@ function CalendarPage() {
 
   const { data: monthData } = useCalendarMonth(year, month0);
   const { data: stats } = useCalendarStats(year, month0);
+  const { isOnline } = useOnlineStatus();
 
   const goPrev = () => setCursor((c) => new Date(c.getFullYear(), c.getMonth() - 1, 1));
   const goNext = () => setCursor((c) => new Date(c.getFullYear(), c.getMonth() + 1, 1));
@@ -57,49 +59,74 @@ function CalendarPage() {
   const selectedHoliday = selectedISO ? (monthData?.holidayMap?.get(selectedISO)?.name ?? null) : null;
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3 pb-28">
+      {/* CAL12: offline cached banner */}
+      {!isOnline && (
+        <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs">
+          <WifiOff className="h-3.5 w-3.5 shrink-0" />
+          <span className="flex-1">{t("calendar.offlineCached", { defaultValue: "You're offline — showing cached events." })}</span>
+        </div>
+      )}
+
       {/* Header */}
-      <div className="flex items-center justify-between gap-2">
-        <button onClick={goPrev} className="p-2 rounded-lg hover:bg-secondary" aria-label="prev">
+      <div className="flex items-center justify-between gap-1">
+        <button onClick={goPrev} className="h-11 w-11 rounded-lg hover:bg-secondary flex items-center justify-center" aria-label={t("common.prev", { defaultValue: "Previous" })}>
           <ChevronLeft className="h-5 w-5" />
         </button>
         <button
           onClick={() => setWheelOpen(true)}
-          onDoubleClick={goToday}
-          className="flex-1 text-center text-base font-semibold hover:bg-secondary/50 rounded-lg py-1"
+          className="flex-1 h-11 text-center text-base font-semibold hover:bg-secondary/50 rounded-lg"
           title={t("calendar.wheelPicker.title")}
         >
           {formatLocaleDate(cursor, { month: "long", year: "numeric" })}
         </button>
-        <button onClick={goNext} className="p-2 rounded-lg hover:bg-secondary" aria-label="next">
+        <button onClick={goNext} className="h-11 w-11 rounded-lg hover:bg-secondary flex items-center justify-center" aria-label={t("common.next", { defaultValue: "Next" })}>
           <ChevronRight className="h-5 w-5" />
         </button>
-        <Button size="sm" onClick={() => setHearingSheet({ open: true })}>
-          <Plus className="h-4 w-4" />
-        </Button>
+        {/* CAL1: explicit Today button */}
+        <button
+          onClick={goToday}
+          className="h-11 px-3 rounded-lg border border-border bg-card text-xs font-semibold hover:bg-secondary inline-flex items-center gap-1"
+          aria-label={t("calendar.today", { defaultValue: "Today" })}
+        >
+          <CalendarDays className="h-4 w-4" />
+          <span className="hidden xs:inline">{t("calendar.today", { defaultValue: "Today" })}</span>
+        </button>
+        {/* CAL10: header icon buttons for Reminders + Sync */}
+        <button
+          onClick={() => (window.location.href = "/calendar/reminders")}
+          className="h-11 w-11 rounded-lg hover:bg-secondary flex items-center justify-center text-primary"
+          aria-label={t("calendar.reminders.openPage")}
+        >
+          <Bell className="h-5 w-5" />
+        </button>
+        <button
+          onClick={() => setSyncOpen(true)}
+          className="h-11 w-11 rounded-lg hover:bg-secondary flex items-center justify-center text-primary"
+          aria-label={t("calendar.sync.title", { defaultValue: "Sync" })}
+        >
+          <CalendarPlus className="h-5 w-5" />
+        </button>
       </div>
 
-      {/* Stats */}
-      <div className="flex gap-2 overflow-x-auto -mx-4 px-4 pb-1">
-        <StatPill color="bg-primary/10 text-primary" label={t("calendar.stats.month")} value={stats?.month ?? 0} />
-        <StatPill color="bg-accent/15 text-accent-foreground" label={t("calendar.stats.week")} value={stats?.week ?? 0} />
-        <StatPill
-          color={stats && stats.today > 0 ? "bg-red-100 text-red-700" : "bg-muted text-muted-foreground"}
-          label={t("calendar.stats.today")}
-          value={stats?.today ?? 0}
-        />
-        <StatPill color="bg-orange-100 text-orange-700" label={t("calendar.stats.adjourned")} value={stats?.adjourned ?? 0} />
+      {/* CAL3 + CAL11: token-based stats, dark-mode safe */}
+      <div className="grid grid-cols-4 gap-2">
+        <StatBox tone="primary" label={t("calendar.stats.month")} value={stats?.month ?? 0} />
+        <StatBox tone="accent"  label={t("calendar.stats.week")}  value={stats?.week ?? 0} />
+        <StatBox tone={stats && stats.today > 0 ? "danger" : "muted"} label={t("calendar.stats.today")} value={stats?.today ?? 0} pulse={!!stats && stats.today > 0} />
+        <StatBox tone="warning" label={t("calendar.stats.adjourned")} value={stats?.adjourned ?? 0} />
       </div>
 
-      {/* View switcher */}
+      {/* CAL4: bumped view switcher to 44px touch targets */}
       <div className="flex items-center gap-1 rounded-full bg-secondary p-1">
         {(["monthly", "weekly", "agenda"] as View[]).map((v) => (
           <button
             key={v}
             onClick={() => setView(v)}
-            className={`flex-1 h-9 text-sm rounded-full transition ${
+            className={`flex-1 h-11 text-sm rounded-full transition active:scale-95 ${
               view === v ? "bg-card text-foreground shadow-sm font-semibold" : "text-muted-foreground"
             }`}
+            aria-pressed={view === v}
           >
             {t(`calendar.views.${v}`)}
           </button>
@@ -120,15 +147,6 @@ function CalendarPage() {
         <WeeklyCalendar weekStart={startOfWeek(cursor)} onWeekChange={goWeek} />
       )}
       {view === "agenda" && <AgendaView filter={agendaFilter} onFilterChange={setAgendaFilter} />}
-
-      <div className="flex items-center justify-between mt-2">
-        <a href="/calendar/reminders" className="inline-flex items-center gap-1 text-sm text-primary">
-          <Bell className="h-4 w-4" /> {t("calendar.reminders.openPage")}
-        </a>
-        <button onClick={() => setSyncOpen(true)} className="inline-flex items-center gap-1 text-sm text-primary">
-          <CalendarPlus className="h-4 w-4" /> {t("calendar.sync.title", "Sync to Google Calendar")}
-        </button>
-      </div>
 
       <DayDetailSheet
         open={!!selectedISO}
@@ -168,10 +186,18 @@ function CalendarPage() {
   );
 }
 
-function StatPill({ color, label, value }: { color: string; label: string; value: number }) {
+function StatBox({ tone, label, value, pulse }: { tone: "primary" | "accent" | "danger" | "warning" | "muted"; label: string; value: number; pulse?: boolean }) {
+  const cls: Record<typeof tone, string> = {
+    primary: "bg-primary/10 text-primary",
+    accent:  "bg-accent/15 text-[color:var(--accent)]",
+    danger:  "bg-red-500/15 text-red-700 dark:text-red-300",
+    warning: "bg-orange-500/15 text-orange-700 dark:text-orange-300",
+    muted:   "bg-muted text-muted-foreground",
+  } as any;
   return (
-    <div className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium ${color}`}>
-      {label}: {localeDigits(value)}
+    <div className={`rounded-xl p-2.5 shadow-[var(--shadow-card)] ${cls[tone]} ${pulse ? "animate-pulse" : ""}`}>
+      <p className="text-lg font-bold leading-none tabular-nums">{localeDigits(value)}</p>
+      <p className="text-[10px] mt-1 leading-tight opacity-90 truncate">{label}</p>
     </div>
   );
 }
