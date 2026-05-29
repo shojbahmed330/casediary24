@@ -2273,7 +2273,12 @@
     "fab": {
       "openMenu": "Quick actions",
       "askAi": "Ask AI",
-      "voiceNote": "Voice note"
+      "voiceNote": "Voice note",
+      "case": "New case",
+      "client": "New client",
+      "hearing": "New hearing",
+      "task": "New task",
+      "invoice": "New invoice"
     },
     "history": {
       "title": "Conversation history",
