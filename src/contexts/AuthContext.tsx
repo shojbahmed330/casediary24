@@ -94,6 +94,42 @@ async function fetchProfile(userId: string): Promise<AuthUser | null> {
   };
 }
 
+/**
+ * Ensures the authenticated user has a firm_id. If their user_profile row
+ * is missing or has no firm_id (e.g. Google OAuth signup, or a profile that
+ * skipped onboarding), auto-create a default firm and link it. This prevents
+ * the "No firm" error on the first Save action.
+ */
+async function ensureFirmForUser(
+  userId: string,
+  email: string,
+  fullName: string,
+): Promise<{ firm_id: string; firm_name: string } | null> {
+  if (!supabase) return null;
+  try {
+    const defaultFirmName = (fullName?.trim() || email?.split("@")[0] || "My") + "'s Firm";
+    const { data: firm, error: fErr } = await supabase
+      .from("firm_profiles")
+      .insert({ name: defaultFirmName })
+      .select("id, name")
+      .single();
+    if (fErr || !firm) return null;
+    // Upsert profile with the new firm_id (covers both missing-profile and missing-firm_id cases)
+    await supabase.from("user_profiles").upsert(
+      {
+        id: userId,
+        firm_id: firm.id,
+        full_name: fullName || email?.split("@")[0] || "",
+        role: "owner",
+      },
+      { onConflict: "id" },
+    );
+    return { firm_id: firm.id, firm_name: firm.name };
+  } catch {
+    return null;
+  }
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [session, setSession] = useState<Session | null>(null);
@@ -106,7 +142,32 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(demo ? JSON.parse(demo) : null);
       return;
     }
-    const profile = await fetchProfile(s.user.id);
+    let profile = await fetchProfile(s.user.id);
+    // Auto-provision a firm if the profile exists but has no firm_id,
+    // OR if there is no profile row at all (e.g. Google OAuth signup).
+    if (!profile || !profile.firm_id) {
+      const fullName =
+        profile?.full_name ||
+        ((s.user.user_metadata?.full_name as string) ?? "");
+      const provisioned = await ensureFirmForUser(
+        s.user.id,
+        s.user.email ?? "",
+        fullName,
+      );
+      if (provisioned) {
+        const refreshed = await fetchProfile(s.user.id);
+        profile = refreshed ?? {
+          id: s.user.id,
+          email: s.user.email ?? "",
+          full_name: fullName,
+          role: "owner",
+          firm_id: provisioned.firm_id,
+          firm_name: provisioned.firm_name,
+          avatar_url: null,
+          onboarding_completed: false,
+        };
+      }
+    }
     setUser(
       profile ?? {
         id: s.user.id,
