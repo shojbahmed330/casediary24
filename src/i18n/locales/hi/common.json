@@ -15,7 +15,8 @@
       "delete": "हटाएं",
       "archive": "संग्रह",
       "view": "देखें",
-      "complete": "पूर्ण"
+      "complete": "पूर्ण",
+      "retry": "पुनः प्रयास"
     },
     "priority": {
       "urgent": "अति आवश्यक",
@@ -47,7 +48,8 @@
       "positiveNumber": "Enter a positive number",
       "futureDate": "Date must be in the future"
     },
-    "scrollTop": "Scroll to top"
+    "scrollTop": "Scroll to top",
+    "confirmDelete": "इस आइटम को हटाएं?"
   },
   "nav": {
     "dashboard": "डैशबोर्ड",
@@ -270,7 +272,16 @@
     "supabaseMissing": "Supabase कनेक्ट नहीं है।",
     "demoUser": "डेमो उपयोगकर्ता",
     "demoFirm": "डेमो लॉ फर्म",
-    "invalidInvite": "अमान्य आमंत्रण कोड"
+    "invalidInvite": "अमान्य आमंत्रण कोड",
+    "errors": {
+      "tooManyAttempts": "बहुत सारी असफल कोशिशें। कृपया कुछ देर बाद पुनः प्रयास करें।",
+      "loginSuccess": "सफलतापूर्वक साइन इन हुआ",
+      "notVerified": "खाता सत्यापित नहीं है",
+      "invalidCreds": "अमान्य ईमेल या पासवर्ड",
+      "googleFailed": "Google साइन-इन विफल",
+      "emailRequired": "ईमेल आवश्यक है",
+      "passwordRequired": "पासवर्ड आवश्यक है"
+    }
   },
   "register": {
     "step1Title": "व्यक्तिगत जानकारी",

@@ -15,7 +15,8 @@
       "delete": "Löschen",
       "archive": "Archivieren",
       "view": "Ansehen",
-      "complete": "Erledigen"
+      "complete": "Erledigen",
+      "retry": "Erneut versuchen"
     },
     "priority": {
       "urgent": "Dringend",
@@ -47,7 +48,8 @@
       "positiveNumber": "Enter a positive number",
       "futureDate": "Date must be in the future"
     },
-    "scrollTop": "Scroll to top"
+    "scrollTop": "Scroll to top",
+    "confirmDelete": "Diesen Eintrag löschen?"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -270,7 +272,16 @@
     "supabaseMissing": "Supabase ist nicht verbunden.",
     "demoUser": "Demo-Nutzer",
     "demoFirm": "Demo-Kanzlei",
-    "invalidInvite": "Ungültiger Einladungscode"
+    "invalidInvite": "Ungültiger Einladungscode",
+    "errors": {
+      "tooManyAttempts": "Zu viele Fehlversuche. Bitte versuche es in ein paar Minuten erneut.",
+      "loginSuccess": "Erfolgreich angemeldet",
+      "notVerified": "Konto nicht verifiziert",
+      "invalidCreds": "Ungültige E-Mail oder Passwort",
+      "googleFailed": "Google-Anmeldung fehlgeschlagen",
+      "emailRequired": "E-Mail erforderlich",
+      "passwordRequired": "Passwort erforderlich"
+    }
   },
   "register": {
     "step1Title": "Persönliche Daten",

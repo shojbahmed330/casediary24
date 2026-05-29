@@ -15,7 +15,8 @@
       "delete": "Eliminar",
       "archive": "Archivar",
       "view": "Ver",
-      "complete": "Completar"
+      "complete": "Completar",
+      "retry": "Reintentar"
     },
     "priority": {
       "urgent": "Urgente",
@@ -47,7 +48,8 @@
       "positiveNumber": "Enter a positive number",
       "futureDate": "Date must be in the future"
     },
-    "scrollTop": "Scroll to top"
+    "scrollTop": "Scroll to top",
+    "confirmDelete": "¿Eliminar este elemento?"
   },
   "nav": {
     "dashboard": "Panel",
@@ -270,7 +272,16 @@
     "supabaseMissing": "Supabase no está conectado.",
     "demoUser": "Usuario de prueba",
     "demoFirm": "Bufete de prueba",
-    "invalidInvite": "Código de invitación inválido"
+    "invalidInvite": "Código de invitación inválido",
+    "errors": {
+      "tooManyAttempts": "Demasiados intentos fallidos. Inténtalo de nuevo en unos minutos.",
+      "loginSuccess": "Sesión iniciada correctamente",
+      "notVerified": "Cuenta no verificada",
+      "invalidCreds": "Correo o contraseña incorrectos",
+      "googleFailed": "Error al iniciar sesión con Google",
+      "emailRequired": "El correo es obligatorio",
+      "passwordRequired": "La contraseña es obligatoria"
+    }
   },
   "register": {
     "step1Title": "Información personal",

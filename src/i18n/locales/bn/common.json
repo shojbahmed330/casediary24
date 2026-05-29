@@ -15,7 +15,8 @@
       "delete": "মুছুন",
       "archive": "আর্কাইভ",
       "view": "দেখুন",
-      "complete": "সম্পন্ন"
+      "complete": "সম্পন্ন",
+      "retry": "আবার চেষ্টা করুন"
     },
     "priority": {
       "urgent": "জরুরি",
@@ -47,7 +48,8 @@
       "positiveNumber": "ধনাত্মক সংখ্যা দিন",
       "futureDate": "তারিখ ভবিষ্যতের হতে হবে"
     },
-    "scrollTop": "উপরে যান"
+    "scrollTop": "উপরে যান",
+    "confirmDelete": "এটি মুছে ফেলবেন?"
   },
   "nav": {
     "dashboard": "ড্যাশবোর্ড",
@@ -270,7 +272,16 @@
     "supabaseMissing": "Supabase সংযোগ নেই।",
     "demoUser": "ডেমো ব্যবহারকারী",
     "demoFirm": "ডেমো ল ফার্ম",
-    "invalidInvite": "অবৈধ ইনভাইট কোড"
+    "invalidInvite": "অবৈধ ইনভাইট কোড",
+    "errors": {
+      "tooManyAttempts": "অনেকবার ভুল হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।",
+      "loginSuccess": "সফলভাবে লগইন হয়েছে",
+      "notVerified": "অ্যাকাউন্ট ভেরিফাই করা হয়নি",
+      "invalidCreds": "ভুল ইমেইল বা পাসওয়ার্ড",
+      "googleFailed": "Google লগইন ব্যর্থ হয়েছে",
+      "emailRequired": "ইমেইল প্রয়োজন",
+      "passwordRequired": "পাসওয়ার্ড প্রয়োজন"
+    }
   },
   "register": {
     "step1Title": "ব্যক্তিগত তথ্য",

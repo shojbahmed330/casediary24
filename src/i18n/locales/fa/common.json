@@ -15,7 +15,8 @@
       "delete": "حذف",
       "archive": "بایگانی",
       "view": "مشاهده",
-      "complete": "تکمیل"
+      "complete": "تکمیل",
+      "retry": "تلاش مجدد"
     },
     "priority": {
       "urgent": "فوری",
@@ -47,7 +48,8 @@
       "positiveNumber": "Enter a positive number",
       "futureDate": "Date must be in the future"
     },
-    "scrollTop": "Scroll to top"
+    "scrollTop": "Scroll to top",
+    "confirmDelete": "این مورد حذف شود؟"
   },
   "nav": {
     "dashboard": "داشبورد",
@@ -270,7 +272,16 @@
     "supabaseMissing": "Supabase متصل نیست.",
     "demoUser": "کاربر آزمایشی",
     "demoFirm": "دفتر وکالت آزمایشی",
-    "invalidInvite": "کد دعوت نامعتبر"
+    "invalidInvite": "کد دعوت نامعتبر",
+    "errors": {
+      "tooManyAttempts": "تلاش‌های ناموفق زیاد. لطفاً چند دقیقه دیگر دوباره امتحان کنید.",
+      "loginSuccess": "ورود با موفقیت انجام شد",
+      "notVerified": "حساب تأیید نشده است",
+      "invalidCreds": "ایمیل یا گذرواژه نادرست",
+      "googleFailed": "ورود با گوگل ناموفق بود",
+      "emailRequired": "ایمیل الزامی است",
+      "passwordRequired": "گذرواژه الزامی است"
+    }
   },
   "register": {
     "step1Title": "اطلاعات شخصی",

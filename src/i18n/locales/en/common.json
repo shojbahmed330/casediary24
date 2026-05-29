@@ -15,7 +15,8 @@
       "delete": "Delete",
       "archive": "Archive",
       "view": "View",
-      "complete": "Complete"
+      "complete": "Complete",
+      "retry": "Retry"
     },
     "priority": {
       "urgent": "Urgent",
@@ -47,7 +48,8 @@
       "positiveNumber": "Enter a positive number",
       "futureDate": "Date must be in the future"
     },
-    "scrollTop": "Scroll to top"
+    "scrollTop": "Scroll to top",
+    "confirmDelete": "Delete this item?"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -270,7 +272,16 @@
     "supabaseMissing": "Supabase is not connected.",
     "demoUser": "Demo user",
     "demoFirm": "Demo Law Firm",
-    "invalidInvite": "Invalid invite code"
+    "invalidInvite": "Invalid invite code",
+    "errors": {
+      "tooManyAttempts": "Too many failed attempts. Please try again in a few minutes.",
+      "loginSuccess": "Signed in successfully",
+      "notVerified": "Account not verified",
+      "invalidCreds": "Invalid email or password",
+      "googleFailed": "Google sign-in failed",
+      "emailRequired": "Email is required",
+      "passwordRequired": "Password is required"
+    }
   },
   "register": {
     "step1Title": "Personal information",
@@ -1580,9 +1591,7 @@
       "tomorrow": "Tomorrow",
       "daysOverdue": "{{count}} days overdue"
     },
-    "unassigned": "Unassigned",
     "noCase": "No case linked",
-    "noDueDate": "No due date",
     "noDescription": "No description",
     "case": {
       "progress": "{{done}}/{{total}} tasks done",
@@ -1591,14 +1600,6 @@
     "description": {
       "placeholder": "Type or speak details...",
       "recordAudio": "Or record an audio note"
-    },
-    "search": {
-      "placeholder": "Search tasks..."
-    },
-    "views": {
-      "list": "List",
-      "kanban": "Kanban",
-      "timeline": "Timeline"
     }
   },
   "billing": {
