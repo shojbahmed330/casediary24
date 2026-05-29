@@ -95,7 +95,7 @@ function CalendarPage() {
         </button>
         {/* CAL10: header icon buttons for Reminders + Sync */}
         <button
-          onClick={() => (window.location.href = "/calendar/reminders")}
+          onClick={() => navigate({ to: "/calendar/reminders" })}
           className="h-11 w-11 rounded-lg hover:bg-secondary flex items-center justify-center text-primary"
           aria-label={t("calendar.reminders.openPage")}
         >
