@@ -4,6 +4,7 @@ import {
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/contexts/AuthContext";
 import { logActivity } from "@/utils/logActivity";
+import { sendEmail, brandedEmail } from "@/lib/email/send";
 
 export interface ClientRow {
   id: string;
@@ -432,6 +433,7 @@ export function useTogglePinNote(clientId: string) {
 /** Portal enable / disable + token regenerate. */
 export function useTogglePortal(clientId: string) {
   const qc = useQueryClient();
+  const { user } = useAuth();
   return useMutation({
     mutationFn: async (args: { enabled: boolean; portal_phone?: string }) => {
       const patch: Record<string, any> = { portal_enabled: args.enabled };
@@ -441,6 +443,35 @@ export function useTogglePortal(clientId: string) {
       }
       const { error } = await supabase.from("clients").update(patch).eq("id", clientId);
       if (error) throw error;
+
+      // Best-effort email invite (only when enabling and client has email)
+      if (args.enabled) {
+        try {
+          const { data: client } = await supabase
+            .from("clients")
+            .select("full_name,email,portal_invite_token")
+            .eq("id", clientId)
+            .single();
+          if (client?.email && client?.portal_invite_token) {
+            const origin = typeof window !== "undefined" ? window.location.origin : "";
+            const link = `${origin}/portal/invite/${client.portal_invite_token}`;
+            await sendEmail({
+              to: client.email,
+              subject: `${user?.firm_name ?? "Your lawyer"} invited you to the client portal`,
+              html: brandedEmail({
+                heading: "Welcome to your client portal",
+                intro: `${user?.full_name ?? "Your lawyer"} from ${user?.firm_name ?? "the firm"} has invited you, ${client.full_name}, to securely view your case updates, documents, and invoices.`,
+                ctaText: "Open client portal",
+                ctaUrl: link,
+                footer: user?.firm_name ?? "",
+              }),
+              reply_to: user?.email ?? undefined,
+            });
+          }
+        } catch {
+          // best-effort — UI still succeeds
+        }
+      }
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["client", clientId] }),
   });
