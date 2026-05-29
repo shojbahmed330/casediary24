@@ -7,6 +7,7 @@ import { Button } from "@/components/cd/Button";
 import { useAuth } from "@/contexts/AuthContext";
 import { useUpdateInvoice, type InvoiceRow } from "@/hooks/useBilling";
 import { formatLocaleCurrency, formatLocaleDate } from "@/utils/formatLocale";
+import { sendEmail, brandedEmail } from "@/lib/email/send";
 
 export function SendInvoiceSheet({
   open,
@@ -49,11 +50,26 @@ export function SendInvoiceSheet({
   };
 
   const sendEmail = async () => {
-    const subject = encodeURIComponent(`${t("billing.invoice.title")} ${invoice.invoice_number ?? ""}`);
-    const body = encodeURIComponent(message + "\n\n" + url);
-    window.location.href = `mailto:${invoice.client?.email ?? ""}?subject=${subject}&body=${body}`;
-    await markSent("email");
-    toast.success(t("billing.feedback.sent"));
+    const to = invoice.client?.email;
+    if (!to) {
+      toast.error(t("billing.send.noEmail", { defaultValue: "No client email on file" }));
+      return;
+    }
+    const subject = `${t("billing.invoice.title")} ${invoice.invoice_number ?? ""}`.trim();
+    const html = brandedEmail({
+      heading: subject,
+      intro: message,
+      ctaText: t("billing.send.viewInvoice", { defaultValue: "View invoice" }),
+      ctaUrl: url,
+      footer: user?.firm_name ?? "",
+    });
+    try {
+      await sendEmail({ to, subject, html, reply_to: user?.email ?? undefined });
+      await markSent("email");
+      toast.success(t("billing.feedback.sent"));
+    } catch (e: any) {
+      toast.error(e.message || "Email send failed");
+    }
   };
 
   const copy = async () => {
