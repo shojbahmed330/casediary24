@@ -27,6 +27,7 @@ const VIEW_STORAGE = "casediary_calendar_view";
 
 function CalendarPage() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const [cursor, setCursor] = useState<Date>(() => new Date());
   const [view, setView] = useState<View>(() => {
     if (typeof window === "undefined") return "agenda";
