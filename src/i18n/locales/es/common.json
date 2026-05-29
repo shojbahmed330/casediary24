@@ -1120,7 +1120,31 @@
       "title": "Documents",
       "empty": "No documents for this case yet",
       "add": "Add document"
-    }
+    },
+    "countdown": {
+      "overdue": "{{count}} d de retraso",
+      "today": "Hoy",
+      "tomorrow": "Mañana",
+      "inDays": "en {{count}} d"
+    },
+    "view": {
+      "list": "Lista",
+      "kanban": "Kanban"
+    },
+    "filter": {
+      "open": "Filtros",
+      "title": "Filtrar y ordenar",
+      "status": "Estado",
+      "sortBy": "Ordenar por",
+      "apply": "Aplicar"
+    },
+    "bulk": {
+      "selected": "{{count}} seleccionados",
+      "archive": "Archivar",
+      "archivedToast": "{{count}} casos archivados",
+      "hint": "Toca las tarjetas para seleccionar. Mantén pulsado para iniciar."
+    },
+    "offlineCached": "Estás sin conexión: se muestran casos en caché."
   },
   "documents": {
     "title": "Documents",
@@ -1454,7 +1478,8 @@
       "placeholder": "Write or speak a comment...",
       "recordVoice": "Voice comment",
       "empty": "No comments yet",
-      "send": "Send"
+      "send": "Send",
+      "voiceComment": "Nota de voz"
     },
     "attachments": {
       "title": "Attachments",
@@ -1549,6 +1574,21 @@
       "list": "List",
       "kanban": "Kanban",
       "timeline": "Timeline"
+    },
+    "focusMode": {
+      "title": "Modo concentración",
+      "focus": "Concentración",
+      "break": "Descanso",
+      "start": "Iniciar",
+      "pause": "Pausar",
+      "round": "Ronda {{n}}",
+      "focusStart": "Tiempo de concentración — ¡vamos!",
+      "breakStart": "Tómate un breve descanso ☕",
+      "hint": "25 min concentración · 5 min descanso"
+    },
+    "batch": {
+      "selected": "seleccionados",
+      "confirmDelete": "¿Eliminar {{count}} tareas?"
     }
   },
   "billing": {
@@ -2253,6 +2293,25 @@
     },
     "mini": {
       "openFull": "পূর্ণ স্ক্রীন"
+    },
+    "fab": {
+      "openMenu": "Acciones rápidas",
+      "askAi": "Preguntar a la IA",
+      "voiceNote": "Nota de voz",
+      "case": "Nuevo caso",
+      "client": "Nuevo cliente",
+      "hearing": "Nueva audiencia",
+      "task": "Nueva tarea",
+      "invoice": "Nueva factura"
+    },
+    "history": {
+      "title": "Historial de conversaciones",
+      "empty": "Sin chats anteriores",
+      "newChat": "Nuevo chat",
+      "deleted": "Conversación eliminada"
+    },
+    "context": {
+      "analyzeCase": "Analizar con IA"
     }
   },
   "reports": {
@@ -2393,7 +2452,10 @@
       "portalSettings": "Portal",
       "subscription": "Subscription",
       "dataExport": "Data Export",
-      "dangerZone": "Danger Zone"
+      "dangerZone": "Danger Zone",
+      "twoFactor": "Autenticación de dos factores",
+      "backup": "Copia de seguridad y restauración",
+      "help": "Centro de ayuda"
     },
     "profile": {
       "personal": "Personal info",

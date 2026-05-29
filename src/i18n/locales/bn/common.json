@@ -1567,12 +1567,12 @@
       "placeholder": "টাস্ক খুঁজুন..."
     },
     "views": {
-      "list": "তালিকা",
+      "list": "লিস্ট",
       "kanban": "কানবান",
       "timeline": "টাইমলাইন"
     },
     "noDueDate": "তারিখ নেই",
-    "unassigned": "কেউ নয়",
+    "unassigned": "অনির্ধারিত",
     "time": {
       "minutes": "মিনিট",
       "hours": "ঘণ্টা",
@@ -1580,9 +1580,7 @@
       "tomorrow": "আগামীকাল",
       "daysOverdue": "{{count}} দিন বিলম্ব"
     },
-    "unassigned": "অনির্ধারিত",
     "noCase": "মামলা সংযুক্ত নয়",
-    "noDueDate": "তারিখ নেই",
     "noDescription": "বিবরণ নেই",
     "case": {
       "progress": "{{done}}/{{total}} টাস্ক সম্পন্ন",
@@ -1591,14 +1589,6 @@
     "description": {
       "placeholder": "বিবরণ লিখুন বা বলুন...",
       "recordAudio": "অথবা অডিও রেকর্ড করুন"
-    },
-    "search": {
-      "placeholder": "টাস্ক খুঁজুন..."
-    },
-    "views": {
-      "list": "লিস্ট",
-      "kanban": "কানবান",
-      "timeline": "টাইমলাইন"
     }
   },
   "billing": {
@@ -2462,7 +2452,10 @@
       "portalSettings": "পোর্টাল সেটিংস",
       "subscription": "সাবস্ক্রিপশন",
       "dataExport": "ডেটা এক্সপোর্ট",
-      "dangerZone": "ডেঞ্জার জোন"
+      "dangerZone": "ডেঞ্জার জোন",
+      "twoFactor": "টু-ফ্যাক্টর অথ",
+      "backup": "ব্যাকআপ ও পুনরুদ্ধার",
+      "help": "সহায়তা কেন্দ্র"
     },
     "profile": {
       "personal": "ব্যক্তিগত তথ্য",
