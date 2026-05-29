@@ -49,8 +49,12 @@ function TasksPage() {
   const groups = list.data?.byGroup;
   const groupKeys: Array<keyof NonNullable<typeof groups>> = ["overdue", "today", "tomorrow", "thisWeek", "later", "noDueDate"];
   const groupColors: Record<string, string> = {
-    overdue: "text-red-600", today: "text-amber-600", tomorrow: "text-blue-600",
-    thisWeek: "text-primary", later: "text-muted-foreground", noDueDate: "text-muted-foreground",
+    overdue: "text-red-600 dark:text-red-400",
+    today: "text-amber-700 dark:text-amber-300",
+    tomorrow: "text-blue-600 dark:text-blue-400",
+    thisWeek: "text-primary",
+    later: "text-muted-foreground",
+    noDueDate: "text-muted-foreground",
   };
 
   const isEmpty = list.data?.rows.length === 0;
