@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { supabase } from "@/lib/supabase";
 import { useAuth, type UserRole } from "@/contexts/AuthContext";
 import { logActivity } from "@/utils/logActivity";
+import { sendEmail, brandedEmail } from "@/lib/email/send";
 
 export type MemberRow = {
   id: string;
@@ -285,6 +286,30 @@ export function useInviteMember() {
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["team"] }),
   });
+}
+
+/** Fire-and-forget: emails a team invitation link to the invitee. */
+export async function sendTeamInviteEmail(opts: {
+  to: string;
+  firmName: string;
+  lawyerName: string;
+  role: string;
+  link: string;
+  personalNote?: string;
+}) {
+  const { to, firmName, lawyerName, role, link, personalNote } = opts;
+  const subject = `You're invited to join ${firmName} on CaseDiary`;
+  const html = brandedEmail({
+    heading: `Join ${firmName} on CaseDiary`,
+    intro: `${lawyerName} has invited you to join their firm as a ${role}.`,
+    bodyHtml: personalNote
+      ? `<p style="margin:0 0 16px 0;padding:12px 14px;background:#f9fafb;border-left:3px solid #C9A84C;border-radius:6px;font-size:13px;color:#374151;">${personalNote.replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]!))}</p>`
+      : "",
+    ctaText: "Accept invitation",
+    ctaUrl: link,
+    footer: "This invitation will expire soon. If you weren't expecting this, you can safely ignore this email.",
+  });
+  await sendEmail({ to, subject, html });
 }
 
 export function useCancelInvitation() {
