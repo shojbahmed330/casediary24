@@ -1563,6 +1563,16 @@
       "subtitle": "নতুন টাস্ক যোগ করে শুরু করুন",
       "filtered": "এই ফিল্টারে কোনো টাস্ক মেলেনি"
     },
+    "search": {
+      "placeholder": "টাস্ক খুঁজুন..."
+    },
+    "views": {
+      "list": "তালিকা",
+      "kanban": "কানবান",
+      "timeline": "টাইমলাইন"
+    },
+    "noDueDate": "তারিখ নেই",
+    "unassigned": "কেউ নয়",
     "time": {
       "minutes": "মিনিট",
       "hours": "ঘণ্টা",
