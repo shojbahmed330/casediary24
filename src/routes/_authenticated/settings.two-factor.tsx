@@ -44,7 +44,7 @@ function TwoFactorPage() {
       }
       const { data, error } = await supabase.auth.mfa.enroll({
         factorType: "totp",
-        friendlyName: `CaseDiary ${new Date().toLocaleDateString()}`,
+        friendlyName: `${t("common.twoFactor.friendlyName")} ${new Date().toLocaleDateString()}`,
       });
       if (error) throw error;
       setEnrollment({ factorId: data.id, qr: data.totp.qr_code, secret: data.totp.secret });
@@ -79,7 +79,7 @@ function TwoFactorPage() {
   };
 
   const disable = async () => {
-    if (!confirm("Disable two-factor authentication? Your account will be less secure.")) return;
+    if (!confirm(t("common.twoFactor.disableConfirm"))) return;
     setBusy(true);
     try {
       const { data } = await supabase.auth.mfa.listFactors();
@@ -107,7 +107,7 @@ function TwoFactorPage() {
         <Link to="/settings" className="p-2 -ml-2 rounded-lg hover:bg-muted">
           <ChevronLeft className="h-5 w-5" />
         </Link>
-        <h1 className="text-xl font-semibold">Two-Factor Authentication</h1>
+        <h1 className="text-xl font-semibold">{t("common.twoFactor.title")}</h1>
       </header>
 
       <section className="rounded-2xl bg-card border border-border p-5 mb-4">
@@ -118,13 +118,13 @@ function TwoFactorPage() {
           <div className="flex-1">
             <h2 className="font-semibold flex items-center gap-2">
               {enrolled ? (
-                <>2FA is enabled <CheckCircle2 className="h-4 w-4 text-emerald-600" /></>
-              ) : "2FA is disabled"}
+                <>{t("common.twoFactor.statusEnabled")} <CheckCircle2 className="h-4 w-4 text-emerald-600" /></>
+              ) : t("common.twoFactor.statusDisabled")}
             </h2>
             <p className="text-sm text-muted-foreground mt-1">
               {enrolled
-                ? "You'll be asked for a 6-digit code from your authenticator app whenever you sign in."
-                : "Add an extra layer of security with a Time-based One-Time Password (TOTP) from Google Authenticator, Authy, or 1Password."}
+                ? t("common.twoFactor.descEnabled")
+                : t("common.twoFactor.descDisabled")}
             </p>
           </div>
         </div>
@@ -133,36 +133,36 @@ function TwoFactorPage() {
       {!enrolled && !enrollment && (
         <section className="rounded-2xl bg-card border border-border p-5 mb-4">
           <h3 className="font-semibold mb-3 flex items-center gap-2">
-            <Smartphone className="h-4 w-4" /> Set up an authenticator app
+            <Smartphone className="h-4 w-4" /> {t("common.twoFactor.setupTitle")}
           </h3>
           <ol className="text-sm text-muted-foreground space-y-2 mb-4 list-decimal list-inside">
-            <li>Install Google Authenticator, Authy, Microsoft Authenticator, or 1Password on your phone.</li>
-            <li>Tap "Start setup" below — we'll show you a QR code.</li>
-            <li>Scan the QR code in your app, then enter the 6-digit code shown.</li>
+            <li>{t("common.twoFactor.setupStep1")}</li>
+            <li>{t("common.twoFactor.setupStep2")}</li>
+            <li>{t("common.twoFactor.setupStep3")}</li>
           </ol>
           <Button onClick={startEnroll} loading={busy} variant="primary">
-            Start setup
+            {t("common.twoFactor.startSetup")}
           </Button>
         </section>
       )}
 
       {enrollment && (
         <section className="rounded-2xl bg-card border border-border p-5 mb-4 space-y-4">
-          <h3 className="font-semibold">Scan this QR code</h3>
+          <h3 className="font-semibold">{t("common.twoFactor.scanQr")}</h3>
           <div className="flex justify-center bg-white p-4 rounded-xl">
-            <img src={enrollment.qr} alt="2FA QR code" className="w-48 h-48" />
+            <img src={enrollment.qr} alt={t("common.twoFactor.qrAlt")} className="w-48 h-48" />
           </div>
           <div>
-            <p className="text-xs text-muted-foreground mb-2">Or enter this secret manually:</p>
+            <p className="text-xs text-muted-foreground mb-2">{t("common.twoFactor.secretManual")}</p>
             <div className="flex items-center gap-2">
               <code className="flex-1 px-3 py-2 rounded-lg bg-muted text-sm font-mono break-all">{enrollment.secret}</code>
-              <button onClick={copySecret} className="p-2 rounded-lg hover:bg-muted" aria-label="Copy">
+              <button onClick={copySecret} className="p-2 rounded-lg hover:bg-muted" aria-label={t("common.twoFactor.copy")}>
                 <Copy className="h-4 w-4" />
               </button>
             </div>
           </div>
           <div>
-            <label className="block text-sm font-medium mb-2">Enter 6-digit code from your app</label>
+            <label className="block text-sm font-medium mb-2">{t("common.twoFactor.enterCode")}</label>
             <Input
               value={code}
               onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
@@ -175,10 +175,10 @@ function TwoFactorPage() {
           </div>
           <div className="flex gap-2">
             <Button onClick={verify} loading={busy} disabled={code.length !== 6} variant="primary" className="flex-1">
-              Verify & enable
+              {t("common.twoFactor.verifyEnable")}
             </Button>
             <Button onClick={() => { setEnrollment(null); setCode(""); }} variant="ghost">
-              Cancel
+              {t("common.cancel")}
             </Button>
           </div>
         </section>
@@ -186,9 +186,9 @@ function TwoFactorPage() {
 
       {enrolled && (
         <section className="rounded-2xl bg-card border border-border p-5 mb-4">
-          <h3 className="font-semibold mb-3">Manage</h3>
+          <h3 className="font-semibold mb-3">{t("common.twoFactor.manage")}</h3>
           <Button onClick={disable} loading={busy} variant="ghost" className="text-red-600 hover:bg-red-50">
-            Disable 2FA
+            {t("common.twoFactor.disable")}
           </Button>
         </section>
       )}
@@ -196,7 +196,7 @@ function TwoFactorPage() {
       <section className="rounded-2xl bg-amber-50 border border-amber-200 p-4 flex gap-3">
         <AlertTriangle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
         <p className="text-sm text-amber-900">
-          <strong>Save your recovery options.</strong> If you lose your phone, you'll need to contact support with proof of identity to regain access. Consider keeping a printout of the secret key in a safe place.
+          <strong>{t("common.twoFactor.recoveryTitle")}</strong> {t("common.twoFactor.recoveryBody")}
         </p>
       </section>
     </div>
