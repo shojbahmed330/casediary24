@@ -244,6 +244,12 @@ html, body { overscroll-behavior: none; }
   animation: cd-shimmer 1.4s ease-in-out infinite;
 }
 
+/* AI3: generic text shimmer for "Thinking…" state */
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
 button:active, [role="button"]:active { transform: scale(.97); }
 button, [role="button"] { transition: transform 120ms ease; }
 
