@@ -12,7 +12,16 @@ import type { TaskFilter } from "@/hooks/useTasks";
  */
 
 type Scope = NonNullable<TaskFilter["scope"]>;
-const SCOPES: Scope[] = ["all", "myTasks", "assignedByMe", "overdue", "dueToday", "dueTomorrow", "noDueDate"];
+const SCOPES: Scope[] = ["all", "mine", "assignedByMe", "overdue", "dueToday", "dueTomorrow", "noDueDate"];
+const LABEL_KEY: Record<Scope, string> = {
+  all: "tasks.filter.all",
+  mine: "tasks.filter.myTasks",
+  assignedByMe: "tasks.filter.assignedByMe",
+  overdue: "tasks.filter.overdue",
+  dueToday: "tasks.filter.dueToday",
+  dueTomorrow: "tasks.filter.dueTomorrow",
+  noDueDate: "tasks.filter.noDueDate",
+};
 
 interface Props {
   scope: Scope;
@@ -56,7 +65,7 @@ export function TasksFilterSheet({ scope, onScope }: Props) {
                     active ? "bg-primary text-primary-foreground border-primary" : "bg-card border-border"
                   }`}
                 >
-                  <span className="truncate">{t(`tasks.filter.${s}`)}</span>
+                  <span className="truncate">{t(LABEL_KEY[s])}</span>
                   {active && <Check className="h-4 w-4 shrink-0" />}
                 </button>
               );
