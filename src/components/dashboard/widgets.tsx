@@ -541,6 +541,22 @@ export function ActivityFeedWidget() {
   const groups: Record<string, any[]> = { today: [], yesterday: [], earlier: [] };
   (data ?? []).forEach((a: any) => { groups[dayGroupKey(a.created_at)].push(a); });
 
+  // D6 (avatar stack): collapse consecutive entries by the same actor.
+  type Stack = { key: string; actor: string; avatar: string | null; items: any[] };
+  const stackify = (items: any[]): Stack[] => {
+    const out: Stack[] = [];
+    for (const it of items) {
+      const actor = it.user_profiles?.full_name ?? "";
+      const last = out[out.length - 1];
+      if (last && last.actor === actor && last.items.length < 3) {
+        last.items.push(it);
+      } else {
+        out.push({ key: it.id, actor, avatar: it.user_profiles?.avatar_url ?? null, items: [it] });
+      }
+    }
+    return out;
+  };
+
   const groupTitle = (k: string) =>
     k === "today" ? t("dashboard.activity.groups.today", { defaultValue: "Today" })
     : k === "yesterday" ? t("dashboard.activity.groups.yesterday", { defaultValue: "Yesterday" })
@@ -559,20 +575,32 @@ export function ActivityFeedWidget() {
                   <div key={gk}>
                     <p className="text-[10px] uppercase tracking-wider font-semibold text-muted-foreground mb-1.5">{groupTitle(gk)}</p>
                     <ul className="space-y-2.5">
-                      {groups[gk].map((a: any) => {
-                        const icon = ACTION_ICONS[a.action_type] ?? { emoji: "•", cls: "bg-muted" };
-                        const actor = a.user_profiles?.full_name ?? "";
-                        const desc = a.description
-                          ?? t(`dashboard.activity.actions.${a.action_type}`, {
-                            defaultValue: a.action_type, userName: actor, entityName: a.entity_name ?? "",
+                      {stackify(groups[gk]).map((stack) => {
+                        const head = stack.items[0];
+                        const icon = ACTION_ICONS[head.action_type] ?? { emoji: "•", cls: "bg-muted" };
+                        const desc = head.description
+                          ?? t(`dashboard.activity.actions.${head.action_type}`, {
+                            defaultValue: head.action_type, userName: stack.actor, entityName: head.entity_name ?? "",
                           });
                         return (
-                          <li key={a.id} className="flex items-start gap-2.5">
-                            <div className={`h-8 w-8 rounded-full flex items-center justify-center text-sm shrink-0 ${icon.cls}`}>{icon.emoji}</div>
+                          <li key={stack.key} className="flex items-start gap-2.5">
+                            <div className="relative shrink-0">
+                              <div className={`h-8 w-8 rounded-full flex items-center justify-center text-sm ${icon.cls}`}>{icon.emoji}</div>
+                              {stack.items.length > 1 && (
+                                <span className="absolute -bottom-1 -right-1 h-4 min-w-[16px] px-1 rounded-full bg-primary text-primary-foreground text-[9px] font-bold flex items-center justify-center tabular-nums ring-2 ring-card">
+                                  {stack.items.length}
+                                </span>
+                              )}
+                            </div>
                             <div className="flex-1 min-w-0">
                               <p className="text-xs leading-snug">{desc}</p>
+                              {stack.items.length > 1 && (
+                                <p className="text-[10px] text-muted-foreground mt-0.5">
+                                  {t("dashboard.activity.andMore", { count: stack.items.length - 1, defaultValue: "+{{count}} more" })}
+                                </p>
+                              )}
                             </div>
-                            <p className="text-[10px] text-muted-foreground shrink-0 tabular-nums">{relativeTime(a.created_at)}</p>
+                            <p className="text-[10px] text-muted-foreground shrink-0 tabular-nums">{relativeTime(head.created_at)}</p>
                           </li>
                         );
                       })}
