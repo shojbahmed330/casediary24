@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { FileText, Plus, Search, X, Download, Trash2, Eye, HardDrive, UploadCloud, AlertTriangle, Share2, FileStack, Calendar } from "lucide-react";
+import { FileText, Plus, Search, X, Download, Trash2, Eye, HardDrive, UploadCloud, AlertTriangle, Share2, FileStack, Calendar, WifiOff } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
 import { PageHeader } from "@/components/cd/PageHeader";
-import { EmptyState } from "@/components/cd/EmptyState";
 import { LoadingSpinner } from "@/components/cd/LoadingSpinner";
 import { Button } from "@/components/cd/Button";
 import { Input } from "@/components/cd/Input";
@@ -16,17 +15,20 @@ import {
 import { DocumentUploadSheet } from "@/components/documents/DocumentUploadSheet";
 import { DocumentViewer } from "@/components/documents/DocumentViewer";
 import { ShareDocumentSheet } from "@/components/documents/ShareDocumentSheet";
+import { DocumentsFilterSheet } from "@/components/documents/DocumentsFilterSheet";
 import { formatLocaleNumber, relativeTime } from "@/utils/formatLocale";
+import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 
 export const Route = createFileRoute("/_authenticated/documents")({
   head: () => ({ meta: [{ title: i18n.t("pages.documents.metaTitle") }] }),
   component: DocumentsPage,
 });
 
-const SORTS: DocSort[] = ["recent", "name", "size", "expiry", "accessed"];
+const QUICK_CATEGORIES = ["all", "identity", "evidence", "court_document"] as const;
 
 function DocumentsPage() {
   const { t } = useTranslation();
+  const { isOnline } = useOnlineStatus();
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("all");
   const [sort, setSort] = useState<DocSort>("recent");
@@ -40,78 +42,99 @@ function DocumentsPage() {
   const rows = (list.data?.pages ?? []).flat();
 
   return (
-    <div>
+    <div className="pb-28">
       <PageHeader
         title={t("documents.mgmt")}
         subtitle={t("documents.subtitle")}
         action={
-          <Button size="sm" onClick={() => setOpen(true)}>
+          <Button size="sm" onClick={() => setOpen(true)} aria-label={t("documents.upload.title")}>
             <Plus className="h-4 w-4" />
-            <span className="hidden sm:inline">{t("documents.upload.title")}</span>
+            <span className="hidden sm:inline ml-1">{t("documents.upload.title")}</span>
           </Button>
         }
       />
 
+      {!isOnline && (
+        <div className="mb-3 flex items-center gap-2 px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs">
+          <WifiOff className="h-3.5 w-3.5 shrink-0" />
+          <span className="flex-1">{t("clients.offlineCached", { defaultValue: "You're offline — showing cached documents." })}</span>
+          {list.dataUpdatedAt ? (
+            <span className="opacity-70 tabular-nums">
+              {new Date(list.dataUpdatedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+            </span>
+          ) : null}
+        </div>
+      )}
+
       <div className="grid grid-cols-2 gap-2 mb-3">
-        <Link to="/documents/templates" className="flex items-center gap-2 bg-card border rounded-xl p-3 text-sm hover:bg-secondary/30 transition">
-          <FileStack className="h-4 w-4 text-primary" />
-          <span className="font-medium">{t("documents.templates.title")}</span>
+        <Link to="/documents/templates" className="flex items-center gap-2 bg-card border border-border rounded-xl p-3 min-h-[52px] text-sm hover:bg-secondary/30 active:scale-[0.98] transition">
+          <FileStack className="h-4 w-4 text-primary shrink-0" />
+          <span className="font-medium truncate">{t("documents.templates.title")}</span>
         </Link>
-        <Link to="/documents/expiring" className="flex items-center gap-2 bg-card border rounded-xl p-3 text-sm hover:bg-secondary/30 transition">
-          <Calendar className="h-4 w-4 text-accent-foreground" />
-          <span className="font-medium">{t("documents.expiry.title")}</span>
+        <Link to="/documents/expiring" className="flex items-center gap-2 bg-card border border-border rounded-xl p-3 min-h-[52px] text-sm hover:bg-secondary/30 active:scale-[0.98] transition">
+          <Calendar className="h-4 w-4 text-accent-foreground shrink-0" />
+          <span className="font-medium truncate">{t("documents.expiry.title")}</span>
         </Link>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-3">
-        <Stat icon={<FileText className="h-4 w-4" />} label={t("documents.stats.total")}
-          value={formatLocaleNumber(stats.data?.total ?? 0)} />
-        <Stat icon={<HardDrive className="h-4 w-4" />} label={t("documents.stats.storage")}
-          value={humanFileSize(stats.data?.storage ?? 0)} />
-        <Stat icon={<UploadCloud className="h-4 w-4" />} label={t("documents.stats.clientUploads")}
-          value={formatLocaleNumber(stats.data?.clientUploads ?? 0)} />
-        <Stat icon={<AlertTriangle className="h-4 w-4" />} label={t("documents.stats.expiring")}
-          value={formatLocaleNumber(stats.data?.expiring ?? 0)} />
+      {/* D3: tokenized bento stats with tap-to-filter */}
+      <DocsBento
+        total={stats.data?.total ?? 0}
+        storage={stats.data?.storage ?? 0}
+        clientUploads={stats.data?.clientUploads ?? 0}
+        expiring={stats.data?.expiring ?? 0}
+        activeCategory={category}
+        onFilter={(c) => setCategory(c)}
+      />
+
+      {/* D2: sticky search + filter sheet */}
+      <div className="sticky top-0 z-20 -mx-4 px-4 pt-2 pb-2 mb-3 bg-background/95 backdrop-blur-sm border-b border-border/40">
+        <div className="flex items-center gap-2">
+          <div className="flex-1">
+            <Input
+              placeholder={t("documents.search")}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              leadingIcon={<Search className="h-4 w-4" />}
+              trailingIcon={search ? (
+                <button onClick={() => setSearch("")} aria-label="clear"><X className="h-4 w-4" /></button>
+              ) : undefined}
+            />
+          </div>
+          <DocumentsFilterSheet
+            category={category}
+            sort={sort}
+            onCategory={setCategory}
+            onSort={setSort}
+          />
+        </div>
+        <div className="flex gap-2 overflow-x-auto mt-2 -mx-4 px-4 pb-0.5">
+          {QUICK_CATEGORIES.map((c) => {
+            const active = category === c;
+            return (
+              <button
+                key={c}
+                onClick={() => setCategory(c)}
+                className={`shrink-0 px-3 h-8 rounded-full text-xs font-medium border transition ${
+                  active ? "bg-primary text-primary-foreground border-primary" : "bg-card border-border text-muted-foreground"
+                }`}
+              >
+                {t(`documents.filters.${c}`)}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      <div className="mb-3">
-        <Input
-          placeholder={t("documents.search")}
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          leadingIcon={<Search className="h-4 w-4" />}
-          trailingIcon={search ? (
-            <button onClick={() => setSearch("")} aria-label="clear"><X className="h-4 w-4" /></button>
-          ) : undefined}
-        />
-      </div>
-
-      <div className="flex gap-2 overflow-x-auto pb-2 mb-2">
-        {["all", ...DOC_CATEGORIES].map((c) => (
-          <button key={c} onClick={() => setCategory(c)}
-            className={`shrink-0 h-9 px-3 rounded-full text-sm border whitespace-nowrap ${
-              category === c ? "bg-primary text-primary-foreground border-primary" : "bg-card text-foreground border-border"
-            }`}>
-            {t(`documents.filters.${c}`)}
-          </button>
-        ))}
-      </div>
-
-      <div className="flex items-center justify-between text-xs text-text-secondary mb-3">
+      <div className="flex items-center justify-between text-xs text-muted-foreground mb-3">
         <span>{t("documents.resultCount", { count: rows.length })}</span>
-        <select value={sort} onChange={(e) => setSort(e.target.value as DocSort)}
-          className="bg-transparent border border-border rounded-md h-8 px-2 text-foreground">
-          {SORTS.map((s) => <option key={s} value={s}>{t(`documents.sort.${s}`)}</option>)}
-        </select>
+        <span className="opacity-70">{t(`documents.sort.${sort}`)}</span>
       </div>
 
       {list.isLoading ? (
         <div className="flex justify-center py-12"><LoadingSpinner /></div>
       ) : rows.length === 0 ? (
-        <EmptyState icon={<FileText className="h-7 w-7" />}
-          title={t("documents.emptyTitle", { defaultValue: "No documents yet" })}
-          description={t("documents.emptyDesc", { defaultValue: "Upload your first file to get started." })}
-          action={<Button onClick={() => setOpen(true)}><Plus className="h-4 w-4" />{t("documents.upload.title")}</Button>} />
+        <DocsEmpty onUpload={() => setOpen(true)} />
       ) : (
         <div className="space-y-2">
           {rows.map((d: any) => (
@@ -122,7 +145,7 @@ function DocumentsPage() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="font-medium text-foreground truncate">{d.file_name}</p>
-                  <div className="flex items-center gap-2 text-[11px] text-text-secondary flex-wrap mt-0.5">
+                  <div className="flex items-center gap-2 text-[11px] text-muted-foreground flex-wrap mt-0.5">
                     <span>{humanFileSize(d.file_size ?? 0)}</span>
                     <span>·</span>
                     <span>{relativeTime(d.created_at)}</span>
@@ -141,30 +164,30 @@ function DocumentsPage() {
                       </span>
                     )}
                     {d.expiry_date && (
-                      <span className="px-1.5 h-5 inline-flex items-center rounded-full bg-yellow-500/15">
+                      <span className="px-1.5 h-5 inline-flex items-center rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 font-semibold">
                         {t("documents.badges.expiringIn", { days: daysUntil(d.expiry_date) })}
                       </span>
                     )}
                   </div>
                   {d.description && <p className="text-xs text-foreground/80 mt-1 line-clamp-2">{d.description}</p>}
                 </div>
-                <div className="flex gap-1">
-                  <button onClick={() => setViewerDoc(d)} className="p-2" aria-label={t("documents.actions.view")}>
+                <div className="flex gap-0.5">
+                  <button onClick={() => setViewerDoc(d)} className="h-10 w-10 inline-flex items-center justify-center rounded-full hover:bg-secondary active:scale-95 transition" aria-label={t("documents.actions.view")}>
                     <Eye className="h-4 w-4" />
                   </button>
-                  <button onClick={() => setShareDoc(d)} className="p-2" aria-label={t("documents.actions.share")}>
+                  <button onClick={() => setShareDoc(d)} className="h-10 w-10 inline-flex items-center justify-center rounded-full hover:bg-secondary active:scale-95 transition" aria-label={t("documents.actions.share")}>
                     <Share2 className="h-4 w-4" />
                   </button>
-                  <a href="#" onClick={async (e) => {
+                  <a href="#" aria-label={t("documents.actions.download", { defaultValue: "Download" })} onClick={async (e) => {
                     e.preventDefault();
                     const url = await getDocSignedUrl(d.file_path);
                     const a = document.createElement("a"); a.href = url; a.download = d.file_name; a.click();
-                  }} className="p-2"><Download className="h-4 w-4" /></a>
-                  <button onClick={() => {
+                  }} className="h-10 w-10 inline-flex items-center justify-center rounded-full hover:bg-secondary active:scale-95 transition"><Download className="h-4 w-4" /></a>
+                  <button aria-label={t("documents.actions.delete")} onClick={() => {
                     if (confirm(t("documents.actions.delete") + "?")) {
                       del.mutate({ id: d.id, path: d.file_path });
                     }
-                  }} className="p-2"><Trash2 className="h-4 w-4 text-destructive" /></button>
+                  }} className="h-10 w-10 inline-flex items-center justify-center rounded-full hover:bg-destructive/10 active:scale-95 transition"><Trash2 className="h-4 w-4 text-destructive" /></button>
                 </div>
               </div>
             </Card>
@@ -187,11 +210,76 @@ function DocumentsPage() {
   );
 }
 
-function Stat({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
+// D3: tokenized, dark-mode safe bento stats with tap-to-filter drilldowns
+type Tone = "primary" | "accent" | "success" | "warning";
+const TONE: Record<Tone, { bg: string; icon: string; ring: string }> = {
+  primary: { bg: "bg-primary/10", icon: "text-primary", ring: "ring-primary/40" },
+  accent: { bg: "bg-accent/15", icon: "text-accent-foreground", ring: "ring-accent/50" },
+  success: { bg: "bg-emerald-500/10 dark:bg-emerald-500/15", icon: "text-emerald-700 dark:text-emerald-400", ring: "ring-emerald-500/40" },
+  warning: { bg: "bg-amber-500/10 dark:bg-amber-500/15", icon: "text-amber-700 dark:text-amber-300", ring: "ring-amber-500/40" },
+};
+
+function DocsBento({
+  total, storage, clientUploads, expiring, activeCategory, onFilter,
+}: {
+  total: number; storage: number; clientUploads: number; expiring: number;
+  activeCategory: string; onFilter: (c: string) => void;
+}) {
+  const { t } = useTranslation();
+  const cards: Array<{
+    tone: Tone; icon: React.ReactNode; value: string; label: string;
+    drill?: string; pulse?: boolean;
+  }> = [
+    { tone: "primary", icon: <FileText className="h-4 w-4" />, value: formatLocaleNumber(total), label: t("documents.stats.total"), drill: "all" },
+    { tone: "accent", icon: <HardDrive className="h-4 w-4" />, value: humanFileSize(storage), label: t("documents.stats.storage") },
+    { tone: "success", icon: <UploadCloud className="h-4 w-4" />, value: formatLocaleNumber(clientUploads), label: t("documents.stats.clientUploads"), drill: "uploadedByClient" },
+    { tone: "warning", icon: <AlertTriangle className="h-4 w-4" />, value: formatLocaleNumber(expiring), label: t("documents.stats.expiring"), pulse: expiring > 0 },
+  ];
+
   return (
-    <div className="bg-card rounded-xl p-3 shadow-[var(--shadow-card)]">
-      <div className="flex items-center gap-1.5 text-text-secondary">{icon}<span className="text-[11px] leading-tight">{label}</span></div>
-      <p className="text-lg font-semibold text-foreground mt-1">{value}</p>
+    <div className="grid grid-cols-2 gap-2 mb-3">
+      {cards.map((c, i) => {
+        const palette = TONE[c.tone];
+        const isActive = c.drill && activeCategory === c.drill;
+        const Wrapper: any = c.drill ? "button" : "div";
+        return (
+          <Wrapper
+            key={i}
+            onClick={c.drill ? () => onFilter(c.drill!) : undefined}
+            className={`relative text-left rounded-xl p-3 min-h-[78px] border border-border bg-card shadow-[var(--shadow-card)] transition ${
+              c.drill ? "active:scale-[0.98]" : ""
+            } ${isActive ? `ring-2 ${palette.ring}` : ""}`}
+          >
+            <div className="flex items-center gap-2">
+              <span className={`inline-flex h-7 w-7 items-center justify-center rounded-lg ${palette.bg} ${palette.icon}`}>{c.icon}</span>
+              <span className="text-[11px] leading-tight text-muted-foreground">{c.label}</span>
+              {c.pulse && <span className="ml-auto h-2 w-2 rounded-full bg-amber-500 animate-pulse" />}
+            </div>
+            <p className="text-lg font-bold text-foreground mt-1.5 tabular-nums truncate">{c.value}</p>
+          </Wrapper>
+        );
+      })}
+    </div>
+  );
+}
+
+// D5: branded radial empty state
+function DocsEmpty({ onUpload }: { onUpload: () => void }) {
+  const { t } = useTranslation();
+  return (
+    <div className="flex flex-col items-center justify-center text-center py-16 px-4">
+      <div className="relative w-28 h-28 mb-5">
+        <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/15 via-accent/10 to-transparent" />
+        <div className="absolute inset-3 rounded-full bg-card border border-border flex items-center justify-center">
+          <FileText className="h-12 w-12 text-primary" />
+        </div>
+      </div>
+      <h3 className="text-lg font-semibold text-foreground">{t("documents.emptyTitle", { defaultValue: "No documents yet" })}</h3>
+      <p className="text-sm text-muted-foreground mt-2 max-w-sm">{t("documents.emptyDesc", { defaultValue: "Upload your first file to get started." })}</p>
+      <Button className="mt-5" onClick={onUpload}>
+        <Plus className="h-4 w-4 mr-1" />
+        {t("documents.upload.title")}
+      </Button>
     </div>
   );
 }
