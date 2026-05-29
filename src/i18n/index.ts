@@ -9,8 +9,8 @@ import fa from "./locales/fa/common.json";
 import de from "./locales/de/common.json";
 
 export const SUPPORTED_LANGUAGES = [
-  { code: "bn", label: "বাংলা", flag: "🇧🇩", dir: "ltr" },
   { code: "en", label: "English", flag: "🇬🇧", dir: "ltr" },
+  { code: "bn", label: "বাংলা", flag: "🇧🇩", dir: "ltr" },
   { code: "hi", label: "हिन्दी", flag: "🇮🇳", dir: "ltr" },
   { code: "es", label: "Español", flag: "🇪🇸", dir: "ltr" },
   { code: "fa", label: "فارسی", flag: "🇮🇷", dir: "rtl" },
