@@ -49,7 +49,38 @@
       "futureDate": "Date must be in the future"
     },
     "scrollTop": "Scroll to top",
-    "confirmDelete": "Delete this item?"
+    "confirmDelete": "Delete this item?",
+    "aria": {
+      "search": "Search",
+      "notifications": "Notifications",
+      "logout": "Logout",
+      "close": "Close"
+    },
+    "twoFactor": {
+      "enabled": "Two-factor authentication enabled",
+      "disabled": "Two-factor authentication disabled",
+      "secretCopied": "Secret copied",
+      "invalidCode": "Invalid code",
+      "failedStart": "Failed to start enrollment",
+      "failedDisable": "Failed to disable"
+    },
+    "backup": {
+      "dueWarning": "Weekly backup is due — please download a snapshot.",
+      "noFirm": "No firm selected",
+      "building": "Building snapshot...",
+      "downloaded": "Backup downloaded",
+      "failed": "Backup failed",
+      "restoring": "Restoring...",
+      "restored": "Restored {{count}} rows",
+      "restoreFailed": "Restore failed"
+    },
+    "team": {
+      "passwordMismatch": "Passwords do not match"
+    },
+    "whatsapp": {
+      "title": "WhatsApp Business API",
+      "description": "Send hearing reminders, invoices and client messages through your verified WhatsApp Business number (Meta Cloud API)."
+    }
   },
   "nav": {
     "dashboard": "Dashboard",

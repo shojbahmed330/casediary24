@@ -49,7 +49,38 @@
       "futureDate": "Date must be in the future"
     },
     "scrollTop": "Scroll to top",
-    "confirmDelete": "Diesen Eintrag löschen?"
+    "confirmDelete": "Diesen Eintrag löschen?",
+    "aria": {
+      "search": "Suche",
+      "notifications": "Benachrichtigungen",
+      "logout": "Abmelden",
+      "close": "Schließen"
+    },
+    "twoFactor": {
+      "enabled": "Zwei-Faktor-Authentifizierung aktiviert",
+      "disabled": "Zwei-Faktor-Authentifizierung deaktiviert",
+      "secretCopied": "Geheimnis kopiert",
+      "invalidCode": "Ungültiger Code",
+      "failedStart": "Anmeldung fehlgeschlagen",
+      "failedDisable": "Deaktivierung fehlgeschlagen"
+    },
+    "backup": {
+      "dueWarning": "Wöchentliches Backup steht an — bitte Snapshot herunterladen.",
+      "noFirm": "Keine Kanzlei ausgewählt",
+      "building": "Snapshot wird erstellt...",
+      "downloaded": "Backup heruntergeladen",
+      "failed": "Backup fehlgeschlagen",
+      "restoring": "Wiederherstellung läuft...",
+      "restored": "{{count}} Zeilen wiederhergestellt",
+      "restoreFailed": "Wiederherstellung fehlgeschlagen"
+    },
+    "team": {
+      "passwordMismatch": "Passwörter stimmen nicht überein"
+    },
+    "whatsapp": {
+      "title": "WhatsApp Business API",
+      "description": "Senden Sie Anhörungs-Erinnerungen, Rechnungen und Kundenmitteilungen über Ihre verifizierte WhatsApp Business-Nummer (Meta Cloud API)."
+    }
   },
   "nav": {
     "dashboard": "Dashboard",

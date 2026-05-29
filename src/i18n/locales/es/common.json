@@ -49,7 +49,38 @@
       "futureDate": "Date must be in the future"
     },
     "scrollTop": "Scroll to top",
-    "confirmDelete": "¿Eliminar este elemento?"
+    "confirmDelete": "¿Eliminar este elemento?",
+    "aria": {
+      "search": "Buscar",
+      "notifications": "Notificaciones",
+      "logout": "Cerrar sesión",
+      "close": "Cerrar"
+    },
+    "twoFactor": {
+      "enabled": "Autenticación de dos factores activada",
+      "disabled": "Autenticación de dos factores desactivada",
+      "secretCopied": "Secreto copiado",
+      "invalidCode": "Código no válido",
+      "failedStart": "Error al iniciar la inscripción",
+      "failedDisable": "Error al desactivar"
+    },
+    "backup": {
+      "dueWarning": "La copia semanal está pendiente — descarga una instantánea.",
+      "noFirm": "Ninguna firma seleccionada",
+      "building": "Creando instantánea...",
+      "downloaded": "Copia descargada",
+      "failed": "Copia fallida",
+      "restoring": "Restaurando...",
+      "restored": "{{count}} filas restauradas",
+      "restoreFailed": "Restauración fallida"
+    },
+    "team": {
+      "passwordMismatch": "Las contraseñas no coinciden"
+    },
+    "whatsapp": {
+      "title": "API de WhatsApp Business",
+      "description": "Envía recordatorios de audiencias, facturas y mensajes a clientes a través de tu número verificado de WhatsApp Business (Meta Cloud API)."
+    }
   },
   "nav": {
     "dashboard": "Panel",
