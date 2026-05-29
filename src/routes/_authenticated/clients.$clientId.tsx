@@ -3,7 +3,7 @@ import { createFileRoute, useNavigate, useParams, Link } from "@tanstack/react-r
 import {
   ArrowLeft, Phone, MessageSquare, Edit, Plus, Star, Mail, MapPin,
   Briefcase, Calendar, FileText, DollarSign, User, Pin, Trash2,
-  Upload, Check, EyeOff, Download, Activity, Shield,
+  Upload, Check, EyeOff, Download, Activity, Shield, Copy, Info, StickyNote,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -23,6 +23,8 @@ import {
 } from "@/hooks/useClients";
 import { formatLocaleCurrency, formatLocaleDate, relativeTime } from "@/utils/formatLocale";
 import { useAuth } from "@/contexts/AuthContext";
+import { WhatsAppButton } from "@/components/clients/WhatsAppButton";
+import { haptics } from "@/utils/haptics";
 
 export const Route = createFileRoute("/_authenticated/clients/$clientId")({
   component: ClientDetailPage,
@@ -41,8 +43,13 @@ function ClientDetailPage() {
   const { client, summary } = detail.data;
 
   const toggleVip = async () => {
+    haptics.medium?.();
     await save.mutateAsync({ id: client.id, is_vip: !client.is_vip });
-    toast.success("VIP " + (!client.is_vip ? "✓" : "—"));
+    toast.success(t(!client.is_vip ? "clients.vipOn" : "clients.vipOff", { defaultValue: !client.is_vip ? "Marked VIP" : "VIP removed" }));
+  };
+  const copyPhone = async () => {
+    if (!client.phone) return;
+    try { await navigator.clipboard.writeText(client.phone); haptics.light?.(); toast.success(t("clients.phoneCopied", { defaultValue: "Phone copied" })); } catch {}
   };
 
   return (
@@ -68,15 +75,21 @@ function ClientDetailPage() {
           </div>
         </div>
 
-        {/* Quick actions */}
-        <div className="grid grid-cols-4 gap-2 mt-4">
+        {/* CL7: richer quick actions — Call, WhatsApp, Copy, VIP */}
+        <div className="grid grid-cols-5 gap-2 mt-4">
           <QuickAction icon={<Phone className="h-4 w-4" />} label={t("clients.actions.call")}
-            onClick={() => client.phone && (window.location.href = `tel:${client.phone}`)} />
+            onClick={() => { haptics.light?.(); client.phone && (window.location.href = `tel:${client.phone}`); }} />
           <QuickAction icon={<MessageSquare className="h-4 w-4" />} label={t("clients.actions.sms")}
-            onClick={() => client.phone && (window.location.href = `sms:${client.phone}`)} />
-          <QuickAction icon={<Plus className="h-4 w-4" />} label={t("clients.actions.addCase")}
-            onClick={() => navigate({ to: "/cases" })} />
-          <QuickAction icon={<Star className="h-4 w-4" />} label={t("clients.actions.markVip")}
+            onClick={() => { haptics.light?.(); client.phone && (window.location.href = `sms:${client.phone}`); }} />
+          <div className="flex flex-col items-center gap-1">
+            <div className="bg-white/15 rounded-xl h-11 w-11 flex items-center justify-center">
+              <WhatsAppButton phone={client.phone} />
+            </div>
+            <span className="text-[10px] opacity-80">WhatsApp</span>
+          </div>
+          <QuickAction icon={<Copy className="h-4 w-4" />} label={t("clients.actions.copy", { defaultValue: "Copy" })}
+            onClick={copyPhone} />
+          <QuickAction icon={<Star className={`h-4 w-4 ${client.is_vip ? "fill-accent text-accent" : ""}`} />} label={t("clients.actions.markVip")}
             onClick={toggleVip} />
         </div>
 
@@ -94,13 +107,25 @@ function ClientDetailPage() {
       {/* Tabs */}
       <div className="p-4">
         <Tabs defaultValue="overview">
-          <TabsList className="w-full overflow-x-auto justify-start no-scrollbar">
-            <TabsTrigger value="overview">{t("clients.tabs.overview")}</TabsTrigger>
-            <TabsTrigger value="cases">{t("clients.tabs.cases")}</TabsTrigger>
-            <TabsTrigger value="documents">{t("clients.tabs.documents")}</TabsTrigger>
-            <TabsTrigger value="billing">{t("clients.tabs.billing")}</TabsTrigger>
-            <TabsTrigger value="notes">{t("clients.tabs.notes")}</TabsTrigger>
-            <TabsTrigger value="activity">{t("clients.tabs.activity")}</TabsTrigger>
+          {/* CL6: sticky tabs with icons + animated underline */}
+          <TabsList className="sticky top-0 z-20 w-full overflow-x-auto flex justify-start gap-1 bg-background/95 backdrop-blur-sm border-b border-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x -mx-4 px-4">
+            {([
+              ["overview",  Info,       t("clients.tabs.overview")],
+              ["cases",     Briefcase,  t("clients.tabs.cases")],
+              ["documents", FileText,   t("clients.tabs.documents")],
+              ["billing",   DollarSign, t("clients.tabs.billing")],
+              ["notes",     StickyNote, t("clients.tabs.notes")],
+              ["activity",  Activity,   t("clients.tabs.activity")],
+            ] as const).map(([val, Icon, label]) => (
+              <TabsTrigger
+                key={val}
+                value={val}
+                className="snap-start relative inline-flex items-center gap-1.5 rounded-none px-3.5 min-h-[48px] font-semibold text-xs whitespace-nowrap text-text-secondary data-[state=active]:text-primary data-[state=active]:scale-[1.02] transition-all after:content-[''] after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[2.5px] after:rounded-full after:bg-primary after:scale-x-0 data-[state=active]:after:scale-x-100 after:transition-transform after:duration-200 after:origin-center"
+              >
+                <Icon className="h-3.5 w-3.5" />
+                {label}
+              </TabsTrigger>
+            ))}
           </TabsList>
 
           <TabsContent value="overview" className="mt-4 space-y-3">
