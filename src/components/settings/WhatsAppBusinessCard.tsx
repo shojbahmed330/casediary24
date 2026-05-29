@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 import { Loader2, MessageCircle, CheckCircle2 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/contexts/AuthContext";
@@ -11,6 +12,7 @@ import { sendWhatsAppBusinessText } from "@/utils/whatsappBusiness";
 type Cfg = { token: string; phoneNumberId: string; testPhone?: string };
 
 export function WhatsAppBusinessCard() {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const firmId = user?.firm_id ?? null;
   const [cfg, setCfg] = useState<Cfg>({ token: "", phoneNumberId: "", testPhone: "" });
@@ -72,8 +74,8 @@ export function WhatsAppBusinessCard() {
 
   return (
     <SettingsCard
-      title="WhatsApp Business API"
-      description="Send hearing reminders, invoices and client messages through your verified WhatsApp Business number (Meta Cloud API)."
+      title={t("common.whatsapp.title")}
+      description={t("common.whatsapp.description")}
     >
       <div className="flex items-center gap-2 -mt-1 mb-3 text-xs text-text-secondary">
         <MessageCircle className="w-3.5 h-3.5 text-green-600" />

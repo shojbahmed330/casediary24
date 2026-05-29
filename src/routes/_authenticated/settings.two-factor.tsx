@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 import { ChevronLeft, Shield, Smartphone, CheckCircle2, Copy, AlertTriangle } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { Button } from "@/components/cd/Button";
@@ -18,6 +19,7 @@ interface EnrollState {
 }
 
 function TwoFactorPage() {
+  const { t } = useTranslation();
   const [busy, setBusy] = useState(false);
   const [enrolled, setEnrolled] = useState<boolean>(false);
   const [enrollment, setEnrollment] = useState<EnrollState | null>(null);
@@ -47,7 +49,7 @@ function TwoFactorPage() {
       if (error) throw error;
       setEnrollment({ factorId: data.id, qr: data.totp.qr_code, secret: data.totp.secret });
     } catch (e: any) {
-      toast.error(e?.message ?? "Failed to start enrollment");
+      toast.error(e?.message ?? t("common.twoFactor.failedStart"));
     } finally {
       setBusy(false);
     }
@@ -65,12 +67,12 @@ function TwoFactorPage() {
         code,
       });
       if (e2) throw e2;
-      toast.success("Two-factor authentication enabled");
+      toast.success(t("common.twoFactor.enabled"));
       setEnrollment(null);
       setCode("");
       await refreshStatus();
     } catch (e: any) {
-      toast.error(e?.message ?? "Invalid code");
+      toast.error(e?.message ?? t("common.twoFactor.invalidCode"));
     } finally {
       setBusy(false);
     }
@@ -84,10 +86,10 @@ function TwoFactorPage() {
       for (const f of data?.totp ?? []) {
         await supabase.auth.mfa.unenroll({ factorId: f.id });
       }
-      toast.success("Two-factor authentication disabled");
+      toast.success(t("common.twoFactor.disabled"));
       await refreshStatus();
     } catch (e: any) {
-      toast.error(e?.message ?? "Failed to disable");
+      toast.error(e?.message ?? t("common.twoFactor.failedDisable"));
     } finally {
       setBusy(false);
     }
@@ -96,7 +98,7 @@ function TwoFactorPage() {
   const copySecret = () => {
     if (!enrollment) return;
     navigator.clipboard.writeText(enrollment.secret);
-    toast.success("Secret copied");
+    toast.success(t("common.twoFactor.secretCopied"));
   };
 
   return (

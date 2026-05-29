@@ -1,4 +1,5 @@
 import { Bell } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useUnreadCount } from "@/hooks/useNotifications";
 import { useEffect, useState } from "react";
 
@@ -8,6 +9,7 @@ interface Props {
 }
 
 export function NotificationBell({ onClick, variant = "desktop" }: Props) {
+  const { t } = useTranslation();
   const { data: count = 0 } = useUnreadCount();
   const [bounce, setBounce] = useState(false);
   const [prev, setPrev] = useState(count);
@@ -25,7 +27,7 @@ export function NotificationBell({ onClick, variant = "desktop" }: Props) {
 
   return (
     <button
-      aria-label="Notifications"
+      aria-label={t("common.aria.notifications")}
       onClick={onClick}
       className={`relative p-2 rounded-md ${
         variant === "mobile" ? "text-text-secondary" : "text-text-secondary hover:text-foreground"

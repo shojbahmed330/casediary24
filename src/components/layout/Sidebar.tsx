@@ -94,7 +94,7 @@ export function Sidebar() {
           </div>
           <button
             onClick={logout}
-            aria-label="Logout"
+            aria-label={t("common.aria.logout")}
             className="text-white/70 hover:text-white p-1"
           >
             <LogOut className="h-4 w-4" />

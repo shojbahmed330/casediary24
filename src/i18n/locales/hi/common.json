@@ -49,7 +49,39 @@
       "futureDate": "Date must be in the future"
     },
     "scrollTop": "Scroll to top",
-    "confirmDelete": "इस आइटम को हटाएं?"
+    "confirmDelete": "इस आइटम को हटाएं?",
+    "aria": {
+      "search": "खोज",
+      "notifications": "सूचनाएं",
+      "logout": "लॉगआउट",
+      "close": "बंद करें"
+    },
+    "twoFactor": {
+      "enabled": "टू-फैक्टर ऑथेंटिकेशन सक्षम",
+      "disabled": "टू-फैक्टर ऑथेंटिकेशन अक्षम",
+      "secretCopied": "सीक्रेट कॉपी हो गया",
+      "invalidCode": "अमान्य कोड",
+      "failedStart": "एनरोलमेंट शुरू करने में विफल",
+      "failedDisable": "अक्षम करने में विफल"
+    },
+    "backup": {
+      "dueWarning": "साप्ताहिक बैकअप लंबित है — कृपया स्नैपशॉट डाउनलोड करें।",
+      "noFirm": "कोई फर्म चयनित नहीं",
+      "building": "स्नैपशॉट बनाया जा रहा है...",
+      "downloaded": "बैकअप डाउनलोड हुआ",
+      "failed": "बैकअप विफल",
+      "restoring": "पुनर्स्थापित किया जा रहा है...",
+      "restored": "{{count}} पंक्तियाँ पुनर्स्थापित",
+      "restoreFailed": "पुनर्स्थापना विफल"
+    },
+    "team": {
+      "passwordMismatch": "पासवर्ड मेल नहीं खाते"
+    },
+    "whatsapp": {
+      "title": "व्हाट्सएप बिजनेस API",
+      "description": "अपने सत्यापित व्हाट्सएप बिजनेस नंबर (Meta Cloud API) के माध्यम से सुनवाई रिमाइंडर, चालान और क्लाइंट संदेश भेजें।"
+    },
+    "confirmGeneric": "क्या आप निश्चित हैं?"
   },
   "nav": {
     "dashboard": "डैशबोर्ड",

@@ -49,7 +49,39 @@
       "futureDate": "Date must be in the future"
     },
     "scrollTop": "Scroll to top",
-    "confirmDelete": "این مورد حذف شود؟"
+    "confirmDelete": "این مورد حذف شود؟",
+    "aria": {
+      "search": "جستجو",
+      "notifications": "اعلان‌ها",
+      "logout": "خروج",
+      "close": "بستن"
+    },
+    "twoFactor": {
+      "enabled": "احراز هویت دو عاملی فعال شد",
+      "disabled": "احراز هویت دو عاملی غیرفعال شد",
+      "secretCopied": "کلید کپی شد",
+      "invalidCode": "کد نامعتبر",
+      "failedStart": "شروع ثبت‌نام ناموفق",
+      "failedDisable": "غیرفعال‌سازی ناموفق"
+    },
+    "backup": {
+      "dueWarning": "پشتیبان هفتگی موعد است — یک تصویر دانلود کنید.",
+      "noFirm": "هیچ شرکتی انتخاب نشده",
+      "building": "در حال ایجاد تصویر...",
+      "downloaded": "پشتیبان دانلود شد",
+      "failed": "پشتیبان‌گیری ناموفق",
+      "restoring": "در حال بازیابی...",
+      "restored": "{{count}} ردیف بازیابی شد",
+      "restoreFailed": "بازیابی ناموفق"
+    },
+    "team": {
+      "passwordMismatch": "گذرواژه‌ها مطابقت ندارند"
+    },
+    "whatsapp": {
+      "title": "API واتساپ بیزینس",
+      "description": "یادآوری‌های جلسه، فاکتورها و پیام‌های مشتریان را از طریق شماره تأیید شده واتساپ بیزینس (Meta Cloud API) ارسال کنید."
+    },
+    "confirmGeneric": "آیا مطمئن هستید؟"
   },
   "nav": {
     "dashboard": "داشبورد",
