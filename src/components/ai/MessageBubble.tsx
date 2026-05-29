@@ -1,7 +1,7 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { UIMessage } from "ai";
-import { Copy, Save, RotateCcw, Volume2 } from "lucide-react";
+import { Copy, Save, RotateCcw, Volume2, Scale } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { showSuccessToast } from "@/utils/showToast";
 
@@ -41,7 +41,8 @@ export function MessageBubble({ message, onSaveDraft, onRegenerate }: Props) {
   if (isUser) {
     return (
       <div className="flex justify-end px-3 py-2">
-        <div className="max-w-[85%] bg-accent/15 text-foreground rounded-2xl rounded-tr-sm px-4 py-2.5 text-sm whitespace-pre-wrap">
+        {/* AI5: high-contrast user bubble per chat-agent contract */}
+        <div className="max-w-[85%] bg-primary text-primary-foreground rounded-2xl rounded-tr-sm px-4 py-2.5 text-sm whitespace-pre-wrap shadow-sm">
           {text}
         </div>
       </div>
@@ -49,24 +50,26 @@ export function MessageBubble({ message, onSaveDraft, onRegenerate }: Props) {
   }
 
   return (
-    <div className="flex gap-2 px-3 py-2">
-      <div className="w-7 h-7 shrink-0 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm">
-        ⚖️
+    <div className="flex gap-2.5 px-3 py-3">
+      {/* AI11: domain icon avatar instead of emoji */}
+      <div className="w-8 h-8 shrink-0 rounded-full bg-primary/10 text-primary flex items-center justify-center ring-1 ring-primary/20">
+        <Scale className="h-4 w-4" aria-hidden />
       </div>
-      <div className="flex-1 max-w-[85%]">
-        <div className="bg-card border-l-[3px] border-l-primary border border-border rounded-xl rounded-tl-sm px-4 py-3 text-sm prose prose-sm max-w-none">
+      <div className="flex-1 max-w-[88%]">
+        {/* AI4: assistant text on page surface, no bubble */}
+        <div className="text-sm text-foreground prose prose-sm dark:prose-invert max-w-none leading-relaxed prose-p:my-2 prose-pre:bg-muted prose-pre:text-foreground prose-code:text-primary prose-code:bg-primary/10 prose-code:px-1 prose-code:rounded prose-code:before:content-none prose-code:after:content-none">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>
             {highlightCitations(text)}
           </ReactMarkdown>
         </div>
-        <div className="flex gap-1 mt-1.5 text-text-secondary">
-          <button onClick={copy} aria-label={t("ai.actions.copy")} className="p-2 hover:text-foreground"><Copy className="h-3.5 w-3.5" /></button>
+        <div className="flex gap-0.5 mt-1.5 -ml-2 text-muted-foreground">
+          <button onClick={copy} aria-label={t("ai.actions.copy")} className="h-9 w-9 inline-flex items-center justify-center rounded-full hover:bg-secondary hover:text-foreground active:scale-95 transition"><Copy className="h-3.5 w-3.5" /></button>
           {onSaveDraft && (
-            <button onClick={() => onSaveDraft(text)} aria-label={t("ai.actions.saveDraft")} className="p-2 hover:text-foreground"><Save className="h-3.5 w-3.5" /></button>
+            <button onClick={() => onSaveDraft(text)} aria-label={t("ai.actions.saveDraft")} className="h-9 w-9 inline-flex items-center justify-center rounded-full hover:bg-secondary hover:text-foreground active:scale-95 transition"><Save className="h-3.5 w-3.5" /></button>
           )}
-          <button onClick={speak} aria-label={t("ai.actions.readAloud")} className="p-2 hover:text-foreground"><Volume2 className="h-3.5 w-3.5" /></button>
+          <button onClick={speak} aria-label={t("ai.actions.readAloud")} className="h-9 w-9 inline-flex items-center justify-center rounded-full hover:bg-secondary hover:text-foreground active:scale-95 transition"><Volume2 className="h-3.5 w-3.5" /></button>
           {onRegenerate && (
-            <button onClick={onRegenerate} aria-label={t("ai.actions.regenerate")} className="p-2 hover:text-foreground"><RotateCcw className="h-3.5 w-3.5" /></button>
+            <button onClick={onRegenerate} aria-label={t("ai.actions.regenerate")} className="h-9 w-9 inline-flex items-center justify-center rounded-full hover:bg-secondary hover:text-foreground active:scale-95 transition"><RotateCcw className="h-3.5 w-3.5" /></button>
           )}
         </div>
       </div>
