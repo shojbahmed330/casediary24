@@ -16,7 +16,8 @@ const STATUS_COLORS: Record<string, string> = {
 export function CaseStatusBadge({ status }: { status: CaseStatus }) {
   const { t } = useTranslation();
   return (
-    <span className={`inline-flex items-center px-2 h-6 rounded-full text-[11px] font-medium border ${STATUS_COLORS[status] ?? STATUS_COLORS.active}`}>
+    // C1: bumped padding + size for legibility on mobile.
+    <span className={`inline-flex items-center px-2.5 h-7 rounded-full text-xs font-semibold border whitespace-nowrap ${STATUS_COLORS[status] ?? STATUS_COLORS.active}`}>
       {t(`cases.status.${status}`)}
     </span>
   );
