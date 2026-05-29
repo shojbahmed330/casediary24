@@ -80,7 +80,8 @@
     "whatsapp": {
       "title": "API de WhatsApp Business",
       "description": "Envía recordatorios de audiencias, facturas y mensajes a clientes a través de tu número verificado de WhatsApp Business (Meta Cloud API)."
-    }
+    },
+    "confirmGeneric": "¿Estás seguro?"
   },
   "nav": {
     "dashboard": "Panel",

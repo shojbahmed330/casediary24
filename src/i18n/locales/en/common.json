@@ -80,7 +80,8 @@
     "whatsapp": {
       "title": "WhatsApp Business API",
       "description": "Send hearing reminders, invoices and client messages through your verified WhatsApp Business number (Meta Cloud API)."
-    }
+    },
+    "confirmGeneric": "Are you sure?"
   },
   "nav": {
     "dashboard": "Dashboard",
