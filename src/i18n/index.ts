@@ -33,10 +33,10 @@ if (!i18n.isInitialized) {
         fa: { common: fa },
         de: { common: de },
       },
-      // Always init with "bn" so SSR and first client render match (no hydration mismatch).
+      // Always init with "en" so SSR and first client render match (no hydration mismatch).
       // Stored preference is applied post-hydration in the effect below.
-      lng: "bn",
-      fallbackLng: ["bn", "en"],
+      lng: "en",
+      fallbackLng: ["en", "bn"],
       supportedLngs: SUPPORTED_LANGUAGES.map((l) => l.code),
       defaultNS: "common",
       ns: ["common"],
@@ -66,7 +66,7 @@ i18n.on("languageChanged", (lng) => {
   if (typeof window === "undefined") return;
   try { window.localStorage.setItem(LANG_STORAGE_KEY, lng); } catch { /* ignore */ }
 });
-if (typeof document !== "undefined") applyDirection(i18n.language || "bn");
+if (typeof document !== "undefined") applyDirection(i18n.language || "en");
 
 // After hydration, switch to the user's stored language preference.
 if (typeof window !== "undefined") {
