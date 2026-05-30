@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, useSearch, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { Send, Scale, FileText, AlertTriangle, History, Plus, ArrowLeft } from "lucide-react";
+import { Send, Scale, FileText, AlertTriangle, History, Plus, ArrowLeft, Paperclip, X, Loader2 } from "lucide-react";
 import i18n from "@/i18n";
 import { ModeSelector } from "@/components/ai/ModeSelector";
 import { MessageBubble } from "@/components/ai/MessageBubble";
@@ -10,6 +10,8 @@ import { ConversationHistorySheet } from "@/components/ai/ConversationHistoryShe
 import { useAIChat, useDailyUsage, useConversation } from "@/hooks/useAI";
 import type { AIMode } from "@/lib/ai-gateway.server";
 import { Button } from "@/components/ui/button";
+import { extractDocumentText, ACCEPTED_DOC_TYPES, type ExtractedDoc } from "@/lib/extractDocumentText";
+import { toast } from "sonner";
 
 type Search = { mode?: AIMode; caseId?: string; context?: string };
 
@@ -31,8 +33,11 @@ function Page() {
   const [saveContent, setSaveContent] = useState<string | null>(null);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [attachments, setAttachments] = useState<ExtractedDoc[]>([]);
+  const [extracting, setExtracting] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const usage = useDailyUsage();
   const loaded = useConversation(selectedId);
@@ -73,9 +78,35 @@ function Page() {
 
   const submit = () => {
     const text = input.trim();
-    if (!text || isStreaming || limitReached) return;
-    chat.send(text);
+    if ((!text && attachments.length === 0) || isStreaming || limitReached) return;
+    const promptText = text || (attachments.length ? t("ai.attach.defaultPrompt", { defaultValue: "Please review the attached document(s)." }) : "");
+    chat.send(promptText, attachments.map((a) => ({ name: a.name, text: a.text })));
     setInput("");
+    setAttachments([]);
+  };
+
+  const handleFiles = async (files: FileList | null) => {
+    if (!files || !files.length) return;
+    setExtracting(true);
+    try {
+      const results: ExtractedDoc[] = [];
+      for (const f of Array.from(files)) {
+        if (f.size > 15 * 1024 * 1024) {
+          toast.error(t("ai.attach.tooLarge", { defaultValue: `${f.name} is too large (max 15 MB)` }));
+          continue;
+        }
+        try {
+          const doc = await extractDocumentText(f);
+          results.push(doc);
+        } catch (e: any) {
+          toast.error(e?.message ?? "Failed to read file");
+        }
+      }
+      if (results.length) setAttachments((prev) => [...prev, ...results]);
+    } finally {
+      setExtracting(false);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    }
   };
 
   if (!mode && chat.messages.length === 0) {
@@ -196,10 +227,50 @@ function Page() {
         )}
       </div>
 
+      {attachments.length > 0 && (
+        <div className="border-t border-border bg-card/95 backdrop-blur-sm px-2 pt-2 flex flex-wrap gap-1.5">
+          {attachments.map((a, i) => (
+            <span
+              key={i}
+              className="inline-flex items-center gap-1.5 h-7 pl-2 pr-1 rounded-full bg-primary/10 text-primary text-xs max-w-[200px]"
+              title={`${a.name} (${Math.round(a.text.length / 1000)}k chars${a.truncated ? ", truncated" : ""})`}
+            >
+              <FileText className="h-3 w-3 shrink-0" />
+              <span className="truncate">{a.name}</span>
+              <button
+                type="button"
+                onClick={() => setAttachments((prev) => prev.filter((_, j) => j !== i))}
+                className="h-5 w-5 inline-flex items-center justify-center rounded-full hover:bg-primary/20"
+                aria-label="Remove"
+              >
+                <X className="h-3 w-3" />
+              </button>
+            </span>
+          ))}
+        </div>
+      )}
+
       <div
         className="border-t border-border bg-card/95 backdrop-blur-sm p-2 flex items-end gap-2"
         style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}
       >
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept={ACCEPTED_DOC_TYPES}
+          multiple
+          className="hidden"
+          onChange={(e) => handleFiles(e.target.files)}
+        />
+        <button
+          type="button"
+          onClick={() => fileInputRef.current?.click()}
+          disabled={isStreaming || limitReached || extracting}
+          aria-label={t("ai.attach.button", { defaultValue: "Attach document" })}
+          className="h-11 w-11 rounded-full inline-flex items-center justify-center shrink-0 self-end border border-border bg-background hover:bg-secondary active:scale-95 transition disabled:opacity-50"
+        >
+          {extracting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Paperclip className="h-4 w-4 text-muted-foreground" />}
+        </button>
         <textarea
           ref={textareaRef}
           value={input}
@@ -218,7 +289,7 @@ function Page() {
         />
         <Button
           onClick={submit}
-          disabled={!input.trim() || isStreaming || limitReached}
+          disabled={(!input.trim() && attachments.length === 0) || isStreaming || limitReached}
           aria-label={t("ai.actions.send", { defaultValue: "Send" })}
           className="h-11 w-11 rounded-full p-0 shrink-0 self-end"
         >
