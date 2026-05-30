@@ -95,9 +95,20 @@ export function useAIChat(opts: {
 }) {
   const { user } = useAuth();
   const qc = useQueryClient();
-  const [activeId, setActiveId] = useState<string | null>(opts.conversationId);
+  // Generate a stable id up-front so useChat never remounts mid-stream.
+  // If a conversationId is provided we use it; otherwise we mint a UUID
+  // immediately and reuse it for the eventual DB row.
+  const [activeId, setActiveId] = useState<string>(
+    () => opts.conversationId ?? (typeof crypto !== "undefined" ? crypto.randomUUID() : `tmp-${Date.now()}`),
+  );
+  const [persisted, setPersisted] = useState<boolean>(!!opts.conversationId);
 
-  useEffect(() => setActiveId(opts.conversationId), [opts.conversationId]);
+  useEffect(() => {
+    if (opts.conversationId) {
+      setActiveId(opts.conversationId);
+      setPersisted(true);
+    }
+  }, [opts.conversationId]);
 
   const transport = new DefaultChatTransport({
     api: "/api/ai-chat",
@@ -109,7 +120,7 @@ export function useAIChat(opts: {
   });
 
   const chat = useChat({
-    id: activeId ?? "new",
+    id: activeId,
     messages: opts.initialMessages ?? [],
     transport,
     onFinish: async ({ messages }) => {
@@ -122,7 +133,7 @@ export function useAIChat(opts: {
             .join("")
             .slice(0, 80) ?? null;
 
-        if (activeId) {
+        if (persisted) {
           await supabase
             .from("ai_conversations")
             .update({
@@ -131,19 +142,18 @@ export function useAIChat(opts: {
             })
             .eq("id", activeId);
         } else {
-          const { data, error } = await supabase
+          const { error } = await supabase
             .from("ai_conversations")
             .insert({
+              id: activeId,
               firm_id: user.firm_id,
               user_id: user.id,
               mode: opts.mode,
               title,
               context_case_id: opts.contextCaseId ?? null,
               messages,
-            })
-            .select("id")
-            .single();
-          if (!error && data) setActiveId(data.id);
+            });
+          if (!error) setPersisted(true);
         }
         qc.invalidateQueries({ queryKey: ["ai-conversations"] });
         qc.invalidateQueries({ queryKey: ["ai-daily-usage"] });
