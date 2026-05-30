@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { convertToModelMessages, streamText, type UIMessage } from "ai";
-import { createLovableAiGatewayProvider, buildSystemPrompt, type AIMode } from "@/lib/ai-gateway.server";
+import { createLovableAiGatewayProvider, buildSystemPrompt, DEFAULT_AI_MODEL, type AIMode } from "@/lib/ai-gateway.server";
 
 type Body = { messages?: UIMessage[]; mode?: AIMode; context?: string; lang?: string };
 
@@ -10,11 +10,11 @@ export const Route = createFileRoute("/api/ai-chat")({
       POST: async ({ request }) => {
         const { messages, mode = "general", context, lang = "en" } = (await request.json()) as Body;
         if (!Array.isArray(messages)) return new Response("Messages required", { status: 400 });
-        const key = process.env.LOVABLE_API_KEY;
-        if (!key) return new Response("Missing LOVABLE_API_KEY", { status: 500 });
+        const key = process.env.OPENROUTER_API_KEY;
+        if (!key) return new Response("Missing OPENROUTER_API_KEY", { status: 500 });
 
         const gateway = createLovableAiGatewayProvider(key);
-        const model = gateway("google/gemini-2.5-pro");
+        const model = gateway(DEFAULT_AI_MODEL);
         const baseSystem = buildSystemPrompt(mode, lang);
         const system = context ? `${baseSystem}\n\nContext:\n${context}` : baseSystem;
 
