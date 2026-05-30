@@ -54,6 +54,11 @@ import { Route as PortalAppDocumentsRouteImport } from './routes/portal._app.doc
 import { Route as PortalAppDashboardRouteImport } from './routes/portal._app.dashboard'
 import { Route as PortalAppCasesRouteImport } from './routes/portal._app.cases'
 import { Route as AuthenticatedTeamProfileRouteImport } from './routes/_authenticated/team.profile'
+import { Route as AuthenticatedSuperadminUsersRouteImport } from './routes/_authenticated/superadmin.users'
+import { Route as AuthenticatedSuperadminSubscriptionsRouteImport } from './routes/_authenticated/superadmin.subscriptions'
+import { Route as AuthenticatedSuperadminFirmsRouteImport } from './routes/_authenticated/superadmin.firms'
+import { Route as AuthenticatedSuperadminCouponsRouteImport } from './routes/_authenticated/superadmin.coupons'
+import { Route as AuthenticatedSuperadminAuditRouteImport } from './routes/_authenticated/superadmin.audit'
 import { Route as AuthenticatedSettingsTwoFactorRouteImport } from './routes/_authenticated/settings.two-factor'
 import { Route as AuthenticatedSettingsSubscriptionRouteImport } from './routes/_authenticated/settings.subscription'
 import { Route as AuthenticatedSettingsSmsRouteImport } from './routes/_authenticated/settings.sms'
@@ -309,6 +314,36 @@ const AuthenticatedTeamProfileRoute =
     path: '/profile',
     getParentRoute: () => AuthenticatedTeamRoute,
   } as any)
+const AuthenticatedSuperadminUsersRoute =
+  AuthenticatedSuperadminUsersRouteImport.update({
+    id: '/users',
+    path: '/users',
+    getParentRoute: () => AuthenticatedSuperadminRoute,
+  } as any)
+const AuthenticatedSuperadminSubscriptionsRoute =
+  AuthenticatedSuperadminSubscriptionsRouteImport.update({
+    id: '/subscriptions',
+    path: '/subscriptions',
+    getParentRoute: () => AuthenticatedSuperadminRoute,
+  } as any)
+const AuthenticatedSuperadminFirmsRoute =
+  AuthenticatedSuperadminFirmsRouteImport.update({
+    id: '/firms',
+    path: '/firms',
+    getParentRoute: () => AuthenticatedSuperadminRoute,
+  } as any)
+const AuthenticatedSuperadminCouponsRoute =
+  AuthenticatedSuperadminCouponsRouteImport.update({
+    id: '/coupons',
+    path: '/coupons',
+    getParentRoute: () => AuthenticatedSuperadminRoute,
+  } as any)
+const AuthenticatedSuperadminAuditRoute =
+  AuthenticatedSuperadminAuditRouteImport.update({
+    id: '/audit',
+    path: '/audit',
+    getParentRoute: () => AuthenticatedSuperadminRoute,
+  } as any)
 const AuthenticatedSettingsTwoFactorRoute =
   AuthenticatedSettingsTwoFactorRouteImport.update({
     id: '/two-factor',
@@ -529,6 +564,11 @@ export interface FileRoutesByFullPath {
   '/settings/sms': typeof AuthenticatedSettingsSmsRoute
   '/settings/subscription': typeof AuthenticatedSettingsSubscriptionRoute
   '/settings/two-factor': typeof AuthenticatedSettingsTwoFactorRoute
+  '/superadmin/audit': typeof AuthenticatedSuperadminAuditRoute
+  '/superadmin/coupons': typeof AuthenticatedSuperadminCouponsRoute
+  '/superadmin/firms': typeof AuthenticatedSuperadminFirmsRoute
+  '/superadmin/subscriptions': typeof AuthenticatedSuperadminSubscriptionsRoute
+  '/superadmin/users': typeof AuthenticatedSuperadminUsersRoute
   '/team/profile': typeof AuthenticatedTeamProfileRoute
   '/portal/cases': typeof PortalAppCasesRouteWithChildren
   '/portal/dashboard': typeof PortalAppDashboardRoute
@@ -597,6 +637,11 @@ export interface FileRoutesByTo {
   '/settings/sms': typeof AuthenticatedSettingsSmsRoute
   '/settings/subscription': typeof AuthenticatedSettingsSubscriptionRoute
   '/settings/two-factor': typeof AuthenticatedSettingsTwoFactorRoute
+  '/superadmin/audit': typeof AuthenticatedSuperadminAuditRoute
+  '/superadmin/coupons': typeof AuthenticatedSuperadminCouponsRoute
+  '/superadmin/firms': typeof AuthenticatedSuperadminFirmsRoute
+  '/superadmin/subscriptions': typeof AuthenticatedSuperadminSubscriptionsRoute
+  '/superadmin/users': typeof AuthenticatedSuperadminUsersRoute
   '/team/profile': typeof AuthenticatedTeamProfileRoute
   '/portal/cases': typeof PortalAppCasesRouteWithChildren
   '/portal/dashboard': typeof PortalAppDashboardRoute
@@ -672,6 +717,11 @@ export interface FileRoutesById {
   '/_authenticated/settings/sms': typeof AuthenticatedSettingsSmsRoute
   '/_authenticated/settings/subscription': typeof AuthenticatedSettingsSubscriptionRoute
   '/_authenticated/settings/two-factor': typeof AuthenticatedSettingsTwoFactorRoute
+  '/_authenticated/superadmin/audit': typeof AuthenticatedSuperadminAuditRoute
+  '/_authenticated/superadmin/coupons': typeof AuthenticatedSuperadminCouponsRoute
+  '/_authenticated/superadmin/firms': typeof AuthenticatedSuperadminFirmsRoute
+  '/_authenticated/superadmin/subscriptions': typeof AuthenticatedSuperadminSubscriptionsRoute
+  '/_authenticated/superadmin/users': typeof AuthenticatedSuperadminUsersRoute
   '/_authenticated/team/profile': typeof AuthenticatedTeamProfileRoute
   '/portal/_app/cases': typeof PortalAppCasesRouteWithChildren
   '/portal/_app/dashboard': typeof PortalAppDashboardRoute
@@ -746,6 +796,11 @@ export interface FileRouteTypes {
     | '/settings/sms'
     | '/settings/subscription'
     | '/settings/two-factor'
+    | '/superadmin/audit'
+    | '/superadmin/coupons'
+    | '/superadmin/firms'
+    | '/superadmin/subscriptions'
+    | '/superadmin/users'
     | '/team/profile'
     | '/portal/cases'
     | '/portal/dashboard'
@@ -814,6 +869,11 @@ export interface FileRouteTypes {
     | '/settings/sms'
     | '/settings/subscription'
     | '/settings/two-factor'
+    | '/superadmin/audit'
+    | '/superadmin/coupons'
+    | '/superadmin/firms'
+    | '/superadmin/subscriptions'
+    | '/superadmin/users'
     | '/team/profile'
     | '/portal/cases'
     | '/portal/dashboard'
@@ -888,6 +948,11 @@ export interface FileRouteTypes {
     | '/_authenticated/settings/sms'
     | '/_authenticated/settings/subscription'
     | '/_authenticated/settings/two-factor'
+    | '/_authenticated/superadmin/audit'
+    | '/_authenticated/superadmin/coupons'
+    | '/_authenticated/superadmin/firms'
+    | '/_authenticated/superadmin/subscriptions'
+    | '/_authenticated/superadmin/users'
     | '/_authenticated/team/profile'
     | '/portal/_app/cases'
     | '/portal/_app/dashboard'
@@ -1240,6 +1305,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTeamProfileRouteImport
       parentRoute: typeof AuthenticatedTeamRoute
     }
+    '/_authenticated/superadmin/users': {
+      id: '/_authenticated/superadmin/users'
+      path: '/users'
+      fullPath: '/superadmin/users'
+      preLoaderRoute: typeof AuthenticatedSuperadminUsersRouteImport
+      parentRoute: typeof AuthenticatedSuperadminRoute
+    }
+    '/_authenticated/superadmin/subscriptions': {
+      id: '/_authenticated/superadmin/subscriptions'
+      path: '/subscriptions'
+      fullPath: '/superadmin/subscriptions'
+      preLoaderRoute: typeof AuthenticatedSuperadminSubscriptionsRouteImport
+      parentRoute: typeof AuthenticatedSuperadminRoute
+    }
+    '/_authenticated/superadmin/firms': {
+      id: '/_authenticated/superadmin/firms'
+      path: '/firms'
+      fullPath: '/superadmin/firms'
+      preLoaderRoute: typeof AuthenticatedSuperadminFirmsRouteImport
+      parentRoute: typeof AuthenticatedSuperadminRoute
+    }
+    '/_authenticated/superadmin/coupons': {
+      id: '/_authenticated/superadmin/coupons'
+      path: '/coupons'
+      fullPath: '/superadmin/coupons'
+      preLoaderRoute: typeof AuthenticatedSuperadminCouponsRouteImport
+      parentRoute: typeof AuthenticatedSuperadminRoute
+    }
+    '/_authenticated/superadmin/audit': {
+      id: '/_authenticated/superadmin/audit'
+      path: '/audit'
+      fullPath: '/superadmin/audit'
+      preLoaderRoute: typeof AuthenticatedSuperadminAuditRouteImport
+      parentRoute: typeof AuthenticatedSuperadminRoute
+    }
     '/_authenticated/settings/two-factor': {
       id: '/_authenticated/settings/two-factor'
       path: '/two-factor'
@@ -1580,11 +1680,22 @@ const AuthenticatedSettingsRouteWithChildren =
   )
 
 interface AuthenticatedSuperadminRouteChildren {
+  AuthenticatedSuperadminAuditRoute: typeof AuthenticatedSuperadminAuditRoute
+  AuthenticatedSuperadminCouponsRoute: typeof AuthenticatedSuperadminCouponsRoute
+  AuthenticatedSuperadminFirmsRoute: typeof AuthenticatedSuperadminFirmsRoute
+  AuthenticatedSuperadminSubscriptionsRoute: typeof AuthenticatedSuperadminSubscriptionsRoute
+  AuthenticatedSuperadminUsersRoute: typeof AuthenticatedSuperadminUsersRoute
   AuthenticatedSuperadminIndexRoute: typeof AuthenticatedSuperadminIndexRoute
 }
 
 const AuthenticatedSuperadminRouteChildren: AuthenticatedSuperadminRouteChildren =
   {
+    AuthenticatedSuperadminAuditRoute: AuthenticatedSuperadminAuditRoute,
+    AuthenticatedSuperadminCouponsRoute: AuthenticatedSuperadminCouponsRoute,
+    AuthenticatedSuperadminFirmsRoute: AuthenticatedSuperadminFirmsRoute,
+    AuthenticatedSuperadminSubscriptionsRoute:
+      AuthenticatedSuperadminSubscriptionsRoute,
+    AuthenticatedSuperadminUsersRoute: AuthenticatedSuperadminUsersRoute,
     AuthenticatedSuperadminIndexRoute: AuthenticatedSuperadminIndexRoute,
   }
 
