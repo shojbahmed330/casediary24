@@ -5,14 +5,16 @@ import { useQuery } from "@tanstack/react-query";
 import {
   Camera, Mail, Phone, MapPin, Briefcase, Award, Calendar,
   Building2, Users, FileText, ShieldCheck, Bell, Globe, LogOut,
-  ChevronRight, AlertTriangle, Crown,
+  ChevronRight, AlertTriangle, Crown, Pencil, Trash2,
 } from "lucide-react";
 import i18n from "@/i18n";
 import { PageHeader } from "@/components/cd/PageHeader";
 import { useAuth } from "@/contexts/AuthContext";
-import { useFirmProfile, useSubscription, useUpdateProfile } from "@/hooks/useSettings";
+import { useFirmProfile, useSubscription, useUpdateProfile, type FirmProfile } from "@/hooks/useSettings";
 import { supabase } from "@/lib/supabase";
 import { showSuccessToast, showErrorToast } from "@/utils/showToast";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetFooter } from "@/components/ui/sheet";
+import { BD_DISTRICTS } from "@/utils/bangladeshDistricts";
 
 export const Route = createFileRoute("/_authenticated/profile")({
   head: () => ({ meta: [{ title: i18n.t("profile.metaTitle", { defaultValue: "My profile" }) }] }),
