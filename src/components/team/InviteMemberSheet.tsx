@@ -130,7 +130,7 @@ export function InviteMemberSheet({
           <TabsContent value="contact" className="space-y-4 pt-3">
             <div className="space-y-2">
               <Label>{t("auth.register.phone")}</Label>
-              <Input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="০১XXXXXXXXX" />
+              <Input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="01XXXXXXXXX" />
             </div>
             <div className="space-y-2">
               <Label>{t("auth.register.email")}</Label>
