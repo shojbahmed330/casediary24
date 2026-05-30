@@ -297,6 +297,51 @@ function ProfilePage() {
           </Link>
         </section>
       )}
+
+      <EditPersonalSheet
+        open={editPersonal}
+        onClose={() => setEditPersonal(false)}
+        initial={{
+          full_name: user?.full_name ?? "",
+          phone: extras?.phone ?? "",
+          district: extras?.district ?? "",
+          bio: extras?.bio ?? "",
+        }}
+        saving={saving}
+        onSave={async (v) => {
+          await updateProfile(v);
+          showSuccessToast(t("common.actions.saved", { defaultValue: "Saved" }));
+          setEditPersonal(false);
+        }}
+      />
+      <EditProfessionalSheet
+        open={editPro}
+        onClose={() => setEditPro(false)}
+        initial={{
+          bar_council_id: extras?.bar_council_id ?? "",
+          designation: extras?.designation ?? "",
+          years_experience: extras?.years_experience ?? "",
+        }}
+        saving={saving}
+        onSave={async (v) => {
+          await updateProfile(v);
+          showSuccessToast(t("common.actions.saved", { defaultValue: "Saved" }));
+          setEditPro(false);
+        }}
+      />
+      {isOwner && (
+        <EditFirmSheet
+          open={editFirm}
+          onClose={() => setEditFirm(false)}
+          initial={firm}
+          saving={firmSaving}
+          onSave={async (v) => {
+            await updateFirm(v);
+            showSuccessToast(t("common.actions.saved", { defaultValue: "Saved" }));
+            setEditFirm(false);
+          }}
+        />
+      )}
     </div>
   );
 }
