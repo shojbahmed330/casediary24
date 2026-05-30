@@ -55,6 +55,7 @@ import { Route as PortalAppDashboardRouteImport } from './routes/portal._app.das
 import { Route as PortalAppCasesRouteImport } from './routes/portal._app.cases'
 import { Route as AuthenticatedTeamProfileRouteImport } from './routes/_authenticated/team.profile'
 import { Route as AuthenticatedSuperadminUsersRouteImport } from './routes/_authenticated/superadmin.users'
+import { Route as AuthenticatedSuperadminSubscriptionsRouteImport } from './routes/_authenticated/superadmin.subscriptions'
 import { Route as AuthenticatedSuperadminFirmsRouteImport } from './routes/_authenticated/superadmin.firms'
 import { Route as AuthenticatedSettingsTwoFactorRouteImport } from './routes/_authenticated/settings.two-factor'
 import { Route as AuthenticatedSettingsSubscriptionRouteImport } from './routes/_authenticated/settings.subscription'
@@ -317,6 +318,12 @@ const AuthenticatedSuperadminUsersRoute =
     path: '/users',
     getParentRoute: () => AuthenticatedSuperadminRoute,
   } as any)
+const AuthenticatedSuperadminSubscriptionsRoute =
+  AuthenticatedSuperadminSubscriptionsRouteImport.update({
+    id: '/subscriptions',
+    path: '/subscriptions',
+    getParentRoute: () => AuthenticatedSuperadminRoute,
+  } as any)
 const AuthenticatedSuperadminFirmsRoute =
   AuthenticatedSuperadminFirmsRouteImport.update({
     id: '/firms',
@@ -544,6 +551,7 @@ export interface FileRoutesByFullPath {
   '/settings/subscription': typeof AuthenticatedSettingsSubscriptionRoute
   '/settings/two-factor': typeof AuthenticatedSettingsTwoFactorRoute
   '/superadmin/firms': typeof AuthenticatedSuperadminFirmsRoute
+  '/superadmin/subscriptions': typeof AuthenticatedSuperadminSubscriptionsRoute
   '/superadmin/users': typeof AuthenticatedSuperadminUsersRoute
   '/team/profile': typeof AuthenticatedTeamProfileRoute
   '/portal/cases': typeof PortalAppCasesRouteWithChildren
@@ -614,6 +622,7 @@ export interface FileRoutesByTo {
   '/settings/subscription': typeof AuthenticatedSettingsSubscriptionRoute
   '/settings/two-factor': typeof AuthenticatedSettingsTwoFactorRoute
   '/superadmin/firms': typeof AuthenticatedSuperadminFirmsRoute
+  '/superadmin/subscriptions': typeof AuthenticatedSuperadminSubscriptionsRoute
   '/superadmin/users': typeof AuthenticatedSuperadminUsersRoute
   '/team/profile': typeof AuthenticatedTeamProfileRoute
   '/portal/cases': typeof PortalAppCasesRouteWithChildren
@@ -691,6 +700,7 @@ export interface FileRoutesById {
   '/_authenticated/settings/subscription': typeof AuthenticatedSettingsSubscriptionRoute
   '/_authenticated/settings/two-factor': typeof AuthenticatedSettingsTwoFactorRoute
   '/_authenticated/superadmin/firms': typeof AuthenticatedSuperadminFirmsRoute
+  '/_authenticated/superadmin/subscriptions': typeof AuthenticatedSuperadminSubscriptionsRoute
   '/_authenticated/superadmin/users': typeof AuthenticatedSuperadminUsersRoute
   '/_authenticated/team/profile': typeof AuthenticatedTeamProfileRoute
   '/portal/_app/cases': typeof PortalAppCasesRouteWithChildren
@@ -767,6 +777,7 @@ export interface FileRouteTypes {
     | '/settings/subscription'
     | '/settings/two-factor'
     | '/superadmin/firms'
+    | '/superadmin/subscriptions'
     | '/superadmin/users'
     | '/team/profile'
     | '/portal/cases'
@@ -837,6 +848,7 @@ export interface FileRouteTypes {
     | '/settings/subscription'
     | '/settings/two-factor'
     | '/superadmin/firms'
+    | '/superadmin/subscriptions'
     | '/superadmin/users'
     | '/team/profile'
     | '/portal/cases'
@@ -913,6 +925,7 @@ export interface FileRouteTypes {
     | '/_authenticated/settings/subscription'
     | '/_authenticated/settings/two-factor'
     | '/_authenticated/superadmin/firms'
+    | '/_authenticated/superadmin/subscriptions'
     | '/_authenticated/superadmin/users'
     | '/_authenticated/team/profile'
     | '/portal/_app/cases'
@@ -1273,6 +1286,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSuperadminUsersRouteImport
       parentRoute: typeof AuthenticatedSuperadminRoute
     }
+    '/_authenticated/superadmin/subscriptions': {
+      id: '/_authenticated/superadmin/subscriptions'
+      path: '/subscriptions'
+      fullPath: '/superadmin/subscriptions'
+      preLoaderRoute: typeof AuthenticatedSuperadminSubscriptionsRouteImport
+      parentRoute: typeof AuthenticatedSuperadminRoute
+    }
     '/_authenticated/superadmin/firms': {
       id: '/_authenticated/superadmin/firms'
       path: '/firms'
@@ -1621,6 +1641,7 @@ const AuthenticatedSettingsRouteWithChildren =
 
 interface AuthenticatedSuperadminRouteChildren {
   AuthenticatedSuperadminFirmsRoute: typeof AuthenticatedSuperadminFirmsRoute
+  AuthenticatedSuperadminSubscriptionsRoute: typeof AuthenticatedSuperadminSubscriptionsRoute
   AuthenticatedSuperadminUsersRoute: typeof AuthenticatedSuperadminUsersRoute
   AuthenticatedSuperadminIndexRoute: typeof AuthenticatedSuperadminIndexRoute
 }
@@ -1628,6 +1649,8 @@ interface AuthenticatedSuperadminRouteChildren {
 const AuthenticatedSuperadminRouteChildren: AuthenticatedSuperadminRouteChildren =
   {
     AuthenticatedSuperadminFirmsRoute: AuthenticatedSuperadminFirmsRoute,
+    AuthenticatedSuperadminSubscriptionsRoute:
+      AuthenticatedSuperadminSubscriptionsRoute,
     AuthenticatedSuperadminUsersRoute: AuthenticatedSuperadminUsersRoute,
     AuthenticatedSuperadminIndexRoute: AuthenticatedSuperadminIndexRoute,
   }
