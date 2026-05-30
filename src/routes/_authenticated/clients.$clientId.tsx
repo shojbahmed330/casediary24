@@ -277,6 +277,7 @@ function DocumentsTab({ clientId }: { clientId: string }) {
   const del = useDeleteDocument(clientId);
   const [uploadOpen, setUploadOpen] = useState(false);
   const [filter, setFilter] = useState<string>("all");
+  const [viewerDoc, setViewerDoc] = useState<any | null>(null);
 
   const docs = (data?.documents ?? []).filter((d: any) => filter === "all" || d.category === filter);
 
@@ -315,7 +316,14 @@ function DocumentsTab({ clientId }: { clientId: string }) {
                 </div>
                 <div className="flex gap-1">
                   <button title={t("clients.documentsTab.view")} className="p-2"
-                    onClick={async () => { window.open(await getDocSignedUrl(d.file_path), "_blank"); }}>
+                    onClick={() => setViewerDoc(d)}>
+                    <Eye className="h-4 w-4" />
+                  </button>
+                  <button title={t("documents.viewer.download")} className="p-2"
+                    onClick={async () => {
+                      const url = await getDocSignedUrl(d.file_path);
+                      const a = document.createElement("a"); a.href = url; a.download = d.file_name; a.click();
+                    }}>
                     <Download className="h-4 w-4" />
                   </button>
                   {!d.is_verified && (
@@ -339,6 +347,7 @@ function DocumentsTab({ clientId }: { clientId: string }) {
       <UploadDialog open={uploadOpen} onOpenChange={setUploadOpen}
         onUpload={async (args) => { await upload.mutateAsync(args); toast.success(t("clients.documentsTab.uploaded")); }}
         loading={upload.isPending} />
+      <DocumentViewer open={!!viewerDoc} onOpenChange={(o) => !o && setViewerDoc(null)} doc={viewerDoc} />
     </div>
   );
 }
