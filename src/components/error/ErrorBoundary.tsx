@@ -1,7 +1,7 @@
 import React from "react";
 import { ErrorFallback } from "./ErrorFallback";
 
-interface State { hasError: boolean; error: Error | null; }
+interface State { hasError: boolean; error: Error | null; recovering: boolean; }
 interface Props { children: React.ReactNode; fallback?: (props: { error: Error | null; onReset: () => void }) => React.ReactNode; }
 
 function isStaleDynamicImportError(error: unknown) {
@@ -11,10 +11,13 @@ function isStaleDynamicImportError(error: unknown) {
 
 /** Top-level React error boundary. Renders ErrorFallback when a child throws. */
 export class ErrorBoundary extends React.Component<Props, State> {
-  state: State = { hasError: false, error: null };
+  state: State = { hasError: false, error: null, recovering: false };
 
   static getDerivedStateFromError(error: Error): State {
-    return { hasError: true, error };
+    if (isStaleDynamicImportError(error)) {
+      return { hasError: false, error, recovering: true };
+    }
+    return { hasError: true, error, recovering: false };
   }
 
   componentDidCatch(error: Error, info: React.ErrorInfo) {
@@ -25,6 +28,8 @@ export class ErrorBoundary extends React.Component<Props, State> {
         window.location.reload();
         return;
       }
+      this.setState({ hasError: true, error, recovering: false });
+      return;
     }
 
     if (import.meta.env.DEV) {
@@ -32,9 +37,10 @@ export class ErrorBoundary extends React.Component<Props, State> {
     }
   }
 
-  reset = () => this.setState({ hasError: false, error: null });
+  reset = () => this.setState({ hasError: false, error: null, recovering: false });
 
   render() {
+    if (this.state.recovering) return null;
     if (this.state.hasError) {
       if (this.props.fallback) return this.props.fallback({ error: this.state.error, onReset: this.reset });
       return <ErrorFallback error={this.state.error} onReset={this.reset} />;

@@ -12,7 +12,21 @@ export function registerProductionSW() {
     host.endsWith("lovable.app") && host.includes("-dev");
 
   if (inIframe || isPreview || import.meta.env.DEV) {
-    navigator.serviceWorker.getRegistrations?.().then((rs) => rs.forEach((r) => r.unregister()));
+    const clearPreviewWorker = async () => {
+      const hadController = !!navigator.serviceWorker.controller;
+      const registrations = await navigator.serviceWorker.getRegistrations?.();
+      await Promise.all((registrations ?? []).map((r) => r.unregister()));
+      if ("caches" in window) {
+        const names = await caches.keys();
+        await Promise.all(names.filter((name) => name.startsWith("cd-")).map((name) => caches.delete(name)));
+      }
+      const reloadKey = "casediary_preview_sw_cleared";
+      if (hadController && sessionStorage.getItem(reloadKey) !== "1") {
+        sessionStorage.setItem(reloadKey, "1");
+        window.location.reload();
+      }
+    };
+    clearPreviewWorker().catch(() => { /* ignore */ });
     return;
   }
 
