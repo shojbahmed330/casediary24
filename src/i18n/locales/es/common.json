@@ -2300,7 +2300,13 @@
       "summaryDesc": "দীর্ঘ নথি থেকে মূল তথ্য বের করুন"
     },
     "quickPrompts": {
-      "title": "দ্রুত শুরু করুন"
+      "title": "দ্রুত শুরু করুন",
+      "p1": "¿Cuál es la pena máxima según el Artículo 302?",
+      "p2": "Redacta una solicitud de fianza",
+      "p3": "Procedimiento para un caso de cheque sin fondos",
+      "p4": "Procedimiento legal para el divorcio",
+      "p5": "¿Qué documentos se necesitan al comprar un terreno?",
+      "p6": "Jurisdicción del tribunal de familia"
     },
     "input": {
       "placeholder": "আপনার প্রশ্ন লিখুন...",
