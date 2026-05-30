@@ -184,24 +184,41 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let unsub: (() => void) | undefined;
+    let cancelled = false;
+    // Safety: never let the splash hang forever if a network call stalls.
+    const safetyTimer = setTimeout(() => {
+      if (!cancelled) setLoading(false);
+    }, 8000);
     (async () => {
-      if (supabase) {
-        const { data } = await supabase.auth.getSession();
-        setSession(data.session);
-        await hydrateFromSession(data.session);
-        const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => {
-          setSession(s);
-          // defer to avoid running async work inside callback
-          setTimeout(() => hydrateFromSession(s), 0);
-        });
-        unsub = () => sub.subscription.unsubscribe();
-      } else if (typeof window !== "undefined") {
-        const demo = localStorage.getItem(DEMO_KEY);
-        if (demo) setUser(JSON.parse(demo));
+      try {
+        if (supabase) {
+          const { data } = await supabase.auth.getSession();
+          setSession(data.session);
+          try {
+            await hydrateFromSession(data.session);
+          } catch (e) {
+            if (import.meta.env.DEV) console.error("hydrateFromSession failed:", e);
+          }
+          const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => {
+            setSession(s);
+            // defer to avoid running async work inside callback
+            setTimeout(() => hydrateFromSession(s).catch(() => {}), 0);
+          });
+          unsub = () => sub.subscription.unsubscribe();
+        } else if (typeof window !== "undefined") {
+          const demo = localStorage.getItem(DEMO_KEY);
+          if (demo) setUser(JSON.parse(demo));
+        }
+      } finally {
+        clearTimeout(safetyTimer);
+        if (!cancelled) setLoading(false);
       }
-      setLoading(false);
     })();
-    return () => unsub?.();
+    return () => {
+      cancelled = true;
+      clearTimeout(safetyTimer);
+      unsub?.();
+    };
   }, [hydrateFromSession]);
 
   const login = async (email: string, password: string) => {
