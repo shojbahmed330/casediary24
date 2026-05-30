@@ -166,14 +166,27 @@ function ProfilePage() {
             <p className="text-[11px] text-white/80 mt-2">
               {t("profile.memberSince", { defaultValue: "Member since" })} {memberSince}
             </p>
+            <div className="flex flex-wrap gap-3 mt-3 justify-center sm:justify-start text-[11px]">
+              <button type="button" onClick={() => fileRef.current?.click()} className="underline underline-offset-2 text-white/90">
+                {user?.avatar_url
+                  ? t("profile.changePhoto", { defaultValue: "Change photo" })
+                  : t("profile.uploadPhoto", { defaultValue: "Upload photo" })}
+              </button>
+              {user?.avatar_url && (
+                <button type="button" onClick={onRemoveAvatar} className="inline-flex items-center gap-1 underline underline-offset-2 text-white/80">
+                  <Trash2 className="w-3 h-3" /> {t("common.actions.remove", { defaultValue: "Remove" })}
+                </button>
+              )}
+            </div>
           </div>
 
-          <Link
-            to="/settings/profile"
+          <button
+            type="button"
+            onClick={() => setEditPersonal(true)}
             className="shrink-0 inline-flex items-center gap-1 rounded-full bg-white text-primary px-4 py-2 text-sm font-medium min-h-[40px]"
           >
-            {t("common.actions.edit", { defaultValue: "Edit" })}
-          </Link>
+            <Pencil className="w-3.5 h-3.5" /> {t("common.actions.edit", { defaultValue: "Edit" })}
+          </button>
         </div>
       </section>
 
