@@ -183,6 +183,13 @@ export type FirmUsage = {
   trial_days_left: number;
 };
 
+function getTrialDaysLeftFromSubscription(subscription: Subscription | null | undefined) {
+  if (!subscription?.trial_end) return 0;
+  const trialEndTime = new Date(subscription.trial_end).getTime();
+  if (!Number.isFinite(trialEndTime)) return 0;
+  return Math.max(Math.ceil((trialEndTime - Date.now()) / 86_400_000), 0);
+}
+
 export function useSubscription() {
   const { user } = useAuth();
   const firmId = user?.firm_id ?? null;
@@ -203,13 +210,17 @@ export function useSubscription() {
     enabled: !!firmId,
     queryFn: async (): Promise<FirmUsage | null> => {
       const { data, error } = await supabase.rpc("get_firm_usage", { p_firm_id: firmId });
-      if (error) throw error;
+      if (error) {
+        console.warn("Unable to load firm usage; using subscription fallback.", error.message);
+        return null;
+      }
       return (data as unknown as FirmUsage) ?? null;
     },
+    retry: false,
   });
 
   const sub = subQuery.data;
-  const trialDaysLeft = usageQuery.data?.trial_days_left ?? 0;
+  const trialDaysLeft = usageQuery.data?.trial_days_left ?? getTrialDaysLeftFromSubscription(sub);
   const isPlanExpired = sub?.status === "expired" || (sub?.plan === "trial" && trialDaysLeft <= 0);
 
   return {
