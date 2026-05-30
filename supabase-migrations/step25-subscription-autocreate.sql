@@ -91,7 +91,7 @@ begin
         and date_trunc('month', created_at) = date_trunc('month', current_date)
     ),
     'trial_days_left', (
-      select greatest(coalesce(ceil(extract(epoch from (trial_end - now())) / 86400)::int, 0), 0)
+      select greatest(coalesce(trial_end - current_date, 0), 0)
       from public.subscriptions
       where firm_id = p_firm_id
     )
