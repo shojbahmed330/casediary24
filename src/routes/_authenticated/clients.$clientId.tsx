@@ -3,7 +3,7 @@ import { createFileRoute, useNavigate, useParams, Link } from "@tanstack/react-r
 import {
   ArrowLeft, Phone, MessageSquare, Edit, Plus, Star, Mail, MapPin,
   Briefcase, Calendar, FileText, DollarSign, User, Pin, Trash2,
-  Upload, Check, EyeOff, Download, Activity, Shield, Copy, Info, StickyNote,
+  Upload, Check, EyeOff, Eye, Download, Activity, Shield, Copy, Info, StickyNote,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -25,6 +25,7 @@ import { formatLocaleCurrency, formatLocaleDate, relativeTime } from "@/utils/fo
 import { useAuth } from "@/contexts/AuthContext";
 import { WhatsAppButton } from "@/components/clients/WhatsAppButton";
 import { haptics } from "@/utils/haptics";
+import { DocumentViewer } from "@/components/documents/DocumentViewer";
 
 export const Route = createFileRoute("/_authenticated/clients/$clientId")({
   component: ClientDetailPage,
