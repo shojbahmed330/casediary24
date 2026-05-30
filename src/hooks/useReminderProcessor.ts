@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/contexts/AuthContext";
+import i18n from "@/i18n";
+import { formatLocaleCurrency } from "@/utils/formatLocale";
 
 const INTERVAL_MS = 15 * 60 * 1000;
 
@@ -47,7 +49,7 @@ async function processTaskReminders(firmId: string, userId: string) {
       firm_id: firmId,
       recipient_id: userId,
       notification_type: "task_due_today",
-      title: "⏰ টাস্কের শেষ তারিখ আজ",
+      title: i18n.t("notifications.inApp.taskDueToday"),
       body: task.title,
       entity_type: "task",
       entity_id: task.id,
@@ -70,8 +72,8 @@ async function processInvoiceReminders(firmId: string, userId: string) {
       firm_id: firmId,
       recipient_id: userId,
       notification_type: "invoice_overdue",
-      title: "💰 ইনভয়েসের মেয়াদ উত্তীর্ণ",
-      body: `${inv.clients?.full_name ?? ""} — ৳${inv.total_amount}`,
+      title: i18n.t("notifications.inApp.invoiceOverdue"),
+      body: `${inv.clients?.full_name ?? ""} — ${formatLocaleCurrency(inv.total_amount)}`,
       entity_type: "invoice",
       entity_id: inv.id,
       action_url: `/billing/${inv.id}`,
