@@ -13,7 +13,7 @@ export const Route = createFileRoute("/_authenticated")({
       new Promise<null>((resolve) => setTimeout(() => resolve(null), 3000)),
     ]);
     const data = result?.data;
-    if (!data.session) {
+    if (!data?.session) {
       throw redirect({ to: "/login", search: { redirect: location.href } });
     }
   },
