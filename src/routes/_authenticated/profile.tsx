@@ -205,7 +205,7 @@ function ProfilePage() {
       )}
 
       {/* Personal info */}
-      <Card title={t("profile.section.personal", { defaultValue: "Personal information" })} action={{ to: "/settings/profile", label: t("common.actions.edit", { defaultValue: "Edit" }) }}>
+      <Card title={t("profile.section.personal", { defaultValue: "Personal information" })} action={{ onClick: () => setEditPersonal(true), label: t("common.actions.edit", { defaultValue: "Edit" }) }}>
         <InfoRow icon={Mail} label={t("settings.profile.email", { defaultValue: "Email" })} value={user?.email ?? "—"} />
         <InfoRow icon={Phone} label={t("settings.profile.phone", { defaultValue: "Phone" })} value={extras?.phone || "—"} />
         <InfoRow icon={MapPin} label={t("profile.district", { defaultValue: "District" })} value={extras?.district || "—"} />
@@ -213,7 +213,7 @@ function ProfilePage() {
       </Card>
 
       {/* Professional info */}
-      <Card title={t("profile.section.professional", { defaultValue: "Professional details" })} action={{ to: "/settings/profile", label: t("common.actions.edit", { defaultValue: "Edit" }) }}>
+      <Card title={t("profile.section.professional", { defaultValue: "Professional details" })} action={{ onClick: () => setEditPro(true), label: t("common.actions.edit", { defaultValue: "Edit" }) }}>
         <InfoRow icon={Award} label={t("settings.profile.barCouncil", { defaultValue: "Bar Council ID" })} value={extras?.bar_council_id || "—"} />
         <InfoRow icon={Briefcase} label={t("profile.designation", { defaultValue: "Designation" })} value={extras?.designation || (isOwner ? t("common.role.owner", { defaultValue: "Owner" }) : "—")} />
         <InfoRow icon={Calendar} label={t("settings.profile.years", { defaultValue: "Experience" })} value={extras?.years_experience ? `${extras.years_experience} ${t("settings.profile.yearsUnit", { defaultValue: "yrs" })}` : "—"} />
@@ -237,7 +237,7 @@ function ProfilePage() {
 
       {/* Firm / Ownership — owner only */}
       {isOwner && (
-        <Card title={t("profile.section.firm", { defaultValue: "Firm & ownership" })} action={{ to: "/settings/firm", label: t("common.actions.manage", { defaultValue: "Manage" }) }}>
+        <Card title={t("profile.section.firm", { defaultValue: "Firm & ownership" })} action={{ onClick: () => setEditFirm(true), label: t("common.actions.manage", { defaultValue: "Manage" }) }}>
           <InfoRow icon={Building2} label={t("settings.firm.name", { defaultValue: "Firm name" })} value={firm?.name || user?.firm_name || "—"} />
           <InfoRow icon={MapPin} label={t("settings.firm.address", { defaultValue: "Address" })} value={(firm as any)?.office_address || "—"} />
           <InfoRow icon={Phone} label={t("profile.firmPhone", { defaultValue: "Office phone" })} value={(firm as any)?.office_phone || "—"} />
