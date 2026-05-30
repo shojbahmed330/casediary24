@@ -5,14 +5,16 @@ import { useQuery } from "@tanstack/react-query";
 import {
   Camera, Mail, Phone, MapPin, Briefcase, Award, Calendar,
   Building2, Users, FileText, ShieldCheck, Bell, Globe, LogOut,
-  ChevronRight, AlertTriangle, Crown,
+  ChevronRight, AlertTriangle, Crown, Pencil, Trash2,
 } from "lucide-react";
 import i18n from "@/i18n";
 import { PageHeader } from "@/components/cd/PageHeader";
 import { useAuth } from "@/contexts/AuthContext";
-import { useFirmProfile, useSubscription, useUpdateProfile } from "@/hooks/useSettings";
+import { useFirmProfile, useSubscription, useUpdateProfile, type FirmProfile } from "@/hooks/useSettings";
 import { supabase } from "@/lib/supabase";
 import { showSuccessToast, showErrorToast } from "@/utils/showToast";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetFooter } from "@/components/ui/sheet";
+import { BD_DISTRICTS } from "@/utils/bangladeshDistricts";
 
 export const Route = createFileRoute("/_authenticated/profile")({
   head: () => ({ meta: [{ title: i18n.t("profile.metaTitle", { defaultValue: "My profile" }) }] }),
@@ -33,12 +35,17 @@ type ProfileExtras = {
 function ProfilePage() {
   const { t } = useTranslation();
   const { user, session, logout } = useAuth();
-  const { firm } = useFirmProfile();
+  const { firm, updateFirm, saving: firmSaving } = useFirmProfile();
   const { subscription, usage, trialDaysLeft } = useSubscription();
-  const { uploadAvatar } = useUpdateProfile();
+  const { updateProfile, uploadAvatar, saving } = useUpdateProfile();
   const fileRef = useRef<HTMLInputElement>(null);
 
   const isOwner = user?.role === "owner";
+
+  // Inline edit sheets
+  const [editPersonal, setEditPersonal] = useState(false);
+  const [editPro, setEditPro] = useState(false);
+  const [editFirm, setEditFirm] = useState(false);
 
   // Extra profile fields straight from user_profiles
   const { data: extras } = useQuery<ProfileExtras | null>({
@@ -103,6 +110,15 @@ function ProfilePage() {
     }
   };
 
+  const onRemoveAvatar = async () => {
+    try {
+      await updateProfile({ avatar_url: null });
+      showSuccessToast(t("common.actions.saved", { defaultValue: "Saved" }));
+    } catch (err: any) {
+      showErrorToast(err?.message ?? "Failed");
+    }
+  };
+
   const memberSince = extras?.created_at
     ? new Date(extras.created_at).toLocaleDateString(i18n.language, { month: "short", year: "numeric" })
     : "—";
@@ -150,14 +166,27 @@ function ProfilePage() {
             <p className="text-[11px] text-white/80 mt-2">
               {t("profile.memberSince", { defaultValue: "Member since" })} {memberSince}
             </p>
+            <div className="flex flex-wrap gap-3 mt-3 justify-center sm:justify-start text-[11px]">
+              <button type="button" onClick={() => fileRef.current?.click()} className="underline underline-offset-2 text-white/90">
+                {user?.avatar_url
+                  ? t("profile.changePhoto", { defaultValue: "Change photo" })
+                  : t("profile.uploadPhoto", { defaultValue: "Upload photo" })}
+              </button>
+              {user?.avatar_url && (
+                <button type="button" onClick={onRemoveAvatar} className="inline-flex items-center gap-1 underline underline-offset-2 text-white/80">
+                  <Trash2 className="w-3 h-3" /> {t("common.actions.remove", { defaultValue: "Remove" })}
+                </button>
+              )}
+            </div>
           </div>
 
-          <Link
-            to="/settings/profile"
+          <button
+            type="button"
+            onClick={() => setEditPersonal(true)}
             className="shrink-0 inline-flex items-center gap-1 rounded-full bg-white text-primary px-4 py-2 text-sm font-medium min-h-[40px]"
           >
-            {t("common.actions.edit", { defaultValue: "Edit" })}
-          </Link>
+            <Pencil className="w-3.5 h-3.5" /> {t("common.actions.edit", { defaultValue: "Edit" })}
+          </button>
         </div>
       </section>
 
@@ -176,7 +205,7 @@ function ProfilePage() {
       )}
 
       {/* Personal info */}
-      <Card title={t("profile.section.personal", { defaultValue: "Personal information" })} action={{ to: "/settings/profile", label: t("common.actions.edit", { defaultValue: "Edit" }) }}>
+      <Card title={t("profile.section.personal", { defaultValue: "Personal information" })} action={{ onClick: () => setEditPersonal(true), label: t("common.actions.edit", { defaultValue: "Edit" }) }}>
         <InfoRow icon={Mail} label={t("settings.profile.email", { defaultValue: "Email" })} value={user?.email ?? "—"} />
         <InfoRow icon={Phone} label={t("settings.profile.phone", { defaultValue: "Phone" })} value={extras?.phone || "—"} />
         <InfoRow icon={MapPin} label={t("profile.district", { defaultValue: "District" })} value={extras?.district || "—"} />
@@ -184,7 +213,7 @@ function ProfilePage() {
       </Card>
 
       {/* Professional info */}
-      <Card title={t("profile.section.professional", { defaultValue: "Professional details" })} action={{ to: "/settings/profile", label: t("common.actions.edit", { defaultValue: "Edit" }) }}>
+      <Card title={t("profile.section.professional", { defaultValue: "Professional details" })} action={{ onClick: () => setEditPro(true), label: t("common.actions.edit", { defaultValue: "Edit" }) }}>
         <InfoRow icon={Award} label={t("settings.profile.barCouncil", { defaultValue: "Bar Council ID" })} value={extras?.bar_council_id || "—"} />
         <InfoRow icon={Briefcase} label={t("profile.designation", { defaultValue: "Designation" })} value={extras?.designation || (isOwner ? t("common.role.owner", { defaultValue: "Owner" }) : "—")} />
         <InfoRow icon={Calendar} label={t("settings.profile.years", { defaultValue: "Experience" })} value={extras?.years_experience ? `${extras.years_experience} ${t("settings.profile.yearsUnit", { defaultValue: "yrs" })}` : "—"} />
@@ -208,7 +237,7 @@ function ProfilePage() {
 
       {/* Firm / Ownership — owner only */}
       {isOwner && (
-        <Card title={t("profile.section.firm", { defaultValue: "Firm & ownership" })} action={{ to: "/settings/firm", label: t("common.actions.manage", { defaultValue: "Manage" }) }}>
+        <Card title={t("profile.section.firm", { defaultValue: "Firm & ownership" })} action={{ onClick: () => setEditFirm(true), label: t("common.actions.manage", { defaultValue: "Manage" }) }}>
           <InfoRow icon={Building2} label={t("settings.firm.name", { defaultValue: "Firm name" })} value={firm?.name || user?.firm_name || "—"} />
           <InfoRow icon={MapPin} label={t("settings.firm.address", { defaultValue: "Address" })} value={(firm as any)?.office_address || "—"} />
           <InfoRow icon={Phone} label={t("profile.firmPhone", { defaultValue: "Office phone" })} value={(firm as any)?.office_phone || "—"} />
@@ -268,21 +297,76 @@ function ProfilePage() {
           </Link>
         </section>
       )}
+
+      <EditPersonalSheet
+        open={editPersonal}
+        onClose={() => setEditPersonal(false)}
+        initial={{
+          full_name: user?.full_name ?? "",
+          phone: extras?.phone ?? "",
+          district: extras?.district ?? "",
+          bio: extras?.bio ?? "",
+        }}
+        saving={saving}
+        onSave={async (v) => {
+          await updateProfile(v);
+          showSuccessToast(t("common.actions.saved", { defaultValue: "Saved" }));
+          setEditPersonal(false);
+        }}
+      />
+      <EditProfessionalSheet
+        open={editPro}
+        onClose={() => setEditPro(false)}
+        initial={{
+          bar_council_id: extras?.bar_council_id ?? "",
+          designation: extras?.designation ?? "",
+          years_experience: extras?.years_experience ?? "",
+        }}
+        saving={saving}
+        onSave={async (v) => {
+          await updateProfile(v);
+          showSuccessToast(t("common.actions.saved", { defaultValue: "Saved" }));
+          setEditPro(false);
+        }}
+      />
+      {isOwner && (
+        <EditFirmSheet
+          open={editFirm}
+          onClose={() => setEditFirm(false)}
+          initial={firm}
+          saving={firmSaving}
+          onSave={async (v) => {
+            await updateFirm(v);
+            showSuccessToast(t("common.actions.saved", { defaultValue: "Saved" }));
+            setEditFirm(false);
+          }}
+        />
+      )}
     </div>
   );
 }
 
 // ─────────── helpers ───────────
-function Card({ title, action, children }: { title: string; action?: { to: string; label: string }; children: React.ReactNode }) {
+function Card({
+  title, action, children,
+}: {
+  title: string;
+  action?: { to?: string; onClick?: () => void; label: string };
+  children: React.ReactNode;
+}) {
   return (
     <section className="rounded-xl bg-card border border-border p-4">
       <div className="flex items-center justify-between mb-3">
         <h3 className="text-sm font-semibold">{title}</h3>
-        {action && (
+        {action?.to ? (
           <Link to={action.to} className="text-xs font-medium text-primary inline-flex items-center gap-0.5">
             {action.label} <ChevronRight className="w-3.5 h-3.5" />
           </Link>
-        )}
+        ) : action?.onClick ? (
+          <button type="button" onClick={action.onClick} className="text-xs font-medium text-primary inline-flex items-center gap-0.5">
+            {action.label} <ChevronRight className="w-3.5 h-3.5" />
+          </button>
+        ) : null}
       </div>
       <div className="space-y-2.5">{children}</div>
     </section>
@@ -322,5 +406,170 @@ function QuickLink({ to, icon: Icon, label }: { to: string; icon: React.Componen
       <span className="flex-1 text-sm">{label}</span>
       <ChevronRight className="w-4 h-4 text-text-secondary" />
     </Link>
+  );
+}
+
+// ─────────── Edit sheets ───────────
+function FieldLabel({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <label className="block">
+      <span className="block text-xs font-medium text-text-secondary mb-1.5">{label}</span>
+      {children}
+    </label>
+  );
+}
+
+function SheetShell({
+  open, onClose, title, saving, onSave, children,
+}: {
+  open: boolean; onClose: () => void; title: string; saving?: boolean;
+  onSave: () => void; children: React.ReactNode;
+}) {
+  const { t } = useTranslation();
+  return (
+    <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
+      <SheetContent side="bottom" className="max-h-[90vh] overflow-y-auto rounded-t-2xl">
+        <SheetHeader><SheetTitle>{title}</SheetTitle></SheetHeader>
+        <div className="space-y-3 py-4">{children}</div>
+        <SheetFooter className="flex-row gap-2">
+          <button type="button" onClick={onClose} className="flex-1 h-11 rounded-lg border border-border text-sm font-medium">
+            {t("common.actions.cancel", { defaultValue: "Cancel" })}
+          </button>
+          <button type="button" disabled={saving} onClick={onSave}
+            className="flex-1 h-11 rounded-lg bg-primary text-primary-foreground text-sm font-medium disabled:opacity-50">
+            {saving ? t("common.actions.saving", { defaultValue: "Saving…" }) : t("common.actions.save", { defaultValue: "Save" })}
+          </button>
+        </SheetFooter>
+      </SheetContent>
+    </Sheet>
+  );
+}
+
+function EditPersonalSheet({
+  open, onClose, initial, saving, onSave,
+}: {
+  open: boolean; onClose: () => void;
+  initial: { full_name: string; phone: string; district: string; bio: string };
+  saving?: boolean;
+  onSave: (v: { full_name: string; phone: string; district: string; bio: string }) => Promise<void>;
+}) {
+  const { t } = useTranslation();
+  const [v, setV] = useState(initial);
+  useEffect(() => { if (open) setV(initial); }, [open, initial]);
+  return (
+    <SheetShell open={open} onClose={onClose} saving={saving}
+      title={t("profile.section.personal", { defaultValue: "Personal information" })}
+      onSave={() => onSave(v)}>
+      <FieldLabel label={t("settings.profile.fullName", { defaultValue: "Full name" })}>
+        <input value={v.full_name} onChange={(e) => setV({ ...v, full_name: e.target.value })}
+          className="cd-input" maxLength={100} />
+      </FieldLabel>
+      <FieldLabel label={t("settings.profile.phone", { defaultValue: "Phone" })}>
+        <input value={v.phone} onChange={(e) => setV({ ...v, phone: e.target.value })}
+          className="cd-input" maxLength={20} placeholder="01XXXXXXXXX" />
+      </FieldLabel>
+      <FieldLabel label={t("profile.district", { defaultValue: "District" })}>
+        <select value={v.district} onChange={(e) => setV({ ...v, district: e.target.value })} className="cd-input">
+          <option value="">—</option>
+          {BD_DISTRICTS.map((d) => <option key={d} value={d}>{d}</option>)}
+        </select>
+      </FieldLabel>
+      <FieldLabel label={t("profile.bio", { defaultValue: "Bio" })}>
+        <textarea value={v.bio} onChange={(e) => setV({ ...v, bio: e.target.value })}
+          className="cd-input min-h-[88px]" maxLength={500} rows={4} />
+      </FieldLabel>
+    </SheetShell>
+  );
+}
+
+function EditProfessionalSheet({
+  open, onClose, initial, saving, onSave,
+}: {
+  open: boolean; onClose: () => void;
+  initial: { bar_council_id: string; designation: string; years_experience: string };
+  saving?: boolean;
+  onSave: (v: { bar_council_id: string; designation: string; years_experience: string }) => Promise<void>;
+}) {
+  const { t } = useTranslation();
+  const [v, setV] = useState(initial);
+  useEffect(() => { if (open) setV(initial); }, [open, initial]);
+  const years = ["0-2", "3-5", "6-10", "11-20", "20+"];
+  return (
+    <SheetShell open={open} onClose={onClose} saving={saving}
+      title={t("profile.section.professional", { defaultValue: "Professional details" })}
+      onSave={() => onSave(v)}>
+      <FieldLabel label={t("settings.profile.barCouncil", { defaultValue: "Bar Council ID" })}>
+        <input value={v.bar_council_id} onChange={(e) => setV({ ...v, bar_council_id: e.target.value })}
+          className="cd-input" maxLength={50} />
+      </FieldLabel>
+      <FieldLabel label={t("profile.designation", { defaultValue: "Designation" })}>
+        <input value={v.designation} onChange={(e) => setV({ ...v, designation: e.target.value })}
+          className="cd-input" maxLength={80} />
+      </FieldLabel>
+      <FieldLabel label={t("settings.profile.years", { defaultValue: "Experience" })}>
+        <div className="flex flex-wrap gap-2">
+          {years.map((y) => (
+            <button key={y} type="button" onClick={() => setV({ ...v, years_experience: y })}
+              className={`min-h-[40px] px-4 rounded-full text-xs font-medium border ${
+                v.years_experience === y ? "bg-primary text-primary-foreground border-primary" : "bg-card border-border"
+              }`}>
+              {y} {t("settings.profile.yearsUnit", { defaultValue: "yrs" })}
+            </button>
+          ))}
+        </div>
+      </FieldLabel>
+    </SheetShell>
+  );
+}
+
+function EditFirmSheet({
+  open, onClose, initial, saving, onSave,
+}: {
+  open: boolean; onClose: () => void;
+  initial: FirmProfile | null | undefined;
+  saving?: boolean;
+  onSave: (v: Partial<FirmProfile>) => Promise<void>;
+}) {
+  const { t } = useTranslation();
+  const [v, setV] = useState({
+    name: initial?.name ?? "",
+    office_address: initial?.office_address ?? "",
+    office_phone: initial?.office_phone ?? "",
+    office_email: initial?.office_email ?? "",
+    website: initial?.website ?? "",
+  });
+  useEffect(() => {
+    if (open) setV({
+      name: initial?.name ?? "",
+      office_address: initial?.office_address ?? "",
+      office_phone: initial?.office_phone ?? "",
+      office_email: initial?.office_email ?? "",
+      website: initial?.website ?? "",
+    });
+  }, [open, initial]);
+  return (
+    <SheetShell open={open} onClose={onClose} saving={saving}
+      title={t("profile.section.firm", { defaultValue: "Firm & ownership" })}
+      onSave={() => onSave(v)}>
+      <FieldLabel label={t("settings.firm.name", { defaultValue: "Firm name" })}>
+        <input value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} className="cd-input" maxLength={120} />
+      </FieldLabel>
+      <FieldLabel label={t("settings.firm.address", { defaultValue: "Address" })}>
+        <textarea value={v.office_address} onChange={(e) => setV({ ...v, office_address: e.target.value })}
+          className="cd-input min-h-[72px]" maxLength={300} rows={3} />
+      </FieldLabel>
+      <FieldLabel label={t("profile.firmPhone", { defaultValue: "Office phone" })}>
+        <input value={v.office_phone} onChange={(e) => setV({ ...v, office_phone: e.target.value })}
+          className="cd-input" maxLength={20} placeholder="01XXXXXXXXX" />
+      </FieldLabel>
+      <FieldLabel label={t("settings.firm.email", { defaultValue: "Office email" })}>
+        <input type="email" value={v.office_email} onChange={(e) => setV({ ...v, office_email: e.target.value })}
+          className="cd-input" maxLength={120} />
+      </FieldLabel>
+      <FieldLabel label={t("settings.firm.website", { defaultValue: "Website" })}>
+        <input value={v.website} onChange={(e) => setV({ ...v, website: e.target.value })}
+          className="cd-input" maxLength={200} placeholder="https://…" />
+      </FieldLabel>
+    </SheetShell>
   );
 }
