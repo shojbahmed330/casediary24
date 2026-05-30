@@ -5,7 +5,9 @@
 alter table public.user_profiles
   add column if not exists bio text,
   add column if not exists district text,
-  add column if not exists designation text;
+  add column if not exists designation text,
+  add column if not exists bar_council_id text,
+  add column if not exists years_experience text;
 
 -- Refresh PostgREST schema cache so the new columns are visible immediately
 notify pgrst, 'reload schema';
