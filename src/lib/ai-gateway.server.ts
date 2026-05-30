@@ -1,12 +1,23 @@
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 
+/**
+ * OpenRouter provider. We keep the function name for backwards-compat with
+ * existing imports, but it now points at https://openrouter.ai/api/v1.
+ */
 export function createLovableAiGatewayProvider(apiKey: string) {
   return createOpenAICompatible({
-    name: "lovable-ai-gateway",
-    baseURL: "https://ai.gateway.lovable.dev/v1",
-    headers: { "Lovable-API-Key": apiKey },
+    name: "openrouter",
+    baseURL: "https://openrouter.ai/api/v1",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "HTTP-Referer": "https://casediary.lovable.app",
+      "X-Title": "CaseDiary",
+    },
   });
 }
+
+/** Default chat model used across the app. */
+export const DEFAULT_AI_MODEL = "openai/gpt-oss-120b:free";
 
 const LANG_NAMES: Record<string, string> = {
   en: "English",
