@@ -1,9 +1,8 @@
 // Chart helper utilities for reports — LOCALE-AWARE
 import i18n from "@/i18n";
 
-const BN_DIGITS = ["০","১","二","৩","৪","৫","৬","৭","৮","৯"]; // unused
-const BN_DIGITS_REAL = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
-const toBn = (s: string | number) => String(s).replace(/\d/g, (d) => BN_DIGITS_REAL[+d]);
+const BN_DIGITS = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+const toBn = (s: string | number) => String(s).replace(/\d/g, (d) => BN_DIGITS[+d]);
 
 const BN_MONTHS_SHORT = ["জান","ফেব","মার্চ","এপ্রি","মে","জুন","জুলা","আগ","সেপ","অক্টো","নভে","ডিসে"];
 const BN_MONTHS_FULL = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
