@@ -39,7 +39,7 @@ export function DesktopHeader({ onBellClick }: Props) {
         </button>
         <NotificationBell onClick={onBellClick} variant="desktop" />
         <Link
-          to="/settings/profile"
+          to="/profile"
           aria-label={t("settings.profile.title", { defaultValue: "Profile" })}
           className="rounded-full ring-offset-2 ring-offset-card hover:ring-2 hover:ring-primary/40 transition"
         >

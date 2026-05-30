@@ -1,0 +1,326 @@
+import { useEffect, useRef, useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useTranslation } from "react-i18next";
+import { useQuery } from "@tanstack/react-query";
+import {
+  Camera, Mail, Phone, MapPin, Briefcase, Award, Calendar,
+  Building2, Users, FileText, ShieldCheck, Bell, Globe, LogOut,
+  ChevronRight, AlertTriangle, Crown,
+} from "lucide-react";
+import i18n from "@/i18n";
+import { PageHeader } from "@/components/cd/PageHeader";
+import { useAuth } from "@/contexts/AuthContext";
+import { useFirmProfile, useSubscription, useUpdateProfile } from "@/hooks/useSettings";
+import { supabase } from "@/lib/supabase";
+import { showSuccessToast, showErrorToast } from "@/utils/showToast";
+
+export const Route = createFileRoute("/_authenticated/profile")({
+  head: () => ({ meta: [{ title: i18n.t("profile.metaTitle", { defaultValue: "My profile" }) }] }),
+  component: ProfilePage,
+});
+
+type ProfileExtras = {
+  phone: string | null;
+  bar_council_id: string | null;
+  years_experience: string | null;
+  district: string | null;
+  bio: string | null;
+  designation: string | null;
+  created_at: string | null;
+  last_sign_in_at?: string | null;
+};
+
+function ProfilePage() {
+  const { t } = useTranslation();
+  const { user, session, logout } = useAuth();
+  const { firm } = useFirmProfile();
+  const { subscription, usage, trialDaysLeft } = useSubscription();
+  const { uploadAvatar } = useUpdateProfile();
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  const isOwner = user?.role === "owner";
+
+  // Extra profile fields straight from user_profiles
+  const { data: extras } = useQuery<ProfileExtras | null>({
+    queryKey: ["user-profile-extras", user?.id],
+    enabled: !!user?.id && user.id !== "demo-user",
+    queryFn: async () => {
+      const { data } = await supabase
+        .from("user_profiles")
+        .select("phone, bar_council_id, years_experience, district, bio, designation, created_at")
+        .eq("id", user!.id)
+        .maybeSingle();
+      return (data as ProfileExtras | null) ?? null;
+    },
+  });
+
+  // Activity stats (firm-scoped)
+  const firmId = user?.firm_id ?? null;
+  const { data: stats } = useQuery({
+    queryKey: ["profile-stats", firmId, user?.id],
+    enabled: !!firmId,
+    queryFn: async () => {
+      const [cases, hearings, clients, docs] = await Promise.all([
+        supabase.from("cases").select("id, status", { count: "exact", head: false }).eq("firm_id", firmId!),
+        supabase.from("court_dates").select("id", { count: "exact", head: true })
+          .eq("firm_id", firmId!).eq("status", "scheduled").gte("hearing_date", new Date().toISOString().slice(0, 10)),
+        supabase.from("clients").select("id", { count: "exact", head: true }).eq("firm_id", firmId!),
+        supabase.from("documents").select("id", { count: "exact", head: true }).eq("firm_id", firmId!),
+      ]);
+      const total = cases.data?.length ?? 0;
+      const active = (cases.data ?? []).filter((c: any) => c.status === "active" || c.status === "open").length;
+      return {
+        totalCases: total,
+        activeCases: active,
+        upcomingHearings: hearings.count ?? 0,
+        totalClients: clients.count ?? 0,
+        totalDocuments: docs.count ?? 0,
+      };
+    },
+  });
+
+  // 2FA enabled?
+  const [twoFA, setTwoFA] = useState<boolean | null>(null);
+  useEffect(() => {
+    supabase.auth.mfa.listFactors().then(({ data }) => {
+      const verified = (data?.totp ?? []).some((f: any) => f.status === "verified");
+      setTwoFA(verified);
+    }).catch(() => setTwoFA(false));
+  }, []);
+
+  const onAvatar = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) {
+      showErrorToast(t("settings.profile.avatarTooLarge", { defaultValue: "Image too large (max 2MB)" }));
+      return;
+    }
+    try {
+      await uploadAvatar(file);
+      showSuccessToast(t("common.actions.saved", { defaultValue: "Saved" }));
+    } catch (err: any) {
+      showErrorToast(err?.message ?? "Upload failed");
+    }
+  };
+
+  const memberSince = extras?.created_at
+    ? new Date(extras.created_at).toLocaleDateString(i18n.language, { month: "short", year: "numeric" })
+    : "—";
+  const lastLogin = session?.user?.last_sign_in_at
+    ? new Date(session.user.last_sign_in_at).toLocaleString(i18n.language, { dateStyle: "medium", timeStyle: "short" })
+    : "—";
+
+  return (
+    <div className="pb-32 max-w-4xl mx-auto space-y-5">
+      <PageHeader title={t("profile.title", { defaultValue: "My profile" })} />
+
+      {/* Hero / identity */}
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary to-primary/80 text-primary-foreground p-6">
+        <div className="flex flex-col sm:flex-row gap-4 items-center sm:items-start">
+          <button
+            type="button"
+            onClick={() => fileRef.current?.click()}
+            className="relative w-24 h-24 rounded-full bg-white/15 overflow-hidden flex items-center justify-center ring-4 ring-white/20"
+            aria-label={t("settings.profile.changePhoto", { defaultValue: "Change photo" })}
+          >
+            {user?.avatar_url ? (
+              <img src={user.avatar_url} alt="" className="w-full h-full object-cover" />
+            ) : (
+              <span className="text-3xl font-semibold">{user?.full_name?.charAt(0)?.toUpperCase() ?? "?"}</span>
+            )}
+            <span className="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-accent text-accent-foreground flex items-center justify-center border-2 border-primary">
+              <Camera className="w-3.5 h-3.5" />
+            </span>
+          </button>
+          <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={onAvatar} />
+
+          <div className="flex-1 text-center sm:text-left min-w-0">
+            <h2 className="text-xl font-bold truncate">{user?.full_name ?? "—"}</h2>
+            <div className="flex flex-wrap gap-2 mt-1 justify-center sm:justify-start">
+              <span className="inline-flex items-center gap-1 rounded-full bg-accent text-accent-foreground px-2.5 py-0.5 text-[11px] font-medium">
+                {isOwner && <Crown className="w-3 h-3" />}
+                {t(`common.role.${user?.role}`, { defaultValue: user?.role ?? "" })}
+              </span>
+              {user?.firm_name && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px]">
+                  <Building2 className="w-3 h-3" /> {user.firm_name}
+                </span>
+              )}
+            </div>
+            <p className="text-[11px] text-white/80 mt-2">
+              {t("profile.memberSince", { defaultValue: "Member since" })} {memberSince}
+            </p>
+          </div>
+
+          <Link
+            to="/settings/profile"
+            className="shrink-0 inline-flex items-center gap-1 rounded-full bg-white text-primary px-4 py-2 text-sm font-medium min-h-[40px]"
+          >
+            {t("common.actions.edit", { defaultValue: "Edit" })}
+          </Link>
+        </div>
+      </section>
+
+      {/* Stats */}
+      {firmId && (
+        <section className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <StatTile icon={Briefcase} label={t("profile.stats.cases", { defaultValue: "Cases" })}
+            value={stats?.totalCases ?? 0} hint={`${stats?.activeCases ?? 0} ${t("profile.stats.active", { defaultValue: "active" })}`} />
+          <StatTile icon={Calendar} label={t("profile.stats.hearings", { defaultValue: "Upcoming hearings" })}
+            value={stats?.upcomingHearings ?? 0} />
+          <StatTile icon={Users} label={t("profile.stats.clients", { defaultValue: "Clients" })}
+            value={stats?.totalClients ?? 0} />
+          <StatTile icon={FileText} label={t("profile.stats.documents", { defaultValue: "Documents" })}
+            value={stats?.totalDocuments ?? 0} />
+        </section>
+      )}
+
+      {/* Personal info */}
+      <Card title={t("profile.section.personal", { defaultValue: "Personal information" })} action={{ to: "/settings/profile", label: t("common.actions.edit", { defaultValue: "Edit" }) }}>
+        <InfoRow icon={Mail} label={t("settings.profile.email", { defaultValue: "Email" })} value={user?.email ?? "—"} />
+        <InfoRow icon={Phone} label={t("settings.profile.phone", { defaultValue: "Phone" })} value={extras?.phone || "—"} />
+        <InfoRow icon={MapPin} label={t("profile.district", { defaultValue: "District" })} value={extras?.district || "—"} />
+        <InfoRow icon={Globe} label={t("profile.language", { defaultValue: "Language" })} value={i18n.language.toUpperCase()} />
+      </Card>
+
+      {/* Professional info */}
+      <Card title={t("profile.section.professional", { defaultValue: "Professional details" })} action={{ to: "/settings/profile", label: t("common.actions.edit", { defaultValue: "Edit" }) }}>
+        <InfoRow icon={Award} label={t("settings.profile.barCouncil", { defaultValue: "Bar Council ID" })} value={extras?.bar_council_id || "—"} />
+        <InfoRow icon={Briefcase} label={t("profile.designation", { defaultValue: "Designation" })} value={extras?.designation || (isOwner ? t("common.role.owner", { defaultValue: "Owner" }) : "—")} />
+        <InfoRow icon={Calendar} label={t("settings.profile.years", { defaultValue: "Experience" })} value={extras?.years_experience ? `${extras.years_experience} ${t("settings.profile.yearsUnit", { defaultValue: "yrs" })}` : "—"} />
+        {firm?.practice_areas?.length ? (
+          <div className="pt-2">
+            <p className="text-[11px] text-text-secondary mb-1.5">{t("profile.practiceAreas", { defaultValue: "Practice areas" })}</p>
+            <div className="flex flex-wrap gap-1.5">
+              {firm.practice_areas.map((a) => (
+                <span key={a} className="rounded-full bg-muted px-2.5 py-0.5 text-[11px]">{a}</span>
+              ))}
+            </div>
+          </div>
+        ) : null}
+        {extras?.bio && (
+          <div className="pt-2">
+            <p className="text-[11px] text-text-secondary mb-1">{t("profile.bio", { defaultValue: "Bio" })}</p>
+            <p className="text-sm leading-relaxed">{extras.bio}</p>
+          </div>
+        )}
+      </Card>
+
+      {/* Firm / Ownership — owner only */}
+      {isOwner && (
+        <Card title={t("profile.section.firm", { defaultValue: "Firm & ownership" })} action={{ to: "/settings/firm", label: t("common.actions.manage", { defaultValue: "Manage" }) }}>
+          <InfoRow icon={Building2} label={t("settings.firm.name", { defaultValue: "Firm name" })} value={firm?.name || user?.firm_name || "—"} />
+          <InfoRow icon={MapPin} label={t("settings.firm.address", { defaultValue: "Address" })} value={(firm as any)?.office_address || "—"} />
+          <InfoRow icon={Phone} label={t("profile.firmPhone", { defaultValue: "Office phone" })} value={(firm as any)?.office_phone || "—"} />
+          <InfoRow icon={Users} label={t("profile.teamMembers", { defaultValue: "Team members" })}
+            value={String(usage?.total_users ?? "—")} />
+          <InfoRow icon={Award} label={t("profile.plan", { defaultValue: "Plan" })}
+            value={subscription?.plan ? `${subscription.plan.toUpperCase()}${subscription.plan === "trial" ? ` · ${trialDaysLeft}d left` : ""}` : "—"} />
+          <div className="grid grid-cols-2 gap-2 pt-2">
+            <Link to="/team" className="flex items-center justify-center gap-1.5 min-h-[44px] rounded-lg bg-muted text-sm font-medium">
+              <Users className="w-4 h-4" /> {t("profile.manageTeam", { defaultValue: "Manage team" })}
+            </Link>
+            <Link to="/settings/billing" className="flex items-center justify-center gap-1.5 min-h-[44px] rounded-lg bg-muted text-sm font-medium">
+              <Award className="w-4 h-4" /> {t("profile.billing", { defaultValue: "Billing" })}
+            </Link>
+          </div>
+        </Card>
+      )}
+
+      {/* Security snapshot */}
+      <Card title={t("profile.section.security", { defaultValue: "Security" })} action={{ to: "/settings/security", label: t("common.actions.manage", { defaultValue: "Manage" }) }}>
+        <InfoRow icon={ShieldCheck}
+          label={t("profile.twoFA", { defaultValue: "Two-factor auth" })}
+          value={twoFA === null ? "…" : twoFA ? t("common.on", { defaultValue: "Enabled" }) : t("common.off", { defaultValue: "Disabled" })}
+          tone={twoFA ? "good" : "warn"} />
+        <InfoRow icon={Calendar}
+          label={t("profile.lastLogin", { defaultValue: "Last sign-in" })}
+          value={lastLogin} />
+      </Card>
+
+      {/* Quick links */}
+      <Card title={t("profile.section.preferences", { defaultValue: "Preferences" })}>
+        <QuickLink to="/settings/notifications" icon={Bell} label={t("settings.nav.notifications", { defaultValue: "Notifications" })} />
+        <QuickLink to="/settings/language" icon={Globe} label={t("settings.nav.language", { defaultValue: "Language" })} />
+        <QuickLink to="/settings" icon={Briefcase} label={t("profile.allSettings", { defaultValue: "All settings" })} />
+      </Card>
+
+      {/* Sign out */}
+      <button
+        onClick={() => logout()}
+        className="w-full min-h-[48px] rounded-xl border border-border bg-card text-sm font-medium flex items-center justify-center gap-2"
+      >
+        <LogOut className="w-4 h-4" /> {t("common.aria.logout", { defaultValue: "Sign out" })}
+      </button>
+
+      {/* Danger zone — owner only */}
+      {isOwner && (
+        <section className="rounded-xl border border-destructive/40 bg-destructive/5 p-4">
+          <div className="flex items-center gap-2 mb-2 text-destructive">
+            <AlertTriangle className="w-4 h-4" />
+            <h3 className="text-sm font-semibold">{t("profile.dangerZone", { defaultValue: "Danger zone" })}</h3>
+          </div>
+          <p className="text-xs text-text-secondary mb-3">
+            {t("profile.dangerHelp", { defaultValue: "Transferring ownership or deleting your firm cannot be undone." })}
+          </p>
+          <Link to="/settings/danger" className="inline-flex items-center justify-center min-h-[40px] px-4 rounded-lg bg-destructive text-destructive-foreground text-sm font-medium">
+            {t("profile.openDanger", { defaultValue: "Open danger settings" })}
+          </Link>
+        </section>
+      )}
+    </div>
+  );
+}
+
+// ─────────── helpers ───────────
+function Card({ title, action, children }: { title: string; action?: { to: string; label: string }; children: React.ReactNode }) {
+  return (
+    <section className="rounded-xl bg-card border border-border p-4">
+      <div className="flex items-center justify-between mb-3">
+        <h3 className="text-sm font-semibold">{title}</h3>
+        {action && (
+          <Link to={action.to} className="text-xs font-medium text-primary inline-flex items-center gap-0.5">
+            {action.label} <ChevronRight className="w-3.5 h-3.5" />
+          </Link>
+        )}
+      </div>
+      <div className="space-y-2.5">{children}</div>
+    </section>
+  );
+}
+
+function InfoRow({
+  icon: Icon, label, value, tone,
+}: { icon: React.ComponentType<{ className?: string }>; label: string; value: string; tone?: "good" | "warn" }) {
+  const toneCls = tone === "good" ? "text-emerald-600" : tone === "warn" ? "text-amber-600" : "";
+  return (
+    <div className="flex items-start gap-3">
+      <Icon className="w-4 h-4 mt-0.5 text-text-secondary shrink-0" />
+      <div className="flex-1 min-w-0">
+        <p className="text-[11px] text-text-secondary">{label}</p>
+        <p className={`text-sm font-medium truncate ${toneCls}`}>{value}</p>
+      </div>
+    </div>
+  );
+}
+
+function StatTile({ icon: Icon, label, value, hint }: { icon: React.ComponentType<{ className?: string }>; label: string; value: number; hint?: string }) {
+  return (
+    <div className="rounded-xl border border-border bg-card p-3">
+      <Icon className="w-4 h-4 text-primary mb-2" />
+      <p className="text-xl font-bold leading-none">{value}</p>
+      <p className="text-[11px] text-text-secondary mt-1">{label}</p>
+      {hint && <p className="text-[10px] text-text-secondary mt-0.5">{hint}</p>}
+    </div>
+  );
+}
+
+function QuickLink({ to, icon: Icon, label }: { to: string; icon: React.ComponentType<{ className?: string }>; label: string }) {
+  return (
+    <Link to={to} className="flex items-center gap-3 min-h-[44px] px-1">
+      <Icon className="w-4 h-4 text-text-secondary" />
+      <span className="flex-1 text-sm">{label}</span>
+      <ChevronRight className="w-4 h-4 text-text-secondary" />
+    </Link>
+  );
+}
