@@ -26,7 +26,7 @@ export function MobileHeader({ onBellClick }: Props) {
       <div className="flex items-center gap-2">
         <LanguageSwitcher compact />
         <NotificationBell onClick={onBellClick} variant="mobile" />
-        <Link to="/settings/profile" aria-label={t("settings.profile.title", { defaultValue: "Profile" })} className="rounded-full">
+        <Link to="/profile" aria-label={t("settings.profile.title", { defaultValue: "Profile" })} className="rounded-full">
           <Avatar name={user?.full_name ?? user?.email ?? "U"} src={user?.avatar_url ?? undefined} size="sm" />
         </Link>
       </div>

@@ -87,11 +87,13 @@ export function Sidebar() {
         <NavLink item={settingsItem} active={pathname === settingsItem.path} />
         <div className="px-1"><LanguageSwitcher /></div>
         <div className="flex items-center gap-3 px-3 py-2 rounded-lg bg-white/5">
-          <Avatar name={user?.full_name ?? user?.email ?? "User"} size="sm" />
-          <div className="flex-1 min-w-0">
-            <p className="text-sm text-white truncate">{user?.full_name ?? "ব্যবহারকারী"}</p>
-            <p className="text-xs text-white/60 truncate">{user?.role ?? "lawyer"}</p>
-          </div>
+          <Link to="/profile" className="flex items-center gap-3 flex-1 min-w-0">
+            <Avatar name={user?.full_name ?? user?.email ?? "User"} size="sm" />
+            <div className="flex-1 min-w-0">
+              <p className="text-sm text-white truncate">{user?.full_name ?? "ব্যবহারকারী"}</p>
+              <p className="text-xs text-white/60 truncate">{user?.role ?? "lawyer"}</p>
+            </div>
+          </Link>
           <button
             onClick={logout}
             aria-label={t("common.aria.logout")}
