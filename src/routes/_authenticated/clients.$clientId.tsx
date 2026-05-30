@@ -213,8 +213,22 @@ function OverviewTab({ client }: { client: any }) {
           </div>
           <Button size="sm" variant={client.portal_enabled ? "ghost" : "primary"}
             onClick={async () => {
-              await togglePortal.mutateAsync({ enabled: !client.portal_enabled, portal_phone: client.phone ?? undefined });
-              toast.success("✓");
+              try {
+                const res = await togglePortal.mutateAsync({ enabled: !client.portal_enabled, portal_phone: client.phone ?? undefined });
+                if (!client.portal_enabled && res?.link) {
+                  try { await navigator.clipboard.writeText(res.link); } catch {}
+                  toast.success(
+                    res.emailed
+                      ? t("clients.portal.invitedEmailed", { defaultValue: "Portal invite sent — link copied" })
+                      : t("clients.portal.invitedCopied", { defaultValue: "Portal enabled — invite link copied" }),
+                    { description: res.link, duration: 8000 },
+                  );
+                } else {
+                  toast.success(t("clients.portal.disabled", { defaultValue: "Portal access disabled" }));
+                }
+              } catch (e: any) {
+                toast.error(e?.message ?? "Failed");
+              }
             }}
             loading={togglePortal.isPending}>
             {client.portal_enabled ? t("clients.cancel") : t("clients.actions.invitePortal")}
