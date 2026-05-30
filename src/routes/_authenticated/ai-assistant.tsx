@@ -10,7 +10,7 @@ import { ConversationHistorySheet } from "@/components/ai/ConversationHistoryShe
 import { useAIChat, useDailyUsage, useConversation } from "@/hooks/useAI";
 import type { AIMode } from "@/lib/ai-gateway.server";
 import { Button } from "@/components/ui/button";
-import { extractDocumentText, ACCEPTED_DOC_TYPES, type ExtractedDoc } from "@/lib/extractDocumentText";
+import { ACCEPTED_DOC_TYPES, type ExtractedDoc } from "@/lib/extractDocumentText.types";
 import { toast } from "sonner";
 
 type Search = { mode?: AIMode; caseId?: string; context?: string };
@@ -96,6 +96,7 @@ function Page() {
           continue;
         }
         try {
+          const { extractDocumentText } = await import("@/lib/extractDocumentText");
           const doc = await extractDocumentText(f);
           results.push(doc);
         } catch (e: any) {
