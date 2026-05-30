@@ -57,6 +57,7 @@ import { Route as AuthenticatedTeamProfileRouteImport } from './routes/_authenti
 import { Route as AuthenticatedSuperadminUsersRouteImport } from './routes/_authenticated/superadmin.users'
 import { Route as AuthenticatedSuperadminSubscriptionsRouteImport } from './routes/_authenticated/superadmin.subscriptions'
 import { Route as AuthenticatedSuperadminFirmsRouteImport } from './routes/_authenticated/superadmin.firms'
+import { Route as AuthenticatedSuperadminCouponsRouteImport } from './routes/_authenticated/superadmin.coupons'
 import { Route as AuthenticatedSettingsTwoFactorRouteImport } from './routes/_authenticated/settings.two-factor'
 import { Route as AuthenticatedSettingsSubscriptionRouteImport } from './routes/_authenticated/settings.subscription'
 import { Route as AuthenticatedSettingsSmsRouteImport } from './routes/_authenticated/settings.sms'
@@ -330,6 +331,12 @@ const AuthenticatedSuperadminFirmsRoute =
     path: '/firms',
     getParentRoute: () => AuthenticatedSuperadminRoute,
   } as any)
+const AuthenticatedSuperadminCouponsRoute =
+  AuthenticatedSuperadminCouponsRouteImport.update({
+    id: '/coupons',
+    path: '/coupons',
+    getParentRoute: () => AuthenticatedSuperadminRoute,
+  } as any)
 const AuthenticatedSettingsTwoFactorRoute =
   AuthenticatedSettingsTwoFactorRouteImport.update({
     id: '/two-factor',
@@ -550,6 +557,7 @@ export interface FileRoutesByFullPath {
   '/settings/sms': typeof AuthenticatedSettingsSmsRoute
   '/settings/subscription': typeof AuthenticatedSettingsSubscriptionRoute
   '/settings/two-factor': typeof AuthenticatedSettingsTwoFactorRoute
+  '/superadmin/coupons': typeof AuthenticatedSuperadminCouponsRoute
   '/superadmin/firms': typeof AuthenticatedSuperadminFirmsRoute
   '/superadmin/subscriptions': typeof AuthenticatedSuperadminSubscriptionsRoute
   '/superadmin/users': typeof AuthenticatedSuperadminUsersRoute
@@ -621,6 +629,7 @@ export interface FileRoutesByTo {
   '/settings/sms': typeof AuthenticatedSettingsSmsRoute
   '/settings/subscription': typeof AuthenticatedSettingsSubscriptionRoute
   '/settings/two-factor': typeof AuthenticatedSettingsTwoFactorRoute
+  '/superadmin/coupons': typeof AuthenticatedSuperadminCouponsRoute
   '/superadmin/firms': typeof AuthenticatedSuperadminFirmsRoute
   '/superadmin/subscriptions': typeof AuthenticatedSuperadminSubscriptionsRoute
   '/superadmin/users': typeof AuthenticatedSuperadminUsersRoute
@@ -699,6 +708,7 @@ export interface FileRoutesById {
   '/_authenticated/settings/sms': typeof AuthenticatedSettingsSmsRoute
   '/_authenticated/settings/subscription': typeof AuthenticatedSettingsSubscriptionRoute
   '/_authenticated/settings/two-factor': typeof AuthenticatedSettingsTwoFactorRoute
+  '/_authenticated/superadmin/coupons': typeof AuthenticatedSuperadminCouponsRoute
   '/_authenticated/superadmin/firms': typeof AuthenticatedSuperadminFirmsRoute
   '/_authenticated/superadmin/subscriptions': typeof AuthenticatedSuperadminSubscriptionsRoute
   '/_authenticated/superadmin/users': typeof AuthenticatedSuperadminUsersRoute
@@ -776,6 +786,7 @@ export interface FileRouteTypes {
     | '/settings/sms'
     | '/settings/subscription'
     | '/settings/two-factor'
+    | '/superadmin/coupons'
     | '/superadmin/firms'
     | '/superadmin/subscriptions'
     | '/superadmin/users'
@@ -847,6 +858,7 @@ export interface FileRouteTypes {
     | '/settings/sms'
     | '/settings/subscription'
     | '/settings/two-factor'
+    | '/superadmin/coupons'
     | '/superadmin/firms'
     | '/superadmin/subscriptions'
     | '/superadmin/users'
@@ -924,6 +936,7 @@ export interface FileRouteTypes {
     | '/_authenticated/settings/sms'
     | '/_authenticated/settings/subscription'
     | '/_authenticated/settings/two-factor'
+    | '/_authenticated/superadmin/coupons'
     | '/_authenticated/superadmin/firms'
     | '/_authenticated/superadmin/subscriptions'
     | '/_authenticated/superadmin/users'
@@ -1300,6 +1313,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSuperadminFirmsRouteImport
       parentRoute: typeof AuthenticatedSuperadminRoute
     }
+    '/_authenticated/superadmin/coupons': {
+      id: '/_authenticated/superadmin/coupons'
+      path: '/coupons'
+      fullPath: '/superadmin/coupons'
+      preLoaderRoute: typeof AuthenticatedSuperadminCouponsRouteImport
+      parentRoute: typeof AuthenticatedSuperadminRoute
+    }
     '/_authenticated/settings/two-factor': {
       id: '/_authenticated/settings/two-factor'
       path: '/two-factor'
@@ -1640,6 +1660,7 @@ const AuthenticatedSettingsRouteWithChildren =
   )
 
 interface AuthenticatedSuperadminRouteChildren {
+  AuthenticatedSuperadminCouponsRoute: typeof AuthenticatedSuperadminCouponsRoute
   AuthenticatedSuperadminFirmsRoute: typeof AuthenticatedSuperadminFirmsRoute
   AuthenticatedSuperadminSubscriptionsRoute: typeof AuthenticatedSuperadminSubscriptionsRoute
   AuthenticatedSuperadminUsersRoute: typeof AuthenticatedSuperadminUsersRoute
@@ -1648,6 +1669,7 @@ interface AuthenticatedSuperadminRouteChildren {
 
 const AuthenticatedSuperadminRouteChildren: AuthenticatedSuperadminRouteChildren =
   {
+    AuthenticatedSuperadminCouponsRoute: AuthenticatedSuperadminCouponsRoute,
     AuthenticatedSuperadminFirmsRoute: AuthenticatedSuperadminFirmsRoute,
     AuthenticatedSuperadminSubscriptionsRoute:
       AuthenticatedSuperadminSubscriptionsRoute,

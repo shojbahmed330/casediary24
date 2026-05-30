@@ -31,7 +31,7 @@ function CouponsPage() {
   const mut = useMutation({
     mutationFn: async (action: { type: "insert" | "update" | "delete"; row?: Partial<Coupon>; id?: string }) => {
       if (action.type === "insert") {
-        const { error } = await supabase.from("coupons").insert(action.row);
+        const { error } = await supabase.from("coupons").insert(action.row!);
         if (error) throw error;
       } else if (action.type === "update") {
         const { error } = await supabase.from("coupons").update(action.row!).eq("id", action.id!);
