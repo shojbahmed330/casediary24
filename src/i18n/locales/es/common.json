@@ -2103,7 +2103,11 @@
       "quietStart": "Start time",
       "quietEnd": "End time",
       "app": "App",
-      "push": "Push"
+      "push": "Push",
+      "hearing7d": "7 días antes",
+      "hearing3d": "3 días antes",
+      "hearing1d": "1 día antes",
+      "hearingMorning": "Mañana de la audiencia"
     },
     "snooze": {
       "title": "Snooze for…",
@@ -2119,6 +2123,14 @@
       "invoiceCreated": "Invoice created",
       "paymentReceived": "Payment received",
       "caseStatusChanged": "Case status changed"
+    },
+    "inApp": {
+      "invoiceCreated": "💰 Nueva factura creada",
+      "invoiceSent": "📤 Factura enviada",
+      "paymentReceived": "💚 Pago recibido",
+      "invoiceOverdue": "💰 Factura vencida",
+      "taskDueToday": "⏰ Tarea vence hoy",
+      "sentVia": "vía {{channel}}"
     }
   },
   "portal": {

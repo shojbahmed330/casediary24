@@ -2103,7 +2103,11 @@
       "quietStart": "Start time",
       "quietEnd": "End time",
       "app": "App",
-      "push": "Push"
+      "push": "Push",
+      "hearing7d": "۷ روز قبل",
+      "hearing3d": "۳ روز قبل",
+      "hearing1d": "۱ روز قبل",
+      "hearingMorning": "صبح روز جلسه"
     },
     "snooze": {
       "title": "Snooze for…",
@@ -2119,6 +2123,14 @@
       "invoiceCreated": "Invoice created",
       "paymentReceived": "Payment received",
       "caseStatusChanged": "Case status changed"
+    },
+    "inApp": {
+      "invoiceCreated": "💰 فاکتور جدید ایجاد شد",
+      "invoiceSent": "📤 فاکتور ارسال شد",
+      "paymentReceived": "💚 پرداخت دریافت شد",
+      "invoiceOverdue": "💰 فاکتور معوق",
+      "taskDueToday": "⏰ مهلت وظیفه امروز است",
+      "sentVia": "از طریق {{channel}}"
     }
   },
   "portal": {

@@ -2103,7 +2103,11 @@
       "quietStart": "শুরু সময়",
       "quietEnd": "শেষ সময়",
       "app": "অ্যাপ",
-      "push": "পুশ"
+      "push": "পুশ",
+      "hearing7d": "৭ দিন আগে",
+      "hearing3d": "৩ দিন আগে",
+      "hearing1d": "১ দিন আগে",
+      "hearingMorning": "শুনানির সকালে"
     },
     "snooze": {
       "title": "কতক্ষণ পরে দেখাবে?",
@@ -2119,6 +2123,14 @@
       "invoiceCreated": "ইনভয়েস তৈরি",
       "paymentReceived": "পেমেন্ট পেয়েছেন",
       "caseStatusChanged": "মামলার অবস্থা পরিবর্তিত"
+    },
+    "inApp": {
+      "invoiceCreated": "💰 নতুন ইনভয়েস তৈরি হয়েছে",
+      "invoiceSent": "📤 ইনভয়েস পাঠানো হয়েছে",
+      "paymentReceived": "💚 পেমেন্ট পাওয়া গেছে",
+      "invoiceOverdue": "💰 ইনভয়েসের মেয়াদ উত্তীর্ণ",
+      "taskDueToday": "⏰ টাস্কের শেষ তারিখ আজ",
+      "sentVia": "via {{channel}}"
     }
   },
   "portal": {

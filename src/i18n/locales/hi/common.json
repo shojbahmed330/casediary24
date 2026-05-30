@@ -2103,7 +2103,11 @@
       "quietStart": "Start time",
       "quietEnd": "End time",
       "app": "App",
-      "push": "Push"
+      "push": "Push",
+      "hearing7d": "7 दिन पहले",
+      "hearing3d": "3 दिन पहले",
+      "hearing1d": "1 दिन पहले",
+      "hearingMorning": "सुनवाई की सुबह"
     },
     "snooze": {
       "title": "Snooze for…",
@@ -2119,6 +2123,14 @@
       "invoiceCreated": "Invoice created",
       "paymentReceived": "Payment received",
       "caseStatusChanged": "Case status changed"
+    },
+    "inApp": {
+      "invoiceCreated": "💰 नया इनवॉइस बनाया गया",
+      "invoiceSent": "📤 इनवॉइस भेजा गया",
+      "paymentReceived": "💚 भुगतान प्राप्त हुआ",
+      "invoiceOverdue": "💰 इनवॉइस अतिदेय",
+      "taskDueToday": "⏰ टास्क की समय सीमा आज है",
+      "sentVia": "{{channel}} के माध्यम से"
     }
   },
   "portal": {
