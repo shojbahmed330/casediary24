@@ -154,8 +154,15 @@ export function useAIChat(opts: {
   });
 
   const send = useCallback(
-    (text: string) => {
-      void chat.sendMessage({ text });
+    (text: string, attachments?: { name: string; text: string }[]) => {
+      let finalText = text;
+      if (attachments && attachments.length) {
+        const blocks = attachments
+          .map((a) => `📎 Attached document: ${a.name}\n"""\n${a.text}\n"""`)
+          .join("\n\n");
+        finalText = `${blocks}\n\n${text}`.trim();
+      }
+      void chat.sendMessage({ text: finalText });
     },
     [chat],
   );
