@@ -411,9 +411,13 @@ export function useUpdateHearing(caseId: string) {
       const { error } = await supabase.from("court_dates").update(args.patch).eq("id", args.id);
       if (error) throw error;
       if (args.nextHearing?.hearing_date) {
-        await supabase.from("court_dates").insert({
-          ...args.nextHearing, case_id: caseId, status: "scheduled",
+        const { error: insErr } = await supabase.from("court_dates").insert({
+          ...args.nextHearing,
+          case_id: caseId,
+          status: "scheduled",
+          firm_id: user?.firm_id ?? null,
         });
+        if (insErr) throw insErr;
       }
       if (user?.firm_id) {
         await logActivity({
