@@ -6,6 +6,7 @@ import { usePortalCases, usePortalHearings, usePortalInvoices, useClientMessages
 import { useState } from "react";
 import { PortalUploadSheet } from "@/portal/components/PortalUploadSheet";
 import { Upload } from "lucide-react";
+import { formatLocaleCurrency } from "@/utils/formatLocale";
 
 export const Route = createFileRoute("/portal/_app/dashboard")({
   component: PortalDashboard,
@@ -67,7 +68,7 @@ function PortalDashboard() {
         {outstanding > 0 && (
           <Link to="/portal/invoices" className="block rounded-2xl border border-red-300 bg-red-50 p-4">
             <div className="text-sm text-red-700">💰 {t("portal.dashboard.pendingPayment")}</div>
-            <div className="mt-1 text-2xl font-bold text-red-600">৳{outstanding.toLocaleString()}</div>
+            <div className="mt-1 text-2xl font-bold text-red-600">{formatLocaleCurrency(outstanding)}</div>
             <div className="mt-1 text-xs text-slate-600">{t("portal.dashboard.paymentReminder")}</div>
           </Link>
         )}
