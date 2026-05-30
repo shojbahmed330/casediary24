@@ -32,6 +32,44 @@ type ProfileExtras = {
   last_sign_in_at?: string | null;
 };
 
+const PROFILE_EXTRA_COLUMNS = ["phone", "bar_council_id", "years_experience", "district", "bio", "designation", "created_at"];
+
+function getMissingProfileColumn(error: unknown) {
+  const message = (error as { message?: string } | null)?.message ?? "";
+  return message.match(/column user_profiles\.([a-z_]+) does not exist/i)?.[1]
+    ?? message.match(/Could not find the '([^']+)' column/i)?.[1]
+    ?? null;
+}
+
+async function fetchProfileExtras(userId: string): Promise<ProfileExtras | null> {
+  let columns = [...PROFILE_EXTRA_COLUMNS];
+  const fallback: ProfileExtras = {
+    phone: null,
+    bar_council_id: null,
+    years_experience: null,
+    district: null,
+    bio: null,
+    designation: null,
+    created_at: null,
+  };
+
+  while (columns.length > 0) {
+    const { data, error } = await supabase
+      .from("user_profiles")
+      .select(columns.join(", "))
+      .eq("id", userId)
+      .maybeSingle();
+
+    if (!error) return { ...fallback, ...(data as Partial<ProfileExtras> | null) };
+
+    const missing = getMissingProfileColumn(error);
+    if (!missing || !columns.includes(missing)) throw error;
+    columns = columns.filter((column) => column !== missing);
+  }
+
+  return fallback;
+}
+
 function ProfilePage() {
   const { t } = useTranslation();
   const { user, session, logout } = useAuth();
@@ -52,12 +90,7 @@ function ProfilePage() {
     queryKey: ["user-profile-extras", user?.id],
     enabled: !!user?.id && user.id !== "demo-user",
     queryFn: async () => {
-      const { data } = await supabase
-        .from("user_profiles")
-        .select("phone, bar_council_id, years_experience, district, bio, designation, created_at")
-        .eq("id", user!.id)
-        .maybeSingle();
-      return (data as ProfileExtras | null) ?? null;
+      return fetchProfileExtras(user!.id);
     },
   });
 

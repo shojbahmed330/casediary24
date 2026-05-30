@@ -237,6 +237,7 @@ export function useSubscription() {
 // ============================================================
 export function useUpdateProfile() {
   const { user, refresh } = useAuth();
+  const qc = useQueryClient();
   const [saving, setSaving] = useState(false);
 
   const updateProfile = useCallback(
@@ -250,11 +251,12 @@ export function useUpdateProfile() {
           .eq("id", user.id);
         if (error) throw error;
         await refresh();
+        await qc.invalidateQueries({ queryKey: ["user-profile-extras", user.id] });
       } finally {
         setSaving(false);
       }
     },
-    [user?.id, refresh],
+    [user?.id, refresh, qc],
   );
 
   const uploadAvatar = useCallback(
