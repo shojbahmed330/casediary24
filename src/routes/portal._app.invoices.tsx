@@ -6,7 +6,6 @@ import { usePortalAuth } from "@/portal/PortalAuthContext";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { formatLocaleCurrency, formatLocaleNumber } from "@/utils/formatLocale";
-import { useTranslation as _ut } from "react-i18next";
 
 export const Route = createFileRoute("/portal/_app/invoices")({
   component: PortalInvoices,
