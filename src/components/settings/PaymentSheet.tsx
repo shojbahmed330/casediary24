@@ -7,6 +7,7 @@ import { Input } from "@/components/cd/Input";
 import { Button } from "@/components/cd/Button";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/contexts/AuthContext";
+import { usePlans } from "@/hooks/usePlans";
 import type { Plan } from "./PlanCard";
 
 // CaseDiary BD payment configuration
@@ -17,12 +18,6 @@ export const PAYMENT_CONFIG = {
     btc: "bc1q...PLACEHOLDER_BTC_WALLET",
     eth: "0x...PLACEHOLDER_ETH_WALLET",
   },
-};
-
-const PLAN_PRICES: Record<string, { monthly: number; yearly: number }> = {
-  solo: { monthly: 999, yearly: 9990 },
-  team: { monthly: 2999, yearly: 29990 },
-  enterprise: { monthly: 9999, yearly: 99990 },
 };
 
 type MobileMethod = "bkash" | "nagad" | "rocket";
@@ -40,6 +35,7 @@ export function PaymentSheet({
 }) {
   const { t } = useTranslation();
   const { user } = useAuth();
+  const { data: dbPlans } = usePlans();
   const [tab, setTab] = useState<"mobile" | "crypto">("mobile");
   const [method, setMethod] = useState<Method>("bkash");
   const [cycle, setCycle] = useState<"monthly" | "yearly">("monthly");
@@ -49,10 +45,15 @@ export function PaymentSheet({
   const [submitting, setSubmitting] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
 
+  // Amount is shown from DB for transparency, but the source of truth
+  // is the server-side RPC (submit_payment_request) which re-reads the
+  // price from the plans table — client-side tampering is ignored.
   const amount = useMemo(() => {
-    if (!plan) return 0;
-    return PLAN_PRICES[plan.key]?.[cycle] ?? 0;
-  }, [plan, cycle]);
+    if (!plan || !dbPlans) return 0;
+    const row = dbPlans.find((p) => p.key === plan.key);
+    if (!row) return 0;
+    return cycle === "yearly" ? row.price_yearly_bdt : row.price_monthly_bdt;
+  }, [plan, cycle, dbPlans]);
 
   const isCrypto = tab === "crypto";
   const cryptoTarget =
@@ -79,17 +80,15 @@ export function PaymentSheet({
     }
     setSubmitting(true);
     try {
-      const { error } = await supabase.from("payment_transactions").insert({
-        firm_id: user.firm_id,
-        user_id: user.id,
-        plan: plan.key,
-        billing_cycle: cycle,
-        amount_bdt: amount,
-        method,
-        sender_number: isCrypto ? null : sender.trim(),
-        transaction_id: txnId.trim(),
-        crypto_wallet: isCrypto ? cryptoTarget : null,
-        notes: notes.trim() || null,
+      // Server computes amount from plans table; client value is ignored.
+      const { error } = await supabase.rpc("submit_payment_request", {
+        p_plan: plan.key,
+        p_cycle: cycle,
+        p_method: method,
+        p_transaction_id: txnId.trim(),
+        p_sender_number: isCrypto ? null : sender.trim(),
+        p_crypto_wallet: isCrypto ? cryptoTarget : null,
+        p_notes: notes.trim() || null,
       });
       if (error) throw error;
       toast.success(t("settings.payment.submitted"));

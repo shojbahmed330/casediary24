@@ -8,23 +8,26 @@ import { PlanCard, type Plan } from "@/components/settings/PlanCard";
 import { UsageMeter } from "@/components/settings/UsageMeter";
 import { PaymentSheet } from "@/components/settings/PaymentSheet";
 import { useSubscription } from "@/hooks/useSettings";
+import { usePlans } from "@/hooks/usePlans";
 
 export const Route = createFileRoute("/_authenticated/settings/subscription")({
   head: () => ({ meta: [{ title: i18n.t("settings.nav.subscription") }] }),
   component: Page,
 });
 
-const PLANS: Plan[] = [
-  { key: "solo", price: "৳999/mo", features: ["1 user", "200 cases", "5 GB"] },
-  { key: "team", price: "৳2,999/mo", features: ["5 users", "1000 cases", "25 GB", "AI included"], popular: true },
-  { key: "enterprise", price: "Custom", features: ["Unlimited users", "Unlimited cases", "Priority support"] },
-];
-
 function Page() {
   const { t } = useTranslation();
   const { subscription, usage, trialDaysLeft, isLoading } = useSubscription();
+  const { data: dbPlans, isLoading: plansLoading } = usePlans();
   const [selectedPlan, setSelectedPlan] = useState<Plan | null>(null);
-  if (isLoading) return <SettingsPageShell title={t("settings.nav.subscription")}><div className="text-sm p-6">{t("common.loading")}</div></SettingsPageShell>;
+  if (isLoading || plansLoading) return <SettingsPageShell title={t("settings.nav.subscription")}><div className="text-sm p-6">{t("common.loading")}</div></SettingsPageShell>;
+
+  const PLANS: Plan[] = (dbPlans ?? []).map((p) => ({
+    key: p.key,
+    price: `৳${p.price_monthly_bdt.toLocaleString()}/mo`,
+    features: p.features ?? [],
+    popular: p.popular,
+  }));
 
   return (
     <SettingsPageShell
