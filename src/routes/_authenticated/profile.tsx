@@ -408,3 +408,168 @@ function QuickLink({ to, icon: Icon, label }: { to: string; icon: React.Componen
     </Link>
   );
 }
+
+// ─────────── Edit sheets ───────────
+function FieldLabel({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <label className="block">
+      <span className="block text-xs font-medium text-text-secondary mb-1.5">{label}</span>
+      {children}
+    </label>
+  );
+}
+
+function SheetShell({
+  open, onClose, title, saving, onSave, children,
+}: {
+  open: boolean; onClose: () => void; title: string; saving?: boolean;
+  onSave: () => void; children: React.ReactNode;
+}) {
+  const { t } = useTranslation();
+  return (
+    <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
+      <SheetContent side="bottom" className="max-h-[90vh] overflow-y-auto rounded-t-2xl">
+        <SheetHeader><SheetTitle>{title}</SheetTitle></SheetHeader>
+        <div className="space-y-3 py-4">{children}</div>
+        <SheetFooter className="flex-row gap-2">
+          <button type="button" onClick={onClose} className="flex-1 h-11 rounded-lg border border-border text-sm font-medium">
+            {t("common.actions.cancel", { defaultValue: "Cancel" })}
+          </button>
+          <button type="button" disabled={saving} onClick={onSave}
+            className="flex-1 h-11 rounded-lg bg-primary text-primary-foreground text-sm font-medium disabled:opacity-50">
+            {saving ? t("common.actions.saving", { defaultValue: "Saving…" }) : t("common.actions.save", { defaultValue: "Save" })}
+          </button>
+        </SheetFooter>
+      </SheetContent>
+    </Sheet>
+  );
+}
+
+function EditPersonalSheet({
+  open, onClose, initial, saving, onSave,
+}: {
+  open: boolean; onClose: () => void;
+  initial: { full_name: string; phone: string; district: string; bio: string };
+  saving?: boolean;
+  onSave: (v: { full_name: string; phone: string; district: string; bio: string }) => Promise<void>;
+}) {
+  const { t } = useTranslation();
+  const [v, setV] = useState(initial);
+  useEffect(() => { if (open) setV(initial); }, [open, initial]);
+  return (
+    <SheetShell open={open} onClose={onClose} saving={saving}
+      title={t("profile.section.personal", { defaultValue: "Personal information" })}
+      onSave={() => onSave(v)}>
+      <FieldLabel label={t("settings.profile.fullName", { defaultValue: "Full name" })}>
+        <input value={v.full_name} onChange={(e) => setV({ ...v, full_name: e.target.value })}
+          className="cd-input" maxLength={100} />
+      </FieldLabel>
+      <FieldLabel label={t("settings.profile.phone", { defaultValue: "Phone" })}>
+        <input value={v.phone} onChange={(e) => setV({ ...v, phone: e.target.value })}
+          className="cd-input" maxLength={20} placeholder="01XXXXXXXXX" />
+      </FieldLabel>
+      <FieldLabel label={t("profile.district", { defaultValue: "District" })}>
+        <select value={v.district} onChange={(e) => setV({ ...v, district: e.target.value })} className="cd-input">
+          <option value="">—</option>
+          {BD_DISTRICTS.map((d) => <option key={d} value={d}>{d}</option>)}
+        </select>
+      </FieldLabel>
+      <FieldLabel label={t("profile.bio", { defaultValue: "Bio" })}>
+        <textarea value={v.bio} onChange={(e) => setV({ ...v, bio: e.target.value })}
+          className="cd-input min-h-[88px]" maxLength={500} rows={4} />
+      </FieldLabel>
+    </SheetShell>
+  );
+}
+
+function EditProfessionalSheet({
+  open, onClose, initial, saving, onSave,
+}: {
+  open: boolean; onClose: () => void;
+  initial: { bar_council_id: string; designation: string; years_experience: string };
+  saving?: boolean;
+  onSave: (v: { bar_council_id: string; designation: string; years_experience: string }) => Promise<void>;
+}) {
+  const { t } = useTranslation();
+  const [v, setV] = useState(initial);
+  useEffect(() => { if (open) setV(initial); }, [open, initial]);
+  const years = ["0-2", "3-5", "6-10", "11-20", "20+"];
+  return (
+    <SheetShell open={open} onClose={onClose} saving={saving}
+      title={t("profile.section.professional", { defaultValue: "Professional details" })}
+      onSave={() => onSave(v)}>
+      <FieldLabel label={t("settings.profile.barCouncil", { defaultValue: "Bar Council ID" })}>
+        <input value={v.bar_council_id} onChange={(e) => setV({ ...v, bar_council_id: e.target.value })}
+          className="cd-input" maxLength={50} />
+      </FieldLabel>
+      <FieldLabel label={t("profile.designation", { defaultValue: "Designation" })}>
+        <input value={v.designation} onChange={(e) => setV({ ...v, designation: e.target.value })}
+          className="cd-input" maxLength={80} />
+      </FieldLabel>
+      <FieldLabel label={t("settings.profile.years", { defaultValue: "Experience" })}>
+        <div className="flex flex-wrap gap-2">
+          {years.map((y) => (
+            <button key={y} type="button" onClick={() => setV({ ...v, years_experience: y })}
+              className={`min-h-[40px] px-4 rounded-full text-xs font-medium border ${
+                v.years_experience === y ? "bg-primary text-primary-foreground border-primary" : "bg-card border-border"
+              }`}>
+              {y} {t("settings.profile.yearsUnit", { defaultValue: "yrs" })}
+            </button>
+          ))}
+        </div>
+      </FieldLabel>
+    </SheetShell>
+  );
+}
+
+function EditFirmSheet({
+  open, onClose, initial, saving, onSave,
+}: {
+  open: boolean; onClose: () => void;
+  initial: FirmProfile | null | undefined;
+  saving?: boolean;
+  onSave: (v: Partial<FirmProfile>) => Promise<void>;
+}) {
+  const { t } = useTranslation();
+  const [v, setV] = useState({
+    name: initial?.name ?? "",
+    office_address: initial?.office_address ?? "",
+    office_phone: initial?.office_phone ?? "",
+    office_email: initial?.office_email ?? "",
+    website: initial?.website ?? "",
+  });
+  useEffect(() => {
+    if (open) setV({
+      name: initial?.name ?? "",
+      office_address: initial?.office_address ?? "",
+      office_phone: initial?.office_phone ?? "",
+      office_email: initial?.office_email ?? "",
+      website: initial?.website ?? "",
+    });
+  }, [open, initial]);
+  return (
+    <SheetShell open={open} onClose={onClose} saving={saving}
+      title={t("profile.section.firm", { defaultValue: "Firm & ownership" })}
+      onSave={() => onSave(v)}>
+      <FieldLabel label={t("settings.firm.name", { defaultValue: "Firm name" })}>
+        <input value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} className="cd-input" maxLength={120} />
+      </FieldLabel>
+      <FieldLabel label={t("settings.firm.address", { defaultValue: "Address" })}>
+        <textarea value={v.office_address} onChange={(e) => setV({ ...v, office_address: e.target.value })}
+          className="cd-input min-h-[72px]" maxLength={300} rows={3} />
+      </FieldLabel>
+      <FieldLabel label={t("profile.firmPhone", { defaultValue: "Office phone" })}>
+        <input value={v.office_phone} onChange={(e) => setV({ ...v, office_phone: e.target.value })}
+          className="cd-input" maxLength={20} placeholder="01XXXXXXXXX" />
+      </FieldLabel>
+      <FieldLabel label={t("settings.firm.email", { defaultValue: "Office email" })}>
+        <input type="email" value={v.office_email} onChange={(e) => setV({ ...v, office_email: e.target.value })}
+          className="cd-input" maxLength={120} />
+      </FieldLabel>
+      <FieldLabel label={t("settings.firm.website", { defaultValue: "Website" })}>
+        <input value={v.website} onChange={(e) => setV({ ...v, website: e.target.value })}
+          className="cd-input" maxLength={200} placeholder="https://…" />
+      </FieldLabel>
+    </SheetShell>
+  );
+}
