@@ -41,7 +41,7 @@ function EmailTemplatesPage() {
     clientName: "Karim Hossain", firmName: user?.firm_name ?? "Your Firm",
     caseTitle: "Hossain vs State", caseNumber: "CR-2026-001", courtName: "Dhaka District Court",
     hearingDate: "2026-06-15", hearingType: "Evidence", invoiceNumber: "INV-0042",
-    invoiceAmount: "৳ 25,000", documentName: "Power of Attorney", paymentAmount: "৳ 10,000",
+    invoiceAmount: formatLocaleCurrency(25000), documentName: "Power of Attorney", paymentAmount: formatLocaleCurrency(10000),
   }), [current, user]);
 
   const update = (patch: Partial<EmailTemplate>) => {
