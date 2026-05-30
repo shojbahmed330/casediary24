@@ -104,10 +104,18 @@ export function useAIChat(opts: {
   const [persisted, setPersisted] = useState<boolean>(!!opts.conversationId);
 
   useEffect(() => {
-    if (opts.conversationId) {
+    if (opts.conversationId && opts.conversationId !== activeId) {
+      // switched to an existing saved conversation
       setActiveId(opts.conversationId);
       setPersisted(true);
+    } else if (!opts.conversationId && persisted) {
+      // switched back to a fresh, unpersisted chat — mint a new id
+      setActiveId(
+        typeof crypto !== "undefined" ? crypto.randomUUID() : `tmp-${Date.now()}`,
+      );
+      setPersisted(false);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [opts.conversationId]);
 
   const transport = new DefaultChatTransport({
