@@ -1,30 +1,33 @@
-import { createFileRoute, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
+import { createFileRoute, Outlet, redirect, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { SplashScreen } from "@/components/pwa/SplashScreen";
 import { useAuth } from "@/contexts/AuthContext";
+import { supabase } from "@/lib/supabase";
 
 export const Route = createFileRoute("/_authenticated")({
+  beforeLoad: async ({ location }) => {
+    if (!supabase) return;
+    const { data } = await supabase.auth.getSession();
+    if (!data.session) {
+      throw redirect({ to: "/login", search: { redirect: location.href } });
+    }
+  },
   component: AuthenticatedLayout,
 });
 
 function AuthenticatedLayout() {
   const { user, loading } = useAuth();
-  const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-
-  useEffect(() => {
-    if (!loading && !user) navigate({ to: "/login" });
-  }, [loading, user, navigate]);
 
   // First-login: redirect to onboarding wizard
   useEffect(() => {
     if (!loading && user && !user.onboarding_completed && pathname !== "/onboarding") {
-      navigate({ to: "/onboarding" });
+      window.history.replaceState(null, "", "/onboarding");
     }
-  }, [loading, user, pathname, navigate]);
+  }, [loading, user, pathname]);
 
-  if (loading || !user) return <SplashScreen />;
+  if (loading) return <SplashScreen />;
 
   // Onboarding wizard renders bare (no AppLayout chrome)
   if (!user.onboarding_completed) return <Outlet />;
