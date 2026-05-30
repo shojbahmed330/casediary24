@@ -2,7 +2,7 @@ import { Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Avatar } from "@/components/cd/Avatar";
 import { useAuth } from "@/contexts/AuthContext";
-import { useRouterState } from "@tanstack/react-router";
+import { useRouterState, Link } from "@tanstack/react-router";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { triggerGlobalSearch } from "@/components/search/GlobalSearch";
@@ -38,7 +38,13 @@ export function DesktopHeader({ onBellClick }: Props) {
           <kbd className="ml-1 text-[10px] px-1 py-0.5 rounded border border-border">⌘K</kbd>
         </button>
         <NotificationBell onClick={onBellClick} variant="desktop" />
-        <Avatar name={user?.full_name ?? user?.email ?? "U"} size="sm" />
+        <Link
+          to="/settings/profile"
+          aria-label={t("settings.profile.title", { defaultValue: "Profile" })}
+          className="rounded-full ring-offset-2 ring-offset-card hover:ring-2 hover:ring-primary/40 transition"
+        >
+          <Avatar name={user?.full_name ?? user?.email ?? "U"} src={user?.avatar_url ?? undefined} size="sm" />
+        </Link>
       </div>
     </header>
   );
