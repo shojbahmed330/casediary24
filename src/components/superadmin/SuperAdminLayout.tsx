@@ -3,14 +3,15 @@ import { Building2, Users, CreditCard, Ticket, ScrollText, LayoutDashboard, Arro
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 
-const items = [
+type SAItem = { path: string; labelKey: string; icon: typeof LayoutDashboard; exact?: boolean };
+const items: SAItem[] = [
   { path: "/superadmin", labelKey: "superadmin.nav.overview", icon: LayoutDashboard, exact: true },
   { path: "/superadmin/firms", labelKey: "superadmin.nav.firms", icon: Building2 },
   { path: "/superadmin/users", labelKey: "superadmin.nav.users", icon: Users },
   { path: "/superadmin/subscriptions", labelKey: "superadmin.nav.subscriptions", icon: CreditCard },
   { path: "/superadmin/coupons", labelKey: "superadmin.nav.coupons", icon: Ticket },
   { path: "/superadmin/audit", labelKey: "superadmin.nav.audit", icon: ScrollText },
-] as const;
+];
 
 export function SuperAdminLayout() {
   const { t } = useTranslation();
