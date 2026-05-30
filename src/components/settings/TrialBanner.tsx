@@ -3,13 +3,9 @@ import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { AlertTriangle, Clock, X, Crown } from "lucide-react";
 import { useSubscription } from "@/hooks/useSettings";
+import { formatLocaleNumber } from "@/utils/formatLocale";
 
 const DISMISS_KEY = "casediary_trial_banner_dismissed";
-
-function bnNum(n: number) {
-  const map = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
-  return String(n).replace(/\d/g, (d) => map[+d]);
-}
 
 export function TrialBanner() {
   const { t } = useTranslation();
@@ -65,10 +61,10 @@ export function TrialBanner() {
         <Icon className="w-4 h-4 shrink-0" />
         <p className="text-xs flex-1 leading-snug">
           {days <= 2
-            ? t("settings.trial.urgent", { days: bnNum(days) })
+            ? t("settings.trial.urgent", { days: formatLocaleNumber(days) })
             : days <= 7
-            ? t("settings.trial.soon", { days: bnNum(days) })
-            : t("settings.trial.normal", { days: bnNum(days) })}
+            ? t("settings.trial.soon", { days: formatLocaleNumber(days) })
+            : t("settings.trial.normal", { days: formatLocaleNumber(days) })}
         </p>
         <Link
           to="/settings/subscription"
