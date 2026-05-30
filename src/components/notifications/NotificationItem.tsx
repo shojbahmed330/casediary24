@@ -1,6 +1,5 @@
 import { useTranslation } from "react-i18next";
 import { Check, Trash2, Clock } from "lucide-react";
-import { useState } from "react";
 import type { NotificationRow } from "@/hooks/useNotifications";
 import { useMarkAsRead, useDismissNotification } from "@/hooks/useNotifications";
 
@@ -45,7 +44,6 @@ export function NotificationItem({ notification: n, onClose, onSnooze }: Props) 
   const { t } = useTranslation();
   const markRead = useMarkAsRead();
   const dismiss = useDismissNotification();
-  const [swiped, setSwiped] = useState(false);
   const icon = ICONS[n.notification_type] ?? ICONS.system;
 
   const handleTap = async () => {
@@ -57,41 +55,41 @@ export function NotificationItem({ notification: n, onClose, onSnooze }: Props) 
   };
 
   return (
-    <div className="relative overflow-hidden">
-      <div className="absolute inset-y-0 right-0 flex items-center gap-1 pr-2">
-        <button
-          aria-label={t("notifications.actions.markRead")}
-          onClick={() => markRead.mutate(n.id)}
-          className="w-11 h-11 rounded-md bg-blue-500 text-white flex items-center justify-center"
-        ><Check className="h-4 w-4" /></button>
+    <div
+      className={`group flex items-start gap-3 p-3 border-b border-border ${
+        n.is_read ? "bg-card" : "bg-primary/5 border-l-[3px] border-l-primary"
+      }`}
+    >
+      <div
+        onClick={handleTap}
+        className={`w-10 h-10 rounded-full flex items-center justify-center text-lg shrink-0 cursor-pointer ${
+          n.is_read ? "bg-muted text-foreground" : icon.bg
+        }`}
+      >{icon.emoji}</div>
+      <div onClick={handleTap} className="flex-1 min-w-0 cursor-pointer">
+        <p className={`text-sm truncate ${n.is_read ? "text-foreground" : "font-semibold text-foreground"}`}>{n.title}</p>
+        <p className="text-[13px] text-text-secondary line-clamp-2 break-words">{n.body}</p>
+        <p className="text-[11px] text-muted-foreground mt-0.5">{relativeTime(n.created_at, t as unknown as (k: string, def: string) => string)}</p>
+      </div>
+      <div className="flex items-center gap-1 shrink-0">
+        {!n.is_read && (
+          <button
+            aria-label={t("notifications.actions.markRead")}
+            onClick={() => markRead.mutate(n.id)}
+            className="w-8 h-8 rounded-md bg-blue-500 text-white flex items-center justify-center hover:opacity-90"
+          ><Check className="h-4 w-4" /></button>
+        )}
         <button
           aria-label={t("notifications.actions.snooze")}
           onClick={() => onSnooze(n.id)}
-          className="w-11 h-11 rounded-md bg-amber-500 text-white flex items-center justify-center"
+          className="w-8 h-8 rounded-md bg-amber-500 text-white flex items-center justify-center hover:opacity-90"
         ><Clock className="h-4 w-4" /></button>
         <button
           aria-label={t("common.actions.dismiss", "Dismiss")}
           onClick={() => dismiss.mutate(n.id)}
-          className="w-11 h-11 rounded-md bg-destructive text-white flex items-center justify-center"
+          className="w-8 h-8 rounded-md bg-destructive text-white flex items-center justify-center hover:opacity-90"
         ><Trash2 className="h-4 w-4" /></button>
-      </div>
-      <div
-        onClick={handleTap}
-        onDoubleClick={() => setSwiped((s) => !s)}
-        className={`relative flex items-start gap-3 p-3 border-b border-border cursor-pointer transition-transform ${
-          n.is_read ? "bg-card" : "bg-primary/5 border-l-[3px] border-l-primary"
-        }`}
-        style={{ transform: swiped ? "translateX(-150px)" : "translateX(0)" }}
-      >
-        <div className={`w-10 h-10 rounded-full flex items-center justify-center text-lg shrink-0 ${
-          n.is_read ? "bg-muted text-foreground" : icon.bg
-        }`}>{icon.emoji}</div>
-        <div className="flex-1 min-w-0">
-          <p className={`text-sm truncate ${n.is_read ? "text-foreground" : "font-semibold text-foreground"}`}>{n.title}</p>
-          <p className="text-[13px] text-text-secondary line-clamp-2">{n.body}</p>
-          <p className="text-[11px] text-muted-foreground mt-0.5">{relativeTime(n.created_at, t as unknown as (k: string, def: string) => string)}</p>
-        </div>
-        {!n.is_read && <div className="w-2 h-2 rounded-full bg-primary mt-2 shrink-0" />}
+        {!n.is_read && <div className="w-2 h-2 rounded-full bg-primary ml-1" />}
       </div>
     </div>
   );
