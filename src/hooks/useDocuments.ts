@@ -79,16 +79,21 @@ export function useDocumentStats() {
   });
 }
 
-export function useCaseDocuments(caseId: string | undefined) {
+export function useCaseDocuments(caseId: string | undefined, clientId?: string | null) {
   return useQuery({
-    queryKey: ["case-documents", caseId],
+    queryKey: ["case-documents", caseId, clientId ?? null],
     enabled: !!caseId,
     queryFn: async () => {
-      const { data, error } = await supabase
+      let q = supabase
         .from("client_documents")
         .select("*, uploader:user_profiles!client_documents_uploaded_by_user_id_fkey(id,full_name)")
-        .eq("case_id", caseId!)
+        .or("is_deleted.is.null,is_deleted.eq.false")
         .order("created_at", { ascending: false });
+      // Show docs explicitly linked to this case OR to the case's client.
+      q = clientId
+        ? q.or(`case_id.eq.${caseId},client_id.eq.${clientId}`)
+        : q.eq("case_id", caseId!);
+      const { data, error } = await q;
       if (error) throw error;
       return data ?? [];
     },
