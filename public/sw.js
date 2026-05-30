@@ -3,7 +3,7 @@
  * - Cache-first for hashed build assets
  * - Push + notification click forwarding
  */
-const CACHE = "cd-v1";
+const CACHE = "cd-v2";
 const ASSET_RE = /\/(assets|icons)\//;
 
 self.addEventListener("install", (e) => {
@@ -39,7 +39,22 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Hashed assets / icons: cache-first
+  // Hashed build chunks must stay network-first so route updates do not load stale files.
+  if (url.pathname.startsWith("/assets/")) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      try {
+        const res = await fetch(req, { cache: "no-store" });
+        if (res.ok) cache.put(req, res.clone());
+        return res;
+      } catch {
+        return (await cache.match(req)) || Response.error();
+      }
+    })());
+    return;
+  }
+
+  // Icons and other static app shell assets: cache-first
   if (ASSET_RE.test(url.pathname)) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE);
