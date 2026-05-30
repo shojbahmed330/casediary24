@@ -28,6 +28,7 @@ function AuthenticatedLayout() {
   }, [loading, user, pathname]);
 
   if (loading) return <SplashScreen />;
+  if (!user) return null;
 
   // Onboarding wizard renders bare (no AppLayout chrome)
   if (!user.onboarding_completed) return <Outlet />;
