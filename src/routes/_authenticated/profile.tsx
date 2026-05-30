@@ -35,12 +35,17 @@ type ProfileExtras = {
 function ProfilePage() {
   const { t } = useTranslation();
   const { user, session, logout } = useAuth();
-  const { firm } = useFirmProfile();
+  const { firm, updateFirm, saving: firmSaving } = useFirmProfile();
   const { subscription, usage, trialDaysLeft } = useSubscription();
-  const { uploadAvatar } = useUpdateProfile();
+  const { updateProfile, uploadAvatar, saving } = useUpdateProfile();
   const fileRef = useRef<HTMLInputElement>(null);
 
   const isOwner = user?.role === "owner";
+
+  // Inline edit sheets
+  const [editPersonal, setEditPersonal] = useState(false);
+  const [editPro, setEditPro] = useState(false);
+  const [editFirm, setEditFirm] = useState(false);
 
   // Extra profile fields straight from user_profiles
   const { data: extras } = useQuery<ProfileExtras | null>({
@@ -102,6 +107,15 @@ function ProfilePage() {
       showSuccessToast(t("common.actions.saved", { defaultValue: "Saved" }));
     } catch (err: any) {
       showErrorToast(err?.message ?? "Upload failed");
+    }
+  };
+
+  const onRemoveAvatar = async () => {
+    try {
+      await updateProfile({ avatar_url: null });
+      showSuccessToast(t("common.actions.saved", { defaultValue: "Saved" }));
+    } catch (err: any) {
+      showErrorToast(err?.message ?? "Failed");
     }
   };
 
