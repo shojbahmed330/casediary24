@@ -8,6 +8,7 @@ import { Input } from "@/components/cd/Input";
 import { Textarea } from "@/components/ui/textarea";
 import { DEFAULT_TEMPLATES, renderTemplate, type EmailTemplateKey, type EmailTemplate } from "@/utils/emailTemplates";
 import { useAuth } from "@/contexts/AuthContext";
+import { formatLocaleCurrency } from "@/utils/formatLocale";
 
 export const Route = createFileRoute("/_authenticated/settings/email-templates")({
   component: EmailTemplatesPage,
