@@ -1,6 +1,7 @@
 import { toast } from "sonner";
 import confetti from "canvas-confetti";
 import i18n from "@/i18n";
+import { formatLocaleCurrency } from "@/utils/formatLocale";
 
 function playTone(freq: number, duration = 0.15, type: OscillatorType = "sine") {
   if (typeof window === "undefined") return;
@@ -80,7 +81,7 @@ export function showPaymentToast(amount: string | number, clientName: string) {
     setTimeout(() => confetti({ particleCount: 60, spread: 90, origin: { y: 0.6 } }), 200);
   } catch { /* ignore */ }
   toast.success(i18n.t("notifications.toasts.paymentReceived"), {
-    description: `৳${amount} — ${clientName} 🎉`,
+    description: `${formatLocaleCurrency(Number(amount) || 0)} — ${clientName} 🎉`,
     duration: 5000,
     className: "cd-payment-toast",
   });

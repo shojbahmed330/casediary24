@@ -6,6 +6,7 @@ import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/contexts/AuthContext";
 import { logActivity } from "@/utils/logActivity";
 import type { AIMode } from "@/lib/ai-gateway.server";
+import i18n from "@/i18n";
 
 export interface AIConversation {
   id: string;
@@ -100,7 +101,11 @@ export function useAIChat(opts: {
 
   const transport = new DefaultChatTransport({
     api: "/api/ai-chat",
-    body: { mode: opts.mode, context: opts.contextText ?? null },
+    body: {
+      mode: opts.mode,
+      context: opts.contextText ?? null,
+      lang: (i18n.language || "en").split("-")[0],
+    },
   });
 
   const chat = useChat({

@@ -76,10 +76,10 @@ export function NotificationPreferencesSheet({ open, onClose }: Props) {
             </div>
 
             <Section title={`📅 ${t("notifications.categories.hearings")}`}>
-              <Toggle row={{ key: "hearing_7d_app", label: "৭ দিন আগে", pushKey: "hearing_push" }} />
-              <Toggle row={{ key: "hearing_3d_app", label: "৩ দিন আগে" }} />
-              <Toggle row={{ key: "hearing_1d_app", label: "১ দিন আগে" }} />
-              <Toggle row={{ key: "hearing_morning_app", label: "শুনানির সকালে" }} />
+              <Toggle row={{ key: "hearing_7d_app", label: t("notifications.prefs.hearing7d"), pushKey: "hearing_push" }} />
+              <Toggle row={{ key: "hearing_3d_app", label: t("notifications.prefs.hearing3d") }} />
+              <Toggle row={{ key: "hearing_1d_app", label: t("notifications.prefs.hearing1d") }} />
+              <Toggle row={{ key: "hearing_morning_app", label: t("notifications.prefs.hearingMorning") }} />
             </Section>
 
             <Section title={`✅ ${t("notifications.categories.tasks")}`}>

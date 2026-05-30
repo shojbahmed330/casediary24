@@ -2103,7 +2103,11 @@
       "quietStart": "Start time",
       "quietEnd": "End time",
       "app": "App",
-      "push": "Push"
+      "push": "Push",
+      "hearing7d": "۷ روز قبل",
+      "hearing3d": "۳ روز قبل",
+      "hearing1d": "۱ روز قبل",
+      "hearingMorning": "صبح روز جلسه"
     },
     "snooze": {
       "title": "Snooze for…",
@@ -2119,255 +2123,263 @@
       "invoiceCreated": "Invoice created",
       "paymentReceived": "Payment received",
       "caseStatusChanged": "Case status changed"
+    },
+    "inApp": {
+      "invoiceCreated": "💰 فاکتور جدید ایجاد شد",
+      "invoiceSent": "📤 فاکتور ارسال شد",
+      "paymentReceived": "💚 پرداخت دریافت شد",
+      "invoiceOverdue": "💰 فاکتور معوق",
+      "taskDueToday": "⏰ مهلت وظیفه امروز است",
+      "sentVia": "از طریق {{channel}}"
     }
   },
   "portal": {
     "landing": {
-      "title": "আপনার মামলার তথ্য দেখুন",
-      "subtitle": "আপনার আইনজীবী আপনাকে একটি লিংক পাঠিয়েছেন",
-      "cta": "লগইন করুন",
-      "lawyerLogin": "আইনজীবী?",
-      "lawyerLoginLink": "এখানে লগইন করুন"
+      "title": "جزئیات پرونده خود را ببینید",
+      "subtitle": "وکیل شما لینکی برای شما ارسال کرده است",
+      "cta": "ورود",
+      "lawyerLogin": "وکیل؟",
+      "lawyerLoginLink": "اینجا وارد شوید"
     },
     "login": {
-      "forClients": "মক্কেল লগইন",
-      "subtitle": "OTP দিয়ে দ্রুত লগইন করুন",
-      "title": "আপনার ফোন নম্বর দিন",
-      "body": "যে নম্বরে আপনার আইনজীবী ইনভাইট পাঠিয়েছেন",
-      "sendOTP": "OTP পাঠান",
-      "sending": "পাঠানো হচ্ছে...",
-      "help": "সমস্যা হচ্ছে? আপনার আইনজীবীকে জানান।",
-      "notFound": "এই নম্বরটি কোনো মামলার সাথে যুক্ত নয়।",
-      "invalidPhone": "১১ অঙ্কের সঠিক নম্বর দিন (01...)",
-      "error": "একটি সমস্যা হয়েছে। আবার চেষ্টা করুন।"
+      "forClients": "ورود موکل",
+      "subtitle": "ورود سریع با OTP",
+      "title": "شماره تلفن خود را وارد کنید",
+      "body": "همان شماره‌ای که وکیل شما استفاده کرد",
+      "sendOTP": "ارسال OTP",
+      "sending": "در حال ارسال...",
+      "help": "مشکلی دارید؟ با وکیل خود تماس بگیرید.",
+      "notFound": "این شماره به هیچ پرونده‌ای متصل نیست.",
+      "invalidPhone": "یک شماره معتبر ۱۱ رقمی وارد کنید (۰۱...)",
+      "error": "خطایی رخ داد. دوباره تلاش کنید."
     },
     "otp": {
-      "title": "OTP যাচাই করুন",
-      "sentTo": "OTP পাঠানো হয়েছে",
-      "validity": "OTP মেয়াদ: {{mm}}:{{ss}}",
-      "expiredShort": "মেয়াদ শেষ",
-      "expired": "OTP-এর মেয়াদ শেষ হয়েছে।",
-      "invalid": "OTP ভুল হয়েছে। {{n}} বার চেষ্টা বাকি।",
-      "blocked": "অ্যাকাউন্ট সাময়িকভাবে বন্ধ",
-      "blockedDesc": "অনেকবার ভুল OTP দেওয়া হয়েছে। ১০ মিনিট পরে আবার চেষ্টা করুন।",
-      "resend": "নতুন OTP পাঠান"
+      "title": "تأیید OTP",
+      "sentTo": "OTP ارسال شد به",
+      "validity": "OTP منقضی می‌شود در: {{mm}}:{{ss}}",
+      "expiredShort": "منقضی شده",
+      "expired": "OTP منقضی شده است.",
+      "invalid": "OTP نادرست. {{n}} تلاش باقی مانده.",
+      "blocked": "حساب موقتاً مسدود شد",
+      "blockedDesc": "تلاش‌های نادرست زیاد. ۱۰ دقیقه دیگر تلاش کنید.",
+      "resend": "ارسال مجدد OTP"
     },
     "invite": {
-      "welcome": "{{firm}}-এ আপনাকে স্বাগতম!",
-      "invitedBy": "{{lawyer}} আপনাকে আমন্ত্রণ জানিয়েছেন",
-      "client": "মক্কেল",
-      "invalid": "এই লিংকটি আর কার্যকর নেই।",
-      "invalidDesc": "আপনার আইনজীবীকে নতুন লিংক পাঠাতে বলুন।"
+      "welcome": "به {{firm}} خوش آمدید!",
+      "invitedBy": "{{lawyer}} شما را دعوت کرده است",
+      "client": "موکل",
+      "invalid": "این لینک دیگر معتبر نیست.",
+      "invalidDesc": "از وکیل خود لینک جدید بخواهید."
     },
     "nav": {
-      "home": "হোম",
-      "cases": "মামলা",
-      "documents": "নথি",
-      "invoices": "বিল",
-      "messages": "বার্তা"
+      "home": "خانه",
+      "cases": "پرونده‌ها",
+      "documents": "اسناد",
+      "invoices": "فاکتورها",
+      "messages": "پیام‌ها"
     },
     "profile": {
-      "title": "আপনার তথ্য",
-      "name": "নাম",
-      "firm": "ফার্ম",
-      "logout": "লগআউট করুন"
+      "title": "اطلاعات شما",
+      "name": "نام",
+      "firm": "دفتر",
+      "logout": "خروج"
     },
     "dashboard": {
-      "greeting": "আস্সালামুয়ালাইকুম, {{name}}!",
-      "nextHearing": "পরবর্তী শুনানি",
-      "today": "আজ শুনানি! 🔴",
-      "daysLeft": "{{n}} দিন বাকি",
-      "noHearing": "পরবর্তী শুনানির তারিখ নির্ধারিত হয়নি। আপনার আইনজীবীর সাথে যোগাযোগ করুন।",
-      "pendingPayment": "বকেয়া পেমেন্ট",
-      "paymentReminder": "অনুগ্রহ করে পরিশোধ করুন",
-      "uploadDoc": "নতুন নথি আপলোড করুন",
-      "uploadHint": "আপনার NID, দলিল, বা অন্য কাগজ পাঠান",
-      "yourCases": "আপনার মামলা",
-      "viewAllCases": "সব মামলা দেখুন →",
-      "recentMessages": "নতুন বার্তা",
-      "viewAllMessages": "সব বার্তা দেখুন →"
+      "greeting": "سلام، {{name}}!",
+      "nextHearing": "جلسه بعدی",
+      "today": "جلسه امروز! 🔴",
+      "daysLeft": "{{n}} روز مانده",
+      "noHearing": "هیچ جلسه پیش رویی برنامه‌ریزی نشده. با وکیل خود تماس بگیرید.",
+      "pendingPayment": "پرداخت معوق",
+      "paymentReminder": "لطفاً پرداخت کنید",
+      "uploadDoc": "سند جدید بارگذاری کنید",
+      "uploadHint": "کارت شناسایی، سند یا سایر مدارک خود را ارسال کنید",
+      "yourCases": "پرونده‌های شما",
+      "viewAllCases": "همه پرونده‌ها →",
+      "recentMessages": "پیام‌های اخیر",
+      "viewAllMessages": "همه پیام‌ها →"
     },
     "cases": {
-      "title": "আপনার মামলা",
-      "empty": "কোনো মামলা পাওয়া যায়নি",
-      "nextHearing": "পরবর্তী শুনানি: {{date}}",
+      "title": "پرونده‌های شما",
+      "empty": "پرونده‌ای یافت نشد",
+      "nextHearing": "جلسه بعدی: {{date}}",
       "status": {
-        "active": "🔵 চলমান",
-        "hearing": "🟡 শুনানি চলছে",
-        "judgement_pending": "🟣 রায় পেন্ডিং",
-        "won": "🟢 জয়ী ✓",
-        "lost": "🔴 পরাজিত",
-        "settled": "🔵 নিষ্পত্তি"
+        "active": "🔵 فعال",
+        "hearing": "🟡 در حال رسیدگی",
+        "judgement_pending": "🟣 در انتظار رأی",
+        "won": "🟢 پیروز ✓",
+        "lost": "🔴 شکست",
+        "settled": "🔵 حل‌وفصل شد"
       }
     },
     "detail": {
       "tab": {
-        "info": "তথ্য",
-        "hearings": "শুনানি",
-        "docs": "নথি",
-        "messages": "বার্তা"
+        "info": "اطلاعات",
+        "hearings": "جلسات",
+        "docs": "اسناد",
+        "messages": "پیام‌ها"
       },
       "field": {
-        "title": "মামলার নাম",
-        "type": "মামলার ধরন",
-        "court": "কোর্ট",
-        "number": "মামলা নম্বর",
-        "status": "স্ট্যাটাস",
-        "opponent": "বিপক্ষ পক্ষ"
+        "title": "عنوان پرونده",
+        "type": "نوع پرونده",
+        "court": "دادگاه",
+        "number": "شماره پرونده",
+        "status": "وضعیت",
+        "opponent": "طرف مقابل"
       }
     },
     "docs": {
-      "byClient": "আপনি আপলোড করেছেন",
-      "byLawyer": "আইনজীবী যোগ করেছেন",
-      "addDoc": "নথি যোগ করুন"
+      "byClient": "شما بارگذاری کردید",
+      "byLawyer": "توسط وکیل اضافه شد",
+      "addDoc": "افزودن سند"
     },
     "documents": {
-      "title": "সব নথি",
-      "download": "ডাউনলোড",
-      "cannotDelete": "নথি মুছতে আপনার আইনজীবীকে অনুরোধ করুন।",
+      "title": "همه اسناد",
+      "download": "دانلود",
+      "cannotDelete": "برای حذف اسناد از وکیل خود بخواهید.",
       "filter": {
-        "all": "সব নথি",
-        "mine": "আমার আপলোড",
-        "lawyer": "আইনজীবীর নথি"
+        "all": "همه اسناد",
+        "mine": "بارگذاری‌های من",
+        "lawyer": "اسناد وکیل"
       }
     },
     "invoices": {
-      "title": "বিল",
-      "totalDue": "মোট বকেয়া",
-      "balance": "বাকি: ৳{{amount}}",
-      "payNow": "পেমেন্ট করুন:",
-      "notifyLawyer": "আইনজীবীকে জানান পেমেন্ট করেছি",
-      "copied": "নম্বর কপি হয়েছে ✓",
-      "waMessage": "আস্সালামুয়ালাইকুম, ইনভয়েস নং {{number}}-এর ৳{{amount}} পেমেন্ট করা হয়েছে। — {{client}}",
+      "title": "فاکتورها",
+      "totalDue": "مجموع بدهی",
+      "balance": "مانده: ৳{{amount}}",
+      "payNow": "اکنون پرداخت کنید:",
+      "notifyLawyer": "به وکیل اطلاع دهید که پرداخت شد",
+      "copied": "شماره کپی شد ✓",
+      "waMessage": "سلام، پرداخت ৳{{amount}} برای فاکتور {{number}} انجام شد. — {{client}}",
       "status": {
-        "paid": "পরিশোধিত",
-        "unpaid": "বাকি আছে",
-        "overdue": "মেয়াদ উত্তীর্ণ",
-        "partial": "আংশিক পরিশোধিত"
+        "paid": "پرداخت شده",
+        "unpaid": "پرداخت نشده",
+        "overdue": "معوق",
+        "partial": "پرداخت جزئی"
       }
     },
     "messages": {
-      "title": "বার্তা",
-      "placeholder": "বার্তা লিখুন...",
-      "general": "সাধারণ",
-      "empty": "এখনও কোনো বার্তা নেই"
+      "title": "پیام‌ها",
+      "placeholder": "پیامی بنویسید...",
+      "general": "عمومی",
+      "empty": "هنوز پیامی نیست"
     },
     "upload": {
-      "title": "নথি আপলোড করুন",
-      "chooseMethod": "কীভাবে আপলোড করতে চান?",
-      "camera": "📷 ছবি তুলুন",
-      "gallery": "🖼️ গ্যালারি থেকে বেছে নিন",
-      "file": "📁 ফাইল থেকে বেছে নিন",
-      "nameLabel": "এই কাগজটি কী?",
-      "namePlaceholder": "যেমন: জমির দলিল, NID কার্ড",
-      "categoryLabel": "ক্যাটাগরি বেছে নিন",
-      "lawyerWillSee": "আপলোড করার পরে এটি আপনার আইনজীবী দেখতে পাবেন।",
-      "uploadBtn": "আপলোড করুন",
-      "uploading": "আপলোড হচ্ছে... {{p}}%",
-      "success": "নথি সফলভাবে পাঠানো হয়েছে! ✓",
-      "successDesc": "আপনার আইনজীবী শীঘ্রই দেখবেন।",
-      "uploadMore": "আরও কাগজ পাঠান?",
-      "error": "আপলোড ব্যর্থ",
+      "title": "بارگذاری سند",
+      "chooseMethod": "چگونه می‌خواهید بارگذاری کنید؟",
+      "camera": "📷 عکس بگیرید",
+      "gallery": "🖼️ از گالری انتخاب کنید",
+      "file": "📁 فایل انتخاب کنید",
+      "nameLabel": "این سند چیست؟",
+      "namePlaceholder": "مثلاً سند زمین، کارت ملی",
+      "categoryLabel": "دسته‌بندی را انتخاب کنید",
+      "lawyerWillSee": "وکیل شما پس از بارگذاری آن را خواهد دید.",
+      "uploadBtn": "بارگذاری",
+      "uploading": "در حال بارگذاری... {{p}}%",
+      "success": "سند با موفقیت ارسال شد! ✓",
+      "successDesc": "وکیل شما به زودی بررسی خواهد کرد.",
+      "uploadMore": "مدارک بیشتری بفرستید؟",
+      "error": "بارگذاری ناموفق",
       "cat": {
-        "identity": "পরিচয়পত্র",
-        "property": "জমির কাগজ",
-        "court": "আদালতের কাগজ",
-        "financial": "আর্থিক কাগজ",
-        "agreement": "চুক্তিপত্র",
-        "other": "অন্যান্য"
+        "identity": "هویت",
+        "property": "اسناد ملکی",
+        "court": "اسناد دادگاهی",
+        "financial": "اسناد مالی",
+        "agreement": "قرارداد",
+        "other": "سایر"
       }
     },
     "lawyer": {
-      "inboxTitle": "মক্কেলের বার্তা",
-      "inboxEmpty": "কোনো বার্তা নেই",
-      "selectClient": "মক্কেল নির্বাচন করুন"
+      "inboxTitle": "پیام‌های موکل",
+      "inboxEmpty": "پیامی نیست",
+      "selectClient": "یک موکل انتخاب کنید"
     }
   },
   "ai": {
     "page": {
-      "title": "AI সহকারী",
-      "drafts": "ড্রাফট"
+      "title": "دستیار هوش مصنوعی",
+      "drafts": "پیش‌نویس‌ها"
     },
     "modes": {
-      "selectMode": "কী সাহায্য চান?",
-      "qa": "আইনি প্রশ্ন করুন",
-      "qaDesc": "আইন, ধারা, অধিকার সম্পর্কে জানুন",
-      "drafting": "নথি ড্রাফট করুন",
-      "draftingDesc": "আর্জি, নোটিশ, চুক্তি তৈরি করুন",
-      "caseAnalysis": "মামলা বিশ্লেষণ",
-      "caseAnalysisDesc": "মামলার শক্তি-দুর্বলতা ও কৌশল জানুন",
-      "summary": "নথির সারসংক্ষেপ",
-      "summaryDesc": "দীর্ঘ নথি থেকে মূল তথ্য বের করুন"
+      "selectMode": "چگونه می‌توانم کمکتان کنم؟",
+      "qa": "یک سؤال حقوقی بپرسید",
+      "qaDesc": "درباره قوانین، مواد و حقوق بدانید",
+      "drafting": "تنظیم سند",
+      "draftingDesc": "دادخواست، اظهارنامه و قرارداد بسازید",
+      "caseAnalysis": "تحلیل پرونده",
+      "caseAnalysisDesc": "نقاط قوت، ضعف و استراتژی را درک کنید",
+      "summary": "خلاصه سند",
+      "summaryDesc": "نکات کلیدی را از اسناد طولانی استخراج کنید"
     },
     "quickPrompts": {
-      "title": "দ্রুত শুরু করুন",
-      "p1": "حداکثر مجازات طبق ماده ۳۰۲ چیست؟",
+      "title": "شروع سریع",
+      "p1": "حداکثر مجازات تحت ماده ۳۰۲ چیست؟",
       "p2": "یک درخواست وثیقه تنظیم کنید",
-      "p3": "روند رسیدگی به پرونده چک برگشتی",
+      "p3": "روند پرونده چک برگشتی",
       "p4": "روند قانونی طلاق",
       "p5": "هنگام خرید زمین چه مدارکی لازم است؟",
       "p6": "صلاحیت دادگاه خانواده"
     },
     "input": {
-      "placeholder": "আপনার প্রশ্ন লিখুন...",
-      "qaPlaceholder": "আইনি প্রশ্ন করুন...",
-      "draftingPlaceholder": "কোন নথি ড্রাফট করবো?",
-      "case_analysisPlaceholder": "মামলার তথ্য দিন...",
-      "doc_summaryPlaceholder": "নথির লেখা পেস্ট করুন...",
-      "generalPlaceholder": "প্রশ্ন লিখুন..."
+      "placeholder": "سؤال خود را بنویسید...",
+      "qaPlaceholder": "یک سؤال حقوقی بپرسید...",
+      "draftingPlaceholder": "چه سندی تنظیم کنم؟",
+      "case_analysisPlaceholder": "جزئیات پرونده را به اشتراک بگذارید...",
+      "doc_summaryPlaceholder": "متن سند را الصاق کنید...",
+      "generalPlaceholder": "یک سؤال بنویسید..."
     },
     "actions": {
-      "newChat": "নতুন চ্যাট",
-      "rename": "নাম বদলান",
-      "star": "স্টার",
-      "delete": "মুছুন",
-      "copy": "কপি",
-      "saveDraft": "ড্রাফট সেভ",
-      "readAloud": "পড়ে শোনাও",
-      "regenerate": "আবার তৈরি"
+      "newChat": "گفتگوی جدید",
+      "rename": "تغییر نام",
+      "star": "ستاره",
+      "delete": "حذف",
+      "copy": "کپی",
+      "saveDraft": "ذخیره پیش‌نویس",
+      "readAloud": "خواندن با صدای بلند",
+      "regenerate": "بازتولید"
     },
     "draft": {
-      "saveTitle": "ড্রাফট সেভ করুন",
-      "titleLabel": "শিরোনাম",
-      "typeLabel": "ধরন",
-      "saveAsDraft": "শুধু ড্রাফট হিসেবে সেভ",
-      "saveAsDocument": "মক্কেলের নথিতেও সেভ করুন",
-      "save": "সেভ করুন",
-      "edit": "সম্পাদনা",
-      "printPdf": "প্রিন্ট/PDF",
-      "regenerate": "আবার তৈরি",
-      "refine": "পরিমার্জনা",
-      "approve": "অনুমোদন করুন",
-      "use": "ব্যবহৃত চিহ্নিত করুন"
+      "saveTitle": "ذخیره پیش‌نویس",
+      "titleLabel": "عنوان",
+      "typeLabel": "نوع",
+      "saveAsDraft": "فقط به عنوان پیش‌نویس ذخیره کنید",
+      "saveAsDocument": "همچنین در اسناد موکل ذخیره کنید",
+      "save": "ذخیره",
+      "edit": "ویرایش",
+      "printPdf": "چاپ / PDF",
+      "regenerate": "بازتولید",
+      "refine": "اصلاح",
+      "approve": "تأیید",
+      "use": "علامت‌گذاری به عنوان استفاده شده"
     },
     "drafts": {
-      "title": "AI ড্রাফট লাইব্রেরি",
-      "pending": "অমীমাংসিত",
-      "approved": "অনুমোদিত",
-      "used": "ব্যবহৃত",
-      "empty": "কোনো ড্রাফট নেই"
+      "title": "کتابخانه پیش‌نویس AI",
+      "pending": "در انتظار",
+      "approved": "تأیید شده",
+      "used": "استفاده شده",
+      "empty": "پیش‌نویسی نیست"
     },
     "stats": {
-      "todayMessages": "{{count}} বার্তা আজ",
-      "almostLimit": "সীমার কাছাকাছি",
-      "limitReached": "আজকের সীমা পূর্ণ — আগামীকাল ব্যবহার করুন"
+      "todayMessages": "{{count}} پیام امروز",
+      "almostLimit": "نزدیک حد مجاز",
+      "limitReached": "حد روزانه پر شد — فردا تلاش کنید"
     },
     "status": {
-      "thinking": "AI লিখছে..."
+      "thinking": "AI در حال تایپ است..."
     },
     "errors": {
-      "failed": "AI প্রতিক্রিয়া দিতে পারেনি"
+      "failed": "AI نتوانست پاسخ دهد"
     },
     "feedback": {
-      "copied": "কপি হয়েছে",
-      "draftSaved": "ড্রাফট সেভ হয়েছে"
+      "copied": "کپی شد",
+      "draftSaved": "پیش‌نویس ذخیره شد"
     },
     "mini": {
-      "openFull": "পূর্ণ স্ক্রীন"
+      "openFull": "تمام صفحه"
     },
     "fab": {
       "openMenu": "اقدامات سریع",
-      "askAi": "از هوش مصنوعی بپرسید",
+      "askAi": "از AI بپرس",
       "voiceNote": "یادداشت صوتی",
       "case": "پرونده جدید",
       "client": "موکل جدید",
@@ -2377,12 +2389,12 @@
     },
     "history": {
       "title": "تاریخچه گفتگو",
-      "empty": "گفتگوی قبلی وجود ندارد",
+      "empty": "گفتگوی قبلی نیست",
       "newChat": "گفتگوی جدید",
       "deleted": "گفتگو حذف شد"
     },
     "context": {
-      "analyzeCase": "تحلیل با هوش مصنوعی"
+      "analyzeCase": "تحلیل با AI"
     }
   },
   "reports": {

@@ -9,6 +9,7 @@ import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/contexts/AuthContext";
 import { usePlans } from "@/hooks/usePlans";
 import type { Plan } from "./PlanCard";
+import { formatLocaleCurrency } from "@/utils/formatLocale";
 
 // CaseDiary BD payment configuration
 export const PAYMENT_CONFIG = {
@@ -134,7 +135,7 @@ export function PaymentSheet({
             {/* Amount */}
             <div className="rounded-xl border border-border bg-card p-4 text-center">
               <p className="text-xs text-text-secondary">{t("settings.payment.totalDue")}</p>
-              <p className="text-3xl font-bold text-primary mt-1">৳ {amount.toLocaleString()}</p>
+              <p className="text-3xl font-bold text-primary mt-1">{formatLocaleCurrency(amount)}</p>
             </div>
 
             {/* Tabs */}
@@ -199,7 +200,7 @@ export function PaymentSheet({
                   <ol className="text-xs space-y-1.5 text-foreground/90 list-decimal pl-4 pt-2 border-t">
                     <li>{t("settings.payment.step1", { method: method.charAt(0).toUpperCase() + method.slice(1) })}</li>
                     <li>{t("settings.payment.step2", { number: PAYMENT_CONFIG.mobileNumber })}</li>
-                    <li>{t("settings.payment.step3", { amount: `৳${amount.toLocaleString()}` })}</li>
+                    <li>{t("settings.payment.step3", { amount: formatLocaleCurrency(amount) })}</li>
                     <li>{t("settings.payment.step4")}</li>
                     <li>{t("settings.payment.step5")}</li>
                   </ol>

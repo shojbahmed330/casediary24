@@ -9,6 +9,7 @@ import { UsageMeter } from "@/components/settings/UsageMeter";
 import { PaymentSheet } from "@/components/settings/PaymentSheet";
 import { useSubscription } from "@/hooks/useSettings";
 import { usePlans } from "@/hooks/usePlans";
+import { formatLocaleCurrency } from "@/utils/formatLocale";
 
 export const Route = createFileRoute("/_authenticated/settings/subscription")({
   head: () => ({ meta: [{ title: i18n.t("settings.nav.subscription") }] }),
@@ -24,7 +25,7 @@ function Page() {
 
   const PLANS: Plan[] = (dbPlans ?? []).map((p) => ({
     key: p.key,
-    price: `৳${p.price_monthly_bdt.toLocaleString()}/mo`,
+    price: `${formatLocaleCurrency(p.price_monthly_bdt)}/mo`,
     features: p.features ?? [],
     popular: p.popular,
   }));
