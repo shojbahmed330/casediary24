@@ -15,7 +15,7 @@ import { relativeTime } from "@/utils/formatLocale";
 
 export function CaseDocumentsTab({ caseId, clientId }: { caseId: string; clientId: string | null }) {
   const { t } = useTranslation();
-  const docs = useCaseDocuments(caseId);
+  const docs = useCaseDocuments(caseId, clientId);
   const del = useDeleteFirmDocument();
   const [open, setOpen] = useState(false);
   const [viewerDoc, setViewerDoc] = useState<any | null>(null);
