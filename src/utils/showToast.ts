@@ -80,7 +80,7 @@ export function showPaymentToast(amount: string | number, clientName: string) {
     setTimeout(() => confetti({ particleCount: 60, spread: 90, origin: { y: 0.6 } }), 200);
   } catch { /* ignore */ }
   toast.success(i18n.t("notifications.toasts.paymentReceived"), {
-    description: `৳${amount} — ${clientName} 🎉`,
+    description: `${formatLocaleCurrency(Number(amount) || 0)} — ${clientName} 🎉`,
     duration: 5000,
     className: "cd-payment-toast",
   });
