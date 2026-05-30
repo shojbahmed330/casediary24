@@ -44,6 +44,7 @@ import { Route as AuthenticatedCasesRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedCalendarRouteImport } from './routes/_authenticated/calendar'
 import { Route as AuthenticatedBillingRouteImport } from './routes/_authenticated/billing'
 import { Route as AuthenticatedAiAssistantRouteImport } from './routes/_authenticated/ai-assistant'
+import { Route as AuthenticatedSuperadminIndexRouteImport } from './routes/_authenticated/superadmin.index'
 import { Route as AuthenticatedClientsIndexRouteImport } from './routes/_authenticated/clients.index'
 import { Route as AuthenticatedCasesIndexRouteImport } from './routes/_authenticated/cases.index'
 import { Route as PortalInviteTokenRouteImport } from './routes/portal.invite.$token'
@@ -254,6 +255,12 @@ const AuthenticatedAiAssistantRoute =
     id: '/ai-assistant',
     path: '/ai-assistant',
     getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedSuperadminIndexRoute =
+  AuthenticatedSuperadminIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedSuperadminRoute,
   } as any)
 const AuthenticatedClientsIndexRoute =
   AuthenticatedClientsIndexRouteImport.update({
@@ -487,7 +494,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof AuthenticatedProfileRoute
   '/reports': typeof AuthenticatedReportsRoute
   '/settings': typeof AuthenticatedSettingsRouteWithChildren
-  '/superadmin': typeof AuthenticatedSuperadminRoute
+  '/superadmin': typeof AuthenticatedSuperadminRouteWithChildren
   '/tasks': typeof AuthenticatedTasksRoute
   '/team': typeof AuthenticatedTeamRouteWithChildren
   '/api/ai-chat': typeof ApiAiChatRoute
@@ -531,6 +538,7 @@ export interface FileRoutesByFullPath {
   '/portal/invite/$token': typeof PortalInviteTokenRoute
   '/cases/': typeof AuthenticatedCasesIndexRoute
   '/clients/': typeof AuthenticatedClientsIndexRoute
+  '/superadmin/': typeof AuthenticatedSuperadminIndexRoute
   '/documents/templates/$id': typeof AuthenticatedDocumentsTemplatesIdRoute
   '/documents/templates/new': typeof AuthenticatedDocumentsTemplatesNewRoute
   '/portal/cases/$id': typeof PortalAppCasesIdRoute
@@ -555,7 +563,6 @@ export interface FileRoutesByTo {
   '/profile': typeof AuthenticatedProfileRoute
   '/reports': typeof AuthenticatedReportsRoute
   '/settings': typeof AuthenticatedSettingsRouteWithChildren
-  '/superadmin': typeof AuthenticatedSuperadminRoute
   '/tasks': typeof AuthenticatedTasksRoute
   '/team': typeof AuthenticatedTeamRouteWithChildren
   '/api/ai-chat': typeof ApiAiChatRoute
@@ -599,6 +606,7 @@ export interface FileRoutesByTo {
   '/portal/invite/$token': typeof PortalInviteTokenRoute
   '/cases': typeof AuthenticatedCasesIndexRoute
   '/clients': typeof AuthenticatedClientsIndexRoute
+  '/superadmin': typeof AuthenticatedSuperadminIndexRoute
   '/documents/templates/$id': typeof AuthenticatedDocumentsTemplatesIdRoute
   '/documents/templates/new': typeof AuthenticatedDocumentsTemplatesNewRoute
   '/portal/cases/$id': typeof PortalAppCasesIdRoute
@@ -628,7 +636,7 @@ export interface FileRoutesById {
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/reports': typeof AuthenticatedReportsRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRouteWithChildren
-  '/_authenticated/superadmin': typeof AuthenticatedSuperadminRoute
+  '/_authenticated/superadmin': typeof AuthenticatedSuperadminRouteWithChildren
   '/_authenticated/tasks': typeof AuthenticatedTasksRoute
   '/_authenticated/team': typeof AuthenticatedTeamRouteWithChildren
   '/api/ai-chat': typeof ApiAiChatRoute
@@ -673,6 +681,7 @@ export interface FileRoutesById {
   '/portal/invite/$token': typeof PortalInviteTokenRoute
   '/_authenticated/cases/': typeof AuthenticatedCasesIndexRoute
   '/_authenticated/clients/': typeof AuthenticatedClientsIndexRoute
+  '/_authenticated/superadmin/': typeof AuthenticatedSuperadminIndexRoute
   '/_authenticated/documents/templates/$id': typeof AuthenticatedDocumentsTemplatesIdRoute
   '/_authenticated/documents/templates/new': typeof AuthenticatedDocumentsTemplatesNewRoute
   '/portal/_app/cases/$id': typeof PortalAppCasesIdRoute
@@ -746,6 +755,7 @@ export interface FileRouteTypes {
     | '/portal/invite/$token'
     | '/cases/'
     | '/clients/'
+    | '/superadmin/'
     | '/documents/templates/$id'
     | '/documents/templates/new'
     | '/portal/cases/$id'
@@ -770,7 +780,6 @@ export interface FileRouteTypes {
     | '/profile'
     | '/reports'
     | '/settings'
-    | '/superadmin'
     | '/tasks'
     | '/team'
     | '/api/ai-chat'
@@ -814,6 +823,7 @@ export interface FileRouteTypes {
     | '/portal/invite/$token'
     | '/cases'
     | '/clients'
+    | '/superadmin'
     | '/documents/templates/$id'
     | '/documents/templates/new'
     | '/portal/cases/$id'
@@ -887,6 +897,7 @@ export interface FileRouteTypes {
     | '/portal/invite/$token'
     | '/_authenticated/cases/'
     | '/_authenticated/clients/'
+    | '/_authenticated/superadmin/'
     | '/_authenticated/documents/templates/$id'
     | '/_authenticated/documents/templates/new'
     | '/portal/_app/cases/$id'
@@ -1158,6 +1169,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/ai-assistant'
       preLoaderRoute: typeof AuthenticatedAiAssistantRouteImport
       parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/superadmin/': {
+      id: '/_authenticated/superadmin/'
+      path: '/'
+      fullPath: '/superadmin/'
+      preLoaderRoute: typeof AuthenticatedSuperadminIndexRouteImport
+      parentRoute: typeof AuthenticatedSuperadminRoute
     }
     '/_authenticated/clients/': {
       id: '/_authenticated/clients/'
@@ -1561,6 +1579,20 @@ const AuthenticatedSettingsRouteWithChildren =
     AuthenticatedSettingsRouteChildren,
   )
 
+interface AuthenticatedSuperadminRouteChildren {
+  AuthenticatedSuperadminIndexRoute: typeof AuthenticatedSuperadminIndexRoute
+}
+
+const AuthenticatedSuperadminRouteChildren: AuthenticatedSuperadminRouteChildren =
+  {
+    AuthenticatedSuperadminIndexRoute: AuthenticatedSuperadminIndexRoute,
+  }
+
+const AuthenticatedSuperadminRouteWithChildren =
+  AuthenticatedSuperadminRoute._addFileChildren(
+    AuthenticatedSuperadminRouteChildren,
+  )
+
 interface AuthenticatedTeamRouteChildren {
   AuthenticatedTeamProfileRoute: typeof AuthenticatedTeamProfileRoute
 }
@@ -1584,7 +1616,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedReportsRoute: typeof AuthenticatedReportsRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRouteWithChildren
-  AuthenticatedSuperadminRoute: typeof AuthenticatedSuperadminRoute
+  AuthenticatedSuperadminRoute: typeof AuthenticatedSuperadminRouteWithChildren
   AuthenticatedTasksRoute: typeof AuthenticatedTasksRoute
   AuthenticatedTeamRoute: typeof AuthenticatedTeamRouteWithChildren
 }
@@ -1601,7 +1633,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedReportsRoute: AuthenticatedReportsRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRouteWithChildren,
-  AuthenticatedSuperadminRoute: AuthenticatedSuperadminRoute,
+  AuthenticatedSuperadminRoute: AuthenticatedSuperadminRouteWithChildren,
   AuthenticatedTasksRoute: AuthenticatedTasksRoute,
   AuthenticatedTeamRoute: AuthenticatedTeamRouteWithChildren,
 }
