@@ -4,6 +4,8 @@ import { useAuth } from "@/contexts/AuthContext";
 import { logActivity } from "@/utils/logActivity";
 import { createNotification } from "@/utils/createNotification";
 import { showPaymentToast } from "@/utils/showToast";
+import i18n from "@/i18n";
+import { formatLocaleCurrency } from "@/utils/formatLocale";
 
 export type InvoiceStatus = "draft" | "unpaid" | "partial" | "paid" | "overdue" | "cancelled";
 
@@ -357,8 +359,8 @@ export function useSaveInvoice() {
           firmId: user.firm_id,
           recipientId: user.id,
           type: "invoice_created",
-          title: "💰 নতুন ইনভয়েস তৈরি হয়েছে",
-          body: `${payload.invoice_number ?? ""} — ৳${payload.amount}`,
+          title: i18n.t("notifications.inApp.invoiceCreated"),
+          body: `${payload.invoice_number ?? ""} — ${formatLocaleCurrency(Number(payload.amount) || 0)}`,
           entityType: "invoice",
           entityId: invoiceId!,
           actionUrl: `/billing/${invoiceId}`,
@@ -390,8 +392,8 @@ export function useUpdateInvoice() {
             firmId: user.firm_id,
             recipientId: user.id,
             type: "invoice_created",
-            title: "📤 ইনভয়েস পাঠানো হয়েছে",
-            body: (patch as any).sent_via ? `via ${(patch as any).sent_via}` : "",
+            title: i18n.t("notifications.inApp.invoiceSent"),
+            body: (patch as any).sent_via ? i18n.t("notifications.inApp.sentVia", { channel: (patch as any).sent_via }) : "",
             entityType: "invoice",
             entityId: id,
             actionUrl: `/billing/${id}`,
@@ -442,8 +444,8 @@ export function useRecordPayment() {
         firmId: user.firm_id,
         recipientId: user.id,
         type: "payment_received",
-        title: "💚 পেমেন্ট পাওয়া গেছে",
-        body: `৳${payload.amount} — ${clientName}`,
+        title: i18n.t("notifications.inApp.paymentReceived"),
+        body: `${formatLocaleCurrency(payload.amount)} — ${clientName}`,
         entityType: "invoice",
         entityId: payload.invoice_id,
         actionUrl: `/billing/${payload.invoice_id}`,
