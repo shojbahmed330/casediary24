@@ -5,6 +5,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { triggerGlobalSearch } from "@/components/search/GlobalSearch";
+import { Link } from "@tanstack/react-router";
 
 interface Props { onBellClick: () => void; }
 
@@ -25,7 +26,9 @@ export function MobileHeader({ onBellClick }: Props) {
       <div className="flex items-center gap-2">
         <LanguageSwitcher compact />
         <NotificationBell onClick={onBellClick} variant="mobile" />
-        <Avatar name={user?.full_name ?? user?.email ?? "U"} size="sm" />
+        <Link to="/settings/profile" aria-label={t("settings.profile.title", { defaultValue: "Profile" })} className="rounded-full">
+          <Avatar name={user?.full_name ?? user?.email ?? "U"} src={user?.avatar_url ?? undefined} size="sm" />
+        </Link>
       </div>
     </header>
   );
