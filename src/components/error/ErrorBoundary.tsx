@@ -39,6 +39,9 @@ export class ErrorBoundary extends React.Component<Props, State> {
       if (this.props.fallback) return this.props.fallback({ error: this.state.error, onReset: this.reset });
       return <ErrorFallback error={this.state.error} onReset={this.reset} />;
     }
+    if (typeof window !== "undefined") {
+      sessionStorage.removeItem("casediary_chunk_reload_attempted");
+    }
     return this.props.children;
   }
 }
