@@ -27,22 +27,15 @@ function UsersPage() {
     },
   });
 
-  const action = (name: string) => useMutation({
-    mutationFn: async (args: Record<string, unknown>) => {
-      const { error } = await supabase.rpc(name, args);
+  const rpc = useMutation({
+    mutationFn: async (vars: { name: string; args: Record<string, unknown> }) => {
+      const { error } = await supabase.rpc(vars.name, vars.args);
       if (error) throw error;
     },
     onSuccess: () => { toast.success("Done"); qc.invalidateQueries({ queryKey: ["sa-users"] }); },
     onError: (e: Error) => toast.error(e.message),
   });
-
-  const setDisabled = action("sa_set_user_disabled");
-  const delUser = action("sa_delete_user");
-  const resetMfa = action("sa_reset_mfa");
-  const confirmEmail = action("sa_confirm_email");
-  const grantSA = action("sa_grant_super_admin");
-  const revokeSA = action("sa_revoke_super_admin");
-  const setRole = action("sa_set_user_role");
+  const call = (name: string, args: Record<string, unknown>) => rpc.mutate({ name, args });
 
   return (
     <div className="space-y-4">
@@ -86,26 +79,26 @@ function UsersPage() {
                         <Btn onClick={() => {
                           const reason = prompt(t("superadmin.users.disableReason")) ?? "";
                           if (!confirm(t("superadmin.users.confirmDisable"))) return;
-                          setDisabled.mutate({ p_user_id: u.id, p_disabled: true, p_reason: reason });
+                          call("sa_set_user_disabled", { p_user_id: u.id, p_disabled: true, p_reason: reason });
                         }}>{t("superadmin.users.disable")}</Btn>
                       ) : (
-                        <Btn variant="primary" onClick={() => setDisabled.mutate({ p_user_id: u.id, p_disabled: false })}>
+                        <Btn variant="primary" onClick={() => call("sa_set_user_disabled", { p_user_id: u.id, p_disabled: false })}>
                           {t("superadmin.users.enable")}
                         </Btn>
                       )}
                       {!u.email_confirmed_at && (
-                        <Btn onClick={() => confirmEmail.mutate({ p_user_id: u.id })}>{t("superadmin.users.confirmEmail")}</Btn>
+                        <Btn onClick={() => call("sa_confirm_email", { p_user_id: u.id })}>{t("superadmin.users.confirmEmail")}</Btn>
                       )}
-                      <Btn onClick={() => resetMfa.mutate({ p_user_id: u.id })}>{t("superadmin.users.resetMfa")}</Btn>
+                      <Btn onClick={() => call("sa_reset_mfa", { p_user_id: u.id })}>{t("superadmin.users.resetMfa")}</Btn>
                       <Btn onClick={() => {
                         const r = prompt("Role (owner / senior_lawyer / junior_lawyer / clerk / intern)", u.role ?? "");
-                        if (r) setRole.mutate({ p_user_id: u.id, p_role: r });
+                        if (r) call("sa_set_user_role", { p_user_id: u.id, p_role: r });
                       }}>{t("superadmin.users.changeRole")}</Btn>
-                      <Btn onClick={() => grantSA.mutate({ p_user_id: u.id })}>{t("superadmin.users.grantSA")}</Btn>
-                      <Btn onClick={() => revokeSA.mutate({ p_user_id: u.id })}>{t("superadmin.users.revokeSA")}</Btn>
+                      <Btn onClick={() => call("sa_grant_super_admin", { p_user_id: u.id })}>{t("superadmin.users.grantSA")}</Btn>
+                      <Btn onClick={() => call("sa_revoke_super_admin", { p_user_id: u.id })}>{t("superadmin.users.revokeSA")}</Btn>
                       <Btn variant="danger" onClick={() => {
                         if (!confirm(t("superadmin.users.confirmDelete"))) return;
-                        delUser.mutate({ p_user_id: u.id });
+                        call("sa_delete_user", { p_user_id: u.id });
                       }}>{t("superadmin.users.delete")}</Btn>
                     </div>
                   </td>
