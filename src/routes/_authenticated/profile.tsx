@@ -302,16 +302,26 @@ function ProfilePage() {
 }
 
 // ─────────── helpers ───────────
-function Card({ title, action, children }: { title: string; action?: { to: string; label: string }; children: React.ReactNode }) {
+function Card({
+  title, action, children,
+}: {
+  title: string;
+  action?: { to?: string; onClick?: () => void; label: string };
+  children: React.ReactNode;
+}) {
   return (
     <section className="rounded-xl bg-card border border-border p-4">
       <div className="flex items-center justify-between mb-3">
         <h3 className="text-sm font-semibold">{title}</h3>
-        {action && (
+        {action?.to ? (
           <Link to={action.to} className="text-xs font-medium text-primary inline-flex items-center gap-0.5">
             {action.label} <ChevronRight className="w-3.5 h-3.5" />
           </Link>
-        )}
+        ) : action?.onClick ? (
+          <button type="button" onClick={action.onClick} className="text-xs font-medium text-primary inline-flex items-center gap-0.5">
+            {action.label} <ChevronRight className="w-3.5 h-3.5" />
+          </button>
+        ) : null}
       </div>
       <div className="space-y-2.5">{children}</div>
     </section>
