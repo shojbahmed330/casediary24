@@ -435,43 +435,57 @@ export function useTogglePortal(clientId: string) {
   const qc = useQueryClient();
   const { user } = useAuth();
   return useMutation({
-    mutationFn: async (args: { enabled: boolean; portal_phone?: string }) => {
+    mutationFn: async (args: { enabled: boolean; portal_phone?: string }): Promise<{ link: string | null; emailed: boolean }> => {
       const patch: Record<string, any> = { portal_enabled: args.enabled };
+      if (args.enabled && args.portal_phone) patch.portal_phone = args.portal_phone;
+
+      // Ensure invite token exists when enabling
       if (args.enabled) {
-        patch.portal_invite_sent_at = new Date().toISOString();
-        if (args.portal_phone) patch.portal_phone = args.portal_phone;
+        const { data: existing } = await supabase
+          .from("clients")
+          .select("portal_invite_token")
+          .eq("id", clientId)
+          .maybeSingle();
+        if (!existing?.portal_invite_token) {
+          const bytes = new Uint8Array(24);
+          crypto.getRandomValues(bytes);
+          patch.portal_invite_token = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+        }
       }
+
       const { error } = await supabase.from("clients").update(patch).eq("id", clientId);
       if (error) throw error;
 
-      // Best-effort email invite (only when enabling and client has email)
-      if (args.enabled) {
+      if (!args.enabled) return { link: null, emailed: false };
+
+      const { data: client } = await supabase
+        .from("clients")
+        .select("full_name,email,portal_invite_token")
+        .eq("id", clientId)
+        .single();
+      const origin = typeof window !== "undefined" ? window.location.origin : "";
+      const link = client?.portal_invite_token ? `${origin}/portal/invite/${client.portal_invite_token}` : null;
+      let emailed = false;
+      if (client?.email && link) {
         try {
-          const { data: client } = await supabase
-            .from("clients")
-            .select("full_name,email,portal_invite_token")
-            .eq("id", clientId)
-            .single();
-          if (client?.email && client?.portal_invite_token) {
-            const origin = typeof window !== "undefined" ? window.location.origin : "";
-            const link = `${origin}/portal/invite/${client.portal_invite_token}`;
-            await sendEmail({
-              to: client.email,
-              subject: `${user?.firm_name ?? "Your lawyer"} invited you to the client portal`,
-              html: brandedEmail({
-                heading: "Welcome to your client portal",
-                intro: `${user?.full_name ?? "Your lawyer"} from ${user?.firm_name ?? "the firm"} has invited you, ${client.full_name}, to securely view your case updates, documents, and invoices.`,
-                ctaText: "Open client portal",
-                ctaUrl: link,
-                footer: user?.firm_name ?? "",
-              }),
-              reply_to: user?.email ?? undefined,
-            });
-          }
+          await sendEmail({
+            to: client.email,
+            subject: `${user?.firm_name ?? "Your lawyer"} invited you to the client portal`,
+            html: brandedEmail({
+              heading: "Welcome to your client portal",
+              intro: `${user?.full_name ?? "Your lawyer"} from ${user?.firm_name ?? "the firm"} has invited you, ${client.full_name}, to securely view your case updates, documents, and invoices.`,
+              ctaText: "Open client portal",
+              ctaUrl: link,
+              footer: user?.firm_name ?? "",
+            }),
+            reply_to: user?.email ?? undefined,
+          });
+          emailed = true;
         } catch {
-          // best-effort — UI still succeeds
+          // best-effort
         }
       }
+      return { link, emailed };
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["client", clientId] }),
   });
