@@ -8,7 +8,11 @@ import { supabase } from "@/lib/supabase";
 export const Route = createFileRoute("/_authenticated")({
   beforeLoad: async ({ location }) => {
     if (!supabase) return;
-    const { data } = await supabase.auth.getSession();
+    const result = await Promise.race([
+      supabase.auth.getSession().catch(() => null),
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), 3000)),
+    ]);
+    const data = result?.data;
     if (!data.session) {
       throw redirect({ to: "/login", search: { redirect: location.href } });
     }
