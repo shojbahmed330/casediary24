@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/lib/supabase";
 import {
   Scale, Users, Calendar, CheckCircle2, TrendingUp, AlertCircle,
   Plus, UserPlus, CalendarPlus, CheckSquare, Mic, FileText,
@@ -168,6 +170,26 @@ export function TodayHearingsWidget() {
 
 function HearingCarouselCard({ hearing: h }: { hearing: any }) {
   const { t } = useTranslation();
+  const qc = useQueryClient();
+  const isDone = h.status === "completed";
+  const markDone = useMutation({
+    mutationFn: async () => {
+      const { error } = await supabase
+        .from("court_dates")
+        .update({ status: "completed" })
+        .eq("id", h.id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      haptics.success?.();
+      toast.success(t("dashboard.today.markedDone", { defaultValue: "Hearing marked as done" }));
+      qc.invalidateQueries({ queryKey: ["dashboard"] });
+      qc.invalidateQueries({ queryKey: ["today-hearings"] });
+      qc.invalidateQueries({ queryKey: ["case-hearings", h.cases?.id] });
+      qc.invalidateQueries({ queryKey: ["calendar"] });
+    },
+    onError: (e: any) => toast.error(e?.message ?? "Failed"),
+  });
   return (
     <div
       role="listitem"
@@ -212,14 +234,20 @@ function HearingCarouselCard({ hearing: h }: { hearing: any }) {
         >
           ↻ {t("dashboard.today.reschedule", { defaultValue: "Reschedule" })}
         </Link>
-        <Link
-          to="/cases/$caseId"
-          params={{ caseId: h.cases?.id ?? "" }}
-          onClick={() => haptics.success?.()}
-          className="py-2.5 text-center text-emerald-600 hover:bg-emerald-50 active:bg-emerald-100 transition-colors"
+        <button
+          type="button"
+          disabled={isDone || markDone.isPending}
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (!isDone) markDone.mutate();
+          }}
+          className="py-2.5 text-center text-emerald-600 hover:bg-emerald-50 active:bg-emerald-100 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
         >
-          ✓ {t("dashboard.today.markDone", { defaultValue: "Mark done" })}
-        </Link>
+          ✓ {isDone
+            ? t("dashboard.today.done", { defaultValue: "Done" })
+            : t("dashboard.today.markDone", { defaultValue: "Mark done" })}
+        </button>
       </div>
     </div>
   );
