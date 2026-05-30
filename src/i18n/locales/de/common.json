@@ -2300,7 +2300,13 @@
       "summaryDesc": "দীর্ঘ নথি থেকে মূল তথ্য বের করুন"
     },
     "quickPrompts": {
-      "title": "দ্রুত শুরু করুন"
+      "title": "দ্রুত শুরু করুন",
+      "p1": "Wie hoch ist die Höchststrafe nach Paragraf 302?",
+      "p2": "Entwerfen Sie einen Antrag auf Kaution",
+      "p3": "Verfahren bei einem ungedeckten Scheck",
+      "p4": "Rechtliches Verfahren für eine Scheidung",
+      "p5": "Welche Dokumente werden beim Grundstückskauf benötigt?",
+      "p6": "Zuständigkeit des Familiengerichts"
     },
     "input": {
       "placeholder": "আপনার প্রশ্ন লিখুন...",

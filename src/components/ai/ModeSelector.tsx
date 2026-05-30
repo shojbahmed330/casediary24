@@ -14,13 +14,13 @@ const MODES: Array<{
   { key: "doc_summary", emoji: "📄", bg: "bg-purple-500", title: "ai.modes.summary", desc: "ai.modes.summaryDesc" },
 ];
 
-const QUICK_PROMPTS = [
-  "ধারা ৩০২ সর্বোচ্চ শাস্তি কী?",
-  "জামিনের আবেদন লিখুন",
-  "চেক ডিজঅনার মামলার প্রক্রিয়া",
-  "তালাক দেওয়ার আইনি প্রক্রিয়া",
-  "জমি ক্রয়ের সময় কী দলিল লাগে?",
-  "পারিবারিক আদালতের এখতিয়ার",
+const QUICK_PROMPT_KEYS = [
+  "ai.quickPrompts.p1",
+  "ai.quickPrompts.p2",
+  "ai.quickPrompts.p3",
+  "ai.quickPrompts.p4",
+  "ai.quickPrompts.p5",
+  "ai.quickPrompts.p6",
 ];
 
 interface Props {
@@ -53,15 +53,18 @@ export function ModeSelector({ onSelect, onQuickPrompt }: Props) {
       <div className="space-y-2 max-w-2xl mx-auto">
         <h3 className="text-sm font-semibold text-text-secondary">{t("ai.quickPrompts.title")}</h3>
         <div className="flex gap-2 overflow-x-auto pb-2 -mx-4 px-4">
-          {QUICK_PROMPTS.map((p) => (
-            <button
-              key={p}
-              onClick={() => onQuickPrompt(p)}
-              className="shrink-0 min-h-[44px] px-4 py-2 rounded-full bg-muted text-sm hover:bg-accent/20"
-            >
-              {p}
-            </button>
-          ))}
+          {QUICK_PROMPT_KEYS.map((k) => {
+            const label = t(k);
+            return (
+              <button
+                key={k}
+                onClick={() => onQuickPrompt(label)}
+                className="shrink-0 min-h-[44px] px-4 py-2 rounded-full bg-muted text-sm hover:bg-accent/20"
+              >
+                {label}
+              </button>
+            );
+          })}
         </div>
       </div>
     </div>
