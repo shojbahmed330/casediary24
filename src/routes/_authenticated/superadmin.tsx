@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useSuperAdmin } from "@/hooks/useSuperAdmin";
 import { SuperAdminLayout } from "@/components/superadmin/SuperAdminLayout";
-import { SplashScreen } from "@/components/pwa/SplashScreen";
+import { LoadingSpinner } from "@/components/cd/LoadingSpinner";
 
 export const Route = createFileRoute("/_authenticated/superadmin")({
   component: SuperAdminGuard,
@@ -14,6 +14,7 @@ function SuperAdminGuard() {
   useEffect(() => {
     if (!isLoading && !isSuperAdmin) navigate({ to: "/dashboard" });
   }, [isLoading, isSuperAdmin, navigate]);
-  if (isLoading || !isSuperAdmin) return <SplashScreen />;
+  if (isLoading) return <div className="flex min-h-[50vh] items-center justify-center"><LoadingSpinner /></div>;
+  if (!isSuperAdmin) return null;
   return <SuperAdminLayout />;
 }

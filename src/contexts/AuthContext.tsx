@@ -63,6 +63,27 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 const DEMO_KEY = "casediary_demo_user";
+const AUTH_QUERY_TIMEOUT_MS = 5000;
+
+function withTimeout<T>(promise: PromiseLike<T>, ms = AUTH_QUERY_TIMEOUT_MS): Promise<T | null> {
+  return Promise.race<T | null>([
+    Promise.resolve(promise).catch(() => null),
+    new Promise<null>((resolve) => window.setTimeout(() => resolve(null), ms)),
+  ]);
+}
+
+function userFromSession(s: Session): AuthUser {
+  return {
+    id: s.user.id,
+    email: s.user.email ?? "",
+    full_name: (s.user.user_metadata?.full_name as string) ?? s.user.email?.split("@")[0] ?? "",
+    role: "owner",
+    firm_id: null,
+    firm_name: null,
+    avatar_url: null,
+    onboarding_completed: true,
+  };
+}
 
 function requireSupabase() {
   if (!supabase) {
@@ -142,20 +163,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(demo ? JSON.parse(demo) : null);
       return;
     }
-    let profile = await fetchProfile(s.user.id);
+    // Set a session-backed user immediately so route changes never get stuck
+    // behind a slow profile/role request. The detailed profile replaces it below.
+    const fallbackUser = userFromSession(s);
+    setUser((current) => (current?.id === s.user.id ? current : fallbackUser));
+
+    let profile = await withTimeout(fetchProfile(s.user.id));
     // Auto-provision a firm if the profile exists but has no firm_id,
     // OR if there is no profile row at all (e.g. Google OAuth signup).
     if (!profile || !profile.firm_id) {
       const fullName =
         profile?.full_name ||
         ((s.user.user_metadata?.full_name as string) ?? "");
-      const provisioned = await ensureFirmForUser(
+      const provisioned = await withTimeout(ensureFirmForUser(
         s.user.id,
         s.user.email ?? "",
         fullName,
-      );
+      ));
       if (provisioned) {
-        const refreshed = await fetchProfile(s.user.id);
+        const refreshed = await withTimeout(fetchProfile(s.user.id));
         profile = refreshed ?? {
           id: s.user.id,
           email: s.user.email ?? "",
@@ -169,16 +195,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     }
     setUser(
-      profile ?? {
-        id: s.user.id,
-        email: s.user.email ?? "",
-        full_name: (s.user.user_metadata?.full_name as string) ?? "",
-        role: "owner",
-        firm_id: null,
-        firm_name: null,
-        avatar_url: null,
-        onboarding_completed: false,
-      },
+      profile ?? fallbackUser,
     );
   }, []);
 

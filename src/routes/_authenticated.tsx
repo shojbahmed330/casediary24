@@ -20,11 +20,12 @@ function AuthenticatedLayout() {
   // First-login: redirect to onboarding wizard
   useEffect(() => {
     if (!loading && user && !user.onboarding_completed && pathname !== "/onboarding") {
-      navigate({ to: "/onboarding" });
+      navigate({ to: "/onboarding", replace: true });
     }
   }, [loading, user, pathname, navigate]);
 
-  if (loading || !user) return <SplashScreen />;
+  if (loading) return <SplashScreen />;
+  if (!user) return null;
 
   // Onboarding wizard renders bare (no AppLayout chrome)
   if (!user.onboarding_completed) return <Outlet />;
