@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet, redirect, useRouterState } from "@tanstack/react-router";
+import { createFileRoute, Outlet, redirect, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { SplashScreen } from "@/components/pwa/SplashScreen";
@@ -22,14 +22,15 @@ export const Route = createFileRoute("/_authenticated")({
 
 function AuthenticatedLayout() {
   const { user, loading } = useAuth();
+  const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   // First-login: redirect to onboarding wizard
   useEffect(() => {
     if (!loading && user && !user.onboarding_completed && pathname !== "/onboarding") {
-      window.history.replaceState(null, "", "/onboarding");
+      navigate({ to: "/onboarding", replace: true });
     }
-  }, [loading, user, pathname]);
+  }, [loading, user, pathname, navigate]);
 
   if (loading) return <SplashScreen />;
   if (!user) return null;
