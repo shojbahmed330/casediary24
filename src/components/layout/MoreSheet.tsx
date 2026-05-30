@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { LogOut, X } from "lucide-react";
+import { LogOut, X, ShieldCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Avatar } from "@/components/cd/Avatar";
 import { useAuth } from "@/contexts/AuthContext";
+import { useSuperAdmin } from "@/hooks/useSuperAdmin";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { financialNav, toolsNav, settingsItem } from "./navItems";
 import {
@@ -21,6 +22,7 @@ const extraItems = [
 export function MoreSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { user, logout } = useAuth();
   const { t } = useTranslation();
+  const { isSuperAdmin } = useSuperAdmin();
 
   if (!open) return null;
 
@@ -65,6 +67,18 @@ export function MoreSheet({ open, onClose }: { open: boolean; onClose: () => voi
                 </Link>
               );
             })}
+            {isSuperAdmin && (
+              <Link
+                to="/superadmin"
+                onClick={onClose}
+                className="flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-destructive/10 hover:bg-destructive/20 transition-colors"
+              >
+                <div className="w-10 h-10 rounded-full bg-destructive/20 flex items-center justify-center text-destructive">
+                  <ShieldCheck className="h-5 w-5" />
+                </div>
+                <span className="text-xs font-bold text-destructive text-center">{t("superadmin.title")}</span>
+              </Link>
+            )}
           </div>
 
           <div className="mt-5 flex items-center gap-3 p-3 rounded-xl bg-secondary">
