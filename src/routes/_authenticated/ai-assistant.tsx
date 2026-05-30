@@ -227,6 +227,29 @@ function Page() {
         )}
       </div>
 
+      {attachments.length > 0 && (
+        <div className="border-t border-border bg-card/95 backdrop-blur-sm px-2 pt-2 flex flex-wrap gap-1.5">
+          {attachments.map((a, i) => (
+            <span
+              key={i}
+              className="inline-flex items-center gap-1.5 h-7 pl-2 pr-1 rounded-full bg-primary/10 text-primary text-xs max-w-[200px]"
+              title={`${a.name} (${Math.round(a.text.length / 1000)}k chars${a.truncated ? ", truncated" : ""})`}
+            >
+              <FileText className="h-3 w-3 shrink-0" />
+              <span className="truncate">{a.name}</span>
+              <button
+                type="button"
+                onClick={() => setAttachments((prev) => prev.filter((_, j) => j !== i))}
+                className="h-5 w-5 inline-flex items-center justify-center rounded-full hover:bg-primary/20"
+                aria-label="Remove"
+              >
+                <X className="h-3 w-3" />
+              </button>
+            </span>
+          ))}
+        </div>
+      )}
+
       <div
         className="border-t border-border bg-card/95 backdrop-blur-sm p-2 flex items-end gap-2"
         style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}
