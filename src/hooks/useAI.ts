@@ -100,7 +100,11 @@ export function useAIChat(opts: {
 
   const transport = new DefaultChatTransport({
     api: "/api/ai-chat",
-    body: { mode: opts.mode, context: opts.contextText ?? null },
+    body: {
+      mode: opts.mode,
+      context: opts.contextText ?? null,
+      lang: (typeof window !== "undefined" && (window as any).i18next?.language) || (typeof navigator !== "undefined" ? navigator.language.split("-")[0] : "en"),
+    },
   });
 
   const chat = useChat({
