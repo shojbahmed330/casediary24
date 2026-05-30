@@ -44,7 +44,7 @@ export function SuperAdminLayout() {
               return (
                 <Link
                   key={it.path}
-                  to={it.path}
+                  to={it.path as unknown as "/superadmin"}
                   className={cn(
                     "flex items-center gap-2 px-3 py-2 rounded-md text-sm whitespace-nowrap min-h-[44px]",
                     active ? "bg-primary text-white font-semibold" : "text-text-secondary hover:bg-secondary",
