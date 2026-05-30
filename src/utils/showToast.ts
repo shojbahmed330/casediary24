@@ -1,6 +1,7 @@
 import { toast } from "sonner";
 import confetti from "canvas-confetti";
 import i18n from "@/i18n";
+import { formatLocaleCurrency } from "@/utils/formatLocale";
 
 function playTone(freq: number, duration = 0.15, type: OscillatorType = "sine") {
   if (typeof window === "undefined") return;
