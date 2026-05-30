@@ -1,11 +1,12 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Scale, LogOut } from "lucide-react";
+import { Scale, LogOut, ShieldCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import { Avatar } from "@/components/cd/Avatar";
 import { useAuth } from "@/contexts/AuthContext";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useNavBadges, badgeFor } from "@/hooks/useNavBadges";
+import { useSuperAdmin } from "@/hooks/useSuperAdmin";
 import {
   mainNav,
   financialNav,
@@ -51,6 +52,7 @@ export function Sidebar() {
   const { user, logout } = useAuth();
   const { t } = useTranslation();
   const { data: badges } = useNavBadges();
+  const { isSuperAdmin } = useSuperAdmin();
 
   return (
     <aside className="hidden md:flex fixed left-0 top-0 bottom-0 w-[260px] bg-primary flex-col z-40">
@@ -80,6 +82,20 @@ export function Sidebar() {
           {toolsNav.map((item) => (
             <NavLink key={item.path} item={item} active={pathname === item.path} badge={badgeFor(item.path, badges)} />
           ))}
+          {isSuperAdmin && (
+            <Link
+              to="/superadmin"
+              className={cn(
+                "flex items-center gap-3 h-11 px-4 mx-2 rounded-lg text-sm transition-colors",
+                pathname.startsWith("/superadmin")
+                  ? "bg-destructive/20 text-white font-semibold border-l-[3px] border-destructive"
+                  : "text-white/80 hover:bg-white/10 hover:text-white",
+              )}
+            >
+              <ShieldCheck className="h-5 w-5 shrink-0 text-destructive" />
+              <span className="flex-1">{t("superadmin.title", "Super Admin")}</span>
+            </Link>
+          )}
         </div>
       </div>
 
