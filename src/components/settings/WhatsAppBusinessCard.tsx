@@ -8,6 +8,7 @@ import { SettingsCard } from "@/components/settings/SettingsCard";
 import { Button } from "@/components/cd/Button";
 import { Input } from "@/components/cd/Input";
 import { sendWhatsAppBusinessText } from "@/utils/whatsappBusiness";
+import { invalidateWhatsAppConfigCache } from "@/utils/sendWhatsApp";
 
 type Cfg = { token: string; phoneNumberId: string; testPhone?: string };
 
@@ -49,6 +50,7 @@ export function WhatsAppBusinessCard() {
           { onConflict: "firm_id" },
         );
       if (error) throw error;
+      invalidateWhatsAppConfigCache();
       toast.success("WhatsApp Business saved");
     } catch (e: any) {
       toast.error(e.message ?? "Save failed");
