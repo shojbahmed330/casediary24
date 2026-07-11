@@ -76,21 +76,25 @@ function ClientDetailPage() {
           </div>
         </div>
 
-        {/* CL7: richer quick actions — Call, WhatsApp, Copy, VIP */}
-        <div className="grid grid-cols-5 gap-2 mt-4">
-          <QuickAction icon={<Phone className="h-4 w-4" />} label={t("clients.actions.call")}
-            onClick={() => { haptics.light?.(); client.phone && (window.location.href = `tel:${client.phone}`); }} />
-          <QuickAction icon={<MessageSquare className="h-4 w-4" />} label={t("clients.actions.sms")}
-            onClick={() => { haptics.light?.(); client.phone && (window.location.href = `sms:${client.phone}`); }} />
-          <div className="flex flex-col items-center gap-1">
-            <div className="bg-white/15 rounded-xl h-11 w-11 flex items-center justify-center">
-              <WhatsAppButton phone={client.phone} />
-            </div>
-            <span className="text-[10px] opacity-80">WhatsApp</span>
+        {/* CLD1: two primary contact actions (Call + WhatsApp) — big touch targets; SMS/Copy/VIP collapse to a small overflow row. */}
+        <div className="grid grid-cols-2 gap-2 mt-4">
+          <button
+            onClick={() => { haptics.light?.(); client.phone && (window.location.href = `tel:${client.phone}`); }}
+            disabled={!client.phone}
+            className="flex items-center justify-center gap-2 h-12 rounded-xl bg-white text-primary font-semibold shadow-sm active:scale-[0.98] disabled:opacity-40 transition"
+          >
+            <Phone className="h-4 w-4" /> {t("clients.actions.call")}
+          </button>
+          <div className="flex items-center justify-center h-12 rounded-xl bg-emerald-500 text-white font-semibold shadow-sm active:scale-[0.98] transition">
+            <WhatsAppButton phone={client.phone} label />
           </div>
-          <QuickAction icon={<Copy className="h-4 w-4" />} label={t("clients.actions.copy", { defaultValue: "Copy" })}
+        </div>
+        <div className="flex items-center justify-center gap-1 mt-2">
+          <SmallAction icon={<MessageSquare className="h-3.5 w-3.5" />} label={t("clients.actions.sms")}
+            onClick={() => { haptics.light?.(); client.phone && (window.location.href = `sms:${client.phone}`); }} />
+          <SmallAction icon={<Copy className="h-3.5 w-3.5" />} label={t("clients.actions.copy", { defaultValue: "Copy" })}
             onClick={copyPhone} />
-          <QuickAction icon={<Star className={`h-4 w-4 ${client.is_vip ? "fill-accent text-accent" : ""}`} />} label={t("clients.actions.markVip")}
+          <SmallAction icon={<Star className={`h-3.5 w-3.5 ${client.is_vip ? "fill-accent text-accent" : ""}`} />} label={t("clients.actions.markVip")}
             onClick={toggleVip} />
         </div>
 
@@ -155,12 +159,14 @@ function ClientDetailPage() {
   );
 }
 
-function QuickAction({ icon, label, onClick }: { icon: React.ReactNode; label: string; onClick: () => void }) {
+function SmallAction({ icon, label, onClick }: { icon: React.ReactNode; label: string; onClick: () => void }) {
   return (
-    <button onClick={onClick}
-      className="flex flex-col items-center gap-1 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition">
+    <button
+      onClick={onClick}
+      className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 transition text-[11px] font-medium"
+    >
       {icon}
-      <span className="text-[11px]">{label}</span>
+      <span>{label}</span>
     </button>
   );
 }
