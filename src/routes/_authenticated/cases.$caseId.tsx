@@ -214,15 +214,6 @@ function CaseDetailPage() {
   );
 }
 
-function Stat({ label, value, small }: { label: string; value: any; small?: boolean }) {
-  return (
-    <div className="text-center">
-      <p className={`font-semibold text-foreground ${small ? "text-sm" : "text-lg"}`}>{value}</p>
-      <p className="text-[10px] text-text-secondary leading-tight mt-0.5">{label}</p>
-    </div>
-  );
-}
-
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between gap-3 py-1.5 border-b border-border last:border-0 text-sm">
