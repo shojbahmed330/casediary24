@@ -54,8 +54,7 @@ export function Sidebar({ onQuickAdd }: { onQuickAdd?: () => void } = {}) {
   const { t } = useTranslation();
   const { data: badges } = useNavBadges();
   const { isSuperAdmin } = useSuperAdmin();
-  const groupLabel = (k: string) =>
-    t(k, { defaultValue: GROUP_FALLBACK[k] ?? k });
+  const groupLabel = (k: string) => t(k);
 
   return (
     <aside className="hidden md:flex fixed left-0 top-0 bottom-0 w-[260px] bg-gradient-to-b from-primary to-primary-dark flex-col z-40">
