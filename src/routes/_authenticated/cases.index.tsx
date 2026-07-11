@@ -88,9 +88,10 @@ function CasesListPage() {
         body={t("coach.cases.body", { defaultValue: "Use the top ‘Add case’ button. Tap any card to open details, hearings and documents." })}
       />
 
-      <div className="flex gap-2 overflow-x-auto pb-2 mb-3">
-        <StatBox label={t("cases.stats.active")} value={stats.data?.active ?? 0} />
-        <StatBox label={t("cases.stats.weekHearings")} value={stats.data?.weekHearings ?? 0} />
+      {/* CL2: two headline stats, rest scroll away — cuts visual noise for older users. */}
+      <div className="flex gap-2 overflow-x-auto pb-2 mb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <StatBox label={t("cases.stats.active")} value={stats.data?.active ?? 0} accent />
+        <StatBox label={t("cases.stats.weekHearings")} value={stats.data?.weekHearings ?? 0} accent />
         <StatBox label={t("cases.stats.pending")} value={stats.data?.pending ?? 0} />
         <StatBox label={t("cases.stats.wonMonth")} value={stats.data?.wonMonth ?? 0} />
       </div>
@@ -131,23 +132,23 @@ function CasesListPage() {
 
       <div className="flex items-center justify-between text-xs text-text-secondary mb-3">
         <span>{formatLocaleNumber(view === "list" ? rows.length : Object.values(kanban.data ?? {}).flat().length)} {t("cases.title")}</span>
-        {/* C9: finger-friendly h-10 segmented toggle with labels */}
+        {/* CL3: compact icon-only view toggle — list is default, kanban is optional/power-user. */}
         <div className="inline-flex border border-border rounded-full overflow-hidden bg-card">
           <button
             onClick={() => setViewPersist("list")}
-            className={`h-12 px-4 inline-flex items-center gap-1.5 text-sm font-semibold transition active:scale-95 ${view === "list" ? "bg-primary text-primary-foreground" : "text-foreground"}`}
+            aria-label={t("cases.view.list", { defaultValue: "List" })}
+            className={`h-11 w-11 inline-flex items-center justify-center transition active:scale-95 ${view === "list" ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
             aria-pressed={view === "list"}
           >
             <List className="h-4 w-4" />
-            <span>{t("cases.view.list", { defaultValue: "List" })}</span>
           </button>
           <button
             onClick={() => setViewPersist("kanban")}
-            className={`h-12 px-4 inline-flex items-center gap-1.5 text-sm font-semibold transition active:scale-95 ${view === "kanban" ? "bg-primary text-primary-foreground" : "text-foreground"}`}
+            aria-label={t("cases.view.kanban", { defaultValue: "Kanban" })}
+            className={`h-11 w-11 inline-flex items-center justify-center transition active:scale-95 ${view === "kanban" ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
             aria-pressed={view === "kanban"}
           >
             <LayoutGrid className="h-4 w-4" />
-            <span>{t("cases.view.kanban", { defaultValue: "Kanban" })}</span>
           </button>
         </div>
       </div>
@@ -211,10 +212,10 @@ function CasesListPage() {
   );
 }
 
-function StatBox({ label, value }: { label: string; value: number }) {
+function StatBox({ label, value, accent }: { label: string; value: number; accent?: boolean }) {
   return (
-    <div className="shrink-0 min-w-[100px] bg-card rounded-xl p-3 shadow-[var(--shadow-card)]">
-      <p className="text-xl font-semibold text-foreground">{formatLocaleNumber(value)}</p>
+    <div className={`shrink-0 min-w-[110px] rounded-xl p-3 shadow-[var(--shadow-card)] border ${accent ? "bg-primary/5 border-primary/20" : "bg-card border-border/50"}`}>
+      <p className={`text-xl font-semibold ${accent ? "text-primary" : "text-foreground"}`}>{formatLocaleNumber(value)}</p>
       <p className="text-[11px] text-text-secondary mt-0.5 leading-tight">{label}</p>
     </div>
   );
