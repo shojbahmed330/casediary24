@@ -10,6 +10,7 @@ import {
 } from "@/components/dashboard/widgets";
 import { WidgetBoundary } from "@/components/error/WidgetBoundary";
 import { WidgetReorderSheet, type WidgetMeta } from "@/components/dashboard/WidgetReorderSheet";
+import { FirstRunTip } from "@/components/cd/FirstRunTip";
 import { usePullToRefresh } from "@/hooks/usePullToRefresh";
 import { PullToRefreshIndicator } from "@/components/pwa/PullToRefreshIndicator";
 import { useInvalidateDashboard } from "@/hooks/useDashboard";
@@ -78,6 +79,12 @@ function DashboardPage() {
     // D7: tighter mobile spacing (gap-4) → desktop gap-6
     <div ref={ref} className="flex flex-col gap-4 md:gap-6 pb-20 pt-2">
       <PullToRefreshIndicator pull={pull} threshold={threshold} refreshing={refreshing} />
+
+      <FirstRunTip
+        id="dashboard-intro-v1"
+        title={t("coach.dashboard.title", { defaultValue: "Welcome — this is your home base" })}
+        body={t("coach.dashboard.body", { defaultValue: "Today's hearings, tasks and recent cases all live here. Use the ➕ button below to quickly add anything new." })}
+      />
 
       {/* D8: reorder trigger */}
       <div className="flex justify-end -mb-2">
