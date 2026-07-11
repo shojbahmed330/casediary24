@@ -41,6 +41,25 @@ export function showWarningToast(message: string, subtitle?: string) {
   toast.warning(message, { description: subtitle, duration: 4000 });
 }
 
+/**
+ * Plain-language save confirmation — "মামলা সংরক্ষণ হয়েছে ✓" style.
+ * Pass a translated subject noun (e.g. "মামলা", "মক্কেল", "কাজ").
+ */
+export function toastSaved(subject: string) {
+  toast.success(`${subject} ${i18n.t("common.feedback.savedSuffix", "সংরক্ষণ হয়েছে")} ✓`, {
+    duration: 2500,
+  });
+}
+
+/** Plain-language failure — keeps actual error in console. */
+export function toastFailed(subject: string, err?: unknown) {
+  if (err) console.error(`[toastFailed] ${subject}:`, err);
+  toast.error(`${subject} ${i18n.t("common.feedback.saveFailedSuffix", "সংরক্ষণ করা যায়নি")}`, {
+    description: i18n.t("common.feedback.tryAgain", "একটু পরে আবার চেষ্টা করুন"),
+    duration: 4500,
+  });
+}
+
 export function showHearingReminderToast(args: {
   caseTitle: string;
   court: string;
