@@ -43,7 +43,7 @@ export function CaseStatusChangeSheet({
       setStatus(null);
       setNotes("");
     } catch (err: any) {
-      toast.error(err.message);
+      console.error(err); toast.error(t("common.feedback.saveFailed"));
     }
   };
 

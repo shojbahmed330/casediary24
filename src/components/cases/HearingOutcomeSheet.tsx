@@ -46,7 +46,7 @@ export function HearingOutcomeSheet({
       toast.success(t("cases.hearing.outcomeSaved"));
       onOpenChange(false);
     } catch (err: any) {
-      toast.error(err.message ?? "Error");
+      console.error(err); toast.error(t("common.feedback.saveFailed"));
     }
   };
 

@@ -66,7 +66,7 @@ export function AddExpenseSheet({
       toast.success(t("billing.feedback.expenseAdded"));
       onOpenChange(false);
     } catch (err: any) {
-      toast.error(err?.message ?? "Error");
+      console.error(err); toast.error(t("common.feedback.saveFailed"));
     }
   };
 
