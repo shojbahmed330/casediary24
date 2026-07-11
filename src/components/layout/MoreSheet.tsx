@@ -7,26 +7,11 @@ import { useSuperAdmin } from "@/hooks/useSuperAdmin";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { moreGroups } from "./navItems";
 
-/** Bangla fallbacks (Phase 6 will migrate these into locale JSON). */
-const FALLBACK: Record<string, string> = {
-  "nav.groups.daily":     "দৈনিক কাজ",
-  "nav.groups.finance":   "মামলা ও বিলিং",
-  "nav.groups.tools":     "সরঞ্জাম",
-  "nav.desc.calendar":    "শুনানি ও তারিখ",
-  "nav.desc.tasks":       "টাস্ক তালিকা",
-  "nav.desc.documents":   "নথি ও ফাইল",
-  "nav.desc.billing":     "ইনভয়েস ও পেমেন্ট",
-  "nav.desc.reports":     "রিপোর্ট ও বিশ্লেষণ",
-  "nav.desc.ai":          "AI সহকারী",
-  "nav.desc.team":        "টিম ও অনুমতি",
-  "nav.desc.settings":    "সেটিংস",
-};
-
 export function MoreSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { user, logout } = useAuth();
   const { t } = useTranslation();
   const { isSuperAdmin } = useSuperAdmin();
-  const label = (key: string) => t(key, { defaultValue: FALLBACK[key] ?? key });
+  const label = (key: string) => t(key);
 
   if (!open) return null;
 
