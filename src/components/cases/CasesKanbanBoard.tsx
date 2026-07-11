@@ -45,7 +45,7 @@ export function CasesKanbanBoard({ data }: { data: Record<string, any[]> }) {
     try {
       await change.mutateAsync({ id, status: overId as CaseStatus });
     } catch (err: any) {
-      toast.error(err.message ?? "Error");
+      console.error(err); toast.error(t("common.feedback.saveFailed"));
       qc.invalidateQueries({ queryKey: ["cases-kanban"] });
       void prev;
     }

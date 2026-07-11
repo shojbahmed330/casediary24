@@ -26,7 +26,7 @@ export function CasesBulkBar({ selectedIds, onClear }: Props) {
       toast.success(t("cases.bulk.archivedToast", { count: selectedIds.length, defaultValue: "Archived {{count}} cases" }));
       onClear();
     } catch (err: any) {
-      toast.error(err.message ?? "Error");
+      console.error(err); toast.error(t("common.feedback.saveFailed"));
     }
   };
 

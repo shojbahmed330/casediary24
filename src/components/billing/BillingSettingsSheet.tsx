@@ -39,7 +39,7 @@ export function BillingSettingsSheet({ open, onOpenChange }: { open: boolean; on
       toast.success(t("billing.feedback.settingsSaved"));
       onOpenChange(false);
     } catch (err: any) {
-      toast.error(err?.message ?? "Error");
+      console.error(err); toast.error(t("common.feedback.saveFailed"));
     }
   };
 

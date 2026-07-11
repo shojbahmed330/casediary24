@@ -38,7 +38,7 @@ export function WidgetReorderSheet({ widgets, order, onReorder, onReset }: Props
       </SheetTrigger>
       <SheetContent side="bottom" className="rounded-t-2xl max-h-[80vh] overflow-y-auto">
         <SheetHeader>
-          <SheetTitle>{t("dashboard.reorderTitle", { defaultValue: "Reorder widgets" })}</SheetTitle>
+          <SheetTitle>{t("dashboard.reorderTitle", { defaultValue: "Rearrange your dashboard" })}</SheetTitle>
         </SheetHeader>
         <ul className="mt-4 space-y-2">
           {order.map((key, i) => (

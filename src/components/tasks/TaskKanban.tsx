@@ -27,7 +27,7 @@ export function TaskKanban({
     const id = String(e.active.id);
     const over = e.over?.id ? String(e.over.id) : null;
     if (!over) return;
-    update.mutate({ id, patch: { status: over as any } }, { onError: (err: any) => toast.error(err.message) });
+    update.mutate({ id, patch: { status: over as any } }, { onError: (err: any) => { console.error(err); toast.error(t("common.feedback.actionFailed")); } });
   };
 
   return (

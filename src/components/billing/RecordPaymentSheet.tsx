@@ -54,7 +54,7 @@ export function RecordPaymentSheet({
       toast.success(amount >= balanceDue ? t("billing.feedback.fullyPaid") : t("billing.feedback.paymentRecorded"));
       onOpenChange(false);
     } catch (err: any) {
-      toast.error(err?.message ?? "Error");
+      console.error(err); toast.error(t("common.feedback.saveFailed"));
     }
   };
 

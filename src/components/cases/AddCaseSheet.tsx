@@ -83,7 +83,7 @@ export function AddCaseSheet({
       onOpenChange(false);
       if (!editing) navigate({ to: "/cases/$caseId", params: { caseId: res.id } });
     } catch (err: any) {
-      toast.error(err.message ?? "Error");
+      console.error(err); toast.error(t("common.feedback.saveFailed"));
     }
   };
 

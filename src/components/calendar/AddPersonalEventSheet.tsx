@@ -41,7 +41,7 @@ export function AddPersonalEventSheet({
       toast.success(t("calendar.event.savedToast"));
       onOpenChange(false);
     } catch (err: any) {
-      toast.error(err.message ?? "Error");
+      console.error(err); toast.error(t("common.feedback.saveFailed"));
     }
   };
 
