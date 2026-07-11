@@ -30,7 +30,9 @@
       "daysOverdue": "{{count}} Tage überfällig"
     },
     "feedback": {
-      "saved": "Gespeichert"
+      "saved": "Gespeichert",
+      "saveFailed": "Speichern fehlgeschlagen. Bitte erneut versuchen.",
+      "actionFailed": "Etwas hat nicht geklappt. Bitte erneut versuchen."
     },
     "misc": {
       "all": "Alle"

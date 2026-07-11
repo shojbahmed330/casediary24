@@ -30,7 +30,9 @@
       "daysOverdue": "{{count}} días vencido"
     },
     "feedback": {
-      "saved": "Guardado"
+      "saved": "Guardado",
+      "saveFailed": "No se pudo guardar. Inténtalo de nuevo.",
+      "actionFailed": "Algo no funcionó. Inténtalo de nuevo."
     },
     "misc": {
       "all": "Todos"

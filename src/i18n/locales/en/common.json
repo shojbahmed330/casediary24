@@ -30,7 +30,9 @@
       "daysOverdue": "{{count}} days overdue"
     },
     "feedback": {
-      "saved": "Saved"
+      "saved": "Saved",
+      "saveFailed": "Couldn't save. Please try again.",
+      "actionFailed": "Something didn't work. Please try again."
     },
     "misc": {
       "all": "All"
