@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, useNavigate, useParams, Link } from "@tanstack/react-router";
-import { ArrowLeft, Edit, Plus, Calendar, FileText, Users, Activity, Pin, Trash2, CheckCircle2, Clock, Sparkles, Info, ListChecks, StickyNote, GitBranch, ChevronDown, CalendarClock } from "lucide-react";
+import { ArrowLeft, Edit, Plus, Calendar, FileText, Users, Activity, Pin, Trash2, CheckCircle2, Clock, Sparkles, Info, ListChecks, StickyNote, ChevronDown, CalendarClock } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -54,7 +54,7 @@ function CaseDetailPage() {
           <button onClick={() => navigate({ to: "/cases" })} className="p-2 -ml-2">
             <ArrowLeft className="h-5 w-5" />
           </button>
-          <h2 className="text-base font-semibold flex-1 truncate">{c.case_title}</h2>
+          <div className="flex-1" />
           <button onClick={() => setEditOpen(true)} className="p-2"><Edit className="h-5 w-5" /></button>
         </div>
         <p className="text-xl font-semibold leading-tight">{c.case_title}</p>
@@ -86,16 +86,9 @@ function CaseDetailPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-4 gap-2 -mt-3 mx-2 bg-card rounded-xl shadow-[var(--shadow-card)] p-3 relative z-10">
-        <Stat label={t("cases.stats.totalHearings")} value={summary.total_hearings} />
-        <Stat label={t("cases.stats.completed")} value={summary.completed_hearings} />
-        <Stat label={t("cases.stats.next")} value={summary.next_hearing ? formatLocaleDate(summary.next_hearing.date) : "—"} small />
-        <Stat label={t("cases.stats.docs")} value={summary.document_count} />
-      </div>
-
       {/* CD1: Priority "Next Hearing" hero — most-asked info visible without scrolling */}
       {summary.next_hearing ? (
-        <div className="mx-2 mt-3 rounded-2xl border border-accent/40 bg-accent/10 p-3 flex items-center gap-3">
+        <div className="mx-2 mt-3 rounded-2xl border border-accent/40 bg-accent/10 p-3 flex items-center gap-3 relative z-10">
           <div className="h-12 w-12 shrink-0 rounded-xl bg-accent/20 text-accent-foreground flex items-center justify-center">
             <CalendarClock className="h-6 w-6" />
           </div>
@@ -115,11 +108,8 @@ function CaseDetailPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-2 gap-2 mt-2 mx-2">
-        <Button size="sm" variant="ghost" onClick={() => setHearingOpen(true)}>
-          <Plus className="h-4 w-4" />{t("cases.actions.addHearing")}
-        </Button>
-        <Button size="sm" variant="ghost" onClick={() => setStatusOpen(true)}>
+      <div className="mt-2 mx-2">
+        <Button size="sm" variant="ghost" fullWidth onClick={() => setStatusOpen(true)}>
           {t("cases.actions.changeStatus")}
         </Button>
       </div>
@@ -130,7 +120,6 @@ function CaseDetailPage() {
           {([
             ["overview",   Info,         t("cases.tabs.overview")],
             ["hearings",   Calendar,     `${t("cases.tabs.hearings")} (${summary.total_hearings})`],
-            ["timeline",   GitBranch,    t("cases.tabs.timeline")],
             ["documents",  FileText,     `${t("cases.tabs.documents")} (${summary.document_count})`],
             ["tasks",      ListChecks,   t("tasks.case.sectionTitle")],
             ["notes",      StickyNote,   t("cases.tabs.notes")],
@@ -193,10 +182,6 @@ function CaseDetailPage() {
           <HearingsTab caseId={caseId} courtName={c.court_name} hearingOpen={hearingOpen} setHearingOpen={setHearingOpen} />
         </TabsContent>
 
-        <TabsContent value="timeline" className="mt-3">
-          <CaseTimeline caseId={caseId} />
-        </TabsContent>
-
         <TabsContent value="documents" className="mt-3">
           <CaseDocumentsTab caseId={caseId} clientId={c.client_id ?? null} />
         </TabsContent>
@@ -214,22 +199,17 @@ function CaseDetailPage() {
         </TabsContent>
 
         <TabsContent value="activity" className="mt-3">
-          <ActivityTab caseId={caseId} />
+          {/* Timeline (visual case flow) + raw activity feed live together here now */}
+          <div className="space-y-4">
+            <CaseTimeline caseId={caseId} />
+            <ActivityTab caseId={caseId} />
+          </div>
         </TabsContent>
       </Tabs>
 
       <AddCaseSheet open={editOpen} onOpenChange={setEditOpen} editing={c} />
       <AddHearingSheet open={hearingOpen} onOpenChange={setHearingOpen} caseId={caseId} defaultCourt={c.court_name} />
       <CaseStatusChangeSheet open={statusOpen} onOpenChange={setStatusOpen} caseId={caseId} />
-    </div>
-  );
-}
-
-function Stat({ label, value, small }: { label: string; value: any; small?: boolean }) {
-  return (
-    <div className="text-center">
-      <p className={`font-semibold text-foreground ${small ? "text-sm" : "text-lg"}`}>{value}</p>
-      <p className="text-[10px] text-text-secondary leading-tight mt-0.5">{label}</p>
     </div>
   );
 }
