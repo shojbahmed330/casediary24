@@ -1,11 +1,12 @@
 import { cn } from "@/lib/utils";
 
-type AvatarSize = "sm" | "md" | "lg";
+type AvatarSize = "sm" | "md" | "lg" | "xl";
 
 const sizes: Record<AvatarSize, string> = {
   sm: "w-8 h-8 text-xs",
   md: "w-10 h-10 text-sm",
   lg: "w-14 h-14 text-lg",
+  xl: "w-16 h-16 text-xl",
 };
 
 const palette = [

@@ -16,7 +16,9 @@ export function WhatsAppButton({ phone, text, size = "sm", label = false, classN
   const { t } = useTranslation();
   const num = toBDIntl(phone);
   if (!num) return null;
-  const dims = size === "md" ? "h-9 px-3" : "h-8 px-2.5";
+  const dims = label
+    ? (size === "md" ? "h-11 px-3" : "h-9 px-2.5")
+    : "h-11 w-11 p-0";
   return (
     <button
       type="button"
