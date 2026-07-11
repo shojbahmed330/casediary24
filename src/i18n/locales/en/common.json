@@ -2852,6 +2852,7 @@
       "firms": "Firms",
       "users": "Users",
       "subscriptions": "Subscriptions",
+      "paymentMethods": "Payment Methods",
       "coupons": "Coupons",
       "audit": "Audit Log"
     },
@@ -2965,6 +2966,25 @@
       "target": "Target",
       "details": "Details",
       "empty": "No audit entries"
+    },
+    "payments": {
+      "title": "Payment Methods",
+      "subtitle": "Accounts where payers send money",
+      "add": "Add new",
+      "methodType": "Type",
+      "label": "Label (payer sees this)",
+      "mobileNumber": "Mobile number",
+      "walletAddress": "Wallet address",
+      "sortOrder": "Order",
+      "active": "Active",
+      "instructions": "Instructions (optional)",
+      "method": "Method",
+      "value": "Number / Address",
+      "delete": "Delete",
+      "confirmDelete": "Delete this method?",
+      "empty": "No payment methods yet — add one using the button above",
+      "saved": "Saved",
+      "deleted": "Deleted"
     },
     "common": {
       "cancel": "Cancel",
