@@ -22,9 +22,10 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-9 px-3 text-sm",
-  md: "h-11 px-4 text-sm",
-  lg: "h-12 px-6 text-base",
+  // Phase 1 — minimum 48px hit target on md/lg for mobile comfort
+  sm: "h-10 px-3 text-[15px]",
+  md: "h-12 px-4 text-[15px]",
+  lg: "h-[52px] px-6 text-base",
 };
 
 /** Reusable Button — touch-friendly (44px+), supports loading & variants. */

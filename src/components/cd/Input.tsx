@@ -16,7 +16,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="w-full">
         {label && (
-          <label htmlFor={inputId} className="block text-[13px] font-medium text-foreground mb-1.5">
+          <label htmlFor={inputId} className="block text-[14px] font-semibold text-foreground mb-2">
             {label}
           </label>
         )}
@@ -30,10 +30,11 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             id={inputId}
             ref={ref}
             className={cn(
-              "w-full h-12 rounded-xl border bg-card px-3 text-sm text-foreground placeholder:text-muted-foreground transition-all",
+              // Phase 1 — 52px height, 16px font (iOS zoom prevention), softer radius
+              "w-full h-[52px] rounded-xl border bg-card px-4 text-base text-foreground placeholder:text-muted-foreground transition-all",
               "focus:outline-none focus:ring-2 focus:ring-ring/30 focus:border-ring",
-              leadingIcon && "pl-10",
-              trailingIcon && "pr-10",
+              leadingIcon && "pl-11",
+              trailingIcon && "pr-11",
               error ? "border-destructive" : "border-border",
               className,
             )}
@@ -46,9 +47,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           )}
         </div>
         {error ? (
-          <p className="mt-1 text-xs text-destructive">{error}</p>
+          <p className="mt-1.5 text-[13px] font-medium text-destructive">{error}</p>
         ) : helper ? (
-          <p className="mt-1 text-xs text-muted-foreground">{helper}</p>
+          <p className="mt-1.5 text-[13px] text-text-secondary">{helper}</p>
         ) : null}
       </div>
     );
