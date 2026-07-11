@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { FileText, Plus, Search, X, Download, Trash2, HardDrive, UploadCloud, AlertTriangle, Share2, FileStack, Calendar, WifiOff, MoreVertical } from "lucide-react";
+import { FileText, Plus, Search, X, Download, Trash2, HardDrive, AlertTriangle, Share2, FileStack, Calendar, WifiOff, MoreVertical } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
 import { PageHeader } from "@/components/cd/PageHeader";
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/_authenticated/documents")({
   component: DocumentsPage,
 });
 
-const QUICK_CATEGORIES = ["all", "identity", "evidence", "court_document"] as const;
+const QUICK_CATEGORIES = ["all", "identity", "evidence"] as const;
 
 function DocumentsPage() {
   const { t } = useTranslation();
@@ -48,10 +48,28 @@ function DocumentsPage() {
         title={t("documents.mgmt")}
         subtitle={t("documents.subtitle")}
         action={
-          <Button size="sm" onClick={() => setOpen(true)} aria-label={t("documents.upload.title")}>
-            <Plus className="h-4 w-4" />
-            <span className="hidden sm:inline ml-1">{t("documents.upload.title")}</span>
-          </Button>
+          <div className="flex items-center gap-1.5">
+            <Link
+              to="/documents/templates"
+              aria-label={t("documents.templates.title")}
+              title={t("documents.templates.title")}
+              className="h-10 w-10 inline-flex items-center justify-center rounded-full border border-border bg-card text-primary hover:bg-secondary active:scale-95 transition"
+            >
+              <FileStack className="h-4 w-4" />
+            </Link>
+            <Link
+              to="/documents/expiring"
+              aria-label={t("documents.expiry.title")}
+              title={t("documents.expiry.title")}
+              className="h-10 w-10 inline-flex items-center justify-center rounded-full border border-border bg-card text-accent-foreground hover:bg-secondary active:scale-95 transition"
+            >
+              <Calendar className="h-4 w-4" />
+            </Link>
+            <Button size="sm" onClick={() => setOpen(true)} aria-label={t("documents.upload.title")}>
+              <Plus className="h-4 w-4" />
+              <span className="hidden sm:inline ml-1">{t("documents.upload.title")}</span>
+            </Button>
+          </div>
         }
       />
 
@@ -67,25 +85,11 @@ function DocumentsPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-2 gap-2 mb-3">
-        <Link to="/documents/templates" className="flex items-center gap-2 bg-card border border-border rounded-xl p-3 min-h-[52px] text-sm hover:bg-secondary/30 active:scale-[0.98] transition">
-          <FileStack className="h-4 w-4 text-primary shrink-0" />
-          <span className="font-medium truncate">{t("documents.templates.title")}</span>
-        </Link>
-        <Link to="/documents/expiring" className="flex items-center gap-2 bg-card border border-border rounded-xl p-3 min-h-[52px] text-sm hover:bg-secondary/30 active:scale-[0.98] transition">
-          <Calendar className="h-4 w-4 text-accent-foreground shrink-0" />
-          <span className="font-medium truncate">{t("documents.expiry.title")}</span>
-        </Link>
-      </div>
-
-      {/* D3: tokenized bento stats with tap-to-filter */}
-      <DocsBento
+      {/* D3: compact stats strip — Total · Storage, plus Expiring badge when relevant */}
+      <DocsStatsStrip
         total={stats.data?.total ?? 0}
         storage={stats.data?.storage ?? 0}
-        clientUploads={stats.data?.clientUploads ?? 0}
         expiring={stats.data?.expiring ?? 0}
-        activeCategory={category}
-        onFilter={(c) => setCategory(c)}
       />
 
       {/* D2: sticky search + filter sheet */}
@@ -127,11 +131,6 @@ function DocumentsPage() {
         </div>
       </div>
 
-      <div className="flex items-center justify-between text-xs text-muted-foreground mb-3">
-        <span>{t("documents.resultCount", { count: rows.length })}</span>
-        <span className="opacity-70">{t(`documents.sort.${sort}`)}</span>
-      </div>
-
       {list.isLoading ? (
         <div className="flex justify-center py-12"><LoadingSpinner /></div>
       ) : rows.length === 0 ? (
@@ -157,23 +156,21 @@ function DocumentsPage() {
                     <span>·</span>
                     <span>{relativeTime(d.created_at)}</span>
                     {d.category && <><span>·</span><span>{t(`documents.filters.${d.category}`, { defaultValue: d.category })}</span></>}
-                      {d.clients?.full_name && (
-                        <>
-                          <span>·</span>
-                          <span className="truncate max-w-[140px]">{d.clients.full_name}</span>
-                        </>
-                      )}
-                    {d.uploaded_by_client && (
-                      <span className="px-1.5 h-5 inline-flex items-center rounded-full bg-accent/15 text-accent-foreground">
-                        {t("documents.badges.clientUpload")}
-                      </span>
-                    )}
-                    {d.expiry_date && (
-                      <span className="px-1.5 h-5 inline-flex items-center rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 font-semibold">
-                        {t("documents.badges.expiringIn", { days: daysUntil(d.expiry_date) })}
-                      </span>
-                    )}
                   </div>
+                  {(d.uploaded_by_client || d.expiry_date) && (
+                    <div className="flex items-center gap-1.5 mt-1 flex-wrap">
+                      {d.uploaded_by_client && (
+                        <span className="px-1.5 h-5 inline-flex items-center rounded-full bg-accent/15 text-accent-foreground text-[11px]">
+                          {t("documents.badges.clientUpload")}
+                        </span>
+                      )}
+                      {d.expiry_date && (
+                        <span className="px-1.5 h-5 inline-flex items-center rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[11px] font-semibold">
+                          {t("documents.badges.expiringIn", { days: daysUntil(d.expiry_date) })}
+                        </span>
+                      )}
+                    </div>
+                  )}
                   {d.description && <p className="text-xs text-foreground/80 mt-1 line-clamp-2">{d.description}</p>}
                   </div>
                 </button>
@@ -243,55 +240,33 @@ function DocumentsPage() {
   );
 }
 
-// D3: tokenized, dark-mode safe bento stats with tap-to-filter drilldowns
-type Tone = "primary" | "accent" | "success" | "warning";
-const TONE: Record<Tone, { bg: string; icon: string; ring: string }> = {
-  primary: { bg: "bg-primary/10", icon: "text-primary", ring: "ring-primary/40" },
-  accent: { bg: "bg-accent/15", icon: "text-accent-foreground", ring: "ring-accent/50" },
-  success: { bg: "bg-emerald-500/10 dark:bg-emerald-500/15", icon: "text-emerald-700 dark:text-emerald-400", ring: "ring-emerald-500/40" },
-  warning: { bg: "bg-amber-500/10 dark:bg-amber-500/15", icon: "text-amber-700 dark:text-amber-300", ring: "ring-amber-500/40" },
-};
-
-function DocsBento({
-  total, storage, clientUploads, expiring, activeCategory, onFilter,
-}: {
-  total: number; storage: number; clientUploads: number; expiring: number;
-  activeCategory: string; onFilter: (c: string) => void;
-}) {
+// D3: compact stats strip — a single line replacing the 4-card bento.
+function DocsStatsStrip({
+  total, storage, expiring,
+}: { total: number; storage: number; expiring: number }) {
   const { t } = useTranslation();
-  const cards: Array<{
-    tone: Tone; icon: React.ReactNode; value: string; label: string;
-    drill?: string; pulse?: boolean;
-  }> = [
-    { tone: "primary", icon: <FileText className="h-4 w-4" />, value: formatLocaleNumber(total), label: t("documents.stats.total"), drill: "all" },
-    { tone: "accent", icon: <HardDrive className="h-4 w-4" />, value: humanFileSize(storage), label: t("documents.stats.storage") },
-    { tone: "success", icon: <UploadCloud className="h-4 w-4" />, value: formatLocaleNumber(clientUploads), label: t("documents.stats.clientUploads"), drill: "uploadedByClient" },
-    { tone: "warning", icon: <AlertTriangle className="h-4 w-4" />, value: formatLocaleNumber(expiring), label: t("documents.stats.expiring"), pulse: expiring > 0 },
-  ];
-
   return (
-    <div className="grid grid-cols-2 gap-2 mb-3">
-      {cards.map((c, i) => {
-        const palette = TONE[c.tone];
-        const isActive = c.drill && activeCategory === c.drill;
-        const Wrapper: any = c.drill ? "button" : "div";
-        return (
-          <Wrapper
-            key={i}
-            onClick={c.drill ? () => onFilter(c.drill!) : undefined}
-            className={`relative text-left rounded-xl p-3 min-h-[78px] border border-border bg-card shadow-[var(--shadow-card)] transition ${
-              c.drill ? "active:scale-[0.98]" : ""
-            } ${isActive ? `ring-2 ${palette.ring}` : ""}`}
-          >
-            <div className="flex items-center gap-2">
-              <span className={`inline-flex h-7 w-7 items-center justify-center rounded-lg ${palette.bg} ${palette.icon}`}>{c.icon}</span>
-              <span className="text-[11px] leading-tight text-muted-foreground">{c.label}</span>
-              {c.pulse && <span className="ml-auto h-2 w-2 rounded-full bg-amber-500 animate-pulse" />}
-            </div>
-            <p className="text-lg font-bold text-foreground mt-1.5 tabular-nums truncate">{c.value}</p>
-          </Wrapper>
-        );
-      })}
+    <div className="flex items-center justify-between gap-2 mb-3 px-3 py-2 rounded-xl border border-border bg-card">
+      <div className="flex items-center gap-3 text-sm min-w-0">
+        <span className="inline-flex items-center gap-1.5 text-foreground">
+          <FileText className="h-3.5 w-3.5 text-primary shrink-0" />
+          <span className="font-semibold tabular-nums">{formatLocaleNumber(total)}</span>
+          <span className="text-muted-foreground text-xs">{t("documents.stats.total")}</span>
+        </span>
+        <span className="text-border">·</span>
+        <span className="inline-flex items-center gap-1.5 text-foreground min-w-0">
+          <HardDrive className="h-3.5 w-3.5 text-accent-foreground shrink-0" />
+          <span className="font-semibold tabular-nums truncate">{humanFileSize(storage)}</span>
+          <span className="text-muted-foreground text-xs hidden sm:inline">{t("documents.stats.storage")}</span>
+        </span>
+      </div>
+      {expiring > 0 && (
+        <span className="inline-flex items-center gap-1.5 px-2 h-7 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-semibold shrink-0">
+          <AlertTriangle className="h-3.5 w-3.5" />
+          <span className="tabular-nums">{formatLocaleNumber(expiring)}</span>
+          <span>{t("documents.stats.expiring")}</span>
+        </span>
+      )}
     </div>
   );
 }
