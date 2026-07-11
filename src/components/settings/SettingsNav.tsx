@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import {
   User, Shield, Bell, Languages, Building2, Gavel, CreditCard,
   MessageSquare, Globe, Crown, Download, AlertTriangle, ChevronRight, Lock,
-  Activity, Mail, KeyRound, DatabaseBackup, HelpCircle, Search, X,
+  Activity, Mail, KeyRound, DatabaseBackup, HelpCircle, Search, X, ChevronDown,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
@@ -25,7 +25,6 @@ type Row = {
 const PERSONAL: Row[] = [
   { to: "/settings/profile", icon: User, tk: "settings.nav.profile", tone: "primary" },
   { to: "/settings/security", icon: Shield, tk: "settings.nav.security", tone: "primary" },
-  { to: "/settings/two-factor", icon: KeyRound, tk: "settings.nav.twoFactor", tone: "primary" },
   { to: "/settings/notifications", icon: Bell, tk: "settings.nav.notifications", tone: "accent" },
   { to: "/settings/language", icon: Languages, tk: "settings.nav.language", tone: "accent" },
 ];
@@ -34,18 +33,24 @@ const FIRM: Row[] = [
   { to: "/settings/firm", icon: Building2, tk: "settings.nav.firmProfile", ownerOnly: true, tone: "primary" },
   { to: "/settings/cases", icon: Gavel, tk: "settings.nav.caseSettings", ownerOnly: true, tone: "primary" },
   { to: "/settings/billing", icon: CreditCard, tk: "settings.nav.billingSettings", ownerOnly: true, tone: "success" },
-  { to: "/settings/sms", icon: MessageSquare, tk: "settings.nav.smsIntegration", ownerOnly: true, tone: "accent" },
-  { to: "/settings/email-templates", icon: Mail, tk: "settings.nav.emailTemplates", ownerOnly: true, tone: "accent" },
-  { to: "/settings/audit", icon: Activity, tk: "settings.nav.auditLog", ownerOnly: true, tone: "muted" },
   { to: "/settings/portal", icon: Globe, tk: "settings.nav.portalSettings", ownerOnly: true, tone: "primary" },
 ];
 
 const ACCOUNT: Row[] = [
   { to: "/settings/subscription", icon: Crown, tk: "settings.nav.subscription", badge: "trial", tone: "accent" },
-  { to: "/settings/export", icon: Download, tk: "settings.nav.dataExport", tone: "muted" },
-  { to: "/settings/backup", icon: DatabaseBackup, tk: "settings.nav.backup", tone: "muted" },
   { to: "/help", icon: HelpCircle, tk: "settings.nav.help", tone: "primary" },
   { to: "/settings/danger", icon: AlertTriangle, tk: "settings.nav.dangerZone", badge: "danger", tone: "danger" },
+];
+
+// SS1: rarely-used / power-user rows moved under a collapsed "Advanced" group
+// to reduce first-glance decision load for non-technical lawyers.
+const ADVANCED: Row[] = [
+  { to: "/settings/two-factor", icon: KeyRound, tk: "settings.nav.twoFactor", tone: "primary" },
+  { to: "/settings/sms", icon: MessageSquare, tk: "settings.nav.smsIntegration", ownerOnly: true, tone: "accent" },
+  { to: "/settings/email-templates", icon: Mail, tk: "settings.nav.emailTemplates", ownerOnly: true, tone: "accent" },
+  { to: "/settings/audit", icon: Activity, tk: "settings.nav.auditLog", ownerOnly: true, tone: "muted" },
+  { to: "/settings/export", icon: Download, tk: "settings.nav.dataExport", tone: "muted" },
+  { to: "/settings/backup", icon: DatabaseBackup, tk: "settings.nav.backup", tone: "muted" },
 ];
 
 // S2: tokenized, dark-mode safe row icon colors
@@ -104,9 +109,14 @@ export function SettingsNav() {
   }, [query, t]);
 
   const personal = filter ? filter(PERSONAL) : PERSONAL;
-  const firm = filter ? filter(FIRM) : FIRM;
+  // SS2: for non-owners, the entire firm section is locked — hide it instead
+  // of showing rows they can never open.
+  const firmSource = isOwner ? FIRM : [];
+  const firm = filter ? filter(firmSource) : firmSource;
   const account = filter ? filter(ACCOUNT) : ACCOUNT;
-  const totalMatches = filter ? personal.length + firm.length + account.length : -1;
+  const advancedSource = isOwner ? ADVANCED : ADVANCED.filter((r) => !r.ownerOnly);
+  const advanced = filter ? filter(advancedSource) : advancedSource;
+  const totalMatches = filter ? personal.length + firm.length + account.length + advanced.length : -1;
 
   const Section = ({ title, rows }: { title: string; rows: Row[] }) => {
     if (rows.length === 0) return null;
@@ -146,6 +156,21 @@ export function SettingsNav() {
           <Section title={t("settings.section.personal")} rows={personal} />
           <Section title={t("settings.section.firm")} rows={firm} />
           <Section title={t("settings.section.account")} rows={account} />
+          {advanced.length > 0 && (
+            <details className="group" open={!!filter}>
+              <summary className="list-none flex items-center justify-between cursor-pointer min-h-[48px] px-3 rounded-xl hover:bg-muted/60">
+                <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                  {t("settings.section.advanced", { defaultValue: "উন্নত সেটিংস" })}
+                </span>
+                <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" />
+              </summary>
+              <div className="space-y-1 mt-1">
+                {advanced.map((r) => (
+                  <NavRow key={r.to} row={r} locked={Boolean(r.ownerOnly && !isOwner)} badge={renderBadge(r)} />
+                ))}
+              </div>
+            </details>
+          )}
         </nav>
       )}
     </div>
