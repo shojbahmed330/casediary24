@@ -199,18 +199,15 @@ function ProfilePage() {
             <p className="text-[11px] text-white/80 mt-2">
               {t("profile.memberSince", { defaultValue: "Member since" })} {memberSince}
             </p>
-            <div className="flex flex-wrap gap-3 mt-3 justify-center sm:justify-start text-[11px]">
-              <button type="button" onClick={() => fileRef.current?.click()} className="underline underline-offset-2 text-white/90">
-                {user?.avatar_url
-                  ? t("profile.changePhoto", { defaultValue: "Change photo" })
-                  : t("profile.uploadPhoto", { defaultValue: "Upload photo" })}
+            {user?.avatar_url && (
+              <button
+                type="button"
+                onClick={onRemoveAvatar}
+                className="inline-flex items-center gap-1 mt-3 text-[11px] text-white/80 hover:text-white underline underline-offset-2"
+              >
+                <Trash2 className="w-3 h-3" /> {t("common.actions.remove", { defaultValue: "Remove photo" })}
               </button>
-              {user?.avatar_url && (
-                <button type="button" onClick={onRemoveAvatar} className="inline-flex items-center gap-1 underline underline-offset-2 text-white/80">
-                  <Trash2 className="w-3 h-3" /> {t("common.actions.remove", { defaultValue: "Remove" })}
-                </button>
-              )}
-            </div>
+            )}
           </div>
 
           <button
@@ -223,17 +220,35 @@ function ProfilePage() {
         </div>
       </section>
 
-      {/* Stats */}
+      {/* Stats — compact single strip, same pattern as Clients / Team */}
       {firmId && (
-        <section className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <StatTile icon={Briefcase} label={t("profile.stats.cases", { defaultValue: "Cases" })}
-            value={stats?.totalCases ?? 0} hint={`${stats?.activeCases ?? 0} ${t("profile.stats.active", { defaultValue: "active" })}`} />
-          <StatTile icon={Calendar} label={t("profile.stats.hearings", { defaultValue: "Upcoming hearings" })}
-            value={stats?.upcomingHearings ?? 0} />
-          <StatTile icon={Users} label={t("profile.stats.clients", { defaultValue: "Clients" })}
-            value={stats?.totalClients ?? 0} />
-          <StatTile icon={FileText} label={t("profile.stats.documents", { defaultValue: "Documents" })}
-            value={stats?.totalDocuments ?? 0} />
+        <section className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-border bg-card text-sm flex-wrap">
+          <span className="inline-flex items-center gap-1.5 text-foreground">
+            <Briefcase className="h-3.5 w-3.5 text-primary shrink-0" />
+            <span className="font-semibold tabular-nums">{stats?.totalCases ?? 0}</span>
+            <span className="text-muted-foreground text-xs">{t("profile.stats.cases", { defaultValue: "Cases" })}</span>
+            {(stats?.activeCases ?? 0) > 0 && (
+              <span className="text-muted-foreground text-xs">· {stats!.activeCases} {t("profile.stats.active", { defaultValue: "active" })}</span>
+            )}
+          </span>
+          <span className="text-border hidden sm:inline">·</span>
+          <span className="inline-flex items-center gap-1.5 text-foreground">
+            <Calendar className="h-3.5 w-3.5 text-accent-foreground shrink-0" />
+            <span className="font-semibold tabular-nums">{stats?.upcomingHearings ?? 0}</span>
+            <span className="text-muted-foreground text-xs">{t("profile.stats.hearings", { defaultValue: "Hearings" })}</span>
+          </span>
+          <span className="text-border hidden sm:inline">·</span>
+          <span className="inline-flex items-center gap-1.5 text-foreground">
+            <Users className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <span className="font-semibold tabular-nums">{stats?.totalClients ?? 0}</span>
+            <span className="text-muted-foreground text-xs">{t("profile.stats.clients", { defaultValue: "Clients" })}</span>
+          </span>
+          <span className="text-border hidden sm:inline">·</span>
+          <span className="inline-flex items-center gap-1.5 text-foreground">
+            <FileText className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+            <span className="font-semibold tabular-nums">{stats?.totalDocuments ?? 0}</span>
+            <span className="text-muted-foreground text-xs">{t("profile.stats.documents", { defaultValue: "Docs" })}</span>
+          </span>
         </section>
       )}
 
