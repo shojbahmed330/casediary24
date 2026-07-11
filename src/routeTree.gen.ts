@@ -32,6 +32,7 @@ import { Route as ApiVapidPublicKeyRouteImport } from './routes/api/vapid-public
 import { Route as ApiSendSmsRouteImport } from './routes/api/send-sms'
 import { Route as ApiSendPushRouteImport } from './routes/api/send-push'
 import { Route as ApiSendEmailRouteImport } from './routes/api/send-email'
+import { Route as ApiOcrImageRouteImport } from './routes/api/ocr-image'
 import { Route as ApiAiChatRouteImport } from './routes/api/ai-chat'
 import { Route as AuthenticatedTeamRouteImport } from './routes/_authenticated/team'
 import { Route as AuthenticatedTasksRouteImport } from './routes/_authenticated/tasks'
@@ -202,6 +203,11 @@ const ApiSendPushRoute = ApiSendPushRouteImport.update({
 const ApiSendEmailRoute = ApiSendEmailRouteImport.update({
   id: '/api/send-email',
   path: '/api/send-email',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiOcrImageRoute = ApiOcrImageRouteImport.update({
+  id: '/api/ocr-image',
+  path: '/api/ocr-image',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAiChatRoute = ApiAiChatRouteImport.update({
@@ -558,6 +564,7 @@ export interface FileRoutesByFullPath {
   '/tasks': typeof AuthenticatedTasksRoute
   '/team': typeof AuthenticatedTeamRouteWithChildren
   '/api/ai-chat': typeof ApiAiChatRoute
+  '/api/ocr-image': typeof ApiOcrImageRoute
   '/api/send-email': typeof ApiSendEmailRoute
   '/api/send-push': typeof ApiSendPushRoute
   '/api/send-sms': typeof ApiSendSmsRoute
@@ -635,6 +642,7 @@ export interface FileRoutesByTo {
   '/tasks': typeof AuthenticatedTasksRoute
   '/team': typeof AuthenticatedTeamRouteWithChildren
   '/api/ai-chat': typeof ApiAiChatRoute
+  '/api/ocr-image': typeof ApiOcrImageRoute
   '/api/send-email': typeof ApiSendEmailRoute
   '/api/send-push': typeof ApiSendPushRoute
   '/api/send-sms': typeof ApiSendSmsRoute
@@ -718,6 +726,7 @@ export interface FileRoutesById {
   '/_authenticated/tasks': typeof AuthenticatedTasksRoute
   '/_authenticated/team': typeof AuthenticatedTeamRouteWithChildren
   '/api/ai-chat': typeof ApiAiChatRoute
+  '/api/ocr-image': typeof ApiOcrImageRoute
   '/api/send-email': typeof ApiSendEmailRoute
   '/api/send-push': typeof ApiSendPushRoute
   '/api/send-sms': typeof ApiSendSmsRoute
@@ -802,6 +811,7 @@ export interface FileRouteTypes {
     | '/tasks'
     | '/team'
     | '/api/ai-chat'
+    | '/api/ocr-image'
     | '/api/send-email'
     | '/api/send-push'
     | '/api/send-sms'
@@ -879,6 +889,7 @@ export interface FileRouteTypes {
     | '/tasks'
     | '/team'
     | '/api/ai-chat'
+    | '/api/ocr-image'
     | '/api/send-email'
     | '/api/send-push'
     | '/api/send-sms'
@@ -961,6 +972,7 @@ export interface FileRouteTypes {
     | '/_authenticated/tasks'
     | '/_authenticated/team'
     | '/api/ai-chat'
+    | '/api/ocr-image'
     | '/api/send-email'
     | '/api/send-push'
     | '/api/send-sms'
@@ -1031,6 +1043,7 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   VerifyEmailRoute: typeof VerifyEmailRoute
   ApiAiChatRoute: typeof ApiAiChatRoute
+  ApiOcrImageRoute: typeof ApiOcrImageRoute
   ApiSendEmailRoute: typeof ApiSendEmailRoute
   ApiSendPushRoute: typeof ApiSendPushRoute
   ApiSendSmsRoute: typeof ApiSendSmsRoute
@@ -1201,6 +1214,13 @@ declare module '@tanstack/react-router' {
       path: '/api/send-email'
       fullPath: '/api/send-email'
       preLoaderRoute: typeof ApiSendEmailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/ocr-image': {
+      id: '/api/ocr-image'
+      path: '/api/ocr-image'
+      fullPath: '/api/ocr-image'
+      preLoaderRoute: typeof ApiOcrImageRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/ai-chat': {
@@ -1901,6 +1921,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   VerifyEmailRoute: VerifyEmailRoute,
   ApiAiChatRoute: ApiAiChatRoute,
+  ApiOcrImageRoute: ApiOcrImageRoute,
   ApiSendEmailRoute: ApiSendEmailRoute,
   ApiSendPushRoute: ApiSendPushRoute,
   ApiSendSmsRoute: ApiSendSmsRoute,

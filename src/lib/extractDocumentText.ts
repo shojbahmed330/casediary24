@@ -45,6 +45,35 @@ async function extractText(file: File): Promise<string> {
   return (await file.text()).trim();
 }
 
+async function fileToDataUrl(file: File): Promise<string> {
+  const buf = await file.arrayBuffer();
+  const bytes = new Uint8Array(buf);
+  let bin = "";
+  const CHUNK = 0x8000;
+  for (let i = 0; i < bytes.length; i += CHUNK) {
+    bin += String.fromCharCode(...bytes.subarray(i, i + CHUNK));
+  }
+  const b64 = typeof btoa !== "undefined" ? btoa(bin) : Buffer.from(bin, "binary").toString("base64");
+  const mime = file.type || "image/png";
+  return `data:${mime};base64,${b64}`;
+}
+
+async function extractImage(file: File): Promise<string> {
+  const dataUrl = await fileToDataUrl(file);
+  const res = await fetch("/api/ocr-image", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ dataUrl, name: file.name }),
+  });
+  const raw = await res.text();
+  let json: { text?: string; error?: string } = {};
+  try { json = JSON.parse(raw); } catch { /* provider returned non-JSON */ }
+  if (!res.ok) throw new Error(json.error ?? raw ?? `HTTP ${res.status}`);
+  const text = (json.text ?? "").trim();
+  if (!text) return `[Image attached: ${file.name} — no readable text detected.]`;
+  return `[Image OCR: ${file.name}]\n${text}`;
+}
+
 export async function extractDocumentText(file: File): Promise<ExtractedDoc> {
   const name = file.name;
   const lower = name.toLowerCase();
@@ -65,7 +94,7 @@ export async function extractDocumentText(file: File): Promise<ExtractedDoc> {
     ) {
       text = await extractText(file);
     } else if (type.startsWith("image/")) {
-      text = `[Image attached: ${name} — text extraction not available for images on this model.]`;
+      text = await extractImage(file);
     } else {
       throw new Error(`Unsupported file type: ${type || lower}`);
     }
