@@ -13,14 +13,6 @@ import {
   type NavItem,
 } from "./navItems";
 
-/** Bangla fallbacks for group headings (Phase 6 will migrate to locales) */
-const GROUP_FALLBACK: Record<string, string> = {
-  "nav.groups.daily":       "দৈনিক কাজ",
-  "nav.groups.clientCase":  "ক্লায়েন্ট ও মামলা",
-  "nav.groups.docsBilling": "নথি ও বিলিং",
-  "nav.groups.reportsTeam": "রিপোর্ট ও টিম",
-};
-
 function NavLink({ item, active, badge = 0 }: { item: NavItem; active: boolean; badge?: number }) {
   const { t } = useTranslation();
   const Icon = item.icon;
@@ -62,8 +54,7 @@ export function Sidebar({ onQuickAdd }: { onQuickAdd?: () => void } = {}) {
   const { t } = useTranslation();
   const { data: badges } = useNavBadges();
   const { isSuperAdmin } = useSuperAdmin();
-  const groupLabel = (k: string) =>
-    t(k, { defaultValue: GROUP_FALLBACK[k] ?? k });
+  const groupLabel = (k: string) => t(k);
 
   return (
     <aside className="hidden md:flex fixed left-0 top-0 bottom-0 w-[260px] bg-gradient-to-b from-primary to-primary-dark flex-col z-40">

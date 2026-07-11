@@ -120,7 +120,25 @@
     "ai": "Asistente IA",
     "settings": "Ajustes",
     "more": "Más",
-    "logout": "Cerrar sesión"
+    "logout": "Cerrar sesión",
+    "groups": {
+      "daily": "Trabajo diario",
+      "clientCase": "Clientes y casos",
+      "docsBilling": "Documentos y facturación",
+      "reportsTeam": "Informes y equipo",
+      "finance": "Casos y facturación",
+      "tools": "Herramientas"
+    },
+    "desc": {
+      "calendar": "Audiencias y fechas",
+      "tasks": "Lista de tareas",
+      "documents": "Archivos y documentos",
+      "billing": "Facturas y pagos",
+      "reports": "Informes y análisis",
+      "ai": "Asistente IA",
+      "team": "Equipo y permisos",
+      "settings": "Ajustes"
+    }
   },
   "landing": {
     "heroTitle": "La forma inteligente de gestionar tu bufete",

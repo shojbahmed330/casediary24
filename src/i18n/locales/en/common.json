@@ -120,7 +120,25 @@
     "ai": "AI Assistant",
     "settings": "Settings",
     "more": "More",
-    "logout": "Log out"
+    "logout": "Log out",
+    "groups": {
+      "daily": "Daily work",
+      "clientCase": "Clients & cases",
+      "docsBilling": "Documents & billing",
+      "reportsTeam": "Reports & team",
+      "finance": "Cases & billing",
+      "tools": "Tools"
+    },
+    "desc": {
+      "calendar": "Hearings & dates",
+      "tasks": "Task list",
+      "documents": "Files & docs",
+      "billing": "Invoices & payments",
+      "reports": "Reports & analytics",
+      "ai": "AI assistant",
+      "team": "Team & permissions",
+      "settings": "Settings"
+    }
   },
   "landing": {
     "heroTitle": "The smart way to run your law firm",

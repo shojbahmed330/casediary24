@@ -120,7 +120,25 @@
     "ai": "KI-Assistent",
     "settings": "Einstellungen",
     "more": "Mehr",
-    "logout": "Abmelden"
+    "logout": "Abmelden",
+    "groups": {
+      "daily": "Tägliche Arbeit",
+      "clientCase": "Mandanten & Fälle",
+      "docsBilling": "Dokumente & Abrechnung",
+      "reportsTeam": "Berichte & Team",
+      "finance": "Fälle & Abrechnung",
+      "tools": "Werkzeuge"
+    },
+    "desc": {
+      "calendar": "Termine & Verhandlungen",
+      "tasks": "Aufgabenliste",
+      "documents": "Dateien & Dokumente",
+      "billing": "Rechnungen & Zahlungen",
+      "reports": "Berichte & Analysen",
+      "ai": "KI-Assistent",
+      "team": "Team & Berechtigungen",
+      "settings": "Einstellungen"
+    }
   },
   "landing": {
     "heroTitle": "Die intelligente Art, Ihre Kanzlei zu führen",
