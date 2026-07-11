@@ -27,7 +27,30 @@ export async function createNotification(input: CreateNotificationInput) {
       action_url: input.actionUrl ?? null,
       metadata: input.metadata ?? {},
     });
+    // Fire-and-forget: deliver a web-push to the recipient's devices.
+    void dispatchPush(input).catch(() => {});
   } catch {
     // fire-and-forget
   }
+}
+
+async function dispatchPush(input: CreateNotificationInput) {
+  const { data } = await supabase.auth.getSession();
+  const token = data.session?.access_token;
+  if (!token) return;
+  await fetch("/api/send-push", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({
+      recipientId: input.recipientId,
+      title: input.title,
+      body: input.body,
+      url: input.actionUrl ?? "/dashboard",
+      tag: input.entityId ?? input.type,
+    }),
+    keepalive: true,
+  });
 }

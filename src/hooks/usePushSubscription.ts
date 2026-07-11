@@ -31,9 +31,21 @@ export function usePushSubscription() {
       let auth: string | null = null;
 
       // Prefer firm-scoped VAPID key set in Settings → Notifications.
-      // Falls back to the build-time env var.
+      // Falls back to the server-provided key, then to the build-time env var.
       const stored = typeof window !== "undefined" ? window.localStorage.getItem("vapid_public_key") ?? "" : "";
-      const vapid = stored || (import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined) || "";
+      let vapid = stored || (import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined) || "";
+      if (!vapid) {
+        try {
+          const res = await fetch("/api/vapid-public-key");
+          if (res.ok) {
+            const j = (await res.json()) as { publicKey?: string };
+            if (j.publicKey) {
+              vapid = j.publicKey;
+              try { window.localStorage.setItem("vapid_public_key", vapid); } catch { /* ignore */ }
+            }
+          }
+        } catch { /* ignore */ }
+      }
       if (reg && vapid) {
         try {
           const sub = await reg.pushManager.subscribe({

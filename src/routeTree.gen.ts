@@ -28,6 +28,8 @@ import { Route as PortalLoginRouteImport } from './routes/portal.login'
 import { Route as PortalAppRouteImport } from './routes/portal._app'
 import { Route as JoinTokenRouteImport } from './routes/join.$token'
 import { Route as InvoiceTokenRouteImport } from './routes/invoice.$token'
+import { Route as ApiVapidPublicKeyRouteImport } from './routes/api/vapid-public-key'
+import { Route as ApiSendPushRouteImport } from './routes/api/send-push'
 import { Route as ApiSendEmailRouteImport } from './routes/api/send-email'
 import { Route as ApiAiChatRouteImport } from './routes/api/ai-chat'
 import { Route as AuthenticatedTeamRouteImport } from './routes/_authenticated/team'
@@ -179,6 +181,16 @@ const JoinTokenRoute = JoinTokenRouteImport.update({
 const InvoiceTokenRoute = InvoiceTokenRouteImport.update({
   id: '/invoice/$token',
   path: '/invoice/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiVapidPublicKeyRoute = ApiVapidPublicKeyRouteImport.update({
+  id: '/api/vapid-public-key',
+  path: '/api/vapid-public-key',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSendPushRoute = ApiSendPushRouteImport.update({
+  id: '/api/send-push',
+  path: '/api/send-push',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiSendEmailRoute = ApiSendEmailRouteImport.update({
@@ -541,6 +553,8 @@ export interface FileRoutesByFullPath {
   '/team': typeof AuthenticatedTeamRouteWithChildren
   '/api/ai-chat': typeof ApiAiChatRoute
   '/api/send-email': typeof ApiSendEmailRoute
+  '/api/send-push': typeof ApiSendPushRoute
+  '/api/vapid-public-key': typeof ApiVapidPublicKeyRoute
   '/invoice/$token': typeof InvoiceTokenRoute
   '/join/$token': typeof JoinTokenRoute
   '/portal/login': typeof PortalLoginRoute
@@ -615,6 +629,8 @@ export interface FileRoutesByTo {
   '/team': typeof AuthenticatedTeamRouteWithChildren
   '/api/ai-chat': typeof ApiAiChatRoute
   '/api/send-email': typeof ApiSendEmailRoute
+  '/api/send-push': typeof ApiSendPushRoute
+  '/api/vapid-public-key': typeof ApiVapidPublicKeyRoute
   '/invoice/$token': typeof InvoiceTokenRoute
   '/join/$token': typeof JoinTokenRoute
   '/portal': typeof PortalIndexRoute
@@ -695,6 +711,8 @@ export interface FileRoutesById {
   '/_authenticated/team': typeof AuthenticatedTeamRouteWithChildren
   '/api/ai-chat': typeof ApiAiChatRoute
   '/api/send-email': typeof ApiSendEmailRoute
+  '/api/send-push': typeof ApiSendPushRoute
+  '/api/vapid-public-key': typeof ApiVapidPublicKeyRoute
   '/invoice/$token': typeof InvoiceTokenRoute
   '/join/$token': typeof JoinTokenRoute
   '/portal/_app': typeof PortalAppRouteWithChildren
@@ -776,6 +794,8 @@ export interface FileRouteTypes {
     | '/team'
     | '/api/ai-chat'
     | '/api/send-email'
+    | '/api/send-push'
+    | '/api/vapid-public-key'
     | '/invoice/$token'
     | '/join/$token'
     | '/portal/login'
@@ -850,6 +870,8 @@ export interface FileRouteTypes {
     | '/team'
     | '/api/ai-chat'
     | '/api/send-email'
+    | '/api/send-push'
+    | '/api/vapid-public-key'
     | '/invoice/$token'
     | '/join/$token'
     | '/portal'
@@ -929,6 +951,8 @@ export interface FileRouteTypes {
     | '/_authenticated/team'
     | '/api/ai-chat'
     | '/api/send-email'
+    | '/api/send-push'
+    | '/api/vapid-public-key'
     | '/invoice/$token'
     | '/join/$token'
     | '/portal/_app'
@@ -996,6 +1020,8 @@ export interface RootRouteChildren {
   VerifyEmailRoute: typeof VerifyEmailRoute
   ApiAiChatRoute: typeof ApiAiChatRoute
   ApiSendEmailRoute: typeof ApiSendEmailRoute
+  ApiSendPushRoute: typeof ApiSendPushRoute
+  ApiVapidPublicKeyRoute: typeof ApiVapidPublicKeyRoute
   InvoiceTokenRoute: typeof InvoiceTokenRoute
   JoinTokenRoute: typeof JoinTokenRoute
   SharedTokenRoute: typeof SharedTokenRoute
@@ -1134,6 +1160,20 @@ declare module '@tanstack/react-router' {
       path: '/invoice/$token'
       fullPath: '/invoice/$token'
       preLoaderRoute: typeof InvoiceTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/vapid-public-key': {
+      id: '/api/vapid-public-key'
+      path: '/api/vapid-public-key'
+      fullPath: '/api/vapid-public-key'
+      preLoaderRoute: typeof ApiVapidPublicKeyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/send-push': {
+      id: '/api/send-push'
+      path: '/api/send-push'
+      fullPath: '/api/send-push'
+      preLoaderRoute: typeof ApiSendPushRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/send-email': {
@@ -1842,6 +1882,8 @@ const rootRouteChildren: RootRouteChildren = {
   VerifyEmailRoute: VerifyEmailRoute,
   ApiAiChatRoute: ApiAiChatRoute,
   ApiSendEmailRoute: ApiSendEmailRoute,
+  ApiSendPushRoute: ApiSendPushRoute,
+  ApiVapidPublicKeyRoute: ApiVapidPublicKeyRoute,
   InvoiceTokenRoute: InvoiceTokenRoute,
   JoinTokenRoute: JoinTokenRoute,
   SharedTokenRoute: SharedTokenRoute,
