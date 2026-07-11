@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, useNavigate, useParams, Link } from "@tanstack/react-router";
-import { ArrowLeft, Edit, Plus, Calendar, FileText, Users, Activity, Pin, Trash2, CheckCircle2, Clock, Sparkles, Info, ListChecks, StickyNote, GitBranch } from "lucide-react";
+import { ArrowLeft, Edit, Plus, Calendar, FileText, Users, Activity, Pin, Trash2, CheckCircle2, Clock, Sparkles, Info, ListChecks, StickyNote, GitBranch, ChevronDown, CalendarClock } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -93,9 +93,35 @@ function CaseDetailPage() {
         <Stat label={t("cases.stats.docs")} value={summary.document_count} />
       </div>
 
-      <div className="grid grid-cols-2 gap-2 mt-3">
-        <Button size="sm" onClick={() => setHearingOpen(true)}><Plus className="h-4 w-4" />{t("cases.actions.addHearing")}</Button>
-        <Button size="sm" variant="ghost" onClick={() => setStatusOpen(true)}>{t("cases.actions.changeStatus")}</Button>
+      {/* CD1: Priority "Next Hearing" hero — most-asked info visible without scrolling */}
+      {summary.next_hearing ? (
+        <div className="mx-2 mt-3 rounded-2xl border border-accent/40 bg-accent/10 p-3 flex items-center gap-3">
+          <div className="h-12 w-12 shrink-0 rounded-xl bg-accent/20 text-accent-foreground flex items-center justify-center">
+            <CalendarClock className="h-6 w-6" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="text-[11px] uppercase tracking-wide text-text-secondary">{t("cases.stats.next")}</p>
+            <p className="font-semibold text-foreground truncate">{formatLocaleDate(summary.next_hearing.date)}</p>
+          </div>
+          <Button size="sm" variant="ghost" onClick={() => setHearingOpen(true)}>
+            <Plus className="h-4 w-4" />
+          </Button>
+        </div>
+      ) : (
+        <div className="mx-2 mt-3">
+          <Button fullWidth onClick={() => setHearingOpen(true)}>
+            <Plus className="h-4 w-4" />{t("cases.actions.addHearing")}
+          </Button>
+        </div>
+      )}
+
+      <div className="grid grid-cols-2 gap-2 mt-2 mx-2">
+        <Button size="sm" variant="ghost" onClick={() => setHearingOpen(true)}>
+          <Plus className="h-4 w-4" />{t("cases.actions.addHearing")}
+        </Button>
+        <Button size="sm" variant="ghost" onClick={() => setStatusOpen(true)}>
+          {t("cases.actions.changeStatus")}
+        </Button>
       </div>
 
       <Tabs defaultValue="overview" className="mt-4">
@@ -123,16 +149,25 @@ function CaseDetailPage() {
         </TabsList>
 
         <TabsContent value="overview" className="mt-3 space-y-3">
+          {/* CD2: Key facts only, up front. Full details collapsed. */}
           <Card>
             <h4 className="font-semibold text-sm mb-2">{t("cases.detail.details")}</h4>
             <Row label={t("cases.form.type")} value={c.case_type ? (t(`cases.types.${c.case_type}`) as string) : "—"} />
             <Row label={t("cases.form.court")} value={c.court_name ?? "—"} />
-            <Row label={t("cases.form.bench")} value={c.bench_number ?? "—"} />
             <Row label={t("cases.form.judge")} value={c.judge_name ?? "—"} />
-            <Row label={t("cases.form.actSection")} value={c.act_section ?? "—"} />
             <Row label={t("cases.form.filingDate")} value={c.filing_date ? formatLocaleDate(c.filing_date) : "—"} />
-            <Row label={t("cases.form.oppositeParty")} value={c.opposite_party ?? "—"} />
-            <Row label={t("cases.form.oppositeLawyer")} value={c.opposite_lawyer ?? "—"} />
+            <details className="group mt-2">
+              <summary className="list-none flex items-center justify-between cursor-pointer py-2 text-xs font-medium text-primary min-h-[44px]">
+                <span>{t("cases.detail.showMore", { defaultValue: "আরও বিবরণ" })}</span>
+                <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
+              </summary>
+              <div className="pt-1">
+                <Row label={t("cases.form.bench")} value={c.bench_number ?? "—"} />
+                <Row label={t("cases.form.actSection")} value={c.act_section ?? "—"} />
+                <Row label={t("cases.form.oppositeParty")} value={c.opposite_party ?? "—"} />
+                <Row label={t("cases.form.oppositeLawyer")} value={c.opposite_lawyer ?? "—"} />
+              </div>
+            </details>
           </Card>
           {c.clients && (
             <Card>
