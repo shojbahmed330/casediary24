@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Plus, Search, Users, X, WifiOff, MousePointerSquareDashed } from "lucide-react";
+import { Plus, Search, Users, X, WifiOff, MousePointerSquareDashed, Briefcase, AlertCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { PageHeader } from "@/components/cd/PageHeader";
 import { LoadingSpinner } from "@/components/cd/LoadingSpinner";
@@ -72,11 +72,34 @@ function ClientsListPage() {
         body={t("coach.clients.body", { defaultValue: "Phone, address and linked cases together. Use the ➕ button to add a new client." })}
       />
 
-      {/* CL5: stat bento — tap drilldowns filter the list */}
-      <div className="grid grid-cols-3 gap-2 mb-3">
-        <StatBox label={t("clients.stats.total")} value={stats.data?.total ?? 0} onClick={() => setFilter("all")} active={filter === "all"} />
-        <StatBox label={t("clients.stats.activeCases")} value={stats.data?.activeCases ?? 0} onClick={() => setFilter("active")} active={filter === "active"} />
-        <StatBox label={t("clients.stats.dues")} value={stats.data?.dues ?? 0} />
+      {/* CL5: compact stats strip — tap Total/Active to filter, Dues shown only when > 0 */}
+      <div className="flex items-center justify-between gap-2 mb-3 px-3 py-2 rounded-xl border border-border bg-card">
+        <div className="flex items-center gap-3 text-sm min-w-0">
+          <button
+            onClick={() => setFilter("all")}
+            className={`inline-flex items-center gap-1.5 rounded-md px-1 -mx-1 transition ${filter === "all" ? "text-primary" : "text-foreground"}`}
+          >
+            <Users className="h-3.5 w-3.5 text-primary shrink-0" />
+            <span className="font-semibold tabular-nums">{formatLocaleNumber(stats.data?.total ?? 0)}</span>
+            <span className="text-muted-foreground text-xs">{t("clients.stats.total")}</span>
+          </button>
+          <span className="text-border">·</span>
+          <button
+            onClick={() => setFilter("active")}
+            className={`inline-flex items-center gap-1.5 rounded-md px-1 -mx-1 transition ${filter === "active" ? "text-primary" : "text-foreground"}`}
+          >
+            <Briefcase className="h-3.5 w-3.5 text-accent-foreground shrink-0" />
+            <span className="font-semibold tabular-nums">{formatLocaleNumber(stats.data?.activeCases ?? 0)}</span>
+            <span className="text-muted-foreground text-xs hidden sm:inline">{t("clients.stats.activeCases")}</span>
+          </button>
+        </div>
+        {(stats.data?.dues ?? 0) > 0 && (
+          <span className="inline-flex items-center gap-1.5 px-2 h-7 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-semibold shrink-0">
+            <AlertCircle className="h-3.5 w-3.5" />
+            <span className="tabular-nums">{formatLocaleNumber(stats.data?.dues ?? 0)}</span>
+            <span>{t("clients.stats.dues")}</span>
+          </span>
+        )}
       </div>
 
       {/* CL3: sticky search + CL4: filter sheet */}
@@ -113,20 +136,16 @@ function ClientsListPage() {
         </div>
       </div>
 
-      <div className="flex items-center justify-between text-xs text-text-secondary mb-3">
-        <span>{formatLocaleNumber(rows.length)} {t("clients.title")}</span>
-        {selectable && (
+      {selectable && (
+        <div className="flex items-center justify-between text-xs mb-3">
+          <span className="text-muted-foreground flex items-center gap-1">
+            <MousePointerSquareDashed className="h-3 w-3" />
+            {t("clients.bulkHint", { defaultValue: "Tap clients to select." })}
+          </span>
           <button onClick={() => setSelectedIds([])} className="text-primary font-semibold">
             {t("common.clear", { defaultValue: "Clear" })} ({selectedIds.length})
           </button>
-        )}
-      </div>
-
-      {selectable && (
-        <p className="text-[11px] text-muted-foreground mb-2 flex items-center gap-1">
-          <MousePointerSquareDashed className="h-3 w-3" />
-          {t("clients.bulkHint", { defaultValue: "Tap clients to select. Long-press to start." })}
-        </p>
+        </div>
       )}
 
       {/* List */}
