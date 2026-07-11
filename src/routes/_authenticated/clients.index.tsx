@@ -66,6 +66,12 @@ function ClientsListPage() {
         </div>
       )}
 
+      <FirstRunTip
+        id="clients-intro-v1"
+        title={t("coach.clients.title", { defaultValue: "All client info in one place" })}
+        body={t("coach.clients.body", { defaultValue: "Phone, address and linked cases together. Use the ➕ button to add a new client." })}
+      />
+
       {/* CL5: stat bento — tap drilldowns filter the list */}
       <div className="grid grid-cols-3 gap-2 mb-3">
         <StatBox label={t("clients.stats.total")} value={stats.data?.total ?? 0} onClick={() => setFilter("all")} active={filter === "all"} />
