@@ -184,6 +184,20 @@ a[href*="lovable.dev"][target="_blank"] {
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.551 0.027 264.364);
+  /* Dark equivalents for Phase 1 tokens */
+  --success: oklch(0.72 0.16 145);
+  --success-foreground: oklch(0.15 0.03 145);
+  --success-soft: oklch(0.28 0.06 145);
+  --warning: oklch(0.78 0.15 70);
+  --warning-foreground: oklch(0.18 0.05 70);
+  --warning-soft: oklch(0.28 0.06 70);
+  --destructive-soft: oklch(0.30 0.07 27);
+  --info: oklch(0.72 0.14 235);
+  --info-foreground: oklch(0.15 0.03 235);
+  --info-soft: oklch(0.28 0.06 235);
+  --text-secondary: oklch(0.78 0.03 255);
+  --primary-soft: oklch(0.24 0.05 260);
+  --accent-soft: oklch(0.30 0.06 85);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
