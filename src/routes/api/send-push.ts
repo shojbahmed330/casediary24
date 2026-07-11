@@ -99,10 +99,11 @@ export const Route = createFileRoute("/api/send-push")({
             .map(async (s) => {
               const sub: PushSubscription = {
                 endpoint: s.endpoint!,
+                expirationTime: null,
                 keys: { p256dh: s.p256dh!, auth: s.auth! },
               };
               const payload = await buildPushPayload(message, sub, vapid);
-              const res = await fetch(sub.endpoint, payload);
+              const res = await fetch(sub.endpoint, payload as unknown as RequestInit);
               if (res.status === 404 || res.status === 410) {
                 // Endpoint gone — clean up.
                 await sb.from("push_subscriptions").delete().eq("endpoint", sub.endpoint);
