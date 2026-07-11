@@ -91,7 +91,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-background">
       <SafeChrome><LayoutDataBridge /></SafeChrome>
       <SafeChrome><BrowserPushBridge /></SafeChrome>
-      <SafeChrome><Sidebar /></SafeChrome>
+      <SafeChrome><Sidebar onQuickAdd={() => setQuickAddOpen(true)} /></SafeChrome>
       <div className="md:ml-[260px] flex flex-col min-h-screen">
         <SafeChrome><MobileHeader onBellClick={() => setNotifOpen(true)} /></SafeChrome>
         <SafeChrome><DesktopHeader onBellClick={() => setNotifOpen(true)} /></SafeChrome>
