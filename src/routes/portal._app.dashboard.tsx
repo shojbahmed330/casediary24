@@ -42,10 +42,11 @@ function PortalDashboard() {
   return (
     <PortalLayout title={t("portal.nav.home")}>
       <div className="space-y-4 p-4">
-        <div className="rounded-2xl bg-gradient-to-br from-[#1B3A6B] to-[#0F2447] p-5 text-white">
-          <h2 className="text-lg font-semibold">{t("portal.dashboard.greeting", { name: client?.clientName })}</h2>
-          <p className="mt-1 text-sm text-white/80">{client?.firmName}</p>
-          <p className="mt-3 text-xs text-white/70">{new Date().toLocaleDateString(i18n.language)}</p>
+        <div className="px-1">
+          <h2 className="text-[20px] font-bold text-[#1B3A6B] leading-tight">
+            {t("portal.dashboard.greeting", { name: client?.clientName })}
+          </h2>
+          <p className="mt-1 text-[13px] text-slate-500">{client?.firmName}</p>
         </div>
 
         {next ? (
@@ -75,12 +76,18 @@ function PortalDashboard() {
 
         <button
           onClick={() => setUploadOpen(true)}
-          className="flex w-full items-center gap-4 rounded-2xl border-2 border-[#C9A84C] bg-[#C9A84C]/10 p-4 text-left"
+          className="flex w-full items-center gap-4 rounded-2xl border border-[#C9A84C]/50 bg-white p-4 text-left active:scale-[0.99] transition-transform"
         >
-          <Upload className="h-8 w-8 text-[#C9A84C]" />
-          <div>
-            <div className="text-base font-semibold text-[#1B3A6B]">{t("portal.dashboard.uploadDoc")}</div>
-            <div className="text-xs text-slate-600">{t("portal.dashboard.uploadHint")}</div>
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#C9A84C]/15 text-[#C9A84C]">
+            <Upload className="h-6 w-6" strokeWidth={2.2} />
+          </div>
+          <div className="min-w-0">
+            <div className="text-[15px] font-semibold text-[#1B3A6B] leading-tight">
+              {t("portal.dashboard.uploadDoc")}
+            </div>
+            <div className="mt-0.5 text-[12px] text-slate-500 leading-snug">
+              {t("portal.dashboard.uploadHint")}
+            </div>
           </div>
         </button>
 

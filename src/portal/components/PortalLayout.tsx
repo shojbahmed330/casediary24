@@ -71,7 +71,10 @@ export function PortalLayout({ children, title }: { children: ReactNode; title?:
 
       <main className="flex-1">{children}</main>
 
-      <nav className="fixed inset-x-0 bottom-0 z-30 flex h-16 items-stretch border-t border-slate-200 bg-white">
+      <nav
+        className="fixed inset-x-0 bottom-0 z-30 flex items-stretch border-t border-slate-200 bg-white"
+        style={{ height: "64px", paddingBottom: "env(safe-area-inset-bottom)" }}
+      >
         {NAV.map((n) => {
           const active = location.pathname === n.to || location.pathname.startsWith(n.to + "/");
           const Icon = n.icon;
@@ -79,13 +82,13 @@ export function PortalLayout({ children, title }: { children: ReactNode; title?:
             <Link
               key={n.to}
               to={n.to}
-              className={`relative flex flex-1 flex-col items-center justify-center gap-1 text-[11px] ${
+              className={`relative flex flex-1 flex-col items-center justify-center gap-1 min-h-[56px] text-[11px] font-medium transition-colors ${
                 active ? "text-[#1B3A6B]" : "text-slate-500"
               }`}
             >
-              <Icon className="h-5 w-5" />
-              <span>{t(n.key)}</span>
-              {active && <span className="absolute bottom-1 h-1 w-1 rounded-full bg-[#C9A84C]" />}
+              <Icon className="h-6 w-6" strokeWidth={active ? 2.4 : 2} />
+              <span className={active ? "font-semibold" : ""}>{t(n.key)}</span>
+              {active && <span className="absolute top-1 h-1 w-6 rounded-full bg-[#C9A84C]" />}
             </Link>
           );
         })}
