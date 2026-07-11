@@ -101,9 +101,10 @@ function CalendarPage() {
         >
           <Bell className="h-5 w-5" />
         </button>
+        {/* CAL-S1: Sync is a one-time setup — hide on mobile, keep on tablet/desktop. */}
         <button
           onClick={() => setSyncOpen(true)}
-          className="h-11 w-11 rounded-lg hover:bg-secondary flex items-center justify-center text-primary"
+          className="hidden md:inline-flex h-11 w-11 rounded-lg hover:bg-secondary items-center justify-center text-primary"
           aria-label={t("calendar.sync.title", { defaultValue: "Sync" })}
         >
           <CalendarPlus className="h-5 w-5" />
@@ -118,9 +119,9 @@ function CalendarPage() {
         <StatBox tone="warning" label={t("calendar.stats.adjourned")} value={stats?.adjourned ?? 0} />
       </div>
 
-      {/* CAL4: bumped view switcher to 44px touch targets */}
+      {/* CAL-V1: default view (Agenda on mobile) visually leads; other two are secondary. */}
       <div className="flex items-center gap-1 rounded-full bg-secondary p-1">
-        {(["monthly", "weekly", "agenda"] as View[]).map((v) => (
+        {(["agenda", "monthly", "weekly"] as View[]).map((v) => (
           <button
             key={v}
             onClick={() => setView(v)}
@@ -132,6 +133,13 @@ function CalendarPage() {
             {t(`calendar.views.${v}`)}
           </button>
         ))}
+        <button
+          onClick={() => setSyncOpen(true)}
+          className="md:hidden ml-1 h-11 w-11 rounded-full inline-flex items-center justify-center text-muted-foreground hover:bg-card"
+          aria-label={t("calendar.sync.title", { defaultValue: "Sync" })}
+        >
+          <CalendarPlus className="h-4 w-4" />
+        </button>
       </div>
 
       {/* Body */}
