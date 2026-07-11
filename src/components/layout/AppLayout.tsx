@@ -2,6 +2,7 @@ import { Component, useEffect, useState, type ErrorInfo, type ReactNode } from "
 import { Sidebar } from "./Sidebar";
 import { BottomNav } from "./BottomNav";
 import { MoreSheet } from "./MoreSheet";
+import { QuickAddSheet } from "./QuickAddSheet";
 import { MobileHeader } from "./MobileHeader";
 import { DesktopHeader } from "./DesktopHeader";
 import { HearingReminderBanner } from "@/components/notifications/HearingReminderBanner";
@@ -82,6 +83,7 @@ function BrowserPushBridge() {
 /** Wrapper for all authenticated pages — provides sidebar + bottom nav shell. */
 export function AppLayout({ children }: { children: ReactNode }) {
   const [moreOpen, setMoreOpen] = useState(false);
+  const [quickAddOpen, setQuickAddOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const { open: searchOpen, setOpen: setSearchOpen } = useGlobalSearch();
 
@@ -89,7 +91,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-background">
       <SafeChrome><LayoutDataBridge /></SafeChrome>
       <SafeChrome><BrowserPushBridge /></SafeChrome>
-      <SafeChrome><Sidebar /></SafeChrome>
+      <SafeChrome><Sidebar onQuickAdd={() => setQuickAddOpen(true)} /></SafeChrome>
       <div className="md:ml-[260px] flex flex-col min-h-screen">
         <SafeChrome><MobileHeader onBellClick={() => setNotifOpen(true)} /></SafeChrome>
         <SafeChrome><DesktopHeader onBellClick={() => setNotifOpen(true)} /></SafeChrome>
@@ -104,10 +106,16 @@ export function AppLayout({ children }: { children: ReactNode }) {
           <ErrorBoundary>{children}</ErrorBoundary>
         </main>
       </div>
-      <SafeChrome><BottomNav onMoreClick={() => setMoreOpen(true)} /></SafeChrome>
+      <SafeChrome>
+        <BottomNav
+          onMoreClick={() => setMoreOpen(true)}
+          onFabClick={() => setQuickAddOpen(true)}
+        />
+      </SafeChrome>
       <SafeChrome><AISpeedDialFab /></SafeChrome>
       <SafeChrome><ScrollToTop /></SafeChrome>
       <SafeChrome><MoreSheet open={moreOpen} onClose={() => setMoreOpen(false)} /></SafeChrome>
+      <SafeChrome><QuickAddSheet open={quickAddOpen} onClose={() => setQuickAddOpen(false)} /></SafeChrome>
       <SafeChrome><NotificationCenter open={notifOpen} onClose={() => setNotifOpen(false)} /></SafeChrome>
       <SafeChrome><PushPermissionSheet /></SafeChrome>
       <SafeChrome><InstallBanner /></SafeChrome>
