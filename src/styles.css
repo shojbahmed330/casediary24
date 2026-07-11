@@ -74,6 +74,16 @@ a[href*="lovable.dev"][target="_blank"] {
   --color-accent-light: var(--accent-light);
   --color-success: var(--success);
   --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-soft: var(--warning-soft);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-soft: var(--info-soft);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent-soft: var(--accent-soft);
   --color-text-secondary: var(--text-secondary);
   --color-surface-secondary: var(--surface-secondary);
   --font-sans: var(--font-sans);
