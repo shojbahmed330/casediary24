@@ -81,7 +81,7 @@ export function InviteMemberSheet({
             personalNote: note || undefined,
           })
             .then(() => toast.success(t("team.feedback.emailSent", { defaultValue: "Invitation email sent" })))
-            .catch((err) => toast.error(err.message || "Email send failed"));
+            .catch((err) => { console.error(err); toast.error(t("common.feedback.actionFailed")); });
         }
       } catch {
         // best-effort
