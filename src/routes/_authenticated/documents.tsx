@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { FileText, Plus, Search, X, Download, Trash2, Eye, HardDrive, UploadCloud, AlertTriangle, Share2, FileStack, Calendar, WifiOff } from "lucide-react";
+import { FileText, Plus, Search, X, Download, Trash2, HardDrive, UploadCloud, AlertTriangle, Share2, FileStack, Calendar, WifiOff, MoreVertical } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
 import { PageHeader } from "@/components/cd/PageHeader";
@@ -18,6 +18,7 @@ import { ShareDocumentSheet } from "@/components/documents/ShareDocumentSheet";
 import { DocumentsFilterSheet } from "@/components/documents/DocumentsFilterSheet";
 import { formatLocaleNumber, relativeTime } from "@/utils/formatLocale";
 import { useOnlineStatus } from "@/hooks/useOnlineStatus";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 export const Route = createFileRoute("/_authenticated/documents")({
   head: () => ({ meta: [{ title: i18n.t("pages.documents.metaTitle") }] }),
@@ -138,26 +139,30 @@ function DocumentsPage() {
       ) : (
         <div className="space-y-2">
           {rows.map((d: any) => (
-            <Card key={d.id}>
+            <Card key={d.id} className="p-0 overflow-hidden">
+              {/* DL1: whole card is the primary action — tap to view. Secondary actions in overflow menu. */}
               <div className="flex items-start gap-3">
-                <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                  <FileText className="h-5 w-5" />
-                </div>
-                <div className="flex-1 min-w-0">
+                <button
+                  type="button"
+                  onClick={() => setViewerDoc(d)}
+                  className="flex-1 min-w-0 flex items-start gap-3 p-4 text-left active:bg-secondary/40 transition"
+                >
+                  <div className="h-11 w-11 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                    <FileText className="h-5 w-5" />
+                  </div>
+                  <div className="flex-1 min-w-0">
                   <p className="font-medium text-foreground truncate">{d.file_name}</p>
                   <div className="flex items-center gap-2 text-[11px] text-muted-foreground flex-wrap mt-0.5">
                     <span>{humanFileSize(d.file_size ?? 0)}</span>
                     <span>·</span>
                     <span>{relativeTime(d.created_at)}</span>
                     {d.category && <><span>·</span><span>{t(`documents.filters.${d.category}`, { defaultValue: d.category })}</span></>}
-                    {d.clients?.full_name && (
-                      <>
-                        <span>·</span>
-                        <Link to="/clients/$clientId" params={{ clientId: d.clients.id }} className="underline truncate max-w-[140px]">
-                          {d.clients.full_name}
-                        </Link>
-                      </>
-                    )}
+                      {d.clients?.full_name && (
+                        <>
+                          <span>·</span>
+                          <span className="truncate max-w-[140px]">{d.clients.full_name}</span>
+                        </>
+                      )}
                     {d.uploaded_by_client && (
                       <span className="px-1.5 h-5 inline-flex items-center rounded-full bg-accent/15 text-accent-foreground">
                         {t("documents.badges.clientUpload")}
@@ -170,24 +175,52 @@ function DocumentsPage() {
                     )}
                   </div>
                   {d.description && <p className="text-xs text-foreground/80 mt-1 line-clamp-2">{d.description}</p>}
-                </div>
-                <div className="flex gap-0.5">
-                  <button onClick={() => setViewerDoc(d)} className="h-10 w-10 inline-flex items-center justify-center rounded-full hover:bg-secondary active:scale-95 transition" aria-label={t("documents.actions.view")}>
-                    <Eye className="h-4 w-4" />
-                  </button>
-                  <button onClick={() => setShareDoc(d)} className="h-10 w-10 inline-flex items-center justify-center rounded-full hover:bg-secondary active:scale-95 transition" aria-label={t("documents.actions.share")}>
-                    <Share2 className="h-4 w-4" />
-                  </button>
-                  <a href="#" aria-label={t("documents.actions.download", { defaultValue: "Download" })} onClick={async (e) => {
-                    e.preventDefault();
-                    const url = await getDocSignedUrl(d.file_path);
-                    const a = document.createElement("a"); a.href = url; a.download = d.file_name; a.click();
-                  }} className="h-10 w-10 inline-flex items-center justify-center rounded-full hover:bg-secondary active:scale-95 transition"><Download className="h-4 w-4" /></a>
-                  <button aria-label={t("documents.actions.delete")} onClick={() => {
-                    if (confirm(t("documents.actions.delete") + "?")) {
-                      del.mutate({ id: d.id, path: d.file_path });
-                    }
-                  }} className="h-10 w-10 inline-flex items-center justify-center rounded-full hover:bg-destructive/10 active:scale-95 transition"><Trash2 className="h-4 w-4 text-destructive" /></button>
+                  </div>
+                </button>
+                <div className="pr-2 pt-3">
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <button
+                        className="h-11 w-11 inline-flex items-center justify-center rounded-full hover:bg-secondary active:scale-95 transition"
+                        aria-label={t("common.more", { defaultValue: "More" })}
+                      >
+                        <MoreVertical className="h-4 w-4" />
+                      </button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="min-w-[180px]">
+                      <DropdownMenuItem
+                        onClick={async () => {
+                          const url = await getDocSignedUrl(d.file_path);
+                          const a = document.createElement("a"); a.href = url; a.download = d.file_name; a.click();
+                        }}
+                      >
+                        <Download className="h-4 w-4 mr-2" />
+                        {t("documents.actions.download", { defaultValue: "Download" })}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => setShareDoc(d)}>
+                        <Share2 className="h-4 w-4 mr-2" />
+                        {t("documents.actions.share")}
+                      </DropdownMenuItem>
+                      {d.clients?.id && (
+                        <DropdownMenuItem asChild>
+                          <Link to="/clients/$clientId" params={{ clientId: d.clients.id }}>
+                            {d.clients.full_name}
+                          </Link>
+                        </DropdownMenuItem>
+                      )}
+                      <DropdownMenuItem
+                        className="text-destructive focus:text-destructive"
+                        onClick={() => {
+                          if (confirm(t("documents.actions.delete") + "?")) {
+                            del.mutate({ id: d.id, path: d.file_path });
+                          }
+                        }}
+                      >
+                        <Trash2 className="h-4 w-4 mr-2" />
+                        {t("documents.actions.delete")}
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                 </div>
               </div>
             </Card>
