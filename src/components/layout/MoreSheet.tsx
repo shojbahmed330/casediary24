@@ -21,8 +21,8 @@ const FALLBACK: Record<string, string> = {
   "nav.desc.team":        "টিম ও অনুমতি",
   "nav.desc.settings":    "সেটিংস",
 };
-const label = (t: (k: string, d?: string) => string, key: string) =>
-  t(key, FALLBACK[key] ?? key);
+const label = (t: (k: string, d: string) => string, key: string) =>
+  t(key, FALLBACK[key] ?? key) as unknown as string;
 
 export function MoreSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { user, logout } = useAuth();
