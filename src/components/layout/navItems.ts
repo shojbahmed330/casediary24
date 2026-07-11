@@ -59,7 +59,7 @@ export const settingsItem: NavItem = {
 export const bottomNavItems: NavItem[] = [
   { labelKey: "nav.dashboard", path: "/dashboard", icon: Home },
   { labelKey: "nav.cases", path: "/cases", icon: Scale },
-  { labelKey: "nav.clients", path: "/clients", icon: Users },
+  { labelKey: "nav.calendar", path: "/calendar", icon: Calendar },
 ];
 
 /** Quick-add action registry used by the centre FAB + desktop "+" button */
