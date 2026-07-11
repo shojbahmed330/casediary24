@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Copy, Check, Smartphone, Bitcoin, X } from "lucide-react";
@@ -8,22 +8,9 @@ import { Button } from "@/components/cd/Button";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/contexts/AuthContext";
 import { usePlans } from "@/hooks/usePlans";
+import { usePaymentMethods, type PaymentMethodRow } from "@/hooks/usePaymentMethods";
 import type { Plan } from "./PlanCard";
 import { formatLocaleCurrency } from "@/utils/formatLocale";
-
-// CaseDiary BD payment configuration
-export const PAYMENT_CONFIG = {
-  mobileNumber: "01721013902",
-  cryptoWallets: {
-    usdt_trc20: "TXyz...PLACEHOLDER_USDT_TRC20_WALLET",
-    btc: "bc1q...PLACEHOLDER_BTC_WALLET",
-    eth: "0x...PLACEHOLDER_ETH_WALLET",
-  },
-};
-
-type MobileMethod = "bkash" | "nagad" | "rocket";
-type CryptoMethod = "crypto_usdt_trc20" | "crypto_btc" | "crypto_eth";
-type Method = MobileMethod | CryptoMethod;
 
 export function PaymentSheet({
   open,
@@ -37,14 +24,39 @@ export function PaymentSheet({
   const { t } = useTranslation();
   const { user } = useAuth();
   const { data: dbPlans } = usePlans();
+  const { data: methods, isLoading: methodsLoading } = usePaymentMethods();
   const [tab, setTab] = useState<"mobile" | "crypto">("mobile");
-  const [method, setMethod] = useState<Method>("bkash");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [cycle, setCycle] = useState<"monthly" | "yearly">("monthly");
   const [sender, setSender] = useState("");
   const [txnId, setTxnId] = useState("");
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
+
+  const mobileMethods = useMemo(
+    () => (methods ?? []).filter((m) => m.account_type === "mobile"),
+    [methods],
+  );
+  const cryptoMethods = useMemo(
+    () => (methods ?? []).filter((m) => m.account_type === "crypto"),
+    [methods],
+  );
+  const currentList = tab === "mobile" ? mobileMethods : cryptoMethods;
+  const selected: PaymentMethodRow | null =
+    currentList.find((m) => m.id === selectedId) ?? currentList[0] ?? null;
+
+  // Reset selection whenever tab or method list changes so `selected` stays valid.
+  useEffect(() => {
+    setSelectedId(currentList[0]?.id ?? null);
+  }, [tab, methods]);
+
+  // If crypto tab is empty but mobile exists, force mobile tab.
+  useEffect(() => {
+    if (!methodsLoading && cryptoMethods.length === 0 && tab === "crypto" && mobileMethods.length > 0) {
+      setTab("mobile");
+    }
+  }, [methodsLoading, cryptoMethods.length, mobileMethods.length, tab]);
 
   // Amount is shown from DB for transparency, but the source of truth
   // is the server-side RPC (submit_payment_request) which re-reads the
@@ -57,10 +69,6 @@ export function PaymentSheet({
   }, [plan, cycle, dbPlans]);
 
   const isCrypto = tab === "crypto";
-  const cryptoTarget =
-    method === "crypto_usdt_trc20" ? PAYMENT_CONFIG.cryptoWallets.usdt_trc20 :
-    method === "crypto_btc" ? PAYMENT_CONFIG.cryptoWallets.btc :
-    method === "crypto_eth" ? PAYMENT_CONFIG.cryptoWallets.eth : "";
 
   const copy = (text: string, key: string) => {
     navigator.clipboard.writeText(text);
@@ -71,6 +79,10 @@ export function PaymentSheet({
 
   const submit = async () => {
     if (!plan || !user?.firm_id) return;
+    if (!selected) {
+      toast.error(t("settings.payment.errNoMethod", "কোনো পেমেন্ট মেথড উপলব্ধ নেই"));
+      return;
+    }
     if (!txnId.trim()) {
       toast.error(t("settings.payment.errTxn"));
       return;
@@ -85,10 +97,10 @@ export function PaymentSheet({
       const { error } = await supabase.rpc("submit_payment_request", {
         p_plan: plan.key,
         p_cycle: cycle,
-        p_method: method,
+        p_method: selected.method,
         p_transaction_id: txnId.trim(),
         p_sender_number: isCrypto ? null : sender.trim(),
-        p_crypto_wallet: isCrypto ? cryptoTarget : null,
+        p_crypto_wallet: isCrypto ? selected.account_value : null,
         p_notes: notes.trim() || null,
       });
       if (error) throw error;
@@ -101,6 +113,9 @@ export function PaymentSheet({
       setSubmitting(false);
     }
   };
+
+  // No active methods at all → show helpful empty state
+  const noMethodsAvailable = !methodsLoading && (methods?.length ?? 0) === 0;
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -138,22 +153,35 @@ export function PaymentSheet({
               <p className="text-3xl font-bold text-primary mt-1">{formatLocaleCurrency(amount)}</p>
             </div>
 
+            {noMethodsAvailable && (
+              <div className="rounded-xl border border-warning/40 bg-warning/10 p-4 text-sm text-foreground">
+                {t(
+                  "settings.payment.noMethodsAvailable",
+                  "এখন পেমেন্ট গ্রহণ করা হচ্ছে না। অনুগ্রহ করে সাপোর্টের সাথে যোগাযোগ করুন।",
+                )}
+              </div>
+            )}
+
+            {!noMethodsAvailable && (
+            <>
             {/* Tabs */}
             <div className="flex gap-2 p-1 bg-muted rounded-xl">
               <button
-                onClick={() => { setTab("mobile"); setMethod("bkash"); }}
+                onClick={() => setTab("mobile")}
+                disabled={mobileMethods.length === 0}
                 className={`flex-1 h-11 rounded-lg text-sm font-medium flex items-center justify-center gap-1.5 ${
                   tab === "mobile" ? "bg-card shadow text-foreground" : "text-text-secondary"
-                }`}
+                } disabled:opacity-40`}
               >
                 <Smartphone className="h-4 w-4" />
                 {t("settings.payment.mobileBanking")}
               </button>
               <button
-                onClick={() => { setTab("crypto"); setMethod("crypto_usdt_trc20"); }}
+                onClick={() => setTab("crypto")}
+                disabled={cryptoMethods.length === 0}
                 className={`flex-1 h-11 rounded-lg text-sm font-medium flex items-center justify-center gap-1.5 ${
                   tab === "crypto" ? "bg-card shadow text-foreground" : "text-text-secondary"
-                }`}
+                } disabled:opacity-40`}
               >
                 <Bitcoin className="h-4 w-4" />
                 {t("settings.payment.crypto")}
@@ -161,49 +189,55 @@ export function PaymentSheet({
             </div>
 
             {/* Mobile banking */}
-            {tab === "mobile" && (
+            {tab === "mobile" && mobileMethods.length > 0 && selected && (
               <>
                 <div className="grid grid-cols-3 gap-2">
-                  {(["bkash", "nagad", "rocket"] as const).map((m) => (
-                    <button
-                      key={m}
-                      onClick={() => setMethod(m)}
-                      className={`h-12 rounded-xl border-2 text-sm font-semibold capitalize ${
-                        method === m
-                          ? m === "bkash" ? "border-pink-600 bg-pink-50 text-pink-700"
-                          : m === "nagad" ? "border-orange-600 bg-orange-50 text-orange-700"
-                          : "border-purple-700 bg-purple-50 text-purple-800"
-                          : "border-border bg-card text-foreground"
-                      }`}
-                    >
-                      {m}
-                    </button>
-                  ))}
+                  {mobileMethods.map((m) => {
+                    const active = selected.id === m.id;
+                    const tint =
+                      m.method === "bkash" ? "border-pink-600 bg-pink-50 text-pink-700"
+                      : m.method === "nagad" ? "border-orange-600 bg-orange-50 text-orange-700"
+                      : "border-purple-700 bg-purple-50 text-purple-800";
+                    return (
+                      <button
+                        key={m.id}
+                        onClick={() => setSelectedId(m.id)}
+                        className={`h-12 rounded-xl border-2 text-sm font-semibold capitalize ${
+                          active ? tint : "border-border bg-card text-foreground"
+                        }`}
+                      >
+                        {m.label || m.method}
+                      </button>
+                    );
+                  })}
                 </div>
 
                 <div className="rounded-xl border border-border bg-card p-4 space-y-3">
                   <div>
                     <p className="text-xs text-text-secondary mb-1">{t("settings.payment.sendTo")}</p>
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-xl font-bold tracking-wider">{PAYMENT_CONFIG.mobileNumber}</p>
+                      <p className="text-xl font-bold tracking-wider">{selected.account_value}</p>
                       <button
-                        onClick={() => copy(PAYMENT_CONFIG.mobileNumber, "mobile")}
+                        onClick={() => copy(selected.account_value, "mobile")}
                         className="flex items-center gap-1 px-3 h-9 rounded-lg bg-primary text-primary-foreground text-xs font-medium"
                       >
                         {copied === "mobile" ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                         {t("settings.payment.copy")}
                       </button>
                     </div>
-                    <p className="text-[11px] text-text-secondary mt-1">{t("settings.payment.personalNumber")}</p>
+                    <p className="text-[11px] text-text-secondary mt-1">{selected.label}</p>
                   </div>
 
                   <ol className="text-xs space-y-1.5 text-foreground/90 list-decimal pl-4 pt-2 border-t">
-                    <li>{t("settings.payment.step1", { method: method.charAt(0).toUpperCase() + method.slice(1) })}</li>
-                    <li>{t("settings.payment.step2", { number: PAYMENT_CONFIG.mobileNumber })}</li>
+                    <li>{t("settings.payment.step1", { method: (selected.label || selected.method) })}</li>
+                    <li>{t("settings.payment.step2", { number: selected.account_value })}</li>
                     <li>{t("settings.payment.step3", { amount: formatLocaleCurrency(amount) })}</li>
                     <li>{t("settings.payment.step4")}</li>
                     <li>{t("settings.payment.step5")}</li>
                   </ol>
+                  {selected.instructions && (
+                    <p className="text-[11px] text-text-secondary whitespace-pre-line border-t pt-2">{selected.instructions}</p>
+                  )}
                 </div>
 
                 <Input
@@ -217,38 +251,34 @@ export function PaymentSheet({
             )}
 
             {/* Crypto */}
-            {tab === "crypto" && (
+            {tab === "crypto" && cryptoMethods.length > 0 && selected && (
               <>
                 <div className="grid grid-cols-3 gap-2">
-                  {([
-                    { k: "crypto_usdt_trc20" as const, label: "USDT" },
-                    { k: "crypto_btc" as const, label: "BTC" },
-                    { k: "crypto_eth" as const, label: "ETH" },
-                  ]).map((c) => (
-                    <button
-                      key={c.k}
-                      onClick={() => setMethod(c.k)}
-                      className={`h-12 rounded-xl border-2 text-sm font-semibold ${
-                        method === c.k
-                          ? "border-accent bg-accent/10 text-foreground"
-                          : "border-border bg-card text-foreground"
-                      }`}
-                    >
-                      {c.label}
-                    </button>
-                  ))}
+                  {cryptoMethods.map((c) => {
+                    const active = selected.id === c.id;
+                    return (
+                      <button
+                        key={c.id}
+                        onClick={() => setSelectedId(c.id)}
+                        className={`h-12 rounded-xl border-2 text-sm font-semibold ${
+                          active ? "border-accent bg-accent/10 text-foreground" : "border-border bg-card text-foreground"
+                        }`}
+                      >
+                        {c.label || c.method}
+                      </button>
+                    );
+                  })}
                 </div>
 
                 <div className="rounded-xl border border-border bg-card p-4 space-y-3">
                   <p className="text-xs text-text-secondary mb-1">
-                    {method === "crypto_usdt_trc20" ? "USDT (TRC20)"
-                      : method === "crypto_btc" ? "Bitcoin"
-                      : "Ethereum (ERC20)"}
+                    {selected.label}
+                    {selected.network ? ` (${selected.network})` : ""}
                   </p>
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-xs font-mono break-all bg-muted p-2 rounded flex-1">{cryptoTarget}</p>
+                    <p className="text-xs font-mono break-all bg-muted p-2 rounded flex-1">{selected.account_value}</p>
                     <button
-                      onClick={() => copy(cryptoTarget, "crypto")}
+                      onClick={() => copy(selected.account_value, "crypto")}
                       className="flex items-center gap-1 px-3 h-9 rounded-lg bg-primary text-primary-foreground text-xs font-medium shrink-0"
                     >
                       {copied === "crypto" ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
@@ -256,8 +286,13 @@ export function PaymentSheet({
                     </button>
                   </div>
                   <p className="text-[11px] text-warning">{t("settings.payment.cryptoWarning")}</p>
+                  {selected.instructions && (
+                    <p className="text-[11px] text-text-secondary whitespace-pre-line border-t pt-2">{selected.instructions}</p>
+                  )}
                 </div>
               </>
+            )}
+            </>
             )}
 
             <Input
@@ -280,7 +315,12 @@ export function PaymentSheet({
               />
             </div>
 
-            <Button onClick={submit} disabled={submitting} fullWidth variant="primary">
+            <Button
+              onClick={submit}
+              disabled={submitting || methodsLoading || noMethodsAvailable || !selected}
+              fullWidth
+              variant="primary"
+            >
               {submitting ? t("common.loading") : t("settings.payment.submit")}
             </Button>
             <p className="text-[11px] text-text-secondary text-center">
