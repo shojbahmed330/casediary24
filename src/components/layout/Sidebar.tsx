@@ -86,14 +86,9 @@ export function Sidebar({ onQuickAdd }: { onQuickAdd?: () => void } = {}) {
       </div>
 
       <div className="flex-1 overflow-y-auto py-3">
-        {sidebarGroups.map((group, idx) => (
+        {sidebarGroups.map((group) => (
           <div key={group.labelKey}>
-            {idx > 0 && <SectionLabel>{groupLabel(group.labelKey)}</SectionLabel>}
-            {idx === 0 && (
-              <div className="pt-1">
-                <SectionLabel>{groupLabel(group.labelKey)}</SectionLabel>
-              </div>
-            )}
+            <SectionLabel>{groupLabel(group.labelKey)}</SectionLabel>
             <div className="space-y-1">
               {group.items.map((item) => (
                 <NavLink
