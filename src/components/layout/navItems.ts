@@ -73,8 +73,8 @@ export interface QuickAddItem {
 
 export const quickAddItems: QuickAddItem[] = [
   { labelKey: "nav.quickAdd.case",     descKey: "nav.quickAdd.caseDesc",     icon: Scale,        path: "/cases",     tint: "primary" },
-  { labelKey: "nav.quickAdd.client",   descKey: "nav.quickAdd.clientDesc",   icon: UserPlus,     path: "/clients",   tint: "info"    },
   { labelKey: "nav.quickAdd.hearing",  descKey: "nav.quickAdd.hearingDesc",  icon: Calendar,     path: "/calendar",  tint: "accent"  },
+  { labelKey: "nav.quickAdd.client",   descKey: "nav.quickAdd.clientDesc",   icon: UserPlus,     path: "/clients",   tint: "info"    },
   { labelKey: "nav.quickAdd.task",     descKey: "nav.quickAdd.taskDesc",     icon: CheckSquare,  path: "/tasks",     tint: "success" },
   { labelKey: "nav.quickAdd.document", descKey: "nav.quickAdd.documentDesc", icon: FilePlus,     path: "/documents", tint: "warning" },
   { labelKey: "nav.quickAdd.invoice",  descKey: "nav.quickAdd.invoiceDesc",  icon: ReceiptText,  path: "/billing",   tint: "danger"  },
