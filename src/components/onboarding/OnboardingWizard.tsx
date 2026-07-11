@@ -2,15 +2,15 @@ import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { CheckCircle2, ChevronRight, Building2, Users, Scale, Sparkles, X } from "lucide-react";
+import { ChevronRight, Building2, Users, Sparkles } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/lib/supabase";
 import { Button } from "@/components/cd/Button";
 import { Input } from "@/components/cd/Input";
 
-type Step = 0 | 1 | 2 | 3 | 4;
+type Step = 0 | 1 | 2;
 
-/** 5-step first-login wizard. Updates user_profiles.onboarding_completed when done. */
+/** 3-step first-login wizard. Updates user_profiles.onboarding_completed when done. */
 export function OnboardingWizard() {
   const { t } = useTranslation();
   const { user, updateProfile, refresh } = useAuth();
@@ -22,8 +22,8 @@ export function OnboardingWizard() {
   const [primaryCourt, setPrimaryCourt] = useState("");
   const [seedSample, setSeedSample] = useState(true);
 
-  const total = 5;
-  const next = () => setStep((s) => (Math.min(s + 1, 4) as Step));
+  const total = 3;
+  const next = () => setStep((s) => (Math.min(s + 1, 2) as Step));
   const back = () => setStep((s) => (Math.max(s - 1, 0) as Step));
 
   const finish = async () => {
@@ -79,33 +79,26 @@ export function OnboardingWizard() {
             <div key={i} className={`h-1.5 flex-1 rounded-full ${i <= step ? "bg-accent" : "bg-border"}`} />
           ))}
         </div>
-        <p className="text-[11px] text-text-secondary mt-1">{t("onboarding.stepOf", { defaultValue: "Step {{n}} of {{t}}", n: step + 1, t: total })}</p>
       </div>
 
       <div className="flex-1 px-4 pt-6 pb-32 max-w-md mx-auto w-full">
         {step === 0 && (
-          <StepShell icon={<Sparkles className="h-8 w-8" />} title={t("onboarding.welcome.title", { defaultValue: "Let's set up your firm" })} body={t("onboarding.welcome.body", { defaultValue: "We'll take 2 minutes to get you ready. You can skip anytime." })} />
-        )}
-        {step === 1 && (
           <div className="space-y-4">
-            <StepShell icon={<Building2 className="h-8 w-8" />} title={t("onboarding.firm.title", { defaultValue: "Your firm" })} body={t("onboarding.firm.body", { defaultValue: "Confirm your firm name and primary court." })} />
+            <StepShell icon={<Building2 className="h-8 w-8" />} title={t("onboarding.firm.title", { defaultValue: "Your firm" })} body={t("onboarding.firm.body", { defaultValue: "Takes 2 minutes. You can skip anytime." })} />
             <div className="space-y-3">
               <Input label={t("settings.firm.name", { defaultValue: "Firm name" })} value={firmName} onChange={(e) => setFirmName(e.target.value)} />
               <Input label={t("settings.firm.primaryCourt", { defaultValue: "Primary court" })} value={primaryCourt} onChange={(e) => setPrimaryCourt(e.target.value)} placeholder="Dhaka District Court" />
             </div>
           </div>
         )}
-        {step === 2 && (
-          <StepShell icon={<Scale className="h-8 w-8" />} title={t("onboarding.cases.title", { defaultValue: "Track your cases" })} body={t("onboarding.cases.body", { defaultValue: "Create unlimited cases with hearings, documents, notes and a full timeline." })} />
-        )}
-        {step === 3 && (
+        {step === 1 && (
           <StepShell icon={<Users className="h-8 w-8" />} title={t("onboarding.team.title", { defaultValue: "Invite your team" })} body={t("onboarding.team.body", { defaultValue: "Invite junior lawyers, clerks or interns. Each gets role-based access." })}>
             <Button variant="outline" onClick={() => navigate({ to: "/team" })} className="mt-3">{t("team.member.invite", { defaultValue: "Invite member" })}</Button>
           </StepShell>
         )}
-        {step === 4 && (
+        {step === 2 && (
           <div className="space-y-4">
-            <StepShell icon={<CheckCircle2 className="h-8 w-8" />} title={t("onboarding.final.title", { defaultValue: "Ready to launch" })} body={t("onboarding.final.body", { defaultValue: "We can add a few sample cases & clients so you can explore right away." })} />
+            <StepShell icon={<Sparkles className="h-8 w-8" />} title={t("onboarding.final.title", { defaultValue: "Ready to launch" })} body={t("onboarding.final.body", { defaultValue: "We can add a few sample cases & clients so you can explore right away." })} />
             <label className="flex items-center gap-3 bg-card border border-border rounded-xl p-3 cursor-pointer">
               <input type="checkbox" checked={seedSample} onChange={(e) => setSeedSample(e.target.checked)} className="w-5 h-5" />
               <div className="text-sm">
@@ -123,7 +116,7 @@ export function OnboardingWizard() {
             {t("common.back", { defaultValue: "Back" })}
           </Button>
         )}
-        {step < 4 ? (
+        {step < 2 ? (
           <Button onClick={next} disabled={busy} className="flex-1">
             {t("common.next", { defaultValue: "Next" })} <ChevronRight className="h-4 w-4 ml-1" />
           </Button>
