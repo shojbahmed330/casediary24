@@ -5,7 +5,8 @@ import i18n from "@/i18n";
 import { SettingsPageShell } from "@/components/settings/SettingsPageShell";
 import { SettingsCard } from "@/components/settings/SettingsCard";
 import { useFirmSettings } from "@/hooks/useSettings";
-import { showSuccessToast } from "@/utils/showToast";
+import { showSuccessToast, showErrorToast } from "@/utils/showToast";
+import { sendSms } from "@/utils/sendSms";
 
 export const Route = createFileRoute("/_authenticated/settings/sms")({
   head: () => ({ meta: [{ title: i18n.t("settings.nav.smsIntegration") }] }),
@@ -16,11 +17,22 @@ function Page() {
   const { t } = useTranslation();
   const { settings, updateSettings, saving, isLoading } = useFirmSettings();
   const [draft, setDraft] = useState<Record<string, any>>({});
+  const [testPhone, setTestPhone] = useState("");
+  const [testing, setTesting] = useState(false);
   if (isLoading) return <SettingsPageShell title={t("settings.nav.smsIntegration")}><div className="text-sm p-6">{t("common.loading")}</div></SettingsPageShell>;
   const v = (k: string) => (draft[k] !== undefined ? draft[k] : (settings as any)?.[k] ?? "");
   const set = (k: string, val: any) => setDraft((d) => ({ ...d, [k]: val }));
   const provider = v("sms_provider") || "ssl_wireless";
   const save = async () => { await updateSettings(draft); setDraft({}); showSuccessToast(t("common.feedback.saved")); };
+  const runTest = async () => {
+    if (!testPhone.trim()) return;
+    if (Object.keys(draft).length > 0) { await updateSettings(draft); setDraft({}); }
+    setTesting(true);
+    const r = await sendSms(testPhone.trim(), "CaseDiary test message ✅");
+    setTesting(false);
+    if (r.ok) showSuccessToast(t("settings.sms.testSent", { defaultValue: "Test SMS sent" }));
+    else showErrorToast(r.error ?? "Failed");
+  };
 
   const providers: [string, string][] = [["ssl_wireless","SSL Wireless"],["twilio","Twilio"],["custom","Custom"]];
 
@@ -86,6 +98,25 @@ function Page() {
             <span className="block text-xs font-medium text-text-secondary mb-1.5">{t("settings.sms.invoiceTemplate")}</span>
             <textarea value={v("sms_invoice_template")} onChange={(e) => set("sms_invoice_template", e.target.value)} className="cd-input min-h-[80px]" maxLength={500} />
           </label>
+        </div>
+      </SettingsCard>
+
+      <SettingsCard title={t("settings.sms.testSend")}>
+        <div className="space-y-3">
+          <input
+            value={testPhone}
+            onChange={(e) => setTestPhone(e.target.value)}
+            placeholder="+8801XXXXXXXXX"
+            className="cd-input"
+          />
+          <button
+            type="button"
+            onClick={runTest}
+            disabled={testing || !testPhone.trim() || !v("sms_enabled")}
+            className="w-full min-h-[44px] rounded-lg bg-accent text-primary font-medium disabled:opacity-50"
+          >
+            {testing ? t("common.loading") : t("settings.sms.testSend")}
+          </button>
         </div>
       </SettingsCard>
     </SettingsPageShell>

@@ -29,6 +29,7 @@ import { Route as PortalAppRouteImport } from './routes/portal._app'
 import { Route as JoinTokenRouteImport } from './routes/join.$token'
 import { Route as InvoiceTokenRouteImport } from './routes/invoice.$token'
 import { Route as ApiVapidPublicKeyRouteImport } from './routes/api/vapid-public-key'
+import { Route as ApiSendSmsRouteImport } from './routes/api/send-sms'
 import { Route as ApiSendPushRouteImport } from './routes/api/send-push'
 import { Route as ApiSendEmailRouteImport } from './routes/api/send-email'
 import { Route as ApiAiChatRouteImport } from './routes/api/ai-chat'
@@ -186,6 +187,11 @@ const InvoiceTokenRoute = InvoiceTokenRouteImport.update({
 const ApiVapidPublicKeyRoute = ApiVapidPublicKeyRouteImport.update({
   id: '/api/vapid-public-key',
   path: '/api/vapid-public-key',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSendSmsRoute = ApiSendSmsRouteImport.update({
+  id: '/api/send-sms',
+  path: '/api/send-sms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiSendPushRoute = ApiSendPushRouteImport.update({
@@ -554,6 +560,7 @@ export interface FileRoutesByFullPath {
   '/api/ai-chat': typeof ApiAiChatRoute
   '/api/send-email': typeof ApiSendEmailRoute
   '/api/send-push': typeof ApiSendPushRoute
+  '/api/send-sms': typeof ApiSendSmsRoute
   '/api/vapid-public-key': typeof ApiVapidPublicKeyRoute
   '/invoice/$token': typeof InvoiceTokenRoute
   '/join/$token': typeof JoinTokenRoute
@@ -630,6 +637,7 @@ export interface FileRoutesByTo {
   '/api/ai-chat': typeof ApiAiChatRoute
   '/api/send-email': typeof ApiSendEmailRoute
   '/api/send-push': typeof ApiSendPushRoute
+  '/api/send-sms': typeof ApiSendSmsRoute
   '/api/vapid-public-key': typeof ApiVapidPublicKeyRoute
   '/invoice/$token': typeof InvoiceTokenRoute
   '/join/$token': typeof JoinTokenRoute
@@ -712,6 +720,7 @@ export interface FileRoutesById {
   '/api/ai-chat': typeof ApiAiChatRoute
   '/api/send-email': typeof ApiSendEmailRoute
   '/api/send-push': typeof ApiSendPushRoute
+  '/api/send-sms': typeof ApiSendSmsRoute
   '/api/vapid-public-key': typeof ApiVapidPublicKeyRoute
   '/invoice/$token': typeof InvoiceTokenRoute
   '/join/$token': typeof JoinTokenRoute
@@ -795,6 +804,7 @@ export interface FileRouteTypes {
     | '/api/ai-chat'
     | '/api/send-email'
     | '/api/send-push'
+    | '/api/send-sms'
     | '/api/vapid-public-key'
     | '/invoice/$token'
     | '/join/$token'
@@ -871,6 +881,7 @@ export interface FileRouteTypes {
     | '/api/ai-chat'
     | '/api/send-email'
     | '/api/send-push'
+    | '/api/send-sms'
     | '/api/vapid-public-key'
     | '/invoice/$token'
     | '/join/$token'
@@ -952,6 +963,7 @@ export interface FileRouteTypes {
     | '/api/ai-chat'
     | '/api/send-email'
     | '/api/send-push'
+    | '/api/send-sms'
     | '/api/vapid-public-key'
     | '/invoice/$token'
     | '/join/$token'
@@ -1021,6 +1033,7 @@ export interface RootRouteChildren {
   ApiAiChatRoute: typeof ApiAiChatRoute
   ApiSendEmailRoute: typeof ApiSendEmailRoute
   ApiSendPushRoute: typeof ApiSendPushRoute
+  ApiSendSmsRoute: typeof ApiSendSmsRoute
   ApiVapidPublicKeyRoute: typeof ApiVapidPublicKeyRoute
   InvoiceTokenRoute: typeof InvoiceTokenRoute
   JoinTokenRoute: typeof JoinTokenRoute
@@ -1167,6 +1180,13 @@ declare module '@tanstack/react-router' {
       path: '/api/vapid-public-key'
       fullPath: '/api/vapid-public-key'
       preLoaderRoute: typeof ApiVapidPublicKeyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/send-sms': {
+      id: '/api/send-sms'
+      path: '/api/send-sms'
+      fullPath: '/api/send-sms'
+      preLoaderRoute: typeof ApiSendSmsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/send-push': {
@@ -1883,6 +1903,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAiChatRoute: ApiAiChatRoute,
   ApiSendEmailRoute: ApiSendEmailRoute,
   ApiSendPushRoute: ApiSendPushRoute,
+  ApiSendSmsRoute: ApiSendSmsRoute,
   ApiVapidPublicKeyRoute: ApiVapidPublicKeyRoute,
   InvoiceTokenRoute: InvoiceTokenRoute,
   JoinTokenRoute: JoinTokenRoute,
