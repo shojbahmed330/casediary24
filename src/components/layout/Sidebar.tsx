@@ -13,14 +13,6 @@ import {
   type NavItem,
 } from "./navItems";
 
-/** Bangla fallbacks for group headings (Phase 6 will migrate to locales) */
-const GROUP_FALLBACK: Record<string, string> = {
-  "nav.groups.daily":       "দৈনিক কাজ",
-  "nav.groups.clientCase":  "ক্লায়েন্ট ও মামলা",
-  "nav.groups.docsBilling": "নথি ও বিলিং",
-  "nav.groups.reportsTeam": "রিপোর্ট ও টিম",
-};
-
 function NavLink({ item, active, badge = 0 }: { item: NavItem; active: boolean; badge?: number }) {
   const { t } = useTranslation();
   const Icon = item.icon;
