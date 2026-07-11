@@ -90,7 +90,7 @@ export const moreGroups: NavGroup[] = [
   {
     labelKey: "nav.groups.daily",
     items: [
-      { labelKey: "nav.calendar",  path: "/calendar",  icon: Calendar,    descKey: "nav.desc.calendar" },
+      { labelKey: "nav.clients",   path: "/clients",   icon: Users,       descKey: "nav.desc.clients" },
       { labelKey: "nav.tasks",     path: "/tasks",     icon: CheckSquare, descKey: "nav.desc.tasks" },
       { labelKey: "nav.documents", path: "/documents", icon: FileText,    descKey: "nav.desc.documents" },
     ],
