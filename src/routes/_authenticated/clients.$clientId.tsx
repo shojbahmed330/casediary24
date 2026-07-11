@@ -85,9 +85,12 @@ function ClientDetailPage() {
           >
             <Phone className="h-4 w-4" /> {t("clients.actions.call")}
           </button>
-          <div className="flex items-center justify-center h-12 rounded-xl bg-emerald-500 text-white font-semibold shadow-sm active:scale-[0.98] transition">
-            <WhatsAppButton phone={client.phone} label />
-          </div>
+          <WhatsAppButton
+            phone={client.phone}
+            label
+            size="md"
+            className="!h-12 !rounded-xl !text-sm font-semibold shadow-sm w-full"
+          />
         </div>
         <div className="flex items-center justify-center gap-1 mt-2">
           <SmallAction icon={<MessageSquare className="h-3.5 w-3.5" />} label={t("clients.actions.sms")}
