@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { TrendingUp, AlertCircle, CheckCircle2, Receipt } from "lucide-react";
+import { TrendingUp, AlertCircle, CheckCircle2, Receipt, ChevronDown } from "lucide-react";
 import { useFinancialSummary } from "@/hooks/useBilling";
 import { formatLocaleCurrency } from "@/utils/formatLocale";
 
@@ -82,8 +82,34 @@ export function FinancialStats({ activeStatus, onStatusFilter }: Props = {}) {
   ];
 
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
-      {cards.map((c, i) => {
+    <div className="mb-4">
+      {/* BL1: only the two decision-driving stats up front; secondary metrics collapse. */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        {cards.slice(0, 2).map((c, i) => renderCard(c, i, TONE, activeStatus, onStatusFilter))}
+        <div className="hidden lg:contents">
+          {cards.slice(2).map((c, i) => renderCard(c, i + 2, TONE, activeStatus, onStatusFilter))}
+        </div>
+      </div>
+      <details className="lg:hidden mt-2 group">
+        <summary className="list-none flex items-center justify-center gap-1 py-2 text-xs font-medium text-primary min-h-[44px] cursor-pointer">
+          <span>{t("common.showMore", { defaultValue: "আরও দেখুন" })}</span>
+          <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
+        </summary>
+        <div className="grid grid-cols-2 gap-3 mt-2">
+          {cards.slice(2).map((c, i) => renderCard(c, i + 2, TONE, activeStatus, onStatusFilter))}
+        </div>
+      </details>
+    </div>
+  );
+}
+
+function renderCard(
+  c: any,
+  i: number,
+  TONE: any,
+  activeStatus?: string,
+  onStatusFilter?: (s: any) => void,
+) {
         const tone = TONE[c.tone];
         const interactive = !!c.drill && !!onStatusFilter;
         const active = interactive && activeStatus === c.drill;
@@ -110,7 +136,4 @@ export function FinancialStats({ activeStatus, onStatusFilter }: Props = {}) {
             )}
           </button>
         );
-      })}
-    </div>
-  );
 }
