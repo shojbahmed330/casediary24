@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { Download } from "lucide-react";
 import i18n from "@/i18n";
+import { useAuth } from "@/contexts/AuthContext";
 import { PageHeader } from "@/components/cd/PageHeader";
 import { LoadingSpinner } from "@/components/cd/LoadingSpinner";
 import { DateRangeSelector } from "@/components/reports/DateRangeSelector";
@@ -24,17 +25,25 @@ export const Route = createFileRoute("/_authenticated/reports")({
 
 type TabKey = "overview" | "financial" | "cases" | "hearings" | "team" | "clients";
 
-const TABS: { key: TabKey; tk: string }[] = [
+// Priority order: what a lawyer opens first (overview → cases → hearings → money)
+// then people-oriented tabs (clients → team, role-gated).
+const ALL_TABS: { key: TabKey; tk: string; roles?: string[] }[] = [
   { key: "overview", tk: "reports.tabs.overview" },
-  { key: "financial", tk: "reports.tabs.financial" },
   { key: "cases", tk: "reports.tabs.cases" },
   { key: "hearings", tk: "reports.tabs.hearings" },
-  { key: "team", tk: "reports.tabs.team" },
+  { key: "financial", tk: "reports.tabs.financial", roles: ["owner", "senior_lawyer", "junior_lawyer"] },
   { key: "clients", tk: "reports.tabs.clients" },
+  { key: "team", tk: "reports.tabs.team", roles: ["owner", "senior_lawyer"] },
 ];
 
 function Page() {
   const { t } = useTranslation();
+  const { user } = useAuth();
+  const role = user?.role ?? "owner";
+  const TABS = useMemo(
+    () => ALL_TABS.filter((tb) => !tb.roles || tb.roles.includes(role)),
+    [role],
+  );
   const [preset, setPreset] = useState<RangePreset>("last6Months");
   const [tab, setTab] = useState<TabKey>("overview");
   const [exportOpen, setExportOpen] = useState(false);
