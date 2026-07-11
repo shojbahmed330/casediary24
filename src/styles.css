@@ -98,15 +98,25 @@ a[href*="lovable.dev"][target="_blank"] {
   --secondary: oklch(0.955 0.01 250);            /* #F1F5F9 */
   --secondary-foreground: oklch(0.34 0.09 260);
   --muted: oklch(0.955 0.01 250);
-  --muted-foreground: oklch(0.65 0.03 255);      /* #94A3B8 */
+  --muted-foreground: oklch(0.52 0.035 255);     /* darkened for Bangla legibility (WCAG AA on card) */
   --accent: oklch(0.76 0.13 85);                 /* #C9A84C gold */
   --accent-foreground: oklch(0.22 0.07 262);
   --accent-light: oklch(0.84 0.13 90);           /* #E8C96D */
-  --success: oklch(0.62 0.18 145);               /* #16A34A */
-  --warning: oklch(0.68 0.16 60);                /* #D97706 */
-  --destructive: oklch(0.6 0.22 27);             /* #DC2626 */
+  --success: oklch(0.58 0.16 145);               /* darker for AA on white */
+  --success-foreground: oklch(1 0 0);
+  --success-soft: oklch(0.955 0.05 145);         /* tinted bg for status pills */
+  --warning: oklch(0.62 0.16 60);
+  --warning-foreground: oklch(1 0 0);
+  --warning-soft: oklch(0.965 0.055 75);
+  --destructive: oklch(0.55 0.22 27);
   --destructive-foreground: oklch(1 0 0);
-  --text-secondary: oklch(0.48 0.03 255);        /* #475569 */
+  --destructive-soft: oklch(0.96 0.045 25);
+  --info: oklch(0.55 0.14 235);
+  --info-foreground: oklch(1 0 0);
+  --info-soft: oklch(0.955 0.04 235);
+  --text-secondary: oklch(0.42 0.035 255);       /* darkened for readability */
+  --primary-soft: oklch(0.955 0.025 260);        /* soft navy tint for backgrounds */
+  --accent-soft: oklch(0.965 0.05 85);           /* soft gold tint */
   --border: oklch(0.92 0.012 255);               /* #E2E8F0 */
   --input: oklch(0.92 0.012 255);
   --ring: oklch(0.48 0.13 260);                  /* #2E5EAA */
@@ -128,6 +138,20 @@ a[href*="lovable.dev"][target="_blank"] {
   --shadow-elevated: 0 4px 12px rgba(0,0,0,0.10), 0 2px 4px rgba(0,0,0,0.06);
   --shadow-modal: 0 20px 60px rgba(0,0,0,0.15);
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Phase 1 — typography scale (4 sizes only) */
+  --text-display: 24px;   /* screen titles */
+  --text-title: 18px;     /* section titles */
+  --text-body: 16px;      /* body — 16px prevents iOS zoom */
+  --text-caption: 13px;   /* helper/meta */
+  --leading-tight: 1.35;
+  --leading-normal: 1.6;  /* Bangla comfort */
+
+  /* Phase 1 — touch target tokens */
+  --tap-min: 48px;
+  --tap-input: 52px;
+  --tap-row: 64px;
+  --nav-bottom-h: 68px;
 }
 
 .dark {
