@@ -59,7 +59,7 @@ export const settingsItem: NavItem = {
 export const bottomNavItems: NavItem[] = [
   { labelKey: "nav.dashboard", path: "/dashboard", icon: Home },
   { labelKey: "nav.cases", path: "/cases", icon: Scale },
-  { labelKey: "nav.clients", path: "/clients", icon: Users },
+  { labelKey: "nav.calendar", path: "/calendar", icon: Calendar },
 ];
 
 /** Quick-add action registry used by the centre FAB + desktop "+" button */
@@ -73,8 +73,8 @@ export interface QuickAddItem {
 
 export const quickAddItems: QuickAddItem[] = [
   { labelKey: "nav.quickAdd.case",     descKey: "nav.quickAdd.caseDesc",     icon: Scale,        path: "/cases",     tint: "primary" },
-  { labelKey: "nav.quickAdd.client",   descKey: "nav.quickAdd.clientDesc",   icon: UserPlus,     path: "/clients",   tint: "info"    },
   { labelKey: "nav.quickAdd.hearing",  descKey: "nav.quickAdd.hearingDesc",  icon: Calendar,     path: "/calendar",  tint: "accent"  },
+  { labelKey: "nav.quickAdd.client",   descKey: "nav.quickAdd.clientDesc",   icon: UserPlus,     path: "/clients",   tint: "info"    },
   { labelKey: "nav.quickAdd.task",     descKey: "nav.quickAdd.taskDesc",     icon: CheckSquare,  path: "/tasks",     tint: "success" },
   { labelKey: "nav.quickAdd.document", descKey: "nav.quickAdd.documentDesc", icon: FilePlus,     path: "/documents", tint: "warning" },
   { labelKey: "nav.quickAdd.invoice",  descKey: "nav.quickAdd.invoiceDesc",  icon: ReceiptText,  path: "/billing",   tint: "danger"  },
@@ -90,7 +90,7 @@ export const moreGroups: NavGroup[] = [
   {
     labelKey: "nav.groups.daily",
     items: [
-      { labelKey: "nav.calendar",  path: "/calendar",  icon: Calendar,    descKey: "nav.desc.calendar" },
+      { labelKey: "nav.clients",   path: "/clients",   icon: Users,       descKey: "nav.desc.clients" },
       { labelKey: "nav.tasks",     path: "/tasks",     icon: CheckSquare, descKey: "nav.desc.tasks" },
       { labelKey: "nav.documents", path: "/documents", icon: FileText,    descKey: "nav.desc.documents" },
     ],
