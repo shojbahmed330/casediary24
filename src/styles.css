@@ -209,10 +209,19 @@ a[href*="lovable.dev"][target="_blank"] {
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    font-size: var(--text-body);
+    line-height: var(--leading-normal);
   }
-  h1 { font-size: 28px; font-weight: 700; color: var(--foreground); line-height: 1.2; }
-  h2 { font-size: 22px; font-weight: 600; color: var(--foreground); line-height: 1.3; }
-  h3 { font-size: 18px; font-weight: 600; color: var(--foreground); line-height: 1.4; }
+  /* Phase 1 typography scale: Display / Title / Body / Caption */
+  h1 { font-size: var(--text-display); font-weight: 700; color: var(--foreground); line-height: var(--leading-tight); }
+  h2 { font-size: var(--text-display); font-weight: 700; color: var(--foreground); line-height: var(--leading-tight); }
+  h3 { font-size: var(--text-title);   font-weight: 600; color: var(--foreground); line-height: var(--leading-tight); }
+  h4 { font-size: var(--text-title);   font-weight: 600; color: var(--foreground); line-height: var(--leading-tight); }
+  p, li, label, span, div { line-height: var(--leading-normal); }
+  small, .cd-caption { font-size: var(--text-caption); line-height: 1.5; color: var(--text-secondary); }
+
+  /* Enforce iOS non-zoom on all inputs */
+  input, select, textarea { font-size: 16px; }
 }
 
 @media print {
