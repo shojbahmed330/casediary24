@@ -26,6 +26,7 @@ export function MoreSheet({ open, onClose }: { open: boolean; onClose: () => voi
   const { user, logout } = useAuth();
   const { t } = useTranslation();
   const { isSuperAdmin } = useSuperAdmin();
+  const label = (key: string) => t(key, { defaultValue: FALLBACK[key] ?? key });
 
   if (!open) return null;
 
@@ -57,7 +58,7 @@ export function MoreSheet({ open, onClose }: { open: boolean; onClose: () => voi
           {moreGroups.map((group) => (
             <section key={group.labelKey}>
               <h4 className="px-2 pb-2 text-[12px] font-semibold uppercase tracking-wider text-text-secondary">
-                {label(t, group.labelKey)}
+                {label(group.labelKey)}
               </h4>
               <div className="rounded-2xl border border-border overflow-hidden divide-y divide-border">
                 {group.items.map((item) => {
@@ -78,7 +79,7 @@ export function MoreSheet({ open, onClose }: { open: boolean; onClose: () => voi
                         </p>
                         {item.descKey && (
                           <p className="text-[12px] text-text-secondary mt-0.5 leading-snug">
-                            {label(t, item.descKey)}
+                            {label(item.descKey)}
                           </p>
                         )}
                       </div>
