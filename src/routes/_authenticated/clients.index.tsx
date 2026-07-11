@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/cd/PageHeader";
 import { LoadingSpinner } from "@/components/cd/LoadingSpinner";
 import { Button } from "@/components/cd/Button";
 import { Input } from "@/components/cd/Input";
+import { FirstRunTip } from "@/components/cd/FirstRunTip";
 import { ClientCard, ClientCardSkeleton } from "@/components/clients/ClientCard";
 import { ClientsFilterSheet } from "@/components/clients/ClientsFilterSheet";
 import { AddClientSheet } from "@/components/clients/AddClientSheet";
