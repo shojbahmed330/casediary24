@@ -106,6 +106,9 @@ export function AddHearingSheet({
           <SheetTitle>{t("cases.hearing.add")}</SheetTitle>
         </SheetHeader>
         <form onSubmit={onSubmit} className="p-4 space-y-3 pb-24">
+          <p className="text-[13px] text-text-secondary -mt-1">
+            {t("cases.hearing.essentialsHelp", { defaultValue: "শুধু তারিখ দিলেই সেভ হবে — সময়/আদালত/নোট ঐচ্ছিক।" })}
+          </p>
           {/* Smart date pills */}
           <div>
             <label className="block text-[13px] font-medium text-foreground mb-1.5">
@@ -156,52 +159,76 @@ export function AddHearingSheet({
             />
           )}
 
-          <Input label={t("cases.hearing.time")} type="time" value={form.hearing_time ?? ""}
-            onChange={(e) => set("hearing_time", e.target.value)} />
-          <Input label={t("cases.hearing.court")} value={form.court_name ?? ""}
-            onChange={(e) => set("court_name", e.target.value)} />
-          <Input label={t("cases.hearing.room")} value={form.court_room ?? ""}
-            onChange={(e) => set("court_room", e.target.value)} placeholder={t("cases.hearing.roomPh")} />
-          <div>
-            <label className="block text-[13px] font-medium text-foreground mb-1.5">{t("cases.hearing.type")}</label>
-            <div className="flex flex-wrap gap-2">
-              {HEARING_TYPES.map((h) => (
-                <button key={h} type="button" onClick={() => set("hearing_type", h)}
-                  className={`px-3 h-9 rounded-full text-sm border ${form.hearing_type === h
-                    ? "bg-primary text-primary-foreground border-primary"
-                    : "bg-card text-foreground border-border"}`}>
-                  {t(`cases.hearing.types.${h}`)}
-                </button>
-              ))}
+          <details className="group rounded-xl border border-border bg-card">
+            <summary className="flex items-center justify-between px-4 py-3 cursor-pointer list-none">
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-foreground">
+                  {t("cases.hearing.moreDetails", { defaultValue: "আরও বিস্তারিত (ঐচ্ছিক)" })}
+                </p>
+                <p className="text-xs text-text-secondary mt-0.5">
+                  {t("cases.hearing.moreDetailsHelp", { defaultValue: "সময়, আদালত, কক্ষ, ধরন, দায়িত্ব, নোট" })}
+                </p>
+              </div>
+              <span className="text-text-secondary text-lg leading-none transition-transform group-open:rotate-45 shrink-0 ml-2">+</span>
+            </summary>
+            <div className="px-4 pb-4 pt-1 space-y-3">
+              <Input label={t("cases.hearing.time")} type="time" value={form.hearing_time ?? ""}
+                onChange={(e) => set("hearing_time", e.target.value)} />
+              <Input label={t("cases.hearing.court")} value={form.court_name ?? ""}
+                onChange={(e) => set("court_name", e.target.value)} />
+              <Input label={t("cases.hearing.room")} value={form.court_room ?? ""}
+                onChange={(e) => set("court_room", e.target.value)} placeholder={t("cases.hearing.roomPh")} />
+              <div>
+                <label className="block text-[13px] font-medium text-foreground mb-1.5">{t("cases.hearing.type")}</label>
+                <div className="flex flex-wrap gap-2">
+                  {HEARING_TYPES.map((h) => (
+                    <button key={h} type="button" onClick={() => set("hearing_type", h)}
+                      className={`px-3 h-9 rounded-full text-sm border ${form.hearing_type === h
+                        ? "bg-primary text-primary-foreground border-primary"
+                        : "bg-card text-foreground border-border"}`}>
+                      {t(`cases.hearing.types.${h}`)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <label className="block text-[13px] font-medium text-foreground mb-1.5">{t("cases.hearing.assigned")}</label>
+                <select value={form.assigned_lawyer_id ?? ""}
+                  onChange={(e) => set("assigned_lawyer_id", e.target.value || null)}
+                  className="w-full h-12 rounded-xl border border-border bg-card px-3 text-sm">
+                  <option value="">—</option>
+                  {(lawyers ?? []).map((l: any) => <option key={l.id} value={l.id}>{l.full_name}</option>)}
+                </select>
+              </div>
+              <div>
+                <label className="block text-[13px] font-medium text-foreground mb-1.5">{t("cases.hearing.notes")}</label>
+                <textarea rows={3} value={form.notes ?? ""}
+                  onChange={(e) => set("notes", e.target.value)}
+                  placeholder={t("cases.hearing.notesPh")}
+                  className="w-full rounded-xl border border-border bg-card p-3 text-sm" />
+                <VoiceToText onTranscript={(txt) => set("notes", txt)} className="mt-2" />
+              </div>
             </div>
-          </div>
-          <div>
-            <label className="block text-[13px] font-medium text-foreground mb-1.5">{t("cases.hearing.assigned")}</label>
-            <select value={form.assigned_lawyer_id ?? ""}
-              onChange={(e) => set("assigned_lawyer_id", e.target.value || null)}
-              className="w-full h-12 rounded-xl border border-border bg-card px-3 text-sm">
-              <option value="">—</option>
-              {(lawyers ?? []).map((l: any) => <option key={l.id} value={l.id}>{l.full_name}</option>)}
-            </select>
-          </div>
-          <div>
-            <label className="block text-[13px] font-medium text-foreground mb-1.5">{t("cases.hearing.notes")}</label>
-            <textarea rows={3} value={form.notes ?? ""}
-              onChange={(e) => set("notes", e.target.value)}
-              placeholder={t("cases.hearing.notesPh")}
-              className="w-full rounded-xl border border-border bg-card p-3 text-sm" />
-            <VoiceToText onTranscript={(txt) => set("notes", txt)} className="mt-2" />
-          </div>
+          </details>
 
-          {/* Reminders section */}
-          <div className="pt-2">
-            <p className="text-sm font-semibold mb-2">{t("cases.hearing.reminderSectionTitle")}</p>
-            <ReminderSettings
-              state={reminderState}
-              onChange={setReminderState}
-              clientPortalEnabled={false}
-            />
-          </div>
+          <details className="group rounded-xl border border-border bg-card">
+            <summary className="flex items-center justify-between px-4 py-3 cursor-pointer list-none">
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-foreground">{t("cases.hearing.reminderSectionTitle")}</p>
+                <p className="text-xs text-text-secondary mt-0.5">
+                  {t("cases.hearing.reminderHelp", { defaultValue: "শুনানির আগে মনে করানোর সময় নির্ধারণ" })}
+                </p>
+              </div>
+              <span className="text-text-secondary text-lg leading-none transition-transform group-open:rotate-45 shrink-0 ml-2">+</span>
+            </summary>
+            <div className="px-4 pb-4 pt-1">
+              <ReminderSettings
+                state={reminderState}
+                onChange={setReminderState}
+                clientPortalEnabled={false}
+              />
+            </div>
+          </details>
 
           <div className="fixed bottom-0 left-0 right-0 bg-card border-t p-3 flex gap-2 z-20">
             <Button type="button" variant="ghost" fullWidth onClick={() => onOpenChange(false)}>
