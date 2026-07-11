@@ -7,6 +7,7 @@ import { EmptyState } from "@/components/cd/EmptyState";
 import { LoadingSpinner } from "@/components/cd/LoadingSpinner";
 import { Button } from "@/components/cd/Button";
 import { Input } from "@/components/cd/Input";
+import { FirstRunTip } from "@/components/cd/FirstRunTip";
 import { CaseCard, CaseCardSkeleton } from "@/components/cases/CaseCard";
 import { CasesKanbanBoard } from "@/components/cases/CasesKanbanBoard";
 import { AddCaseSheet } from "@/components/cases/AddCaseSheet";
@@ -80,6 +81,12 @@ function CasesListPage() {
           ) : null}
         </div>
       )}
+
+      <FirstRunTip
+        id="cases-intro-v1"
+        title={t("coach.cases.title", { defaultValue: "Add and track your cases" })}
+        body={t("coach.cases.body", { defaultValue: "Use the top ‘Add case’ button. Tap any card to open details, hearings and documents." })}
+      />
 
       <div className="flex gap-2 overflow-x-auto pb-2 mb-3">
         <StatBox label={t("cases.stats.active")} value={stats.data?.active ?? 0} />
