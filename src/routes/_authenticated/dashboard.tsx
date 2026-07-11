@@ -22,9 +22,11 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 });
 
 // "quick" intentionally removed — merged into AISpeedDialFab.
+// Priority order: what the lawyer needs *today* first (hearings → tasks → upcoming),
+// then numbers (stats, finance), then background info (recent, activity).
 const DEFAULT_ORDER = [
-  "greeting", "today", "stats", "financial",
-  "upcoming", "tasks", "recent", "activity",
+  "greeting", "today", "tasks", "upcoming",
+  "stats", "financial", "recent", "activity",
 ] as const;
 type WidgetKey = (typeof DEFAULT_ORDER)[number];
 
