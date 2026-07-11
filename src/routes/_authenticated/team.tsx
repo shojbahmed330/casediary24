@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Plus, Search, UserPlus, Clock, X } from "lucide-react";
+import { Search, UserPlus, Clock, X, Users, Briefcase, ListChecks, Activity } from "lucide-react";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
@@ -70,19 +70,31 @@ function Page() {
         }
       />
 
-      {/* Stats strip */}
-      <div className="flex gap-2 overflow-x-auto -mx-1 px-1 pb-1">
-        {[
-          { k: "totalMembers", v: stats.members },
-          { k: "activeCases", v: stats.cases },
-          { k: "pendingTasks", v: stats.tasks },
-          { k: "thisMonthActivity", v: stats.activity },
-        ].map((s) => (
-          <div key={s.k} className="shrink-0 min-w-[140px] rounded-xl bg-card border border-border p-3">
-            <div className="text-2xl font-bold text-primary">{s.v}</div>
-            <div className="text-xs text-text-secondary mt-1">{t(`team.stats.${s.k}`)}</div>
-          </div>
-        ))}
+      {/* Stats strip — compact single row, icons instead of large numbers */}
+      <div className="flex items-center justify-between gap-2 mb-1 px-3 py-2 rounded-xl border border-border bg-card text-sm flex-wrap">
+        <span className="inline-flex items-center gap-1.5 text-foreground">
+          <Users className="h-3.5 w-3.5 text-primary shrink-0" />
+          <span className="font-semibold tabular-nums">{stats.members}</span>
+          <span className="text-muted-foreground text-xs">{t("team.stats.totalMembers")}</span>
+        </span>
+        <span className="text-border hidden sm:inline">·</span>
+        <span className="inline-flex items-center gap-1.5 text-foreground">
+          <Briefcase className="h-3.5 w-3.5 text-accent-foreground shrink-0" />
+          <span className="font-semibold tabular-nums">{stats.cases}</span>
+          <span className="text-muted-foreground text-xs">{t("team.stats.activeCases")}</span>
+        </span>
+        <span className="text-border hidden sm:inline">·</span>
+        <span className="inline-flex items-center gap-1.5 text-foreground">
+          <ListChecks className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+          <span className="font-semibold tabular-nums">{stats.tasks}</span>
+          <span className="text-muted-foreground text-xs">{t("team.stats.pendingTasks")}</span>
+        </span>
+        <span className="text-border hidden sm:inline">·</span>
+        <span className="inline-flex items-center gap-1.5 text-foreground">
+          <Activity className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+          <span className="font-semibold tabular-nums">{stats.activity}</span>
+          <span className="text-muted-foreground text-xs">{t("team.stats.thisMonthActivity")}</span>
+        </span>
       </div>
 
       <Tabs value={tab} onValueChange={setTab}>
