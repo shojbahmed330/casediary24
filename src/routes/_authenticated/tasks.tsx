@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { Plus, Search, WifiOff, ListChecks } from "lucide-react";
+import { Plus, Search, WifiOff, ListChecks, List, LayoutGrid, GitBranch } from "lucide-react";
 import i18n from "@/i18n";
 import { PageHeader } from "@/components/cd/PageHeader";
 import { Button } from "@/components/cd/Button";
@@ -126,14 +126,25 @@ function TasksPage() {
         </div>
       </div>
 
-      {/* T5: bigger view toggle */}
-      <div className="flex items-center gap-1 rounded-full bg-secondary p-1 h-12">
-        {(["list", "kanban", "timeline"] as View[]).map((v) => (
-          <button key={v} onClick={() => setView(v)}
-            className={`flex-1 h-10 text-sm rounded-full transition ${view === v ? "bg-card shadow-sm font-semibold text-foreground" : "text-muted-foreground"}`}>
-            {t(`tasks.views.${v}`)}
-          </button>
-        ))}
+      {/* TL1: list is default; kanban/timeline become compact icon-only options. */}
+      <div className="flex items-center justify-end">
+        <div className="inline-flex border border-border rounded-full overflow-hidden bg-card">
+          {([
+            ["list", List] as const,
+            ["kanban", LayoutGrid] as const,
+            ["timeline", GitBranch] as const,
+          ]).map(([v, Icon]) => (
+            <button
+              key={v}
+              onClick={() => setView(v as View)}
+              aria-label={t(`tasks.views.${v}`)}
+              aria-pressed={view === v}
+              className={`h-11 w-11 inline-flex items-center justify-center transition active:scale-95 ${view === v ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
+            >
+              <Icon className="h-4 w-4" />
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Body */}
