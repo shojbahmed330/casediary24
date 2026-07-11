@@ -5,6 +5,7 @@ import { Plus, Search, WifiOff, ListChecks } from "lucide-react";
 import i18n from "@/i18n";
 import { PageHeader } from "@/components/cd/PageHeader";
 import { Button } from "@/components/cd/Button";
+import { FirstRunTip } from "@/components/cd/FirstRunTip";
 import { TaskItem } from "@/components/tasks/TaskItem";
 import { TaskKanban } from "@/components/tasks/TaskKanban";
 import { TaskTimeline } from "@/components/tasks/TaskTimeline";
@@ -79,6 +80,12 @@ function TasksPage() {
           ) : null}
         </div>
       )}
+
+      <FirstRunTip
+        id="tasks-intro-v1"
+        title={t("coach.tasks.title", { defaultValue: "Delegate work with tasks" })}
+        body={t("coach.tasks.body", { defaultValue: "Create tasks for yourself or teammates — who, what, and by when, all tracked here." })}
+      />
 
       {/* T1: tokenized 2x2 bento stats with tap-to-filter drilldowns */}
       <div className="grid grid-cols-2 gap-2">
