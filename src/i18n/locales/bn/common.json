@@ -2883,6 +2883,7 @@
       "firms": "ফার্ম",
       "users": "ইউজার",
       "subscriptions": "সাবস্ক্রিপশন",
+      "paymentMethods": "পেমেন্ট মেথড",
       "coupons": "কুপন",
       "audit": "অডিট লগ"
     },
@@ -2996,6 +2997,25 @@
       "target": "টার্গেট",
       "details": "বিস্তারিত",
       "empty": "কোনো লগ নেই"
+    },
+    "payments": {
+      "title": "পেমেন্ট মেথড",
+      "subtitle": "যে নম্বর ও ওয়ালেটে পেমেন্ট আসবে",
+      "add": "নতুন যোগ",
+      "methodType": "ধরন",
+      "label": "লেবেল (payer দেখবে)",
+      "mobileNumber": "মোবাইল নম্বর",
+      "walletAddress": "ওয়ালেট অ্যাড্রেস",
+      "sortOrder": "ক্রম",
+      "active": "একটিভ",
+      "instructions": "নির্দেশনা (ঐচ্ছিক)",
+      "method": "মেথড",
+      "value": "নম্বর/অ্যাড্রেস",
+      "delete": "ডিলিট",
+      "confirmDelete": "এই মেথড ডিলিট করবেন?",
+      "empty": "কোনো পেমেন্ট মেথড নেই — উপরের বাটন দিয়ে যোগ করুন",
+      "saved": "সংরক্ষিত",
+      "deleted": "ডিলিট হয়েছে"
     },
     "common": {
       "cancel": "বাতিল",

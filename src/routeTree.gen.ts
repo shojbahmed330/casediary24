@@ -56,6 +56,7 @@ import { Route as PortalAppCasesRouteImport } from './routes/portal._app.cases'
 import { Route as AuthenticatedTeamProfileRouteImport } from './routes/_authenticated/team.profile'
 import { Route as AuthenticatedSuperadminUsersRouteImport } from './routes/_authenticated/superadmin.users'
 import { Route as AuthenticatedSuperadminSubscriptionsRouteImport } from './routes/_authenticated/superadmin.subscriptions'
+import { Route as AuthenticatedSuperadminPaymentMethodsRouteImport } from './routes/_authenticated/superadmin.payment-methods'
 import { Route as AuthenticatedSuperadminFirmsRouteImport } from './routes/_authenticated/superadmin.firms'
 import { Route as AuthenticatedSuperadminCouponsRouteImport } from './routes/_authenticated/superadmin.coupons'
 import { Route as AuthenticatedSuperadminAuditRouteImport } from './routes/_authenticated/superadmin.audit'
@@ -326,6 +327,12 @@ const AuthenticatedSuperadminSubscriptionsRoute =
     path: '/subscriptions',
     getParentRoute: () => AuthenticatedSuperadminRoute,
   } as any)
+const AuthenticatedSuperadminPaymentMethodsRoute =
+  AuthenticatedSuperadminPaymentMethodsRouteImport.update({
+    id: '/payment-methods',
+    path: '/payment-methods',
+    getParentRoute: () => AuthenticatedSuperadminRoute,
+  } as any)
 const AuthenticatedSuperadminFirmsRoute =
   AuthenticatedSuperadminFirmsRouteImport.update({
     id: '/firms',
@@ -567,6 +574,7 @@ export interface FileRoutesByFullPath {
   '/superadmin/audit': typeof AuthenticatedSuperadminAuditRoute
   '/superadmin/coupons': typeof AuthenticatedSuperadminCouponsRoute
   '/superadmin/firms': typeof AuthenticatedSuperadminFirmsRoute
+  '/superadmin/payment-methods': typeof AuthenticatedSuperadminPaymentMethodsRoute
   '/superadmin/subscriptions': typeof AuthenticatedSuperadminSubscriptionsRoute
   '/superadmin/users': typeof AuthenticatedSuperadminUsersRoute
   '/team/profile': typeof AuthenticatedTeamProfileRoute
@@ -640,6 +648,7 @@ export interface FileRoutesByTo {
   '/superadmin/audit': typeof AuthenticatedSuperadminAuditRoute
   '/superadmin/coupons': typeof AuthenticatedSuperadminCouponsRoute
   '/superadmin/firms': typeof AuthenticatedSuperadminFirmsRoute
+  '/superadmin/payment-methods': typeof AuthenticatedSuperadminPaymentMethodsRoute
   '/superadmin/subscriptions': typeof AuthenticatedSuperadminSubscriptionsRoute
   '/superadmin/users': typeof AuthenticatedSuperadminUsersRoute
   '/team/profile': typeof AuthenticatedTeamProfileRoute
@@ -720,6 +729,7 @@ export interface FileRoutesById {
   '/_authenticated/superadmin/audit': typeof AuthenticatedSuperadminAuditRoute
   '/_authenticated/superadmin/coupons': typeof AuthenticatedSuperadminCouponsRoute
   '/_authenticated/superadmin/firms': typeof AuthenticatedSuperadminFirmsRoute
+  '/_authenticated/superadmin/payment-methods': typeof AuthenticatedSuperadminPaymentMethodsRoute
   '/_authenticated/superadmin/subscriptions': typeof AuthenticatedSuperadminSubscriptionsRoute
   '/_authenticated/superadmin/users': typeof AuthenticatedSuperadminUsersRoute
   '/_authenticated/team/profile': typeof AuthenticatedTeamProfileRoute
@@ -799,6 +809,7 @@ export interface FileRouteTypes {
     | '/superadmin/audit'
     | '/superadmin/coupons'
     | '/superadmin/firms'
+    | '/superadmin/payment-methods'
     | '/superadmin/subscriptions'
     | '/superadmin/users'
     | '/team/profile'
@@ -872,6 +883,7 @@ export interface FileRouteTypes {
     | '/superadmin/audit'
     | '/superadmin/coupons'
     | '/superadmin/firms'
+    | '/superadmin/payment-methods'
     | '/superadmin/subscriptions'
     | '/superadmin/users'
     | '/team/profile'
@@ -951,6 +963,7 @@ export interface FileRouteTypes {
     | '/_authenticated/superadmin/audit'
     | '/_authenticated/superadmin/coupons'
     | '/_authenticated/superadmin/firms'
+    | '/_authenticated/superadmin/payment-methods'
     | '/_authenticated/superadmin/subscriptions'
     | '/_authenticated/superadmin/users'
     | '/_authenticated/team/profile'
@@ -1319,6 +1332,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSuperadminSubscriptionsRouteImport
       parentRoute: typeof AuthenticatedSuperadminRoute
     }
+    '/_authenticated/superadmin/payment-methods': {
+      id: '/_authenticated/superadmin/payment-methods'
+      path: '/payment-methods'
+      fullPath: '/superadmin/payment-methods'
+      preLoaderRoute: typeof AuthenticatedSuperadminPaymentMethodsRouteImport
+      parentRoute: typeof AuthenticatedSuperadminRoute
+    }
     '/_authenticated/superadmin/firms': {
       id: '/_authenticated/superadmin/firms'
       path: '/firms'
@@ -1683,6 +1703,7 @@ interface AuthenticatedSuperadminRouteChildren {
   AuthenticatedSuperadminAuditRoute: typeof AuthenticatedSuperadminAuditRoute
   AuthenticatedSuperadminCouponsRoute: typeof AuthenticatedSuperadminCouponsRoute
   AuthenticatedSuperadminFirmsRoute: typeof AuthenticatedSuperadminFirmsRoute
+  AuthenticatedSuperadminPaymentMethodsRoute: typeof AuthenticatedSuperadminPaymentMethodsRoute
   AuthenticatedSuperadminSubscriptionsRoute: typeof AuthenticatedSuperadminSubscriptionsRoute
   AuthenticatedSuperadminUsersRoute: typeof AuthenticatedSuperadminUsersRoute
   AuthenticatedSuperadminIndexRoute: typeof AuthenticatedSuperadminIndexRoute
@@ -1693,6 +1714,8 @@ const AuthenticatedSuperadminRouteChildren: AuthenticatedSuperadminRouteChildren
     AuthenticatedSuperadminAuditRoute: AuthenticatedSuperadminAuditRoute,
     AuthenticatedSuperadminCouponsRoute: AuthenticatedSuperadminCouponsRoute,
     AuthenticatedSuperadminFirmsRoute: AuthenticatedSuperadminFirmsRoute,
+    AuthenticatedSuperadminPaymentMethodsRoute:
+      AuthenticatedSuperadminPaymentMethodsRoute,
     AuthenticatedSuperadminSubscriptionsRoute:
       AuthenticatedSuperadminSubscriptionsRoute,
     AuthenticatedSuperadminUsersRoute: AuthenticatedSuperadminUsersRoute,
