@@ -254,24 +254,18 @@ function HearingCarouselCard({ hearing: h }: { hearing: any }) {
 }
 
 /* ------------------------------- B3 Stats -------------------------------- */
-function StatCard({ to, icon, value, label, sub, accent, alert }: {
-  to: string; icon: React.ReactNode; value: number | string; label: string; sub?: string;
-  accent: string; alert?: boolean;
+function StatChip({ to, icon, value, label, alert }: {
+  to: string; icon: React.ReactNode; value: number | string; label: string; alert?: boolean;
 }) {
   return (
-    // D2: ring on icon, bigger press feedback, tabular-nums + truncate so big numbers don't overflow.
     <Link
       to={to}
       onClick={() => haptics.light?.()}
-      className="block rounded-xl bg-card p-3 shadow-[var(--shadow-card)] border border-border/60 active:scale-[0.96] transition-all hover:border-primary/40 hover:shadow-md"
+      className="flex items-center gap-1.5 active:scale-[0.98] transition"
     >
-      <div className="flex items-center justify-between mb-2">
-        <div className={`h-10 w-10 rounded-full flex items-center justify-center ring-2 ring-background ${accent}`}>{icon}</div>
-        {alert && <span className="h-2 w-2 rounded-full bg-red-500 cd-badge-pulse" />}
-      </div>
-      <p className="text-2xl font-bold text-foreground leading-none tabular-nums truncate">{value}</p>
-      <p className="text-xs text-muted-foreground mt-1.5 truncate">{label}</p>
-      {sub && <p className={`text-[11px] mt-0.5 font-medium truncate ${alert ? "text-red-600" : "text-muted-foreground"}`}>{sub}</p>}
+      {icon}
+      <span className={`font-semibold tabular-nums ${alert ? "text-red-600 dark:text-red-400" : "text-foreground"}`}>{value}</span>
+      <span className="text-xs text-muted-foreground">{label}</span>
     </Link>
   );
 }
@@ -279,30 +273,25 @@ function StatCard({ to, icon, value, label, sub, accent, alert }: {
 export function StatsWidget() {
   const { t } = useTranslation();
   const { data, isLoading } = useDashboardSummary();
-  if (isLoading) return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
-      {[Scale, Users, Calendar, CheckCircle2].map((I, i) => (
-        <Sk key={i} className="h-24" icon={<I className="h-7 w-7" />} />
-      ))}
-    </div>
-  );
+  if (isLoading) return <div className="h-11 rounded-xl bg-muted animate-pulse" />;
   const s = data ?? null;
   const overdue = s?.overdue_tasks ?? 0;
   return (
-    // D2: 2×2 bento on mobile.
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
-      <StatCard to="/cases" icon={<Scale className="h-4 w-4 text-primary" />} accent="bg-primary/10"
+    <div className="rounded-xl border border-border bg-card px-3 py-2.5 text-sm flex items-center gap-x-4 gap-y-2 flex-wrap">
+      <StatChip to="/cases" icon={<Scale className="h-3.5 w-3.5 text-primary" />}
         value={formatLocaleNumber(s?.active_cases ?? 0)} label={t("dashboard.stats.activeCases")} />
-      <StatCard to="/clients" icon={<Users className="h-4 w-4 text-blue-600" />} accent="bg-blue-100"
+      <span className="text-border hidden sm:inline">·</span>
+      <StatChip to="/clients" icon={<Users className="h-3.5 w-3.5 text-muted-foreground" />}
         value={formatLocaleNumber(s?.total_clients ?? 0)} label={t("dashboard.stats.clients")} />
-      <StatCard to="/calendar" icon={<Calendar className="h-4 w-4" style={{ color: "var(--accent)" }} />}
-        accent="bg-[color-mix(in_oklab,var(--accent)_20%,transparent)]"
+      <span className="text-border hidden sm:inline">·</span>
+      <StatChip to="/calendar" icon={<Calendar className="h-3.5 w-3.5" style={{ color: "var(--accent)" }} />}
         value={formatLocaleNumber(s?.week_hearings ?? 0)} label={t("dashboard.stats.weekHearings")} />
-      <StatCard to="/tasks"
-        icon={<CheckCircle2 className={`h-4 w-4 ${overdue ? "text-red-600" : "text-emerald-600"}`} />}
-        accent={overdue ? "bg-red-100" : "bg-emerald-100"}
-        value={formatLocaleNumber(s?.pending_tasks ?? 0)} label={t("dashboard.stats.pendingTasks")}
-        sub={overdue > 0 ? t("dashboard.stats.overdueCount", { count: overdue }) : undefined} alert={overdue > 0} />
+      <span className="text-border hidden sm:inline">·</span>
+      <StatChip to="/tasks"
+        icon={<CheckCircle2 className={`h-3.5 w-3.5 ${overdue ? "text-red-600 dark:text-red-400" : "text-emerald-600 dark:text-emerald-400"}`} />}
+        value={formatLocaleNumber(s?.pending_tasks ?? 0)}
+        label={overdue > 0 ? t("dashboard.stats.overdueCount", { count: overdue }) : t("dashboard.stats.pendingTasks")}
+        alert={overdue > 0} />
     </div>
   );
 }
