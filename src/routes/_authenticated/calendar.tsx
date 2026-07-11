@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { ChevronLeft, ChevronRight, Plus, Bell, CalendarPlus, CalendarDays, WifiOff } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus, Bell, CalendarPlus, CalendarDays, WifiOff, CalendarRange, Clock, AlertCircle, RotateCcw } from "lucide-react";
 import i18n from "@/i18n";
 import { Button } from "@/components/cd/Button";
 import { MonthlyCalendar } from "@/components/calendar/MonthlyCalendar";
@@ -111,12 +111,20 @@ function CalendarPage() {
         </button>
       </div>
 
-      {/* CAL3 + CAL11: token-based stats, dark-mode safe */}
-      <div className="grid grid-cols-4 gap-2">
-        <StatBox tone="primary" label={t("calendar.stats.month")} value={stats?.month ?? 0} />
-        <StatBox tone="accent"  label={t("calendar.stats.week")}  value={stats?.week ?? 0} />
-        <StatBox tone={stats && stats.today > 0 ? "danger" : "muted"} label={t("calendar.stats.today")} value={stats?.today ?? 0} pulse={!!stats && stats.today > 0} />
-        <StatBox tone="warning" label={t("calendar.stats.adjourned")} value={stats?.adjourned ?? 0} />
+      {/* Compact inline stats strip */}
+      <div className="rounded-xl border border-border bg-card px-3 py-2 text-sm flex items-center gap-x-4 gap-y-2 flex-wrap">
+        <Stat icon={<CalendarRange className="h-3.5 w-3.5 text-muted-foreground" />} value={stats?.month ?? 0} label={t("calendar.stats.month")} />
+        <span className="text-border hidden sm:inline">·</span>
+        <Stat icon={<Clock className="h-3.5 w-3.5 text-muted-foreground" />} value={stats?.week ?? 0} label={t("calendar.stats.week")} />
+        <span className="text-border hidden sm:inline">·</span>
+        <Stat
+          icon={<AlertCircle className={`h-3.5 w-3.5 ${stats && stats.today > 0 ? "text-red-600 dark:text-red-400" : "text-muted-foreground"}`} />}
+          value={stats?.today ?? 0}
+          label={t("calendar.stats.today")}
+          highlight={!!stats && stats.today > 0}
+        />
+        <span className="text-border hidden sm:inline">·</span>
+        <Stat icon={<RotateCcw className="h-3.5 w-3.5 text-muted-foreground" />} value={stats?.adjourned ?? 0} label={t("calendar.stats.adjourned")} />
       </div>
 
       {/* CAL-V1: default view (Agenda on mobile) visually leads; other two are secondary. */}
@@ -195,18 +203,12 @@ function CalendarPage() {
   );
 }
 
-function StatBox({ tone, label, value, pulse }: { tone: "primary" | "accent" | "danger" | "warning" | "muted"; label: string; value: number; pulse?: boolean }) {
-  const cls: Record<typeof tone, string> = {
-    primary: "bg-primary/10 text-primary",
-    accent:  "bg-accent/15 text-[color:var(--accent)]",
-    danger:  "bg-red-500/15 text-red-700 dark:text-red-300",
-    warning: "bg-orange-500/15 text-orange-700 dark:text-orange-300",
-    muted:   "bg-muted text-muted-foreground",
-  } as any;
+function Stat({ icon, value, label, highlight }: { icon: React.ReactNode; value: number; label: string; highlight?: boolean }) {
   return (
-    <div className={`rounded-xl p-2.5 shadow-[var(--shadow-card)] ${cls[tone]} ${pulse ? "animate-pulse" : ""}`}>
-      <p className="text-lg font-bold leading-none tabular-nums">{localeDigits(value)}</p>
-      <p className="text-[10px] mt-1 leading-tight opacity-90 truncate">{label}</p>
+    <div className="flex items-center gap-1.5">
+      {icon}
+      <span className={`font-semibold tabular-nums ${highlight ? "text-red-600 dark:text-red-400" : "text-foreground"}`}>{localeDigits(value)}</span>
+      <span className="text-xs text-muted-foreground">{label}</span>
     </div>
   );
 }
