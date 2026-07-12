@@ -51,16 +51,16 @@ export function WhatsAppBusinessCard() {
         );
       if (error) throw error;
       invalidateWhatsAppConfigCache();
-      toast.success("WhatsApp Business saved");
+      toast.success(t("wa.saved"));
     } catch (e: any) {
-      toast.error(e.message ?? "Save failed");
+      toast.error(e.message ?? t("common.toast.failed"));
     } finally {
       setSaving(false);
     }
   };
 
   const test = async () => {
-    if (!cfg.testPhone) return toast.error("Enter a test phone number");
+    if (!cfg.testPhone) return toast.error(t("wa.enterTestPhone"));
     setTesting(true);
     const r = await sendWhatsAppBusinessText(
       { token: cfg.token, phoneNumberId: cfg.phoneNumberId },
@@ -69,7 +69,7 @@ export function WhatsAppBusinessCard() {
     );
     setTesting(false);
     if (r.error) toast.error(r.error);
-    else toast.success("Test message sent");
+    else toast.success(t("wa.testSent"));
   };
 
   const configured = cfg.token && cfg.phoneNumberId;
