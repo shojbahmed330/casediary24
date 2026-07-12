@@ -82,7 +82,7 @@ export function FirstRunPrompt() {
             </Button>
           </div>
         </div>
-        <button onClick={dismiss} className="p-1 -mt-1 -mr-1 text-text-secondary hover:text-foreground" aria-label="Close">
+        <button onClick={dismiss} className="p-1 -mt-1 -mr-1 text-text-secondary hover:text-foreground" aria-label={t("common.aria.close")}>
           <X className="h-4 w-4" />
         </button>
       </div>
