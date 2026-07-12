@@ -105,7 +105,7 @@ export function GlobalSearch({ open, onClose }: { open: boolean; onClose: () => 
             className="flex-1 bg-transparent py-3 text-sm focus:outline-none"
           />
           <kbd className="hidden md:inline-flex text-[10px] px-1.5 py-0.5 rounded border border-border text-text-secondary">esc</kbd>
-          <button onClick={onClose} className="md:hidden p-2 text-text-secondary" aria-label="Close">
+          <button onClick={onClose} className="md:hidden p-2 text-text-secondary" aria-label={t("common.aria.close")}>
             <X className="h-4 w-4" />
           </button>
         </div>
