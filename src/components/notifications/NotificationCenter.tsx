@@ -53,7 +53,7 @@ export function NotificationCenter({ open, onClose }: Props) {
       <div className="fixed inset-0 bg-black/40 z-40 md:bg-black/20" onClick={onClose} aria-hidden />
       <aside className="fixed top-0 right-0 bottom-0 z-50 w-full md:w-[400px] bg-background shadow-2xl flex flex-col">
         <header className="h-14 px-3 border-b border-border flex items-center justify-between shrink-0">
-          <button onClick={onClose} aria-label="Close" className="p-2 -ml-2 min-w-[44px] min-h-[44px] flex items-center justify-center">
+          <button onClick={onClose} aria-label={t("common.aria.close")} className="p-2 -ml-2 min-w-[44px] min-h-[44px] flex items-center justify-center">
             <X className="h-5 w-5" />
           </button>
           <h2 className="font-semibold text-foreground">{t("notifications.center.title")}</h2>

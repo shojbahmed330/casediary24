@@ -83,20 +83,20 @@ export function WhatsAppBusinessCard() {
         <MessageCircle className="w-3.5 h-3.5 text-green-600" />
         {configured ? (
           <span className="inline-flex items-center gap-1 text-emerald-700">
-            <CheckCircle2 className="w-3.5 h-3.5" /> Connected
+            <CheckCircle2 className="w-3.5 h-3.5" /> {t("wa.connected", { defaultValue: "Connected" })}
           </span>
         ) : (
-          <span>Not configured</span>
+          <span>{t("common.notConfigured")}</span>
         )}
       </div>
       {!loaded ? (
         <div className="flex items-center gap-2 text-sm text-text-secondary">
-          <Loader2 className="w-4 h-4 animate-spin" /> Loading…
+          <Loader2 className="w-4 h-4 animate-spin" /> {t("common.loading")}
         </div>
       ) : (
         <div className="space-y-3">
           <div className="space-y-1">
-            <label className="text-xs font-medium">Phone Number ID</label>
+            <label className="text-xs font-medium">{t("wa.phoneNumberId", { defaultValue: "Phone Number ID" })}</label>
             <Input
               value={cfg.phoneNumberId}
               onChange={(e) => setCfg({ ...cfg, phoneNumberId: e.target.value })}
@@ -104,7 +104,7 @@ export function WhatsAppBusinessCard() {
             />
           </div>
           <div className="space-y-1">
-            <label className="text-xs font-medium">Permanent Access Token</label>
+            <label className="text-xs font-medium">{t("wa.accessToken", { defaultValue: "Permanent Access Token" })}</label>
             <Input
               type="password"
               value={cfg.token}
@@ -112,22 +112,22 @@ export function WhatsAppBusinessCard() {
               placeholder="EAA…"
             />
             <p className="text-[11px] text-text-secondary">
-              Get these from{" "}
+              {t("wa.getFrom", { defaultValue: "Get these from" })}{" "}
               <a href="https://developers.facebook.com/apps" target="_blank" rel="noreferrer" className="underline">
-                Meta for Developers → WhatsApp → API Setup
+                {t("wa.metaLink", { defaultValue: "Meta for Developers → WhatsApp → API Setup" })}
               </a>
               .
             </p>
           </div>
           <div className="flex gap-2">
             <Button onClick={save} loading={saving} variant="primary">
-              Save
+              {t("common.save")}
             </Button>
           </div>
 
           {configured && (
             <div className="pt-3 border-t border-border space-y-2">
-              <label className="text-xs font-medium">Send test message</label>
+              <label className="text-xs font-medium">{t("wa.sendTest", { defaultValue: "Send test message" })}</label>
               <div className="flex gap-2">
                 <Input
                   value={cfg.testPhone}
@@ -135,7 +135,7 @@ export function WhatsAppBusinessCard() {
                   placeholder="+8801XXXXXXXXX"
                 />
                 <Button onClick={test} loading={testing} variant="ghost">
-                  Send
+                  {t("common.send", { defaultValue: "Send" })}
                 </Button>
               </div>
             </div>

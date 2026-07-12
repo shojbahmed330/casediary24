@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { HelpCircle } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 /**
  * Inline help icon with a popover tooltip. Use next to form labels or
@@ -8,6 +9,7 @@ import { HelpCircle } from "lucide-react";
  *   <label>Bar Council ID <HelpTooltip text="Your unique BD Bar number." /></label>
  */
 export function HelpTooltip({ text, side = "top" }: { text: string; side?: "top" | "bottom" | "left" | "right" }) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
 
@@ -33,7 +35,7 @@ export function HelpTooltip({ text, side = "top" }: { text: string; side?: "top"
         onClick={() => setOpen((v) => !v)}
         onMouseEnter={() => setOpen(true)}
         onMouseLeave={() => setOpen(false)}
-        aria-label="Help"
+        aria-label={t("common.aria.help")}
         className="ml-1 text-muted-foreground hover:text-primary transition-colors"
       >
         <HelpCircle className="h-3.5 w-3.5" />

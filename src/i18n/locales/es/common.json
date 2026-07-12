@@ -56,7 +56,17 @@
       "search": "Buscar",
       "notifications": "Notificaciones",
       "logout": "Cerrar sesión",
-      "close": "Cerrar"
+      "close": "Cerrar",
+      "help": "Ayuda",
+      "dismiss": "Descartar",
+      "remove": "Quitar",
+      "moveUp": "Mover arriba",
+      "moveDown": "Mover abajo",
+      "toggleSidebar": "Alternar barra lateral",
+      "searchHelp": "Buscar artículos de ayuda",
+      "prevPage": "Página anterior",
+      "nextPage": "Página siguiente",
+      "previous": "Anterior"
     },
     "twoFactor": {
       "enabled": "Autenticación de dos factores activada",
@@ -117,6 +127,12 @@
       "ok": "Aceptar",
       "sent": "Enviado",
       "failed": "Falló"
+    },
+    "notFound": "No encontrado",
+    "notConfigured": "No configurado",
+    "sidebar": {
+      "title": "Barra lateral",
+      "mobileDesc": "Muestra la barra lateral móvil."
     }
   },
   "nav": {

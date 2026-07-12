@@ -48,7 +48,7 @@ export function OnboardingWizard() {
       toast.success(t("onboarding.done", { defaultValue: "All set! Welcome to CaseDiary." }));
       navigate({ to: "/dashboard" });
     } catch (e: any) {
-      toast.error(e.message ?? "Failed to complete onboarding");
+      toast.error(e.message ?? t("onboarding.failed", { defaultValue: "Failed to complete onboarding" }));
     } finally {
       setBusy(false);
     }
