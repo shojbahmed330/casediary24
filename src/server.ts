@@ -14,9 +14,12 @@ function detectLangFromRequest(request: Request): string {
     const v = decodeURIComponent(m[1]);
     if (SUPPORTED.includes(v)) return v;
   }
-  const accept = request.headers.get("accept-language") ?? "";
-  const first = accept.split(",")[0]?.split("-")[0]?.toLowerCase() ?? "";
-  if (SUPPORTED.includes(first)) return first;
+  // Do NOT sniff accept-language here. The client's pre-hydration script
+  // uses cookie-only detection to guarantee SSR/CSR agree on the first paint;
+  // any additional server-side signal (accept-language) will re-introduce
+  // hydration mismatches when the browser's navigator.language differs from
+  // what it actually sent in the header (headless browsers, proxies, etc.).
+  // Navigator preferences are applied post-hydration in the root component.
   return "bn";
 }
 

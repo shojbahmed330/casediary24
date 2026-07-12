@@ -131,9 +131,14 @@ function RootShell({ children }: { children: React.ReactNode }) {
   var codes=["en","bn","hi","es","fa","de"];
   var rtl={fa:1,ar:1,he:1,ur:1};
   function ck(n){var m=document.cookie.match(new RegExp("(?:^|; )"+n+"=([^;]*)"));return m?decodeURIComponent(m[1]):null;}
+  // MUST mirror server-side detection exactly (src/server.ts detectLangFromRequest):
+  // cookie -> "bn". Do NOT read localStorage OR navigator.language here —
+  // navigator.language and the browser's accept-language header can differ
+  // (headless browsers, proxies, missing header), and any divergence causes
+  // a hydration mismatch that remounts the tree and kills first-click
+  // interactivity. localStorage / navigator preferences are reconciled
+  // post-hydration in RootComponent.
   var l=ck("casediary_lang");
-  if(!l||codes.indexOf(l)<0){try{var ls=window.localStorage.getItem("casediary_lang");if(ls&&codes.indexOf(ls)>=0){l=ls;document.cookie="casediary_lang="+encodeURIComponent(l)+"; path=/; max-age=31536000; samesite=lax";}}catch(e){}}
-  if(!l||codes.indexOf(l)<0){var n=(navigator.language||"").split("-")[0].toLowerCase();if(codes.indexOf(n)>=0)l=n;}
   if(!l||codes.indexOf(l)<0)l="bn";
   document.documentElement.lang=l;
   document.documentElement.dir=rtl[l]?"rtl":"ltr";
@@ -155,6 +160,32 @@ function RootComponent() {
   const { i18n } = useTranslation();
 
   useEffect(() => { registerProductionSW(); }, []);
+
+  // Post-hydration language reconciliation. SSR + first paint use the
+  // cookie-only value (see ScriptOnce above) so hydration matches. Once
+  // hydrated, prefer localStorage (a user's explicit past choice on this
+  // device) and write the cookie so the next SSR is already in sync — no
+  // second reconciliation needed on subsequent loads.
+  useEffect(() => {
+    try {
+      const CODES = ["en", "bn", "hi", "es", "fa", "de"];
+      // Only reconcile from an EXPLICIT past choice (localStorage). Do not
+      // infer from navigator.language — it can differ from the browser's
+      // accept-language header and cause an SSR/CSR text mismatch that
+      // remounts the tree and kills first-click interactivity. First-time
+      // visitors stay on the server default (bn — Bangladesh); the user
+      // switches via the LanguageSwitcher, which persists both cookie and
+      // localStorage, so subsequent SSRs are already in sync.
+      const stored = window.localStorage.getItem("casediary_lang");
+      if (stored && CODES.includes(stored) && stored !== i18n.language) {
+        void i18n.changeLanguage(stored);
+      } else if (i18n.language) {
+        document.cookie = `casediary_lang=${encodeURIComponent(i18n.language)}; path=/; max-age=31536000; samesite=lax`;
+      }
+    } catch { /* ignore */ }
+    // Run once after mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Sync <html lang> and dir for Persian (RTL). Runs on locale change.
   useEffect(() => {
