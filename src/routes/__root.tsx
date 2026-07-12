@@ -169,19 +169,17 @@ function RootComponent() {
   useEffect(() => {
     try {
       const CODES = ["en", "bn", "hi", "es", "fa", "de"];
-      let target: string | null = null;
-      // 1. Explicit past choice.
+      // Only reconcile from an EXPLICIT past choice (localStorage). Do not
+      // infer from navigator.language — it can differ from the browser's
+      // accept-language header and cause an SSR/CSR text mismatch that
+      // remounts the tree and kills first-click interactivity. First-time
+      // visitors stay on the server default (bn — Bangladesh); the user
+      // switches via the LanguageSwitcher, which persists both cookie and
+      // localStorage, so subsequent SSRs are already in sync.
       const stored = window.localStorage.getItem("casediary_lang");
-      if (stored && CODES.includes(stored)) target = stored;
-      // 2. First-time visitor: infer from browser language.
-      if (!target && !document.cookie.match(/(?:^|; )casediary_lang=/)) {
-        const nav = (navigator.language || "").split("-")[0].toLowerCase();
-        if (CODES.includes(nav)) target = nav;
-      }
-      if (target && target !== i18n.language) {
-        void i18n.changeLanguage(target);
+      if (stored && CODES.includes(stored) && stored !== i18n.language) {
+        void i18n.changeLanguage(stored);
       } else if (i18n.language) {
-        // Ensure cookie is set even for users who only have localStorage or nothing.
         document.cookie = `casediary_lang=${encodeURIComponent(i18n.language)}; path=/; max-age=31536000; samesite=lax`;
       }
     } catch { /* ignore */ }
