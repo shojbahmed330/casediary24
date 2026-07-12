@@ -107,17 +107,17 @@ function HelpPage() {
           <Link to="/" className="inline-flex items-center gap-1 text-sm opacity-90 mb-3 hover:opacity-100">
             <ArrowLeft className="h-4 w-4" /> {t("common.back", { defaultValue: "Back" })}
           </Link>
-          <h1 className="text-2xl font-bold">Help Center</h1>
-          <p className="text-sm opacity-80 mt-1">Find answers, guides and tutorials</p>
+          <h1 className="text-2xl font-bold">{t("help.title", { defaultValue: "Help Center" })}</h1>
+          <p className="text-sm opacity-80 mt-1">{t("help.subtitle", { defaultValue: "Find answers, guides and tutorials" })}</p>
           <div className="relative mt-4">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search FAQs..."
+              placeholder={t("help.searchPlaceholder", { defaultValue: "Search FAQs..." })}
               className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent"
-              aria-label="Search help articles"
+              aria-label={t("common.aria.searchHelp")}
             />
           </div>
         </div>
@@ -126,7 +126,7 @@ function HelpPage() {
       <main className="max-w-3xl mx-auto px-4 py-6 space-y-3">
         {filtered.length === 0 ? (
           <div className="text-center py-12 text-muted-foreground">
-            No results for "{query}". Email <a className="text-primary underline" href="mailto:support@casediary.app">support@casediary.app</a>.
+            {t("help.noResults", { defaultValue: "No results for \"{{query}}\". Email", query })} <a className="text-primary underline" href="mailto:support@casediary.app">support@casediary.app</a>.
           </div>
         ) : filtered.map((cat) => {
           const Icon = cat.icon;
@@ -163,14 +163,14 @@ function HelpPage() {
         })}
 
         <section className="bg-primary/5 border border-primary/20 rounded-2xl p-5 mt-6 text-center">
-          <h2 className="font-semibold mb-1">Still need help?</h2>
-          <p className="text-sm text-muted-foreground mb-3">Our support team usually responds within 4 hours.</p>
+          <h2 className="font-semibold mb-1">{t("help.stillNeedHelp", { defaultValue: "Still need help?" })}</h2>
+          <p className="text-sm text-muted-foreground mb-3">{t("help.responseTime", { defaultValue: "Our support team usually responds within 4 hours." })}</p>
           <div className="flex flex-wrap justify-center gap-2">
             <a href="mailto:support@casediary.app" className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium">
-              Email Support
+              {t("help.emailSupport", { defaultValue: "Email Support" })}
             </a>
             <a href="https://wa.me/8801721013902" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-medium">
-              WhatsApp
+              {t("help.whatsapp", { defaultValue: "WhatsApp" })}
             </a>
           </div>
         </section>
