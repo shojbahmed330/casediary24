@@ -106,7 +106,9 @@
       "failed": "Backup failed",
       "restoring": "Restoring...",
       "restored": "Restored {{count}} rows",
-      "restoreFailed": "Restore failed"
+      "restoreFailed": "Restore failed",
+      "restoreConfirm": "Restore will INSERT all rows from this backup. Existing records with conflicting IDs will be skipped. Continue?",
+      "invalidFormat": "Invalid backup file format"
     },
     "team": {
       "passwordMismatch": "Passwords do not match"

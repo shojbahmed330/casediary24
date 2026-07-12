@@ -170,13 +170,13 @@ function BackupPage() {
 
   const handleRestore = async () => {
     if (!restoreFile || !user?.firm_id) return;
-    if (!confirm("Restore will INSERT all rows from this backup. Existing records with conflicting IDs will be skipped. Continue?")) return;
+    if (!confirm(t("common.backup.restoreConfirm", { defaultValue: "Restore will INSERT all rows from this backup. Existing records with conflicting IDs will be skipped. Continue?" }))) return;
     setBusy(true);
     const tid = toast.loading(t("common.backup.restoring"));
     try {
       const text = await restoreFile.text();
       const parsed = JSON.parse(text);
-      if (parsed.version !== 1 || !parsed.tables) throw new Error("Invalid backup file format");
+      if (parsed.version !== 1 || !parsed.tables) throw new Error(t("common.backup.invalidFormat", { defaultValue: "Invalid backup file format" }));
       let total = 0;
       for (const table of TABLES) {
         const rows = parsed.tables[table];

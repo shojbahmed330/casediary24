@@ -100,7 +100,7 @@ function Page() {
           const doc = await extractDocumentText(f);
           results.push(doc);
         } catch (e: any) {
-          toast.error(e?.message ?? "Failed to read file");
+          toast.error(e?.message ?? t("ai.attach.readFailed", { defaultValue: "Failed to read file" }));
         }
       }
       if (results.length) setAttachments((prev) => [...prev, ...results]);

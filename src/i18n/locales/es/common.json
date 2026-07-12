@@ -106,7 +106,9 @@
       "failed": "Copia fallida",
       "restoring": "Restaurando...",
       "restored": "{{count}} filas restauradas",
-      "restoreFailed": "Restauración fallida"
+      "restoreFailed": "Restauración fallida",
+      "restoreConfirm": "La restauración INSERTARÁ todas las filas de esta copia. Los registros con IDs en conflicto se omitirán. ¿Continuar?",
+      "invalidFormat": "Formato de archivo de respaldo no válido"
     },
     "team": {
       "passwordMismatch": "Las contraseñas no coinciden"

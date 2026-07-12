@@ -106,7 +106,9 @@
       "failed": "Backup fehlgeschlagen",
       "restoring": "Wiederherstellung läuft...",
       "restored": "{{count}} Zeilen wiederhergestellt",
-      "restoreFailed": "Wiederherstellung fehlgeschlagen"
+      "restoreFailed": "Wiederherstellung fehlgeschlagen",
+      "restoreConfirm": "Die Wiederherstellung fügt alle Zeilen aus dieser Sicherung ein. Datensätze mit vorhandener ID werden übersprungen. Fortfahren?",
+      "invalidFormat": "Ungültiges Sicherungsformat"
     },
     "team": {
       "passwordMismatch": "Passwörter stimmen nicht überein"
