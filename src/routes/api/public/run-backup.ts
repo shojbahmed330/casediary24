@@ -72,7 +72,7 @@ export const Route = createFileRoute("/api/public/run-backup")({
     handlers: {
       POST: async ({ request }) => {
         const secret = process.env.BACKUP_CRON_SECRET;
-        const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+        const serviceKey = process.env.CASEDIARY_SUPABASE_SERVICE_ROLE_KEY;
         if (!secret || !serviceKey) {
           return new Response("Backup not configured", { status: 500 });
         }
