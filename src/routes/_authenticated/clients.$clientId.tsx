@@ -40,7 +40,7 @@ function ClientDetailPage() {
   const save = useSaveClient();
 
   if (detail.isLoading) return <div className="flex justify-center py-16"><LoadingSpinner /></div>;
-  if (!detail.data) return <EmptyState icon={<User className="h-7 w-7" />} title="Not found" />;
+  if (!detail.data) return <EmptyState icon={<User className="h-7 w-7" />} title={t("common.notFound")} />;
   const { client, summary } = detail.data;
 
   const toggleVip = async () => {
