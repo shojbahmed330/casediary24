@@ -21,67 +21,15 @@ export const Route = createFileRoute("/help")({
 type FaqItem = { q: string; a: string };
 type FaqCategory = { id: string; title: string; icon: React.ElementType; items: FaqItem[] };
 
-const CATEGORIES: FaqCategory[] = [
-  {
-    id: "getting-started", title: "Getting Started", icon: Sparkles,
-    items: [
-      { q: "How do I create my first case?", a: "Go to Cases → tap the + button. Enter a case title, link a client, set the court name and add a hearing date. The case appears on your dashboard immediately." },
-      { q: "Can I import existing data?", a: "Yes. Settings → Data Export shows the format. Email support@casediary.app with your CSV and we'll import within 24 hours." },
-      { q: "Is my data really mine?", a: "Always. Settings → Data Export lets you download a full JSON or CSV archive any time, no questions asked." },
-    ],
-  },
-  {
-    id: "cases", title: "Cases & Hearings", icon: Scale,
-    items: [
-      { q: "How do I add a recurring hearing?", a: "Open the case → Hearings → + → toggle Recurring. Choose daily, weekly or monthly. CaseDiary creates all future occurrences automatically." },
-      { q: "Can I sync hearings with Google Calendar?", a: "Yes. Calendar → top-right Sync button generates an .ics file you can subscribe to in Google, Apple or Outlook calendars." },
-      { q: "How do I record a hearing outcome?", a: "Tap the hearing → Outcome. You can dictate notes by voice (mic icon) — they're transcribed automatically." },
-    ],
-  },
-  {
-    id: "clients", title: "Clients", icon: Users,
-    items: [
-      { q: "How do I message a client on WhatsApp?", a: "Open the client card → tap the green WhatsApp button. CaseDiary auto-formats the BD phone number (adds 88 country code)." },
-      { q: "Can clients see their case status?", a: "Yes — enable Client Portal in Settings → Portal. Each client gets a private link to view their hearings, documents and invoices." },
-    ],
-  },
-  {
-    id: "billing", title: "Billing & Payments", icon: CreditCard,
-    items: [
-      { q: "Which payment methods are supported?", a: "bKash, Nagad, Rocket (manual TrxID verification) and USDT-TRC20, BTC, ETH crypto. International cards via Stripe coming soon." },
-      { q: "How do I generate an invoice PDF?", a: "Billing → tap the invoice → Download PDF. The PDF includes your firm logo, bank details and is bilingual (Bengali + English)." },
-    ],
-  },
-  {
-    id: "documents", title: "Documents", icon: FileText,
-    items: [
-      { q: "What's the storage limit?", a: "Trial: 1 GB. Solo: 10 GB. Team: 50 GB. Enterprise: unlimited. Files are encrypted at rest and only accessible to your firm." },
-      { q: "Can I share documents with clients securely?", a: "Yes — open the document → Share → generates a signed URL with an expiry of your choosing (1 hour to 30 days)." },
-    ],
-  },
-  {
-    id: "security", title: "Security & Privacy", icon: Shield,
-    items: [
-      { q: "How do I enable two-factor authentication?", a: "Settings → Two-Factor Authentication. Scan the QR code with Google Authenticator, Authy or 1Password and verify the 6-digit code." },
-      { q: "Where is my data stored?", a: "Encrypted PostgreSQL database hosted on Supabase (AWS Singapore region). Daily automated backups. Per-firm row-level security." },
-      { q: "Can I delete my account?", a: "Yes — Settings → Danger Zone. Account deletion is permanent and irreversible after a 30-day grace period." },
-    ],
-  },
-  {
-    id: "settings", title: "Settings & Account", icon: Settings,
-    items: [
-      { q: "How do I add team members?", a: "Settings → Firm Profile → Invite Code. Share the 6-character code with your team. They sign up with that code to join your firm." },
-      { q: "Can I change my language?", a: "Yes — 6 languages supported: Bengali, English, Hindi, Spanish, Persian, German. Settings → Language. Changes apply instantly." },
-      { q: "What happens when my trial ends?", a: "You get 7 days of read-only access plus the ability to export all data. Upgrade any time to restore full access." },
-    ],
-  },
-  {
-    id: "calendar", title: "Calendar", icon: Calendar,
-    items: [
-      { q: "Can I set hearing reminders?", a: "Yes — Settings → Notifications. Choose SMS, in-app, or push reminders 1 day / 2 hours / 30 minutes before each hearing." },
-      { q: "How do I block court vacation days?", a: "Settings → Case Settings → Court Holidays. Add ranges and CaseDiary won't suggest hearing dates in that window." },
-    ],
-  },
+const CATEGORY_META: { id: string; icon: React.ElementType; itemCount: number }[] = [
+  { id: "getting-started", icon: Sparkles, itemCount: 3 },
+  { id: "cases", icon: Scale, itemCount: 3 },
+  { id: "clients", icon: Users, itemCount: 2 },
+  { id: "billing", icon: CreditCard, itemCount: 2 },
+  { id: "documents", icon: FileText, itemCount: 2 },
+  { id: "security", icon: Shield, itemCount: 3 },
+  { id: "settings", icon: Settings, itemCount: 3 },
+  { id: "calendar", icon: Calendar, itemCount: 2 },
 ];
 
 function HelpPage() {
@@ -89,16 +37,30 @@ function HelpPage() {
   const [query, setQuery] = useState("");
   const [openCat, setOpenCat] = useState<string | null>("getting-started");
 
+  const categories: FaqCategory[] = useMemo(
+    () =>
+      CATEGORY_META.map((c) => ({
+        id: c.id,
+        icon: c.icon,
+        title: t(`help.categories.${c.id}.title`),
+        items: Array.from({ length: c.itemCount }).map((_, i) => ({
+          q: t(`help.categories.${c.id}.items.${i}.q`),
+          a: t(`help.categories.${c.id}.items.${i}.a`),
+        })),
+      })),
+    [t],
+  );
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return CATEGORIES;
-    return CATEGORIES.map(c => ({
+    if (!q) return categories;
+    return categories.map(c => ({
       ...c,
       items: c.items.filter(i =>
         i.q.toLowerCase().includes(q) || i.a.toLowerCase().includes(q),
       ),
     })).filter(c => c.items.length > 0);
-  }, [query]);
+  }, [query, categories]);
 
   return (
     <div className="min-h-screen bg-background">
