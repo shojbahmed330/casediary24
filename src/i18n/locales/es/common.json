@@ -2898,5 +2898,137 @@
     "saved": "WhatsApp Business guardado",
     "enterTestPhone": "Ingresa un número de teléfono de prueba",
     "testSent": "Mensaje de prueba enviado"
+  },
+  "help": {
+    "title": "Centro de ayuda",
+    "subtitle": "Encuentra respuestas, guías y tutoriales",
+    "searchPlaceholder": "Buscar preguntas...",
+    "noResults": "Sin resultados para \"{{query}}\". Envía un correo a",
+    "stillNeedHelp": "¿Aún necesitas ayuda?",
+    "responseTime": "Nuestro equipo suele responder en menos de 4 horas.",
+    "emailSupport": "Soporte por correo",
+    "whatsapp": "WhatsApp",
+    "categories": {
+      "getting-started": {
+        "title": "Primeros pasos",
+        "items": [
+          {
+            "q": "¿Cómo creo mi primer caso?",
+            "a": "Ve a Casos → toca el botón +. Ingresa el título, vincula un cliente, define el tribunal y añade una fecha de audiencia. El caso aparece en el panel al instante."
+          },
+          {
+            "q": "¿Puedo importar datos existentes?",
+            "a": "Sí. Ajustes → Exportar datos muestra el formato. Envía tu CSV a support@casediary.app y lo importamos en 24 horas."
+          },
+          {
+            "q": "¿Mis datos realmente son míos?",
+            "a": "Siempre. Ajustes → Exportar datos permite descargar todo el archivo JSON o CSV cuando quieras."
+          }
+        ]
+      },
+      "cases": {
+        "title": "Casos y audiencias",
+        "items": [
+          {
+            "q": "¿Cómo agrego una audiencia recurrente?",
+            "a": "Abre el caso → Audiencias → + → activa Recurrente. Elige diaria, semanal o mensual. CaseDiary crea todas las repeticiones automáticamente."
+          },
+          {
+            "q": "¿Puedo sincronizar con Google Calendar?",
+            "a": "Sí. Calendario → botón Sincronizar genera un archivo .ics para Google, Apple u Outlook."
+          },
+          {
+            "q": "¿Cómo registro el resultado de una audiencia?",
+            "a": "Toca la audiencia → Resultado. Puedes dictar notas por voz (icono de micrófono) — se transcriben automáticamente."
+          }
+        ]
+      },
+      "clients": {
+        "title": "Clientes",
+        "items": [
+          {
+            "q": "¿Cómo envío un mensaje por WhatsApp a un cliente?",
+            "a": "Abre la tarjeta del cliente → toca el botón verde de WhatsApp. CaseDiary formatea el número (añade el código 88)."
+          },
+          {
+            "q": "¿Los clientes pueden ver el estado de su caso?",
+            "a": "Sí — activa Portal del Cliente en Ajustes → Portal. Cada cliente recibe un enlace privado."
+          }
+        ]
+      },
+      "billing": {
+        "title": "Facturación y pagos",
+        "items": [
+          {
+            "q": "¿Qué métodos de pago se admiten?",
+            "a": "bKash, Nagad, Rocket (verificación manual de TrxID) y cripto USDT-TRC20, BTC, ETH. Tarjetas internacionales vía Stripe próximamente."
+          },
+          {
+            "q": "¿Cómo genero un PDF de factura?",
+            "a": "Facturación → toca la factura → Descargar PDF. Incluye logo, datos bancarios y es bilingüe (bengalí + inglés)."
+          }
+        ]
+      },
+      "documents": {
+        "title": "Documentos",
+        "items": [
+          {
+            "q": "¿Cuál es el límite de almacenamiento?",
+            "a": "Prueba: 1 GB. Solo: 10 GB. Equipo: 50 GB. Empresa: ilimitado. Archivos cifrados y accesibles solo por tu firma."
+          },
+          {
+            "q": "¿Puedo compartir documentos de forma segura?",
+            "a": "Sí — abre el documento → Compartir → genera una URL firmada con la caducidad que elijas (1 hora a 30 días)."
+          }
+        ]
+      },
+      "security": {
+        "title": "Seguridad y privacidad",
+        "items": [
+          {
+            "q": "¿Cómo activo la autenticación de dos factores?",
+            "a": "Ajustes → Autenticación de dos factores. Escanea el QR con Google Authenticator, Authy o 1Password y verifica el código de 6 dígitos."
+          },
+          {
+            "q": "¿Dónde se almacenan mis datos?",
+            "a": "Base PostgreSQL cifrada en Supabase (AWS Singapur). Copias diarias automáticas. Seguridad a nivel de fila por firma."
+          },
+          {
+            "q": "¿Puedo eliminar mi cuenta?",
+            "a": "Sí — Ajustes → Zona de peligro. Tras 30 días de gracia la eliminación es permanente."
+          }
+        ]
+      },
+      "settings": {
+        "title": "Ajustes y cuenta",
+        "items": [
+          {
+            "q": "¿Cómo añado miembros al equipo?",
+            "a": "Ajustes → Perfil del despacho → Código de invitación. Comparte el código de 6 caracteres con tu equipo."
+          },
+          {
+            "q": "¿Puedo cambiar el idioma?",
+            "a": "Sí — 6 idiomas: bengalí, inglés, hindi, español, persa, alemán. Ajustes → Idioma. Se aplica al instante."
+          },
+          {
+            "q": "¿Qué pasa cuando termina mi prueba?",
+            "a": "Tienes 7 días de acceso solo lectura y puedes exportar todos los datos. Mejora tu plan cuando quieras para recuperar el acceso completo."
+          }
+        ]
+      },
+      "calendar": {
+        "title": "Calendario",
+        "items": [
+          {
+            "q": "¿Puedo configurar recordatorios de audiencias?",
+            "a": "Sí — Ajustes → Notificaciones. Elige SMS, in-app o push a 1 día / 2 horas / 30 minutos antes."
+          },
+          {
+            "q": "¿Cómo bloqueo días de vacaciones judiciales?",
+            "a": "Ajustes → Configuración de casos → Feriados judiciales. Añade rangos y CaseDiary no sugerirá audiencias en esas fechas."
+          }
+        ]
+      }
+    }
   }
 }
