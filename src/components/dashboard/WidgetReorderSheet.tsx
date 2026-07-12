@@ -50,13 +50,13 @@ export function WidgetReorderSheet({ widgets, order, onReorder, onReset }: Props
                 onClick={() => move(key, -1)}
                 disabled={i === 0}
                 className="h-9 w-9 rounded-md border border-border flex items-center justify-center disabled:opacity-30 active:scale-90 transition"
-                aria-label="Move up"
+                aria-label={t("common.aria.moveUp")}
               ><ArrowUp className="h-4 w-4" /></button>
               <button
                 onClick={() => move(key, 1)}
                 disabled={i === order.length - 1}
                 className="h-9 w-9 rounded-md border border-border flex items-center justify-center disabled:opacity-30 active:scale-90 transition"
-                aria-label="Move down"
+                aria-label={t("common.aria.moveDown")}
               ><ArrowDown className="h-4 w-4" /></button>
             </li>
           ))}
