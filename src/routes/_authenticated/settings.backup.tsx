@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { ChevronLeft, Download, Upload, ShieldCheck, AlertTriangle, Clock } from "lucide-react";
+import { ChevronLeft, Download, Upload, ShieldCheck, AlertTriangle, Clock, CalendarClock, FileArchive, RefreshCw } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/cd/Button";
@@ -11,6 +11,24 @@ export const Route = createFileRoute("/_authenticated/settings/backup")({
   head: () => ({ meta: [{ title: "Backup & Restore — CaseDiary" }] }),
   component: BackupPage,
 });
+
+type ScheduledBackup = {
+  id: string;
+  storage_path: string;
+  size_bytes: number;
+  row_count: number;
+  status: string;
+  trigger: string;
+  error: string | null;
+  created_at: string;
+};
+
+function formatBytes(n: number): string {
+  if (!n) return "0 B";
+  const units = ["B", "KB", "MB", "GB"];
+  const i = Math.floor(Math.log(n) / Math.log(1024));
+  return `${(n / Math.pow(1024, i)).toFixed(1)} ${units[i]}`;
+}
 
 // All firm-scoped tables included in a snapshot.
 const TABLES = [
@@ -47,6 +65,9 @@ function BackupPage() {
   const { user } = useAuth();
   const [busy, setBusy] = useState(false);
   const [restoreFile, setRestoreFile] = useState<File | null>(null);
+  const [scheduled, setScheduled] = useState<ScheduledBackup[]>([]);
+  const [loadingList, setLoadingList] = useState(false);
+  const [downloadingId, setDownloadingId] = useState<string | null>(null);
   const [lastBackup, setLastBackup] = useState<string | null>(() => {
     if (typeof window === "undefined") return null;
     return localStorage.getItem("casediary:last-backup");
@@ -55,6 +76,37 @@ function BackupPage() {
     if (typeof window === "undefined") return false;
     return localStorage.getItem("casediary:backup-auto") === "1";
   });
+
+  const loadScheduled = async () => {
+    if (!user?.firm_id) return;
+    setLoadingList(true);
+    const { data } = await supabase
+      .from("firm_backups")
+      .select("id, storage_path, size_bytes, row_count, status, trigger, error, created_at")
+      .eq("firm_id", user.firm_id)
+      .order("created_at", { ascending: false })
+      .limit(20);
+    setScheduled((data as ScheduledBackup[]) ?? []);
+    setLoadingList(false);
+  };
+
+  useEffect(() => { void loadScheduled(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [user?.firm_id]);
+
+  const downloadScheduled = async (b: ScheduledBackup) => {
+    if (!b.storage_path) return;
+    setDownloadingId(b.id);
+    try {
+      const { data, error } = await supabase.storage
+        .from("firm-backups")
+        .createSignedUrl(b.storage_path, 60);
+      if (error || !data?.signedUrl) throw error ?? new Error("no url");
+      window.open(data.signedUrl, "_blank", "noopener");
+    } catch (e: any) {
+      toast.error(e?.message ?? "Download failed");
+    } finally {
+      setDownloadingId(null);
+    }
+  };
 
   // Weekly reminder: if auto enabled and last backup > 7 days, surface toast + browser notification.
   useEffect(() => {
@@ -200,8 +252,8 @@ function BackupPage() {
       <section className="rounded-2xl bg-amber-50 border border-amber-200 p-4 mb-4 flex gap-3">
         <AlertTriangle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
         <div className="text-sm text-amber-900">
-          <p className="font-semibold mb-1">Schedule automatic backups</p>
-          <p className="mb-3">For automated daily backups, ask your administrator to enable <strong>Point-in-Time Recovery</strong> in Supabase (Pro plan). You can also enable weekly reminders below.</p>
+          <p className="font-semibold mb-1">Weekly download reminder</p>
+          <p className="mb-3">In addition to server-side scheduled backups (below), enable a weekly toast reminder to download a local copy.</p>
           <label className="flex items-center gap-2 text-sm">
             <input
               type="checkbox"
@@ -214,10 +266,68 @@ function BackupPage() {
         </div>
       </section>
 
+      <section className="rounded-2xl bg-card border border-border p-5 mb-4">
+        <div className="flex items-start gap-3 mb-4">
+          <span className="h-10 w-10 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+            <CalendarClock className="h-5 w-5" />
+          </span>
+          <div className="flex-1">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-semibold">Scheduled backups</h2>
+              <button
+                onClick={() => void loadScheduled()}
+                className="p-1.5 rounded-lg hover:bg-muted"
+                title="Refresh"
+                aria-label="Refresh"
+              >
+                <RefreshCw className={`h-4 w-4 ${loadingList ? "animate-spin" : ""}`} />
+              </button>
+            </div>
+            <p className="text-sm text-muted-foreground mt-1">
+              Runs automatically every Sunday. Last 8 snapshots retained per firm. Download links expire after 60 seconds.
+            </p>
+          </div>
+        </div>
+
+        {scheduled.length === 0 ? (
+          <p className="text-sm text-muted-foreground py-4 text-center">
+            {loadingList ? "Loading…" : "No scheduled backups yet. The first one runs this Sunday at 03:00 UTC."}
+          </p>
+        ) : (
+          <ul className="divide-y divide-border -mx-2">
+            {scheduled.map((b) => (
+              <li key={b.id} className="px-2 py-3 flex items-center gap-3">
+                <FileArchive className="h-4 w-4 text-muted-foreground shrink-0" />
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-medium truncate">
+                    {new Date(b.created_at).toLocaleString()}
+                    {b.status !== "success" && <span className="ml-2 text-xs text-red-600">({b.status})</span>}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    {b.trigger} · {b.row_count} rows · {formatBytes(b.size_bytes)}
+                    {b.error && ` · ${b.error}`}
+                  </p>
+                </div>
+                {b.status === "success" && (
+                  <Button
+                    variant="ghost"
+                    onClick={() => void downloadScheduled(b)}
+                    loading={downloadingId === b.id}
+                    className="text-xs"
+                  >
+                    <Download className="h-4 w-4" />
+                  </Button>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
       <section className="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 flex gap-3">
         <ShieldCheck className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
         <p className="text-sm text-emerald-900">
-          <strong>Your data, your control.</strong> Backups never leave your device unless you upload them. We don't see or store this snapshot anywhere on our servers.
+          <strong>Scheduled backups</strong> are stored in your own Supabase project's private <code>firm-backups</code> bucket — only firm owners can download them.
         </p>
       </section>
     </div>
