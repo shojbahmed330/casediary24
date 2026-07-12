@@ -2898,5 +2898,137 @@
     "saved": "WhatsApp Business gespeichert",
     "enterTestPhone": "Test-Telefonnummer eingeben",
     "testSent": "Testnachricht gesendet"
+  },
+  "help": {
+    "title": "Hilfe-Center",
+    "subtitle": "Antworten, Anleitungen und Tutorials finden",
+    "searchPlaceholder": "FAQs durchsuchen...",
+    "noResults": "Keine Ergebnisse für „{{query}}“. Schreiben Sie an",
+    "stillNeedHelp": "Brauchen Sie weiter Hilfe?",
+    "responseTime": "Unser Support antwortet meist innerhalb von 4 Stunden.",
+    "emailSupport": "E-Mail-Support",
+    "whatsapp": "WhatsApp",
+    "categories": {
+      "getting-started": {
+        "title": "Erste Schritte",
+        "items": [
+          {
+            "q": "Wie erstelle ich meinen ersten Fall?",
+            "a": "Zu Fälle → tippen Sie auf +. Titel eingeben, Mandant verknüpfen, Gericht angeben und einen Verhandlungstermin hinzufügen. Der Fall erscheint sofort im Dashboard."
+          },
+          {
+            "q": "Kann ich vorhandene Daten importieren?",
+            "a": "Ja. Einstellungen → Datenexport zeigt das Format. Senden Sie Ihre CSV an support@casediary.app – Import innerhalb von 24 Stunden."
+          },
+          {
+            "q": "Gehören mir meine Daten wirklich?",
+            "a": "Immer. Einstellungen → Datenexport erlaubt jederzeit einen vollständigen JSON- oder CSV-Download."
+          }
+        ]
+      },
+      "cases": {
+        "title": "Fälle & Verhandlungen",
+        "items": [
+          {
+            "q": "Wie füge ich eine wiederkehrende Verhandlung hinzu?",
+            "a": "Fall öffnen → Verhandlungen → + → Recurring aktivieren. Täglich, wöchentlich oder monatlich wählen. CaseDiary erstellt alle künftigen Termine automatisch."
+          },
+          {
+            "q": "Kann ich mit Google Calendar synchronisieren?",
+            "a": "Ja. Kalender → Sync-Button erzeugt eine .ics-Datei für Google, Apple oder Outlook."
+          },
+          {
+            "q": "Wie erfasse ich das Ergebnis einer Verhandlung?",
+            "a": "Verhandlung antippen → Ergebnis. Über das Mikrofon-Symbol können Sie Notizen diktieren – sie werden automatisch transkribiert."
+          }
+        ]
+      },
+      "clients": {
+        "title": "Mandanten",
+        "items": [
+          {
+            "q": "Wie schreibe ich einem Mandanten per WhatsApp?",
+            "a": "Mandantenkarte öffnen → grüner WhatsApp-Button. CaseDiary formatiert die BD-Nummer automatisch (fügt Ländercode 88 hinzu)."
+          },
+          {
+            "q": "Können Mandanten ihren Fallstatus sehen?",
+            "a": "Ja – Mandantenportal in Einstellungen → Portal aktivieren. Jeder Mandant erhält einen privaten Link."
+          }
+        ]
+      },
+      "billing": {
+        "title": "Abrechnung & Zahlungen",
+        "items": [
+          {
+            "q": "Welche Zahlungsmethoden werden unterstützt?",
+            "a": "bKash, Nagad, Rocket (manuelle TrxID-Prüfung) sowie Krypto USDT-TRC20, BTC, ETH. Internationale Karten via Stripe folgen."
+          },
+          {
+            "q": "Wie erzeuge ich eine Rechnungs-PDF?",
+            "a": "Abrechnung → Rechnung antippen → PDF herunterladen. Enthält Firmenlogo, Bankdaten und ist zweisprachig (Bengalisch + Englisch)."
+          }
+        ]
+      },
+      "documents": {
+        "title": "Dokumente",
+        "items": [
+          {
+            "q": "Wie groß ist das Speicherlimit?",
+            "a": "Test: 1 GB. Solo: 10 GB. Team: 50 GB. Enterprise: unbegrenzt. Dateien sind verschlüsselt und nur für Ihre Kanzlei zugänglich."
+          },
+          {
+            "q": "Kann ich Dokumente sicher mit Mandanten teilen?",
+            "a": "Ja – Dokument öffnen → Teilen → erzeugt eine signierte URL mit Ihrer gewünschten Ablauffrist (1 Stunde bis 30 Tage)."
+          }
+        ]
+      },
+      "security": {
+        "title": "Sicherheit & Datenschutz",
+        "items": [
+          {
+            "q": "Wie aktiviere ich die Zwei-Faktor-Authentifizierung?",
+            "a": "Einstellungen → Zwei-Faktor-Authentifizierung. QR-Code mit Google Authenticator, Authy oder 1Password scannen und den 6-stelligen Code eingeben."
+          },
+          {
+            "q": "Wo werden meine Daten gespeichert?",
+            "a": "Verschlüsselte PostgreSQL-Datenbank bei Supabase (AWS Singapur). Tägliche automatische Backups. Row-Level-Security pro Kanzlei."
+          },
+          {
+            "q": "Kann ich mein Konto löschen?",
+            "a": "Ja – Einstellungen → Gefahrenzone. Nach 30 Tagen Karenzzeit ist die Löschung endgültig."
+          }
+        ]
+      },
+      "settings": {
+        "title": "Einstellungen & Konto",
+        "items": [
+          {
+            "q": "Wie füge ich Teammitglieder hinzu?",
+            "a": "Einstellungen → Kanzleiprofil → Einladungscode. Teilen Sie den 6-Zeichen-Code mit Ihrem Team, das sich damit registriert."
+          },
+          {
+            "q": "Kann ich die Sprache ändern?",
+            "a": "Ja – 6 Sprachen: Bengalisch, Englisch, Hindi, Spanisch, Persisch, Deutsch. Einstellungen → Sprache. Sofort wirksam."
+          },
+          {
+            "q": "Was passiert nach Ende der Testphase?",
+            "a": "7 Tage Nur-Lese-Zugriff plus Datenexport. Jederzeit upgraden, um vollen Zugriff wiederherzustellen."
+          }
+        ]
+      },
+      "calendar": {
+        "title": "Kalender",
+        "items": [
+          {
+            "q": "Kann ich Verhandlungserinnerungen einstellen?",
+            "a": "Ja – Einstellungen → Benachrichtigungen. Wählen Sie SMS, In-App oder Push 1 Tag / 2 Stunden / 30 Minuten vorher."
+          },
+          {
+            "q": "Wie blockiere ich Gerichts-Feiertage?",
+            "a": "Einstellungen → Fall-Einstellungen → Gerichts-Feiertage. Bereiche hinzufügen – CaseDiary schlägt in dieser Zeit keine Verhandlungen vor."
+          }
+        ]
+      }
+    }
   }
 }
