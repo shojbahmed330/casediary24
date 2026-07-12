@@ -57,6 +57,7 @@ import { Route as PortalAppInvoicesRouteImport } from './routes/portal._app.invo
 import { Route as PortalAppDocumentsRouteImport } from './routes/portal._app.documents'
 import { Route as PortalAppDashboardRouteImport } from './routes/portal._app.dashboard'
 import { Route as PortalAppCasesRouteImport } from './routes/portal._app.cases'
+import { Route as ApiPublicRunBackupRouteImport } from './routes/api/public/run-backup'
 import { Route as AuthenticatedTeamProfileRouteImport } from './routes/_authenticated/team.profile'
 import { Route as AuthenticatedSuperadminUsersRouteImport } from './routes/_authenticated/superadmin.users'
 import { Route as AuthenticatedSuperadminSubscriptionsRouteImport } from './routes/_authenticated/superadmin.subscriptions'
@@ -333,6 +334,11 @@ const PortalAppCasesRoute = PortalAppCasesRouteImport.update({
   path: '/cases',
   getParentRoute: () => PortalAppRoute,
 } as any)
+const ApiPublicRunBackupRoute = ApiPublicRunBackupRouteImport.update({
+  id: '/api/public/run-backup',
+  path: '/api/public/run-backup',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedTeamProfileRoute =
   AuthenticatedTeamProfileRouteImport.update({
     id: '/profile',
@@ -606,6 +612,7 @@ export interface FileRoutesByFullPath {
   '/superadmin/subscriptions': typeof AuthenticatedSuperadminSubscriptionsRoute
   '/superadmin/users': typeof AuthenticatedSuperadminUsersRoute
   '/team/profile': typeof AuthenticatedTeamProfileRoute
+  '/api/public/run-backup': typeof ApiPublicRunBackupRoute
   '/portal/cases': typeof PortalAppCasesRouteWithChildren
   '/portal/dashboard': typeof PortalAppDashboardRoute
   '/portal/documents': typeof PortalAppDocumentsRoute
@@ -684,6 +691,7 @@ export interface FileRoutesByTo {
   '/superadmin/subscriptions': typeof AuthenticatedSuperadminSubscriptionsRoute
   '/superadmin/users': typeof AuthenticatedSuperadminUsersRoute
   '/team/profile': typeof AuthenticatedTeamProfileRoute
+  '/api/public/run-backup': typeof ApiPublicRunBackupRoute
   '/portal/cases': typeof PortalAppCasesRouteWithChildren
   '/portal/dashboard': typeof PortalAppDashboardRoute
   '/portal/documents': typeof PortalAppDocumentsRoute
@@ -769,6 +777,7 @@ export interface FileRoutesById {
   '/_authenticated/superadmin/subscriptions': typeof AuthenticatedSuperadminSubscriptionsRoute
   '/_authenticated/superadmin/users': typeof AuthenticatedSuperadminUsersRoute
   '/_authenticated/team/profile': typeof AuthenticatedTeamProfileRoute
+  '/api/public/run-backup': typeof ApiPublicRunBackupRoute
   '/portal/_app/cases': typeof PortalAppCasesRouteWithChildren
   '/portal/_app/dashboard': typeof PortalAppDashboardRoute
   '/portal/_app/documents': typeof PortalAppDocumentsRoute
@@ -853,6 +862,7 @@ export interface FileRouteTypes {
     | '/superadmin/subscriptions'
     | '/superadmin/users'
     | '/team/profile'
+    | '/api/public/run-backup'
     | '/portal/cases'
     | '/portal/dashboard'
     | '/portal/documents'
@@ -931,6 +941,7 @@ export interface FileRouteTypes {
     | '/superadmin/subscriptions'
     | '/superadmin/users'
     | '/team/profile'
+    | '/api/public/run-backup'
     | '/portal/cases'
     | '/portal/dashboard'
     | '/portal/documents'
@@ -1015,6 +1026,7 @@ export interface FileRouteTypes {
     | '/_authenticated/superadmin/subscriptions'
     | '/_authenticated/superadmin/users'
     | '/_authenticated/team/profile'
+    | '/api/public/run-backup'
     | '/portal/_app/cases'
     | '/portal/_app/dashboard'
     | '/portal/_app/documents'
@@ -1051,6 +1063,7 @@ export interface RootRouteChildren {
   InvoiceTokenRoute: typeof InvoiceTokenRoute
   JoinTokenRoute: typeof JoinTokenRoute
   SharedTokenRoute: typeof SharedTokenRoute
+  ApiPublicRunBackupRoute: typeof ApiPublicRunBackupRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1390,6 +1403,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/portal/cases'
       preLoaderRoute: typeof PortalAppCasesRouteImport
       parentRoute: typeof PortalAppRoute
+    }
+    '/api/public/run-backup': {
+      id: '/api/public/run-backup'
+      path: '/api/public/run-backup'
+      fullPath: '/api/public/run-backup'
+      preLoaderRoute: typeof ApiPublicRunBackupRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/team/profile': {
       id: '/_authenticated/team/profile'
@@ -1929,7 +1949,18 @@ const rootRouteChildren: RootRouteChildren = {
   InvoiceTokenRoute: InvoiceTokenRoute,
   JoinTokenRoute: JoinTokenRoute,
   SharedTokenRoute: SharedTokenRoute,
+  ApiPublicRunBackupRoute: ApiPublicRunBackupRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
