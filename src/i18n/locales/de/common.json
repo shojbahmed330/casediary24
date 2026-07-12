@@ -105,7 +105,19 @@
       "title": "WhatsApp Business API",
       "description": "Senden Sie Anhörungs-Erinnerungen, Rechnungen und Kundenmitteilungen über Ihre verifizierte WhatsApp Business-Nummer (Meta Cloud API)."
     },
-    "confirmGeneric": "Sind Sie sicher?"
+    "confirmGeneric": "Sind Sie sicher?",
+    "toast": {
+      "saved": "Gespeichert",
+      "done": "Fertig",
+      "updated": "Aktualisiert",
+      "deleted": "Gelöscht",
+      "restored": "Wiederhergestellt",
+      "copied": "Kopiert",
+      "copyFailed": "Kopieren fehlgeschlagen",
+      "ok": "OK",
+      "sent": "Gesendet",
+      "failed": "Fehlgeschlagen"
+    }
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -2842,5 +2854,19 @@
         }
       }
     }
+  },
+  "errors": {
+    "notFoundTitle": "Seite nicht gefunden",
+    "notFoundBody": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+    "goHome": "Zur Startseite",
+    "pageDidntLoadTitle": "Diese Seite wurde nicht geladen",
+    "pageDidntLoadBody": "Auf unserer Seite ist etwas schiefgelaufen. Bitte neu laden oder zur Startseite.",
+    "tryAgain": "Erneut versuchen",
+    "unknown": "Etwas ist schiefgelaufen"
+  },
+  "wa": {
+    "saved": "WhatsApp Business gespeichert",
+    "enterTestPhone": "Test-Telefonnummer eingeben",
+    "testSent": "Testnachricht gesendet"
   }
 }

@@ -105,7 +105,19 @@
       "title": "API de WhatsApp Business",
       "description": "Envía recordatorios de audiencias, facturas y mensajes a clientes a través de tu número verificado de WhatsApp Business (Meta Cloud API)."
     },
-    "confirmGeneric": "¿Estás seguro?"
+    "confirmGeneric": "¿Estás seguro?",
+    "toast": {
+      "saved": "Guardado",
+      "done": "Hecho",
+      "updated": "Actualizado",
+      "deleted": "Eliminado",
+      "restored": "Restaurado",
+      "copied": "Copiado",
+      "copyFailed": "Copia fallida",
+      "ok": "Aceptar",
+      "sent": "Enviado",
+      "failed": "Falló"
+    }
   },
   "nav": {
     "dashboard": "Panel",
@@ -2842,5 +2854,19 @@
         }
       }
     }
+  },
+  "errors": {
+    "notFoundTitle": "Página no encontrada",
+    "notFoundBody": "La página que buscas no existe o ha sido movida.",
+    "goHome": "Ir al inicio",
+    "pageDidntLoadTitle": "Esta página no se cargó",
+    "pageDidntLoadBody": "Algo salió mal por nuestra parte. Puedes intentar recargar o volver al inicio.",
+    "tryAgain": "Reintentar",
+    "unknown": "Algo salió mal"
+  },
+  "wa": {
+    "saved": "WhatsApp Business guardado",
+    "enterTestPhone": "Ingresa un número de teléfono de prueba",
+    "testSent": "Mensaje de prueba enviado"
   }
 }
