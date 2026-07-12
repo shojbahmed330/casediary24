@@ -36,7 +36,7 @@ function SubsPage() {
       const { error } = await supabase.rpc(vars.name, vars.args);
       if (error) throw error;
     },
-    onSuccess: () => { toast.success("Updated"); qc.invalidateQueries({ queryKey: ["sa-subs"] }); },
+    onSuccess: () => { toast.success(t("common.toast.updated")); qc.invalidateQueries({ queryKey: ["sa-subs"] }); },
     onError: (e: Error) => toast.error(e.message),
   });
 

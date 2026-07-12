@@ -105,7 +105,19 @@
       "title": "API de WhatsApp Business",
       "description": "Envía recordatorios de audiencias, facturas y mensajes a clientes a través de tu número verificado de WhatsApp Business (Meta Cloud API)."
     },
-    "confirmGeneric": "¿Estás seguro?"
+    "confirmGeneric": "¿Estás seguro?",
+    "toast": {
+      "saved": "Guardado",
+      "done": "Hecho",
+      "updated": "Actualizado",
+      "deleted": "Eliminado",
+      "restored": "Restaurado",
+      "copied": "Copiado",
+      "copyFailed": "Copia fallida",
+      "ok": "Aceptar",
+      "sent": "Enviado",
+      "failed": "Falló"
+    }
   },
   "nav": {
     "dashboard": "Panel",
@@ -2726,6 +2738,20 @@
       "errTxn": "ID de transacción requerido",
       "errSender": "Número emisor requerido",
       "errGeneric": "No se pudo enviar."
+    },
+    "backup": {
+      "downloadTitle": "Descargar copia",
+      "reminderTitle": "Recordatorio de descarga semanal",
+      "reminderBody": "Además de los backups programados en el servidor (abajo), activa un recordatorio semanal para descargar una copia local.",
+      "remindWeekly": "Recuérdame semanalmente descargar un backup",
+      "scheduledTitle": "Backups programados",
+      "scheduledBody": "Se ejecuta automáticamente cada domingo. Se conservan los últimos 8 snapshots por firma. Los enlaces de descarga expiran en 60 segundos.",
+      "scheduledEmpty": "Aún no hay backups programados. El primero se ejecutará este domingo a las 03:00 UTC.",
+      "loading": "Cargando…",
+      "rows": "filas",
+      "refresh": "Actualizar",
+      "storedNotice": "Los backups programados se guardan en el bucket privado firm-backups de tu propio proyecto Supabase — solo los propietarios pueden descargarlos.",
+      "downloadFailed": "Descarga fallida"
     }
   },
   "pwa": {
@@ -2842,5 +2868,19 @@
         }
       }
     }
+  },
+  "errors": {
+    "notFoundTitle": "Página no encontrada",
+    "notFoundBody": "La página que buscas no existe o ha sido movida.",
+    "goHome": "Ir al inicio",
+    "pageDidntLoadTitle": "Esta página no se cargó",
+    "pageDidntLoadBody": "Algo salió mal por nuestra parte. Puedes intentar recargar o volver al inicio.",
+    "tryAgain": "Reintentar",
+    "unknown": "Algo salió mal"
+  },
+  "wa": {
+    "saved": "WhatsApp Business guardado",
+    "enterTestPhone": "Ingresa un número de teléfono de prueba",
+    "testSent": "Mensaje de prueba enviado"
   }
 }

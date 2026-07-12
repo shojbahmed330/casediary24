@@ -7,6 +7,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  ScriptOnce,
 } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
@@ -18,20 +19,21 @@ import { registerProductionSW } from "@/utils/registerSW";
 import "@/i18n";
 
 function NotFoundComponent() {
+  const { t } = useTranslation();
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">{t("errors.notFoundTitle", "Page not found")}</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+          {t("errors.notFoundBody", "The page you're looking for doesn't exist or has been moved.")}
         </p>
         <div className="mt-6">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Go home
+            {t("errors.goHome", "Go home")}
           </Link>
         </div>
       </div>
@@ -42,15 +44,16 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
+  const { t } = useTranslation();
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+          {t("errors.pageDidntLoadTitle", "This page didn't load")}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+          {t("errors.pageDidntLoadBody", "Something went wrong on our end. You can try refreshing or head back home.")}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -60,13 +63,13 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
+            {t("errors.tryAgain", "Try again")}
           </button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            Go home
+            {t("errors.goHome", "Go home")}
           </a>
         </div>
       </div>
@@ -117,8 +120,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Pre-hydration: apply saved language + direction immediately from cookie /
+            localStorage so the very first paint uses the user's language,
+            without an English flash. Also stashes the value on globalThis so
+            i18n's resolver picks it up before hydration reads any strings. */}
+        <ScriptOnce>{`
+(function(){try{
+  var codes=["en","bn","hi","es","fa","de"];
+  var rtl={fa:1,ar:1,he:1,ur:1};
+  function ck(n){var m=document.cookie.match(new RegExp("(?:^|; )"+n+"=([^;]*)"));return m?decodeURIComponent(m[1]):null;}
+  var l=ck("casediary_lang");
+  if(!l){try{l=window.localStorage.getItem("casediary_lang");}catch(e){}}
+  if(!l||codes.indexOf(l)<0){var n=(navigator.language||"").split("-")[0].toLowerCase();if(codes.indexOf(n)>=0)l=n;}
+  if(!l||codes.indexOf(l)<0)l="bn";
+  document.documentElement.lang=l;
+  document.documentElement.dir=rtl[l]?"rtl":"ltr";
+  window.__CD_LANG__=l;
+}catch(e){}})();
+        `}</ScriptOnce>
         <HeadContent />
       </head>
       <body>

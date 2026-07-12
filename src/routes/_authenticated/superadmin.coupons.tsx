@@ -41,7 +41,7 @@ function CouponsPage() {
         if (error) throw error;
       }
     },
-    onSuccess: () => { toast.success("Saved"); qc.invalidateQueries({ queryKey: ["sa-coupons"] }); setShowForm(false); },
+    onSuccess: () => { toast.success(t("common.toast.saved")); qc.invalidateQueries({ queryKey: ["sa-coupons"] }); setShowForm(false); },
     onError: (e: Error) => toast.error(e.message),
   });
 

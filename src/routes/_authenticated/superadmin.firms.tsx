@@ -38,7 +38,7 @@ function FirmsPage() {
       });
       if (error) throw error;
     },
-    onSuccess: () => { toast.success("Updated"); qc.invalidateQueries({ queryKey: ["sa-firms"] }); },
+    onSuccess: () => { toast.success(t("common.toast.updated")); qc.invalidateQueries({ queryKey: ["sa-firms"] }); },
     onError: (e: Error) => toast.error(e.message),
   });
 
@@ -47,7 +47,7 @@ function FirmsPage() {
       const { error } = await supabase.rpc("sa_restore_firm", { p_firm_id: id });
       if (error) throw error;
     },
-    onSuccess: () => { toast.success("Restored"); qc.invalidateQueries({ queryKey: ["sa-firms"] }); },
+    onSuccess: () => { toast.success(t("common.toast.restored")); qc.invalidateQueries({ queryKey: ["sa-firms"] }); },
     onError: (e: Error) => toast.error(e.message),
   });
 
@@ -56,7 +56,7 @@ function FirmsPage() {
       const { error } = await supabase.rpc("sa_hard_delete_firm", { p_firm_id: id });
       if (error) throw error;
     },
-    onSuccess: () => { toast.success("Deleted"); qc.invalidateQueries({ queryKey: ["sa-firms"] }); },
+    onSuccess: () => { toast.success(t("common.toast.deleted")); qc.invalidateQueries({ queryKey: ["sa-firms"] }); },
     onError: (e: Error) => toast.error(e.message),
   });
 

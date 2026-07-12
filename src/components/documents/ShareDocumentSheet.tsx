@@ -39,12 +39,12 @@ export function ShareDocumentSheet({
   };
   const copy = async () => {
     try { await navigator.clipboard.writeText(url); toast.success(t("documents.share.copied")); }
-    catch { toast.error("copy failed"); }
+    catch { toast.error(t("common.toast.copyFailed")); }
   };
   const onRevoke = async () => {
     await revoke.mutateAsync(doc.id);
     setToken(null);
-    toast.success("OK");
+    toast.success(t("common.toast.ok"));
   };
   const waText = encodeURIComponent(
     t("documents.share.waMessage", {

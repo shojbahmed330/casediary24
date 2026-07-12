@@ -73,7 +73,7 @@ export function MigrationWarning() {
       toast.success(t("settings.migration.copied", { defaultValue: "SQL copied" }));
       setTimeout(() => setCopied(null), 1500);
     } catch {
-      toast.error("Copy failed");
+      toast.error(t("common.toast.copyFailed"));
     }
   };
 

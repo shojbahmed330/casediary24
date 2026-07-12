@@ -32,7 +32,7 @@ function UsersPage() {
       const { error } = await supabase.rpc(vars.name, vars.args);
       if (error) throw error;
     },
-    onSuccess: () => { toast.success("Done"); qc.invalidateQueries({ queryKey: ["sa-users"] }); },
+    onSuccess: () => { toast.success(t("common.toast.done")); qc.invalidateQueries({ queryKey: ["sa-users"] }); },
     onError: (e: Error) => toast.error(e.message),
   });
   const call = (name: string, args: Record<string, unknown>) => rpc.mutate({ name, args });

@@ -102,7 +102,7 @@ function BackupPage() {
       if (error || !data?.signedUrl) throw error ?? new Error("no url");
       window.open(data.signedUrl, "_blank", "noopener");
     } catch (e: any) {
-      toast.error(e?.message ?? "Download failed");
+      toast.error(e?.message ?? t("settings.backup.downloadFailed"));
     } finally {
       setDownloadingId(null);
     }
@@ -210,7 +210,7 @@ function BackupPage() {
             <Download className="h-5 w-5" />
           </span>
           <div className="flex-1">
-            <h2 className="font-semibold">Download backup</h2>
+            <h2 className="font-semibold">{t("settings.backup.downloadTitle")}</h2>
             <p className="text-sm text-muted-foreground mt-1">
               Downloads a single JSON file containing every record in your firm — clients, cases, hearings, tasks, invoices, documents metadata. Files in storage are linked, not embedded.
             </p>
@@ -252,8 +252,8 @@ function BackupPage() {
       <section className="rounded-2xl bg-amber-50 border border-amber-200 p-4 mb-4 flex gap-3">
         <AlertTriangle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
         <div className="text-sm text-amber-900">
-          <p className="font-semibold mb-1">Weekly download reminder</p>
-          <p className="mb-3">In addition to server-side scheduled backups (below), enable a weekly toast reminder to download a local copy.</p>
+          <p className="font-semibold mb-1">{t("settings.backup.reminderTitle")}</p>
+          <p className="mb-3">{t("settings.backup.reminderBody")}</p>
           <label className="flex items-center gap-2 text-sm">
             <input
               type="checkbox"
@@ -261,7 +261,7 @@ function BackupPage() {
               onChange={(e) => toggleAuto(e.target.checked)}
               className="w-4 h-4 accent-amber-600"
             />
-            <span>Remind me weekly to download a backup</span>
+            <span>{t("settings.backup.remindWeekly")}</span>
           </label>
         </div>
       </section>
@@ -273,25 +273,25 @@ function BackupPage() {
           </span>
           <div className="flex-1">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-semibold">Scheduled backups</h2>
+              <h2 className="font-semibold">{t("settings.backup.scheduledTitle")}</h2>
               <button
                 onClick={() => void loadScheduled()}
                 className="p-1.5 rounded-lg hover:bg-muted"
-                title="Refresh"
-                aria-label="Refresh"
+                title={t("settings.backup.refresh")}
+                aria-label={t("settings.backup.refresh")}
               >
                 <RefreshCw className={`h-4 w-4 ${loadingList ? "animate-spin" : ""}`} />
               </button>
             </div>
             <p className="text-sm text-muted-foreground mt-1">
-              Runs automatically every Sunday. Last 8 snapshots retained per firm. Download links expire after 60 seconds.
+              {t("settings.backup.scheduledBody")}
             </p>
           </div>
         </div>
 
         {scheduled.length === 0 ? (
           <p className="text-sm text-muted-foreground py-4 text-center">
-            {loadingList ? "Loading…" : "No scheduled backups yet. The first one runs this Sunday at 03:00 UTC."}
+            {loadingList ? t("settings.backup.loading") : t("settings.backup.scheduledEmpty")}
           </p>
         ) : (
           <ul className="divide-y divide-border -mx-2">
@@ -304,7 +304,7 @@ function BackupPage() {
                     {b.status !== "success" && <span className="ml-2 text-xs text-red-600">({b.status})</span>}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    {b.trigger} · {b.row_count} rows · {formatBytes(b.size_bytes)}
+                    {b.trigger} · {b.row_count} {t("settings.backup.rows")} · {formatBytes(b.size_bytes)}
                     {b.error && ` · ${b.error}`}
                   </p>
                 </div>
@@ -326,9 +326,7 @@ function BackupPage() {
 
       <section className="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 flex gap-3">
         <ShieldCheck className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
-        <p className="text-sm text-emerald-900">
-          <strong>Scheduled backups</strong> are stored in your own Supabase project's private <code>firm-backups</code> bucket — only firm owners can download them.
-        </p>
+        <p className="text-sm text-emerald-900">{t("settings.backup.storedNotice")}</p>
       </section>
     </div>
   );
