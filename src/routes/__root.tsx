@@ -132,7 +132,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
   var rtl={fa:1,ar:1,he:1,ur:1};
   function ck(n){var m=document.cookie.match(new RegExp("(?:^|; )"+n+"=([^;]*)"));return m?decodeURIComponent(m[1]):null;}
   var l=ck("casediary_lang");
-  if(!l){try{l=window.localStorage.getItem("casediary_lang");}catch(e){}}
+  if(!l||codes.indexOf(l)<0){try{var ls=window.localStorage.getItem("casediary_lang");if(ls&&codes.indexOf(ls)>=0){l=ls;document.cookie="casediary_lang="+encodeURIComponent(l)+"; path=/; max-age=31536000; samesite=lax";}}catch(e){}}
   if(!l||codes.indexOf(l)<0){var n=(navigator.language||"").split("-")[0].toLowerCase();if(codes.indexOf(n)>=0)l=n;}
   if(!l||codes.indexOf(l)<0)l="bn";
   document.documentElement.lang=l;

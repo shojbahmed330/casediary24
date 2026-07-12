@@ -2,6 +2,23 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import i18n from "./i18n";
+
+const LANG_COOKIE = "casediary_lang";
+const SUPPORTED = ["en", "bn", "hi", "es", "fa", "de"];
+
+function detectLangFromRequest(request: Request): string {
+  const cookieHeader = request.headers.get("cookie") ?? "";
+  const m = cookieHeader.match(new RegExp("(?:^|; )" + LANG_COOKIE + "=([^;]+)"));
+  if (m) {
+    const v = decodeURIComponent(m[1]);
+    if (SUPPORTED.includes(v)) return v;
+  }
+  const accept = request.headers.get("accept-language") ?? "";
+  const first = accept.split(",")[0]?.split("-")[0]?.toLowerCase() ?? "";
+  if (SUPPORTED.includes(first)) return first;
+  return "bn";
+}
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -70,6 +87,11 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const handler = await getServerEntry();
+      const lang = detectLangFromRequest(request);
+      (globalThis as { __CD_LANG__?: string }).__CD_LANG__ = lang;
+      if (i18n.language !== lang) {
+        try { await i18n.changeLanguage(lang); } catch { /* ignore */ }
+      }
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);
     } catch (error) {
