@@ -56,7 +56,17 @@
       "search": "खोज",
       "notifications": "सूचनाएं",
       "logout": "लॉगआउट",
-      "close": "बंद करें"
+      "close": "बंद करें",
+      "help": "सहायता",
+      "dismiss": "बंद करें",
+      "remove": "हटाएँ",
+      "moveUp": "ऊपर ले जाएँ",
+      "moveDown": "नीचे ले जाएँ",
+      "toggleSidebar": "साइडबार टॉगल",
+      "searchHelp": "सहायता लेख खोजें",
+      "prevPage": "पिछला पृष्ठ",
+      "nextPage": "अगला पृष्ठ",
+      "previous": "पिछला"
     },
     "twoFactor": {
       "enabled": "टू-फैक्टर ऑथेंटिकेशन सक्षम",
@@ -117,6 +127,12 @@
       "ok": "ठीक है",
       "sent": "भेजा गया",
       "failed": "विफल"
+    },
+    "notFound": "नहीं मिला",
+    "notConfigured": "कॉन्फ़िगर नहीं है",
+    "sidebar": {
+      "title": "साइडबार",
+      "mobileDesc": "मोबाइल साइडबार दिखाता है।"
     }
   },
   "nav": {

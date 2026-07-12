@@ -56,7 +56,17 @@
       "search": "جستجو",
       "notifications": "اعلان‌ها",
       "logout": "خروج",
-      "close": "بستن"
+      "close": "بستن",
+      "help": "راهنما",
+      "dismiss": "رد کردن",
+      "remove": "حذف",
+      "moveUp": "انتقال به بالا",
+      "moveDown": "انتقال به پایین",
+      "toggleSidebar": "نمایش/پنهان نوار کناری",
+      "searchHelp": "جستجوی مقالات راهنما",
+      "prevPage": "صفحه قبلی",
+      "nextPage": "صفحه بعدی",
+      "previous": "قبلی"
     },
     "twoFactor": {
       "enabled": "احراز هویت دو عاملی فعال شد",
@@ -117,6 +127,12 @@
       "ok": "باشه",
       "sent": "ارسال شد",
       "failed": "ناموفق"
+    },
+    "notFound": "یافت نشد",
+    "notConfigured": "پیکربندی نشده",
+    "sidebar": {
+      "title": "نوار کناری",
+      "mobileDesc": "نوار کناری موبایل را نمایش می‌دهد."
     }
   },
   "nav": {

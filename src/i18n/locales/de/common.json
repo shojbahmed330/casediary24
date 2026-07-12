@@ -56,7 +56,17 @@
       "search": "Suche",
       "notifications": "Benachrichtigungen",
       "logout": "Abmelden",
-      "close": "Schließen"
+      "close": "Schließen",
+      "help": "Hilfe",
+      "dismiss": "Schließen",
+      "remove": "Entfernen",
+      "moveUp": "Nach oben",
+      "moveDown": "Nach unten",
+      "toggleSidebar": "Seitenleiste umschalten",
+      "searchHelp": "Hilfeartikel suchen",
+      "prevPage": "Vorherige Seite",
+      "nextPage": "Nächste Seite",
+      "previous": "Zurück"
     },
     "twoFactor": {
       "enabled": "Zwei-Faktor-Authentifizierung aktiviert",
@@ -117,6 +127,12 @@
       "ok": "OK",
       "sent": "Gesendet",
       "failed": "Fehlgeschlagen"
+    },
+    "notFound": "Nicht gefunden",
+    "notConfigured": "Nicht konfiguriert",
+    "sidebar": {
+      "title": "Seitenleiste",
+      "mobileDesc": "Zeigt die mobile Seitenleiste."
     }
   },
   "nav": {

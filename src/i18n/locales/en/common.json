@@ -56,7 +56,17 @@
       "search": "Search",
       "notifications": "Notifications",
       "logout": "Logout",
-      "close": "Close"
+      "close": "Close",
+      "help": "Help",
+      "dismiss": "Dismiss",
+      "remove": "Remove",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "toggleSidebar": "Toggle sidebar",
+      "searchHelp": "Search help articles",
+      "prevPage": "Go to previous page",
+      "nextPage": "Go to next page",
+      "previous": "Previous"
     },
     "twoFactor": {
       "enabled": "Two-factor authentication enabled",
@@ -117,6 +127,12 @@
       "ok": "OK",
       "sent": "Sent",
       "failed": "Failed"
+    },
+    "notFound": "Not found",
+    "notConfigured": "Not configured",
+    "sidebar": {
+      "title": "Sidebar",
+      "mobileDesc": "Displays the mobile sidebar."
     }
   },
   "nav": {
