@@ -2738,6 +2738,20 @@
       "errTxn": "Transaction ID is required",
       "errSender": "Sender number is required",
       "errGeneric": "Could not submit. Try again."
+    },
+    "backup": {
+      "downloadTitle": "Download backup",
+      "reminderTitle": "Weekly download reminder",
+      "reminderBody": "In addition to server-side scheduled backups (below), enable a weekly toast reminder to download a local copy.",
+      "remindWeekly": "Remind me weekly to download a backup",
+      "scheduledTitle": "Scheduled backups",
+      "scheduledBody": "Runs automatically every Sunday. Last 8 snapshots retained per firm. Download links expire after 60 seconds.",
+      "scheduledEmpty": "No scheduled backups yet. The first one runs this Sunday at 03:00 UTC.",
+      "loading": "Loading…",
+      "rows": "rows",
+      "refresh": "Refresh",
+      "storedNotice": "Scheduled backups are stored in your own Supabase project's private firm-backups bucket — only firm owners can download them.",
+      "downloadFailed": "Download failed"
     }
   },
   "pwa": {

@@ -2738,6 +2738,20 @@
       "errTxn": "ID de transacción requerido",
       "errSender": "Número emisor requerido",
       "errGeneric": "No se pudo enviar."
+    },
+    "backup": {
+      "downloadTitle": "Descargar copia",
+      "reminderTitle": "Recordatorio de descarga semanal",
+      "reminderBody": "Además de los backups programados en el servidor (abajo), activa un recordatorio semanal para descargar una copia local.",
+      "remindWeekly": "Recuérdame semanalmente descargar un backup",
+      "scheduledTitle": "Backups programados",
+      "scheduledBody": "Se ejecuta automáticamente cada domingo. Se conservan los últimos 8 snapshots por firma. Los enlaces de descarga expiran en 60 segundos.",
+      "scheduledEmpty": "Aún no hay backups programados. El primero se ejecutará este domingo a las 03:00 UTC.",
+      "loading": "Cargando…",
+      "rows": "filas",
+      "refresh": "Actualizar",
+      "storedNotice": "Los backups programados se guardan en el bucket privado firm-backups de tu propio proyecto Supabase — solo los propietarios pueden descargarlos.",
+      "downloadFailed": "Descarga fallida"
     }
   },
   "pwa": {

@@ -2738,6 +2738,20 @@
       "errTxn": "Transaktions-ID erforderlich",
       "errSender": "Absendernummer erforderlich",
       "errGeneric": "Übermittlung fehlgeschlagen."
+    },
+    "backup": {
+      "downloadTitle": "Sicherung herunterladen",
+      "reminderTitle": "Wöchentliche Download-Erinnerung",
+      "reminderBody": "Zusätzlich zu geplanten Server-Backups (unten) eine wöchentliche Toast-Erinnerung zum Download aktivieren.",
+      "remindWeekly": "Wöchentlich an Backup-Download erinnern",
+      "scheduledTitle": "Geplante Sicherungen",
+      "scheduledBody": "Läuft automatisch jeden Sonntag. Letzte 8 Snapshots pro Kanzlei bleiben erhalten. Download-Links laufen nach 60 Sekunden ab.",
+      "scheduledEmpty": "Noch keine geplanten Sicherungen. Die erste läuft am Sonntag um 03:00 UTC.",
+      "loading": "Lädt…",
+      "rows": "Zeilen",
+      "refresh": "Aktualisieren",
+      "storedNotice": "Geplante Sicherungen werden im privaten firm-backups-Bucket Ihres eigenen Supabase-Projekts gespeichert – nur Kanzlei-Inhaber können sie herunterladen.",
+      "downloadFailed": "Download fehlgeschlagen"
     }
   },
   "pwa": {
