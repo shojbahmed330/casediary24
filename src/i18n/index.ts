@@ -19,7 +19,48 @@ export const SUPPORTED_LANGUAGES = [
 
 export type LangCode = (typeof SUPPORTED_LANGUAGES)[number]["code"];
 
-const LANG_STORAGE_KEY = "casediary_lang";
+export const LANG_STORAGE_KEY = "casediary_lang";
+export const LANG_COOKIE_KEY = "casediary_lang";
+const CODES = SUPPORTED_LANGUAGES.map((l) => l.code) as string[];
+const DEFAULT_LANG: LangCode = "bn"; // Primary market: Bangladesh — used only if nothing else is detected.
+
+function readCookie(name: string): string | null {
+  if (typeof document === "undefined") return null;
+  const m = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+  return m ? decodeURIComponent(m[1]) : null;
+}
+
+function writeCookie(name: string, value: string) {
+  if (typeof document === "undefined") return;
+  document.cookie = `${name}=${encodeURIComponent(value)}; path=/; max-age=31536000; samesite=lax`;
+}
+
+/** Resolve the initial language before i18n init.
+ *  Order: cookie → localStorage → navigator.language prefix → DEFAULT_LANG.
+ *  On server, checks a pre-populated global set by the SSR shell (see __root). */
+export function resolveInitialLanguage(): LangCode {
+  // SSR: honour the language stashed on globalThis by the request handler.
+  const ssrLang = (globalThis as { __CD_LANG__?: string }).__CD_LANG__;
+  if (ssrLang && CODES.includes(ssrLang)) return ssrLang as LangCode;
+
+  if (typeof window === "undefined") return DEFAULT_LANG;
+
+  const fromCookie = readCookie(LANG_COOKIE_KEY);
+  if (fromCookie && CODES.includes(fromCookie)) return fromCookie as LangCode;
+
+  try {
+    const stored = window.localStorage.getItem(LANG_STORAGE_KEY);
+    if (stored && CODES.includes(stored)) return stored as LangCode;
+  } catch { /* ignore */ }
+
+  const nav = window.navigator?.language ?? "";
+  const prefix = nav.split("-")[0].toLowerCase();
+  if (CODES.includes(prefix)) return prefix as LangCode;
+
+  return DEFAULT_LANG;
+}
+
+const initialLang = resolveInitialLanguage();
 
 if (!i18n.isInitialized) {
   i18n
@@ -33,16 +74,14 @@ if (!i18n.isInitialized) {
         fa: { common: fa },
         de: { common: de },
       },
-      // Always init with "en" so SSR and first client render match (no hydration mismatch).
-      // Stored preference is applied post-hydration in the effect below.
-      lng: "en",
+      lng: initialLang,
       fallbackLng: ["en", "bn"],
-      supportedLngs: SUPPORTED_LANGUAGES.map((l) => l.code),
+      supportedLngs: CODES,
       defaultNS: "common",
       ns: ["common"],
       interpolation: { escapeValue: false },
-      // Polish: when a key is missing in the active locale, humanize the last
-      // segment instead of leaking dotted keys to users (e.g. "audit.empty" → "Empty").
+      // When a key is missing in the active locale, humanize the last
+      // segment instead of leaking dotted keys to users.
       parseMissingKeyHandler: (key: string, defaultValue?: string) => {
         if (defaultValue) return defaultValue;
         const tail = key.split(".").pop() ?? key;
@@ -61,24 +100,13 @@ export function applyDirection(lang: string) {
   document.documentElement.lang = lang;
 }
 
-i18n.on("languageChanged", applyDirection);
 i18n.on("languageChanged", (lng) => {
+  applyDirection(lng);
   if (typeof window === "undefined") return;
   try { window.localStorage.setItem(LANG_STORAGE_KEY, lng); } catch { /* ignore */ }
+  writeCookie(LANG_COOKIE_KEY, lng);
 });
-if (typeof document !== "undefined") applyDirection(i18n.language || "en");
 
-// After hydration, switch to the user's stored language preference.
-if (typeof window !== "undefined") {
-  // Defer to next tick so React hydration completes first.
-  setTimeout(() => {
-    try {
-      const stored = window.localStorage.getItem(LANG_STORAGE_KEY);
-      if (stored && stored !== i18n.language && SUPPORTED_LANGUAGES.some((l) => l.code === stored)) {
-        i18n.changeLanguage(stored);
-      }
-    } catch { /* ignore */ }
-  }, 0);
-}
+if (typeof document !== "undefined") applyDirection(i18n.language || initialLang);
 
 export default i18n;
