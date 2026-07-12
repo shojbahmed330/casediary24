@@ -102,7 +102,7 @@ function BackupPage() {
       if (error || !data?.signedUrl) throw error ?? new Error("no url");
       window.open(data.signedUrl, "_blank", "noopener");
     } catch (e: any) {
-      toast.error(e?.message ?? "Download failed");
+      toast.error(e?.message ?? t("settings.backup.downloadFailed"));
     } finally {
       setDownloadingId(null);
     }
