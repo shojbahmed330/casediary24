@@ -242,7 +242,7 @@ function Page() {
                 type="button"
                 onClick={() => setAttachments((prev) => prev.filter((_, j) => j !== i))}
                 className="h-5 w-5 inline-flex items-center justify-center rounded-full hover:bg-primary/20"
-                aria-label="Remove"
+                aria-label={t("common.aria.remove")}
               >
                 <X className="h-3 w-3" />
               </button>
