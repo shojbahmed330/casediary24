@@ -80,7 +80,7 @@ export function TrialBanner() {
               setDismissed(true);
             }}
             className="shrink-0 w-7 h-7 -m-1 flex items-center justify-center text-foreground/60 hover:text-foreground"
-            aria-label="Dismiss"
+            aria-label={t("common.aria.dismiss")}
           >
             <X className="w-4 h-4" />
           </button>
