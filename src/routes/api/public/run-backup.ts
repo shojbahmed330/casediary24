@@ -11,7 +11,9 @@ const TABLES = [
   "voice_notes", "ai_conversations", "firm_settings", "subscriptions",
 ] as const;
 
-async function snapshotFirm(sb: ReturnType<typeof createClient>, firmId: string) {
+type SB = ReturnType<typeof createClient<any, any, any>>;
+
+async function snapshotFirm(sb: SB, firmId: string) {
   const tables: Record<string, unknown[]> = {};
   let rowCount = 0;
   for (const t of TABLES) {
@@ -23,7 +25,7 @@ async function snapshotFirm(sb: ReturnType<typeof createClient>, firmId: string)
   return { tables, rowCount };
 }
 
-async function backupOneFirm(sb: ReturnType<typeof createClient>, firmId: string, trigger: "cron" | "manual") {
+async function backupOneFirm(sb: SB, firmId: string, trigger: "cron" | "manual") {
   const stamp = new Date().toISOString().replace(/[:.]/g, "-");
   const path = `${firmId}/casediary-backup-${stamp}.json`;
   const { tables, rowCount } = await snapshotFirm(sb, firmId);
@@ -52,7 +54,7 @@ async function backupOneFirm(sb: ReturnType<typeof createClient>, firmId: string
   return { path, bytes: bytes.byteLength, rowCount };
 }
 
-async function pruneOldStorage(sb: ReturnType<typeof createClient>) {
+async function pruneOldStorage(sb: SB) {
   // Delete storage objects for firm_backups rows removed by prune_firm_backups().
   // Strategy: for each firm, list objects and keep only the 8 most recent.
   const { data: firms } = await sb.from("firm_profiles").select("id");
