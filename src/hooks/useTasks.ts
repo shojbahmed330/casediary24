@@ -3,6 +3,7 @@ import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/contexts/AuthContext";
 import { logActivity } from "@/utils/logActivity";
 import { toISODate, addDays } from "@/utils/bengaliCalendar";
+import i18n from "@/i18n";
 
 export type TaskRow = {
   id: string;
