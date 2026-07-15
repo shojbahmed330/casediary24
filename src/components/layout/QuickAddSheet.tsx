@@ -3,17 +3,6 @@ import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { quickAddItems, type QuickAddItem } from "./navItems";
 
-/** Fallback labels — used when the i18n key is not present in a locale yet.
- * Phase 6 will move these into the locale JSON files. */
-const FALLBACK: Record<string, { label: string; desc: string }> = {
-  "nav.quickAdd.case":     { label: "নতুন মামলা",   desc: "মামলার তথ্য লিখুন" },
-  "nav.quickAdd.hearing":  { label: "শুনানির তারিখ", desc: "কোর্টের তারিখ যোগ" },
-  "nav.quickAdd.client":   { label: "নতুন মক্কেল",  desc: "নাম ও ফোন দিন" },
-  "nav.quickAdd.task":     { label: "কাজের নোট",    desc: "মনে রাখার কাজ" },
-  "nav.quickAdd.document": { label: "নথি রাখুন",   desc: "PDF, ছবি, Word" },
-  "nav.quickAdd.invoice":  { label: "বিল তৈরি",     desc: "মক্কেলের বিল" },
-};
-
 const TINT: Record<QuickAddItem["tint"], string> = {
   primary: "bg-primary-soft text-primary",
   accent:  "bg-accent-soft text-accent-foreground",
@@ -27,8 +16,10 @@ export function QuickAddSheet({ open, onClose }: { open: boolean; onClose: () =>
   const { t } = useTranslation();
   if (!open) return null;
 
-  const label = (key: string) => t(key, FALLBACK[key]?.label ?? key);
-  const desc  = (key: string) => t(key, FALLBACK[key]?.desc ?? "");
+  // Labels/descriptions live in locale JSON (nav.quickAdd.*). If a key is
+  // missing i18n's parseMissingKeyHandler humanizes it in the active language.
+  const label = (key: string) => t(key);
+  const desc  = (key: string) => t(key);
 
   return (
     <div className="fixed inset-0 z-[60]">
@@ -43,15 +34,15 @@ export function QuickAddSheet({ open, onClose }: { open: boolean; onClose: () =>
         <div className="flex items-center justify-between px-5 pb-3 pt-2">
           <div>
             <h3 className="text-[18px] font-bold text-foreground leading-tight">
-              {t("nav.quickAdd.title", "নতুন কিছু যোগ করুন")}
+              {t("nav.quickAdd.title")}
             </h3>
             <p className="text-[13px] text-text-secondary mt-0.5">
-              {t("nav.quickAdd.subtitle", "যা যোগ করতে চান তা বেছে নিন")}
+              {t("nav.quickAdd.subtitle")}
             </p>
           </div>
           <button
             onClick={onClose}
-            aria-label={t("common.aria.close", "বন্ধ করুন")}
+            aria-label={t("common.aria.close")}
             className="icon-btn text-text-secondary hover:bg-secondary"
           >
             <X className="h-5 w-5" />
@@ -86,7 +77,7 @@ export function QuickAddSheet({ open, onClose }: { open: boolean; onClose: () =>
                   })}
                 </div>
                 <p className="text-[11px] font-medium text-text-secondary uppercase tracking-wide mt-5 mb-2 px-1">
-                  {t("nav.quickAdd.moreLabel", "আরও")}
+                  {t("nav.quickAdd.moreLabel")}
                 </p>
                 <div className="grid grid-cols-3 gap-2">
                   {secondary.map((item) => {
