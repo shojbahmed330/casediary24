@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/lib/supabase";
 import { usePortalAuth } from "../PortalAuthContext";
+import i18n from "@/i18n";
 
 /** Generate OTP */
 export function useGenerateOTP() {
