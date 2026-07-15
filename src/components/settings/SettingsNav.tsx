@@ -160,7 +160,7 @@ export function SettingsNav() {
             <details className="group" open={!!filter}>
               <summary className="list-none flex items-center justify-between cursor-pointer min-h-[48px] px-3 rounded-xl hover:bg-muted/60">
                 <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-                  {t("settings.section.advanced", { defaultValue: "উন্নত সেটিংস" })}
+                  {t("settings.section.advanced", { defaultValue: "Advanced settings" })}
                 </span>
                 <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" />
               </summary>

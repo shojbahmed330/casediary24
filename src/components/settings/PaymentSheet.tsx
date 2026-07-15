@@ -80,7 +80,7 @@ export function PaymentSheet({
   const submit = async () => {
     if (!plan || !user?.firm_id) return;
     if (!selected) {
-      toast.error(t("settings.payment.errNoMethod", "কোনো পেমেন্ট মেথড উপলব্ধ নেই"));
+      toast.error(t("settings.payment.errNoMethod", "No payment method available"));
       return;
     }
     if (!txnId.trim()) {

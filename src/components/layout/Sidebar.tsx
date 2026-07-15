@@ -68,7 +68,7 @@ export function Sidebar({ onQuickAdd }: { onQuickAdd?: () => void } = {}) {
         {onQuickAdd && (
           <button
             onClick={onQuickAdd}
-            aria-label={t("nav.quickAdd.title", { defaultValue: "নতুন কিছু যোগ করুন" })}
+            aria-label={t("nav.quickAdd.title", { defaultValue: "Add something new" })}
             className="h-9 w-9 rounded-lg bg-accent text-accent-foreground flex items-center justify-center hover:brightness-110 active:scale-95 transition"
           >
             <Plus className="h-5 w-5" strokeWidth={2.4} />
@@ -124,13 +124,13 @@ export function Sidebar({ onQuickAdd }: { onQuickAdd?: () => void } = {}) {
           <Link to="/profile" className="flex items-center gap-3 flex-1 min-w-0">
             <Avatar name={user?.full_name ?? user?.email ?? "User"} size="sm" />
             <div className="flex-1 min-w-0">
-              <p className="text-[14px] font-semibold text-white truncate">{user?.full_name ?? "ব্যবহারকারী"}</p>
+              <p className="text-[14px] font-semibold text-white truncate">{user?.full_name ?? t("common.user", "User")}</p>
               <p className="text-[12px] text-white/60 truncate">{user?.role ?? "lawyer"}</p>
             </div>
           </Link>
           <button
             onClick={logout}
-            aria-label={t("common.aria.logout", { defaultValue: "লগ আউট" })}
+            aria-label={t("common.aria.logout", { defaultValue: "Logout" })}
             className="text-white/70 hover:text-white h-10 w-10 flex items-center justify-center rounded-lg hover:bg-white/10"
           >
             <LogOut className="h-5 w-5" />

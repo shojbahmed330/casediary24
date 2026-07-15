@@ -93,7 +93,7 @@ export function MoreSheet({ open, onClose }: { open: boolean; onClose: () => voi
                     {t("superadmin.title", "Super Admin")}
                   </p>
                   <p className="text-[12px] text-destructive/80 mt-0.5">
-                    {t("superadmin.desc", "প্ল্যাটফর্ম নিয়ন্ত্রণ প্যানেল")}
+                    {t("superadmin.desc", "Platform control panel")}
                   </p>
                 </div>
               </Link>

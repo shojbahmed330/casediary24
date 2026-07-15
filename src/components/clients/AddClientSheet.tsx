@@ -56,7 +56,7 @@ export function AddClientSheet({
           {/* Required essentials — always visible */}
           <div className="space-y-3">
             <p className="text-[13px] text-text-secondary">
-              {t("clients.form.essentialsHelp", { defaultValue: "শুধু নাম ও ফোন দিলেই সেভ হয়ে যাবে — বাকিটা পরে যোগ করতে পারবেন।" })}
+              {t("clients.form.essentialsHelp", { defaultValue: "Just the name and phone are enough — you can fill the rest later." })}
             </p>
             <Input label={t("clients.form.fullName") + " *"} placeholder={t("clients.form.fullNamePh")}
               value={form.full_name ?? ""} onChange={(e) => set("full_name", e.target.value)} />
@@ -64,7 +64,7 @@ export function AddClientSheet({
               value={form.phone ?? ""} onChange={(e) => set("phone", e.target.value)} />
           </div>
 
-          <CollapseSection title={t("clients.form.basic")} subtitle={t("clients.form.basicHelp", { defaultValue: "যোগাযোগ ও পরিচয়ের অন্যান্য তথ্য" })}>
+          <CollapseSection title={t("clients.form.basic")} subtitle={t("clients.form.basicHelp", { defaultValue: "Other contact and identity info" })}>
             <Input label={t("clients.form.phone2")} inputMode="tel"
               value={form.phone2 ?? ""} onChange={(e) => set("phone2", e.target.value)} />
             <Input label={t("clients.form.email")} type="email"
@@ -82,7 +82,7 @@ export function AddClientSheet({
               value={form.date_of_birth ?? ""} onChange={(e) => set("date_of_birth", e.target.value)} />
           </CollapseSection>
 
-          <CollapseSection title={t("clients.form.identity")} subtitle={t("clients.form.identityHelp", { defaultValue: "NID, পিতা-মাতা, ঠিকানা" })}>
+          <CollapseSection title={t("clients.form.identity")} subtitle={t("clients.form.identityHelp", { defaultValue: "NID, parents, address" })}>
             <Input label={t("clients.form.nid")} placeholder={t("clients.form.nidPh")} inputMode="numeric"
               value={form.nid_number ?? ""} onChange={(e) => set("nid_number", e.target.value)} />
             <Input label={t("clients.form.father")}
@@ -107,7 +107,7 @@ export function AddClientSheet({
               value={form.thana ?? ""} onChange={(e) => set("thana", e.target.value)} />
           </CollapseSection>
 
-          <CollapseSection title={t("clients.form.caseInfo")} subtitle={t("clients.form.caseInfoHelp", { defaultValue: "মামলার ধরন, দায়িত্বপ্রাপ্ত আইনজীবী, ফি" })}>
+          <CollapseSection title={t("clients.form.caseInfo")} subtitle={t("clients.form.caseInfoHelp", { defaultValue: "Case type, assigned lawyer, fee" })}>
             <Field label={t("clients.form.relation")}>
               <div className="flex flex-wrap gap-2">
                 {(["direct","referred","retained","institutional"] as const).map((r) => (
@@ -144,7 +144,7 @@ export function AddClientSheet({
               value={form.retainer_amount ?? ""} onChange={(e) => set("retainer_amount", e.target.value ? Number(e.target.value) : null as any)} />
           </CollapseSection>
 
-          <CollapseSection title={t("clients.form.tagsPref")} subtitle={t("clients.form.tagsPrefHelp", { defaultValue: "VIP চিহ্ন ও অন্যান্য পছন্দ" })}>
+          <CollapseSection title={t("clients.form.tagsPref")} subtitle={t("clients.form.tagsPrefHelp", { defaultValue: "VIP tag and other preferences" })}>
             <label className="flex items-center justify-between p-3 rounded-xl border border-border">
               <div>
                 <p className="font-medium text-foreground">{t("clients.form.vip")}</p>

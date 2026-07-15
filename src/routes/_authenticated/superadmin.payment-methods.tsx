@@ -44,7 +44,7 @@ function PaymentMethodsAdmin() {
       if (error) throw error;
       await logAudit("payment_method.create", row.method);
     },
-    onSuccess: () => { toast.success(t("superadmin.payments.saved", "সংরক্ষিত")); invalidate(); setShowForm(false); setDraft(emptyDraft()); },
+    onSuccess: () => { toast.success(t("superadmin.payments.saved", "Saved")); invalidate(); setShowForm(false); setDraft(emptyDraft()); },
     onError: (e: Error) => toast.error(e.message),
   });
 
@@ -54,7 +54,7 @@ function PaymentMethodsAdmin() {
       if (error) throw error;
       await logAudit("payment_method.update", id);
     },
-    onSuccess: () => { toast.success(t("superadmin.payments.saved", "সংরক্ষিত")); invalidate(); },
+    onSuccess: () => { toast.success(t("superadmin.payments.saved", "Saved")); invalidate(); },
     onError: (e: Error) => toast.error(e.message),
   });
 
@@ -64,7 +64,7 @@ function PaymentMethodsAdmin() {
       if (error) throw error;
       await logAudit("payment_method.delete", id);
     },
-    onSuccess: () => { toast.success(t("superadmin.payments.deleted", "ডিলিট হয়েছে")); invalidate(); },
+    onSuccess: () => { toast.success(t("superadmin.payments.deleted", "Deleted")); invalidate(); },
     onError: (e: Error) => toast.error(e.message),
   });
 
@@ -84,14 +84,14 @@ function PaymentMethodsAdmin() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold">{t("superadmin.payments.title", "পেমেন্ট মেথড")}</h1>
-          <p className="text-xs text-text-secondary">{t("superadmin.payments.subtitle", "যে নম্বর ও ওয়ালেটে পেমেন্ট আসবে")}</p>
+          <h1 className="text-xl font-bold">{t("superadmin.payments.title", "Payment Methods")}</h1>
+          <p className="text-xs text-text-secondary">{t("superadmin.payments.subtitle", "Accounts where payers send money")}</p>
         </div>
         <button
           onClick={() => { setDraft(emptyDraft()); setShowForm((v) => !v); }}
           className="text-sm px-3 py-2 rounded-md bg-primary text-white flex items-center gap-1.5"
         >
-          <Plus className="h-4 w-4" /> {t("superadmin.payments.add", "নতুন যোগ")}
+          <Plus className="h-4 w-4" /> {t("superadmin.payments.add", "Add new")}
         </button>
       </div>
 
@@ -99,7 +99,7 @@ function PaymentMethodsAdmin() {
         <div className="rounded-lg border border-border p-3 space-y-2 bg-secondary/20">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
             <label className="text-xs space-y-1">
-              <span className="text-text-secondary">{t("superadmin.payments.methodType", "ধরন")}</span>
+              <span className="text-text-secondary">{t("superadmin.payments.methodType", "Type")}</span>
               <select
                 value={draft.method}
                 onChange={(e) => onPresetChange(e.target.value)}
@@ -111,7 +111,7 @@ function PaymentMethodsAdmin() {
               </select>
             </label>
             <label className="text-xs space-y-1">
-              <span className="text-text-secondary">{t("superadmin.payments.label", "লেবেল (payer দেখবে)")}</span>
+              <span className="text-text-secondary">{t("superadmin.payments.label", "Label (payer sees this)")}</span>
               <input
                 value={draft.label}
                 onChange={(e) => setDraft({ ...draft, label: e.target.value })}
@@ -121,8 +121,8 @@ function PaymentMethodsAdmin() {
             <label className="text-xs space-y-1 md:col-span-2">
               <span className="text-text-secondary">
                 {draft.account_type === "mobile"
-                  ? t("superadmin.payments.mobileNumber", "মোবাইল নম্বর")
-                  : t("superadmin.payments.walletAddress", "ওয়ালেট অ্যাড্রেস")}
+                  ? t("superadmin.payments.mobileNumber", "Mobile number")
+                  : t("superadmin.payments.walletAddress", "Wallet address")}
               </span>
               <input
                 value={draft.account_value}
@@ -132,7 +132,7 @@ function PaymentMethodsAdmin() {
               />
             </label>
             <label className="text-xs space-y-1">
-              <span className="text-text-secondary">{t("superadmin.payments.sortOrder", "ক্রম")}</span>
+              <span className="text-text-secondary">{t("superadmin.payments.sortOrder", "Order")}</span>
               <input
                 type="number"
                 value={draft.sort_order ?? 0}
@@ -147,10 +147,10 @@ function PaymentMethodsAdmin() {
                 onChange={(e) => setDraft({ ...draft, is_active: e.target.checked })}
                 className="h-4 w-4"
               />
-              <span>{t("superadmin.payments.active", "একটিভ")}</span>
+              <span>{t("superadmin.payments.active", "Active")}</span>
             </label>
             <label className="text-xs space-y-1 md:col-span-2">
-              <span className="text-text-secondary">{t("superadmin.payments.instructions", "নির্দেশনা (ঐচ্ছিক)")}</span>
+              <span className="text-text-secondary">{t("superadmin.payments.instructions", "Instructions (optional)")}</span>
               <textarea
                 rows={2}
                 value={draft.instructions ?? ""}
@@ -165,26 +165,26 @@ function PaymentMethodsAdmin() {
               onClick={() => insertMut.mutate(draft)}
               className="text-sm px-3 py-2 rounded-md bg-primary text-white disabled:opacity-50 flex items-center gap-1.5"
             >
-              <Save className="h-4 w-4" /> {t("superadmin.common.save", "সংরক্ষণ")}
+              <Save className="h-4 w-4" /> {t("superadmin.common.save", "Save")}
             </button>
           </div>
         </div>
       )}
 
       {isLoading ? (
-        <p className="text-sm text-text-secondary">{t("common.loading", "লোড হচ্ছে...")}</p>
+        <p className="text-sm text-text-secondary">{t("common.loading", "Loading...")}</p>
       ) : !data || data.length === 0 ? (
-        <p className="text-sm text-text-secondary">{t("superadmin.payments.empty", "কোনো পেমেন্ট মেথড নেই — উপরের বাটন দিয়ে যোগ করুন")}</p>
+        <p className="text-sm text-text-secondary">{t("superadmin.payments.empty", "No payment methods yet — add one using the button above")}</p>
       ) : (
         <div className="overflow-x-auto rounded-lg border border-border">
           <table className="min-w-full text-sm">
             <thead className="bg-secondary/50 text-text-secondary text-xs">
               <tr>
-                <th className="text-left p-2">{t("superadmin.payments.method", "মেথড")}</th>
-                <th className="text-left p-2">{t("superadmin.payments.label", "লেবেল")}</th>
-                <th className="text-left p-2">{t("superadmin.payments.value", "নম্বর/অ্যাড্রেস")}</th>
-                <th className="text-left p-2">{t("superadmin.payments.sortOrder", "ক্রম")}</th>
-                <th className="text-left p-2">{t("superadmin.payments.active", "একটিভ")}</th>
+                <th className="text-left p-2">{t("superadmin.payments.method", "Method")}</th>
+                <th className="text-left p-2">{t("superadmin.payments.label", "Label (payer sees this)")}</th>
+                <th className="text-left p-2">{t("superadmin.payments.value", "Number / Address")}</th>
+                <th className="text-left p-2">{t("superadmin.payments.sortOrder", "Order")}</th>
+                <th className="text-left p-2">{t("superadmin.payments.active", "Active")}</th>
                 <th className="text-left p-2"></th>
               </tr>
             </thead>
@@ -226,13 +226,13 @@ function PaymentMethodsAdmin() {
                   <td className="p-2">
                     <button
                       onClick={() => {
-                        if (confirm(t("superadmin.payments.confirmDelete", "এই মেথড ডিলিট করবেন?"))) {
+                        if (confirm(t("superadmin.payments.confirmDelete", "Delete this method?"))) {
                           deleteMut.mutate(row.id);
                         }
                       }}
                       className="text-xs px-2 py-1 rounded bg-destructive/10 text-destructive flex items-center gap-1"
                     >
-                      <Trash2 className="h-3.5 w-3.5" /> {t("superadmin.payments.delete", "ডিলিট")}
+                      <Trash2 className="h-3.5 w-3.5" /> {t("superadmin.payments.delete", "Delete")}
                     </button>
                   </td>
                 </tr>

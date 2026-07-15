@@ -147,7 +147,7 @@ function CaseDetailPage() {
             <Row label={t("cases.form.filingDate")} value={c.filing_date ? formatLocaleDate(c.filing_date) : "—"} />
             <details className="group mt-2">
               <summary className="list-none flex items-center justify-between cursor-pointer py-2 text-xs font-medium text-primary min-h-[44px]">
-                <span>{t("cases.detail.showMore", { defaultValue: "আরও বিবরণ" })}</span>
+                <span>{t("cases.detail.showMore", { defaultValue: "More details" })}</span>
                 <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
               </summary>
               <div className="pt-1">

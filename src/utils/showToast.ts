@@ -46,7 +46,7 @@ export function showWarningToast(message: string, subtitle?: string) {
  * Pass a translated subject noun (e.g. "মামলা", "মক্কেল", "কাজ").
  */
 export function toastSaved(subject: string) {
-  toast.success(`${subject} ${i18n.t("common.feedback.savedSuffix", "সংরক্ষণ হয়েছে")} ✓`, {
+  toast.success(`${subject} ${i18n.t("common.feedback.savedSuffix", "saved")} ✓`, {
     duration: 2500,
   });
 }
@@ -54,8 +54,8 @@ export function toastSaved(subject: string) {
 /** Plain-language failure — keeps actual error in console. */
 export function toastFailed(subject: string, err?: unknown) {
   if (err) console.error(`[toastFailed] ${subject}:`, err);
-  toast.error(`${subject} ${i18n.t("common.feedback.saveFailedSuffix", "সংরক্ষণ করা যায়নি")}`, {
-    description: i18n.t("common.feedback.tryAgain", "একটু পরে আবার চেষ্টা করুন"),
+  toast.error(`${subject} ${i18n.t("common.feedback.saveFailedSuffix", "could not be saved")}`, {
+    description: i18n.t("common.feedback.tryAgain", "Please try again in a moment"),
     duration: 4500,
   });
 }

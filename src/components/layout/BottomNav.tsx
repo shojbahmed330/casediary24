@@ -64,13 +64,13 @@ export function BottomNav({ onMoreClick, onFabClick }: Props) {
       <div className="flex items-start justify-center flex-1 min-w-[64px] relative">
         <button
           onClick={onFabClick}
-          aria-label={t("nav.quickAdd.title", "নতুন কিছু যোগ করুন")}
+          aria-label={t("nav.quickAdd.title", "Add something new")}
           className="absolute -top-5 h-14 w-14 rounded-full bg-primary text-primary-foreground shadow-[0_10px_25px_-8px_rgba(27,58,107,0.55)] flex items-center justify-center active:scale-95 transition-transform ring-4 ring-card"
         >
           <Plus className="h-7 w-7" strokeWidth={2.6} />
         </button>
         <span className="mt-10 text-[11px] text-text-secondary font-medium">
-          {t("nav.add", "যোগ")}
+          {t("nav.add", "Add")}
         </span>
       </div>
 

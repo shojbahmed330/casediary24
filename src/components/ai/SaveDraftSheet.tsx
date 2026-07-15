@@ -56,7 +56,7 @@ export function SaveDraftSheet({ open, onClose, content, conversationId, caseId,
           </div>
           <div>
             <Label>{t("ai.draft.typeLabel")}</Label>
-            <Input value={draftType} onChange={(e) => setDraftType(e.target.value)} placeholder="ওকালতনামা / নোটিশ ..." />
+            <Input value={draftType} onChange={(e) => setDraftType(e.target.value)} placeholder={t("ai.saveDraft.typePlaceholder", "Power of attorney / Notice ...")} />
           </div>
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" checked={saveDoc} onChange={(e) => setSaveDoc(e.target.checked)} className="h-4 w-4" />

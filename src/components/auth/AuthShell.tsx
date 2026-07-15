@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Scale } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 /** Shared layout: navy top + white card with rounded top corners. */
 export function AuthShell({ children }: { children: ReactNode }) {
+  const { t } = useTranslation();
   return (
     <div className="min-h-screen flex flex-col bg-card">
       <div className="bg-gradient-to-br from-primary to-primary-dark text-white pt-12 pb-16 px-6 text-center relative">
@@ -15,7 +17,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
             Case<span className="text-accent">Diary</span>
           </span>
         </Link>
-        <p className="text-white/70 text-sm mt-2">আইনজীবীদের ডিজিটাল সহকারী</p>
+        <p className="text-white/70 text-sm mt-2">{t("auth.tagline", "Your digital legal assistant")}</p>
       </div>
       <div className="flex-1 -mt-5 bg-card rounded-t-[20px] px-5 pt-6 pb-10 shadow-[var(--shadow-modal)]">
         <div className="max-w-md mx-auto">{children}</div>
@@ -25,13 +27,20 @@ export function AuthShell({ children }: { children: ReactNode }) {
 }
 
 export function PasswordStrength({ password }: { password: string }) {
+  const { t } = useTranslation();
   const score = [
     password.length >= 8,
     /[A-Z]/.test(password),
     /[0-9]/.test(password),
     /[^A-Za-z0-9]/.test(password),
   ].filter(Boolean).length;
-  const labels = ["", "খুব দুর্বল", "দুর্বল", "ভালো", "শক্তিশালী"];
+  const labels = [
+    "",
+    t("auth.passwordStrength.veryWeak", "Very weak"),
+    t("auth.passwordStrength.weak", "Weak"),
+    t("auth.passwordStrength.good", "Good"),
+    t("auth.passwordStrength.strong", "Strong"),
+  ];
   const colors = ["bg-border", "bg-destructive", "bg-warning", "bg-accent", "bg-success"];
   return (
     <div className="mt-1.5">

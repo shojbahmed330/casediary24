@@ -9,7 +9,7 @@ import { AuthShell, GoogleButton } from "@/components/auth/AuthShell";
 import { useAuth, isSupabaseConfigured } from "@/contexts/AuthContext";
 
 export const Route = createFileRoute("/login")({
-  head: () => ({ meta: [{ title: "লগইন — CaseDiary" }] }),
+  head: () => ({ meta: [{ title: "Log in — CaseDiary" }] }),
   component: LoginPage,
 });
 
