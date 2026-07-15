@@ -5,6 +5,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import i18n from "@/i18n";
 import { formatLocaleCurrency } from "@/utils/formatLocale";
 import { renderSmsTemplate, sendSms } from "@/utils/sendSms";
+import { createNotification } from "@/utils/createNotification";
 
 const INTERVAL_MS = 15 * 60 * 1000;
 
@@ -49,15 +50,15 @@ async function processTaskReminders(firmId: string, userId: string) {
     .in("status", ["todo", "in_progress"])
     .eq("reminder_sent", false);
   for (const task of data ?? []) {
-    await supabase.from("notifications").insert({
-      firm_id: firmId,
-      recipient_id: userId,
-      notification_type: "task_due_today",
+    await createNotification({
+      firmId,
+      recipientId: userId,
+      type: "task_due_today",
       title: i18n.t("notifications.inApp.taskDueToday"),
       body: task.title,
-      entity_type: "task",
-      entity_id: task.id,
-      action_url: "/tasks",
+      entityType: "task",
+      entityId: task.id,
+      actionUrl: "/tasks",
     });
     await supabase.from("tasks").update({ reminder_sent: true }).eq("id", task.id);
   }
@@ -77,15 +78,15 @@ async function processInvoiceReminders(firmId: string, userId: string) {
   }>;
   const settings = await loadSmsSettings(firmId);
   for (const inv of rows) {
-    await supabase.from("notifications").insert({
-      firm_id: firmId,
-      recipient_id: userId,
-      notification_type: "invoice_overdue",
+    await createNotification({
+      firmId,
+      recipientId: userId,
+      type: "invoice_overdue",
       title: i18n.t("notifications.inApp.invoiceOverdue"),
       body: `${inv.clients?.full_name ?? ""} — ${formatLocaleCurrency(inv.total_amount)}`,
-      entity_type: "invoice",
-      entity_id: inv.id,
-      action_url: `/billing/${inv.id}`,
+      entityType: "invoice",
+      entityId: inv.id,
+      actionUrl: `/billing/${inv.id}`,
     });
     if (settings?.sms_enabled && settings.sms_invoice_template && inv.clients?.phone) {
       const msg = renderSmsTemplate(settings.sms_invoice_template, {
