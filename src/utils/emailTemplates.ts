@@ -107,6 +107,158 @@ export const DEFAULT_TEMPLATES: Record<string, Record<EmailTemplateKey, EmailTem
         "প্রিয় {{clientName}},\n\n{{firmName}}-এ স্বাগতম। আমরা আপনার প্রতিনিধিত্ব করতে পেরে আনন্দিত।\n\nধন্যবাদান্তে,\n{{firmName}}",
     },
   },
+  hi: {
+    hearing_reminder: {
+      key: "hearing_reminder",
+      subject: "सुनवाई अनुस्मारक: {{caseTitle}} — {{hearingDate}}",
+      body:
+        "प्रिय {{clientName}},\n\nयह याद दिलाने के लिए कि आपके मुकदमे {{caseTitle}} ({{caseNumber}}) की {{hearingType}} सुनवाई {{courtName}} में {{hearingDate}} को निर्धारित है।\n\nकृपया समय पर उपस्थित रहें।\n\nसादर,\n{{firmName}}",
+    },
+    invoice_sent: {
+      key: "invoice_sent",
+      subject: "बिल {{invoiceNumber}} — {{firmName}}",
+      body:
+        "प्रिय {{clientName}},\n\nबिल {{invoiceNumber}} ({{invoiceAmount}}) संलग्न है। कृपया शीघ्र भुगतान करें।\n\nसादर,\n{{firmName}}",
+    },
+    case_update: {
+      key: "case_update",
+      subject: "आपके मुकदमे पर अपडेट: {{caseTitle}}",
+      body:
+        "प्रिय {{clientName}},\n\nआपके मुकदमे {{caseTitle}} ({{caseNumber}}) पर नई जानकारी है। विवरण के लिए क्लाइंट पोर्टल में लॉगिन करें।\n\nसादर,\n{{firmName}}",
+    },
+    document_ready: {
+      key: "document_ready",
+      subject: "दस्तावेज़ तैयार: {{documentName}}",
+      body:
+        "प्रिय {{clientName}},\n\nआपका दस्तावेज़ {{documentName}} तैयार है और क्लाइंट पोर्टल पर उपलब्ध है।\n\nसादर,\n{{firmName}}",
+    },
+    payment_received: {
+      key: "payment_received",
+      subject: "भुगतान प्राप्त हुआ — {{paymentAmount}}",
+      body:
+        "प्रिय {{clientName}},\n\nहमें आपके {{paymentAmount}} के भुगतान की प्राप्ति की पुष्टि करते हुए खुशी हो रही है। धन्यवाद।\n\nसादर,\n{{firmName}}",
+    },
+    welcome: {
+      key: "welcome",
+      subject: "{{firmName}} में आपका स्वागत है",
+      body:
+        "प्रिय {{clientName}},\n\n{{firmName}} में आपका स्वागत है। आपका प्रतिनिधित्व करके हमें प्रसन्नता है।\n\nसादर,\n{{firmName}}",
+    },
+  },
+  es: {
+    hearing_reminder: {
+      key: "hearing_reminder",
+      subject: "Recordatorio de audiencia: {{caseTitle}} el {{hearingDate}}",
+      body:
+        "Estimado/a {{clientName}},\n\nLe recordamos que su caso {{caseTitle}} ({{caseNumber}}) tiene una audiencia de {{hearingType}} programada en {{courtName}} el {{hearingDate}}.\n\nPor favor, preséntese puntualmente.\n\nAtentamente,\n{{firmName}}",
+    },
+    invoice_sent: {
+      key: "invoice_sent",
+      subject: "Factura {{invoiceNumber}} de {{firmName}}",
+      body:
+        "Estimado/a {{clientName}},\n\nAdjuntamos la factura {{invoiceNumber}} por {{invoiceAmount}}. Le rogamos abonarla a la mayor brevedad.\n\nAtentamente,\n{{firmName}}",
+    },
+    case_update: {
+      key: "case_update",
+      subject: "Actualización de su caso {{caseTitle}}",
+      body:
+        "Estimado/a {{clientName}},\n\nTenemos una actualización sobre su caso {{caseTitle}} ({{caseNumber}}). Inicie sesión en el portal del cliente para más detalles.\n\nAtentamente,\n{{firmName}}",
+    },
+    document_ready: {
+      key: "document_ready",
+      subject: "Documento listo: {{documentName}}",
+      body:
+        "Estimado/a {{clientName}},\n\nSu documento {{documentName}} está listo y disponible en el portal del cliente.\n\nAtentamente,\n{{firmName}}",
+    },
+    payment_received: {
+      key: "payment_received",
+      subject: "Pago recibido — {{paymentAmount}}",
+      body:
+        "Estimado/a {{clientName}},\n\nConfirmamos la recepción de su pago de {{paymentAmount}}. Muchas gracias.\n\nAtentamente,\n{{firmName}}",
+    },
+    welcome: {
+      key: "welcome",
+      subject: "Bienvenido/a a {{firmName}}",
+      body:
+        "Estimado/a {{clientName}},\n\nBienvenido/a a {{firmName}}. Es un placer representarle.\n\nAtentamente,\n{{firmName}}",
+    },
+  },
+  fa: {
+    hearing_reminder: {
+      key: "hearing_reminder",
+      subject: "یادآوری جلسه: {{caseTitle}} در {{hearingDate}}",
+      body:
+        "{{clientName}} گرامی،\n\nیادآوری می‌شود که پرونده شما {{caseTitle}} ({{caseNumber}}) دارای جلسه {{hearingType}} در {{courtName}} در تاریخ {{hearingDate}} است.\n\nلطفاً به‌موقع حضور یابید.\n\nبا احترام،\n{{firmName}}",
+    },
+    invoice_sent: {
+      key: "invoice_sent",
+      subject: "فاکتور {{invoiceNumber}} از {{firmName}}",
+      body:
+        "{{clientName}} گرامی،\n\nفاکتور {{invoiceNumber}} به مبلغ {{invoiceAmount}} پیوست شده است. لطفاً در اسرع وقت پرداخت فرمایید.\n\nبا احترام،\n{{firmName}}",
+    },
+    case_update: {
+      key: "case_update",
+      subject: "به‌روزرسانی پرونده {{caseTitle}}",
+      body:
+        "{{clientName}} گرامی،\n\nاطلاعات جدیدی در مورد پرونده شما {{caseTitle}} ({{caseNumber}}) وجود دارد. برای جزئیات، وارد پرتال مشتری شوید.\n\nبا احترام،\n{{firmName}}",
+    },
+    document_ready: {
+      key: "document_ready",
+      subject: "سند آماده است: {{documentName}}",
+      body:
+        "{{clientName}} گرامی،\n\nسند {{documentName}} شما آماده و در پرتال مشتری در دسترس است.\n\nبا احترام،\n{{firmName}}",
+    },
+    payment_received: {
+      key: "payment_received",
+      subject: "پرداخت دریافت شد — {{paymentAmount}}",
+      body:
+        "{{clientName}} گرامی،\n\nدریافت پرداخت شما به مبلغ {{paymentAmount}} تأیید می‌شود. متشکریم.\n\nبا احترام،\n{{firmName}}",
+    },
+    welcome: {
+      key: "welcome",
+      subject: "به {{firmName}} خوش آمدید",
+      body:
+        "{{clientName}} گرامی،\n\nبه {{firmName}} خوش آمدید. مفتخریم که نمایندگی شما را بر عهده داریم.\n\nبا احترام،\n{{firmName}}",
+    },
+  },
+  de: {
+    hearing_reminder: {
+      key: "hearing_reminder",
+      subject: "Erinnerung an Verhandlung: {{caseTitle}} am {{hearingDate}}",
+      body:
+        "Sehr geehrte(r) {{clientName}},\n\nwir möchten Sie daran erinnern, dass in Ihrem Fall {{caseTitle}} ({{caseNumber}}) eine {{hearingType}}-Verhandlung am {{hearingDate}} beim {{courtName}} angesetzt ist.\n\nBitte erscheinen Sie pünktlich.\n\nMit freundlichen Grüßen,\n{{firmName}}",
+    },
+    invoice_sent: {
+      key: "invoice_sent",
+      subject: "Rechnung {{invoiceNumber}} von {{firmName}}",
+      body:
+        "Sehr geehrte(r) {{clientName}},\n\nanbei erhalten Sie die Rechnung {{invoiceNumber}} über {{invoiceAmount}}. Wir bitten um zeitnahen Ausgleich.\n\nMit freundlichen Grüßen,\n{{firmName}}",
+    },
+    case_update: {
+      key: "case_update",
+      subject: "Aktualisierung zu Ihrem Fall {{caseTitle}}",
+      body:
+        "Sehr geehrte(r) {{clientName}},\n\nes gibt eine Aktualisierung zu Ihrem Fall {{caseTitle}} ({{caseNumber}}). Melden Sie sich für Details im Mandantenportal an.\n\nMit freundlichen Grüßen,\n{{firmName}}",
+    },
+    document_ready: {
+      key: "document_ready",
+      subject: "Dokument bereit: {{documentName}}",
+      body:
+        "Sehr geehrte(r) {{clientName}},\n\nIhr Dokument {{documentName}} ist bereit und im Mandantenportal verfügbar.\n\nMit freundlichen Grüßen,\n{{firmName}}",
+    },
+    payment_received: {
+      key: "payment_received",
+      subject: "Zahlung erhalten — {{paymentAmount}}",
+      body:
+        "Sehr geehrte(r) {{clientName}},\n\nwir bestätigen den Eingang Ihrer Zahlung über {{paymentAmount}}. Vielen Dank.\n\nMit freundlichen Grüßen,\n{{firmName}}",
+    },
+    welcome: {
+      key: "welcome",
+      subject: "Willkommen bei {{firmName}}",
+      body:
+        "Sehr geehrte(r) {{clientName}},\n\nherzlich willkommen bei {{firmName}}. Wir freuen uns, Sie vertreten zu dürfen.\n\nMit freundlichen Grüßen,\n{{firmName}}",
+    },
+  },
 };
 
 /** Render template by substituting {{token}} placeholders. */
