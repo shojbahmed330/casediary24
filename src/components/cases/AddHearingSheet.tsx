@@ -107,7 +107,7 @@ export function AddHearingSheet({
         </SheetHeader>
         <form onSubmit={onSubmit} className="p-4 space-y-3 pb-24">
           <p className="text-[13px] text-text-secondary -mt-1">
-            {t("cases.hearing.essentialsHelp", { defaultValue: "শুধু তারিখ দিলেই সেভ হবে — সময়/আদালত/নোট ঐচ্ছিক।" })}
+            {t("cases.hearing.essentialsHelp", { defaultValue: "Just the date is enough to save — time / court / notes are optional." })}
           </p>
           {/* Smart date pills */}
           <div>
@@ -163,10 +163,10 @@ export function AddHearingSheet({
             <summary className="flex items-center justify-between px-4 py-3 cursor-pointer list-none">
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-foreground">
-                  {t("cases.hearing.moreDetails", { defaultValue: "আরও বিস্তারিত (ঐচ্ছিক)" })}
+                  {t("cases.hearing.moreDetails", { defaultValue: "More details (optional)" })}
                 </p>
                 <p className="text-xs text-text-secondary mt-0.5">
-                  {t("cases.hearing.moreDetailsHelp", { defaultValue: "সময়, আদালত, কক্ষ, ধরন, দায়িত্ব, নোট" })}
+                  {t("cases.hearing.moreDetailsHelp", { defaultValue: "Time, court, room, type, assignee, notes" })}
                 </p>
               </div>
               <span className="text-text-secondary text-lg leading-none transition-transform group-open:rotate-45 shrink-0 ml-2">+</span>
@@ -216,7 +216,7 @@ export function AddHearingSheet({
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-foreground">{t("cases.hearing.reminderSectionTitle")}</p>
                 <p className="text-xs text-text-secondary mt-0.5">
-                  {t("cases.hearing.reminderHelp", { defaultValue: "শুনানির আগে মনে করানোর সময় নির্ধারণ" })}
+                  {t("cases.hearing.reminderHelp", { defaultValue: "When to remind you before the hearing" })}
                 </p>
               </div>
               <span className="text-text-secondary text-lg leading-none transition-transform group-open:rotate-45 shrink-0 ml-2">+</span>
