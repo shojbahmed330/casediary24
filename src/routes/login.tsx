@@ -115,7 +115,7 @@ function LoginPage() {
           onClick={() => { loginDemo(); navigate({ to: "/dashboard" }); }}
           className="w-full mt-3 h-11 rounded-lg bg-accent text-accent-foreground font-medium text-sm"
         >
-          ডেমো হিসেবে অ্যাপ দেখুন
+          {t("auth.demoView", { defaultValue: "Preview app as demo" })}
         </button>
       )}
 
