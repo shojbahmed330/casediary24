@@ -63,7 +63,8 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 const DEMO_KEY = "casediary_demo_user";
-const AUTH_QUERY_TIMEOUT_MS = 5000;
+const AUTH_QUERY_TIMEOUT_MS = 10000;
+const RECONCILE_FLAG_PREFIX = "casediary_firm_reconciled_";
 
 function withTimeout<T>(promise: PromiseLike<T>, ms = AUTH_QUERY_TIMEOUT_MS): Promise<T | null> {
   return Promise.race<T | null>([
@@ -92,8 +93,13 @@ function requireSupabase() {
   return supabase;
 }
 
-async function fetchProfile(userId: string): Promise<AuthUser | null> {
-  if (!supabase) return null;
+type FetchProfileResult =
+  | { status: "ok"; profile: AuthUser }
+  | { status: "missing" }
+  | { status: "error" };
+
+async function fetchProfile(userId: string): Promise<FetchProfileResult> {
+  if (!supabase) return { status: "error" };
   const { data, error } = await supabase
     .from("user_profiles")
     .select(
@@ -101,17 +107,24 @@ async function fetchProfile(userId: string): Promise<AuthUser | null> {
     )
     .eq("id", userId)
     .maybeSingle();
-  if (error || !data) return null;
+  if (error) {
+    if ((error as any).code === "PGRST116") return { status: "missing" };
+    return { status: "error" };
+  }
+  if (!data) return { status: "missing" };
   const { data: authData } = await supabase.auth.getUser();
   return {
-    id: data.id,
-    email: authData.user?.email ?? "",
-    full_name: data.full_name,
-    role: data.role as UserRole,
-    firm_id: data.firm_id,
-    firm_name: (data as any).firm_profiles?.name ?? null,
-    avatar_url: data.avatar_url,
-    onboarding_completed: !!data.onboarding_completed,
+    status: "ok",
+    profile: {
+      id: data.id,
+      email: authData.user?.email ?? "",
+      full_name: data.full_name,
+      role: data.role as UserRole,
+      firm_id: data.firm_id,
+      firm_name: (data as any).firm_profiles?.name ?? null,
+      avatar_url: data.avatar_url,
+      onboarding_completed: !!data.onboarding_completed,
+    },
   };
 }
 
@@ -128,6 +141,18 @@ async function ensureFirmForUser(
 ): Promise<{ firm_id: string; firm_name: string } | null> {
   if (!supabase) return null;
   try {
+    // Never overwrite an existing firm_id. Re-check first.
+    const { data: existing } = await supabase
+      .from("user_profiles")
+      .select("firm_id, firm_profiles(name)")
+      .eq("id", userId)
+      .maybeSingle();
+    if (existing?.firm_id) {
+      return {
+        firm_id: existing.firm_id,
+        firm_name: (existing as any).firm_profiles?.name ?? "",
+      };
+    }
     const defaultFirmName = (fullName?.trim() || email?.split("@")[0] || "My") + "'s Firm";
     const { data: firm, error: fErr } = await supabase
       .from("firm_profiles")
@@ -135,18 +160,99 @@ async function ensureFirmForUser(
       .select("id, name")
       .single();
     if (fErr || !firm) return null;
-    // Upsert profile with the new firm_id (covers both missing-profile and missing-firm_id cases)
-    await supabase.from("user_profiles").upsert(
-      {
+    if (existing) {
+      await supabase
+        .from("user_profiles")
+        .update({ firm_id: firm.id })
+        .eq("id", userId);
+    } else {
+      await supabase.from("user_profiles").insert({
         id: userId,
         firm_id: firm.id,
         full_name: fullName || email?.split("@")[0] || "",
         role: "owner",
-      },
-      { onConflict: "id" },
-    );
+      });
+    }
     return { firm_id: firm.id, firm_name: firm.name };
   } catch {
+    return null;
+  }
+}
+
+/**
+ * Recovery helper: prior versions of hydrateFromSession would auto-create
+ * a new firm whenever a profile fetch timed out, silently moving the user
+ * to an empty firm and stranding their real cases. This detects that
+ * pattern (user has cases in a DIFFERENT firm, current firm is empty) and
+ * re-assigns them back. Runs once per user; guarded by localStorage.
+ */
+async function reconcileFirmOwnership(
+  userId: string,
+  currentFirmId: string | null,
+): Promise<{ firm_id: string; firm_name: string } | null> {
+  if (!supabase || !currentFirmId) return null;
+  try {
+    const flagKey = RECONCILE_FLAG_PREFIX + userId;
+    if (typeof window !== "undefined" && localStorage.getItem(flagKey)) return null;
+
+    const { data: orphanCases } = await supabase
+      .from("cases")
+      .select("firm_id")
+      .eq("assigned_lawyer_id", userId)
+      .neq("firm_id", currentFirmId);
+
+    const markDone = () => {
+      if (typeof window !== "undefined") localStorage.setItem(flagKey, "1");
+    };
+
+    if (!orphanCases || orphanCases.length === 0) {
+      markDone();
+      return null;
+    }
+
+    const counts = new Map<string, number>();
+    for (const c of orphanCases) {
+      if (!c.firm_id) continue;
+      counts.set(c.firm_id, (counts.get(c.firm_id) ?? 0) + 1);
+    }
+    let bestFirm: string | null = null;
+    let bestCount = 0;
+    for (const [fid, n] of counts) {
+      if (n > bestCount) { bestFirm = fid; bestCount = n; }
+    }
+    if (!bestFirm) { markDone(); return null; }
+
+    const { count: currentCaseCount } = await supabase
+      .from("cases")
+      .select("id", { count: "exact", head: true })
+      .eq("firm_id", currentFirmId);
+
+    if ((currentCaseCount ?? 0) > 0) { markDone(); return null; }
+
+    const { error: upErr } = await supabase
+      .from("user_profiles")
+      .update({ firm_id: bestFirm })
+      .eq("id", userId);
+    if (upErr) return null;
+
+    // Best-effort delete of the empty firm.
+    await supabase.from("firm_profiles").delete().eq("id", currentFirmId);
+
+    const { data: firmRow } = await supabase
+      .from("firm_profiles")
+      .select("name")
+      .eq("id", bestFirm)
+      .maybeSingle();
+
+    markDone();
+    if (import.meta.env.DEV) {
+      console.info("[AuthContext] Reconciled firm ownership:", {
+        userId, from: currentFirmId, to: bestFirm, recoveredCases: bestCount,
+      });
+    }
+    return { firm_id: bestFirm, firm_name: firmRow?.name ?? "" };
+  } catch (e) {
+    if (import.meta.env.DEV) console.warn("[AuthContext] reconcile failed:", e);
     return null;
   }
 }
