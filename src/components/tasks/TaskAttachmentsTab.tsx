@@ -40,11 +40,11 @@ export function TaskAttachmentsTab({ taskId }: { taskId: string }) {
                 <p className="text-[10px] text-muted-foreground">{a.document?.category}</p>
               </div>
               {a.document?.file_path && (
-                <button onClick={() => openDoc(a.document.file_path)} className="p-1.5 hover:bg-secondary rounded">
+                <button aria-label="open" onClick={() => openDoc(a.document.file_path)} className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg hover:bg-secondary">
                   <ExternalLink className="h-4 w-4" />
                 </button>
               )}
-              <button onClick={() => { del.mutate(a.id); toast.success(t("tasks.feedback.updated")); }} className="p-1.5 hover:bg-secondary rounded">
+              <button aria-label="delete" onClick={() => { del.mutate(a.id); toast.success(t("tasks.feedback.updated")); }} className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg hover:bg-secondary">
                 <Trash2 className="h-4 w-4 text-red-600" />
               </button>
             </li>

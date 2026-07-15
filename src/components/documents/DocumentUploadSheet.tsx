@@ -90,7 +90,7 @@ export function DocumentUploadSheet({
                 <p className="text-sm font-medium truncate">{file.name}</p>
                 <p className="text-[11px] text-text-secondary">{humanFileSize(file.size)}</p>
               </div>
-              <button type="button" onClick={() => setFile(null)} className="p-1.5">
+              <button aria-label="remove file" type="button" onClick={() => setFile(null)} className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg hover:bg-secondary">
                 <X className="h-4 w-4" />
               </button>
             </div>

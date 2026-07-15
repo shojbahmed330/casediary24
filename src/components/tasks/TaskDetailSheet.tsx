@@ -181,7 +181,7 @@ export function TaskDetailSheet({
                 </div>
                 {recordOpen && (
                   <div className="relative">
-                    <button onClick={() => setRecordOpen(false)} className="absolute right-2 top-2 z-10 p-1 rounded-full bg-card border border-border">
+                    <button aria-label="close" onClick={() => setRecordOpen(false)} className="absolute right-2 top-2 z-10 min-h-11 min-w-11 inline-flex items-center justify-center rounded-full bg-card border border-border">
                       <X className="h-3 w-3" />
                     </button>
                     <AudioRecorder onComplete={sendVoiceComment} maxSeconds={180} />

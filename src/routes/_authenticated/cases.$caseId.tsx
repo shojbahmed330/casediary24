@@ -317,10 +317,10 @@ function NotesTab({ caseId }: { caseId: string }) {
               <p className="text-sm mt-1 whitespace-pre-wrap text-foreground">{n.content}</p>
             </div>
             <div className="flex gap-1">
-              <button onClick={() => pin.mutate({ id: n.id, pinned: !n.pinned })} className="p-1.5">
+              <button aria-label="pin" onClick={() => pin.mutate({ id: n.id, pinned: !n.pinned })} className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg hover:bg-secondary">
                 <Pin className={`h-4 w-4 ${n.pinned ? "fill-accent text-accent" : "text-muted-foreground"}`} />
               </button>
-              <button onClick={() => del.mutate(n.id)} className="p-1.5"><Trash2 className="h-4 w-4 text-destructive" /></button>
+              <button aria-label="delete" onClick={() => del.mutate(n.id)} className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg hover:bg-secondary"><Trash2 className="h-4 w-4 text-destructive" /></button>
             </div>
           </div>
         </Card>
