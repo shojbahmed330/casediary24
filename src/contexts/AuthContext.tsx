@@ -352,14 +352,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const sb = requireSupabase();
     const { error } = await sb.from("user_profiles").update(data).eq("id", user.id);
     if (error) throw error;
-    const profile = await fetchProfile(user.id);
-    if (profile) setUser(profile);
+    const result = await fetchProfile(user.id);
+    if (result.status === "ok") setUser(result.profile);
   };
 
   const refresh = async () => {
     if (!supabase || !session?.user) return;
-    const profile = await fetchProfile(session.user.id);
-    if (profile) setUser(profile);
+    const result = await fetchProfile(session.user.id);
+    if (result.status === "ok") setUser(result.profile);
   };
 
   return (
