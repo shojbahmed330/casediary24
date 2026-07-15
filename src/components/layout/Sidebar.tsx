@@ -124,7 +124,7 @@ export function Sidebar({ onQuickAdd }: { onQuickAdd?: () => void } = {}) {
           <Link to="/profile" className="flex items-center gap-3 flex-1 min-w-0">
             <Avatar name={user?.full_name ?? user?.email ?? "User"} size="sm" />
             <div className="flex-1 min-w-0">
-              <p className="text-[14px] font-semibold text-white truncate">{user?.full_name ?? "ব্যবহারকারী"}</p>
+              <p className="text-[14px] font-semibold text-white truncate">{user?.full_name ?? t("common.user", "User")}</p>
               <p className="text-[12px] text-white/60 truncate">{user?.role ?? "lawyer"}</p>
             </div>
           </Link>
