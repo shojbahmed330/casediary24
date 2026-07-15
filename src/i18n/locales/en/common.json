@@ -32,7 +32,10 @@
     "feedback": {
       "saved": "Saved",
       "saveFailed": "Couldn't save. Please try again.",
-      "actionFailed": "Something didn't work. Please try again."
+      "actionFailed": "Something didn't work. Please try again.",
+      "savedSuffix": "saved",
+      "saveFailedSuffix": "could not be saved",
+      "tryAgain": "Please try again in a moment"
     },
     "misc": {
       "all": "All"
@@ -168,6 +171,24 @@
       "ai": "AI assistant",
       "team": "Team & permissions",
       "settings": "Settings"
+    },
+    "add": "Add",
+    "quickAdd": {
+      "title": "Add something new",
+      "subtitle": "Choose what you'd like to add",
+      "moreLabel": "More",
+      "case": "New case",
+      "caseDesc": "Enter case details",
+      "hearing": "Hearing date",
+      "hearingDesc": "Add a court date",
+      "client": "New client",
+      "clientDesc": "Name and phone",
+      "task": "Task",
+      "taskDesc": "Something to remember",
+      "document": "Document",
+      "documentDesc": "PDF, image, Word",
+      "invoice": "Invoice",
+      "invoiceDesc": "Bill a client"
     }
   },
   "landing": {
@@ -706,7 +727,12 @@
       "savedToast": "Client added successfully",
       "updatedToast": "Changes saved",
       "errName": "Name is required",
-      "errPhone": "Phone is required"
+      "errPhone": "Phone is required",
+      "essentialsHelp": "Just the name and phone are enough — you can fill the rest later.",
+      "basicHelp": "Other contact and identity info",
+      "identityHelp": "NID, parents, address",
+      "caseInfoHelp": "Case type, assigned lawyer, fee",
+      "tagsPrefHelp": "VIP tag and other preferences"
     },
     "caseTypes": {
       "criminal": "Criminal",
@@ -1120,7 +1146,8 @@
     },
     "detail": {
       "details": "Details",
-      "client": "Client"
+      "client": "Client",
+      "showMore": "More details"
     },
     "form": {
       "basic": "Basic info",
@@ -1207,7 +1234,11 @@
       "reminderSectionTitle": "Set reminders",
       "duplicateBlocked": "A hearing already exists for this case on that date",
       "pickQuickDate": "Quick date",
-      "savingReminders": "Saving reminders..."
+      "savingReminders": "Saving reminders...",
+      "essentialsHelp": "Just the date is enough to save — time / court / notes are optional.",
+      "moreDetails": "More details (optional)",
+      "moreDetailsHelp": "Time, court, room, type, assignee, notes",
+      "reminderHelp": "When to remind you before the hearing"
     },
     "notes": {
       "placeholder": "Write a note about this case...",
@@ -2569,7 +2600,8 @@
     "section": {
       "personal": "Personal",
       "firm": "Firm",
-      "account": "Account"
+      "account": "Account",
+      "advanced": "Advanced settings"
     },
     "nav": {
       "profile": "Profile",
@@ -2755,7 +2787,8 @@
       "reviewTime": "We verify payments within 1–4 hours during business hours (BD time).",
       "errTxn": "Transaction ID is required",
       "errSender": "Sender number is required",
-      "errGeneric": "Could not submit. Try again."
+      "errGeneric": "Could not submit. Try again.",
+      "errNoMethod": "No payment method available"
     },
     "backup": {
       "downloadTitle": "Download backup",
@@ -3038,7 +3071,8 @@
       "view": "View",
       "yes": "Yes",
       "no": "No"
-    }
+    },
+    "desc": "Platform control panel"
   },
   "errors": {
     "notFoundTitle": "Page not found",
@@ -3184,6 +3218,24 @@
           }
         ]
       }
+    }
+  },
+  "coach": {
+    "dashboard": {
+      "title": "Welcome! Everything is right here",
+      "body": "Today's hearings, tasks and recent cases live on this dashboard. Tap the ➕ button below to add something quickly."
+    },
+    "cases": {
+      "title": "Add and track your cases",
+      "body": "Tap the 'New case' button up top to add a case. Tap any card to see details, hearings and documents."
+    },
+    "clients": {
+      "title": "All your clients in one place",
+      "body": "Phones, addresses and cases together. Use the ➕ button up top to add a new client."
+    },
+    "tasks": {
+      "title": "Delegate work as tasks",
+      "body": "Create tasks for yourself or your team — who does it, when it's due, all tracked."
     }
   }
 }

@@ -170,6 +170,24 @@
       "ai": "AI সহকারী",
       "team": "টিম ও অনুমতি",
       "settings": "সেটিংস"
+    },
+    "add": "যোগ",
+    "quickAdd": {
+      "title": "নতুন কিছু যোগ করুন",
+      "subtitle": "যা যোগ করতে চান তা বেছে নিন",
+      "moreLabel": "আরও",
+      "case": "নতুন মামলা",
+      "caseDesc": "মামলার তথ্য লিখুন",
+      "hearing": "শুনানির তারিখ",
+      "hearingDesc": "কোর্টের তারিখ যোগ",
+      "client": "নতুন মক্কেল",
+      "clientDesc": "নাম ও ফোন দিন",
+      "task": "কাজের নোট",
+      "taskDesc": "মনে রাখার কাজ",
+      "document": "নথি রাখুন",
+      "documentDesc": "PDF, ছবি, Word",
+      "invoice": "বিল তৈরি",
+      "invoiceDesc": "মক্কেলের বিল"
     }
   },
   "landing": {
