@@ -63,7 +63,8 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 const DEMO_KEY = "casediary_demo_user";
-const AUTH_QUERY_TIMEOUT_MS = 5000;
+const AUTH_QUERY_TIMEOUT_MS = 10000;
+const RECONCILE_FLAG_PREFIX = "casediary_firm_reconciled_";
 
 function withTimeout<T>(promise: PromiseLike<T>, ms = AUTH_QUERY_TIMEOUT_MS): Promise<T | null> {
   return Promise.race<T | null>([
@@ -92,8 +93,13 @@ function requireSupabase() {
   return supabase;
 }
 
-async function fetchProfile(userId: string): Promise<AuthUser | null> {
-  if (!supabase) return null;
+type FetchProfileResult =
+  | { status: "ok"; profile: AuthUser }
+  | { status: "missing" }
+  | { status: "error" };
+
+async function fetchProfile(userId: string): Promise<FetchProfileResult> {
+  if (!supabase) return { status: "error" };
   const { data, error } = await supabase
     .from("user_profiles")
     .select(
@@ -101,17 +107,24 @@ async function fetchProfile(userId: string): Promise<AuthUser | null> {
     )
     .eq("id", userId)
     .maybeSingle();
-  if (error || !data) return null;
+  if (error) {
+    if ((error as any).code === "PGRST116") return { status: "missing" };
+    return { status: "error" };
+  }
+  if (!data) return { status: "missing" };
   const { data: authData } = await supabase.auth.getUser();
   return {
-    id: data.id,
-    email: authData.user?.email ?? "",
-    full_name: data.full_name,
-    role: data.role as UserRole,
-    firm_id: data.firm_id,
-    firm_name: (data as any).firm_profiles?.name ?? null,
-    avatar_url: data.avatar_url,
-    onboarding_completed: !!data.onboarding_completed,
+    status: "ok",
+    profile: {
+      id: data.id,
+      email: authData.user?.email ?? "",
+      full_name: data.full_name,
+      role: data.role as UserRole,
+      firm_id: data.firm_id,
+      firm_name: (data as any).firm_profiles?.name ?? null,
+      avatar_url: data.avatar_url,
+      onboarding_completed: !!data.onboarding_completed,
+    },
   };
 }
 
@@ -128,6 +141,18 @@ async function ensureFirmForUser(
 ): Promise<{ firm_id: string; firm_name: string } | null> {
   if (!supabase) return null;
   try {
+    // Never overwrite an existing firm_id. Re-check first.
+    const { data: existing } = await supabase
+      .from("user_profiles")
+      .select("firm_id, firm_profiles(name)")
+      .eq("id", userId)
+      .maybeSingle();
+    if (existing?.firm_id) {
+      return {
+        firm_id: existing.firm_id,
+        firm_name: (existing as any).firm_profiles?.name ?? "",
+      };
+    }
     const defaultFirmName = (fullName?.trim() || email?.split("@")[0] || "My") + "'s Firm";
     const { data: firm, error: fErr } = await supabase
       .from("firm_profiles")
@@ -135,18 +160,99 @@ async function ensureFirmForUser(
       .select("id, name")
       .single();
     if (fErr || !firm) return null;
-    // Upsert profile with the new firm_id (covers both missing-profile and missing-firm_id cases)
-    await supabase.from("user_profiles").upsert(
-      {
+    if (existing) {
+      await supabase
+        .from("user_profiles")
+        .update({ firm_id: firm.id })
+        .eq("id", userId);
+    } else {
+      await supabase.from("user_profiles").insert({
         id: userId,
         firm_id: firm.id,
         full_name: fullName || email?.split("@")[0] || "",
         role: "owner",
-      },
-      { onConflict: "id" },
-    );
+      });
+    }
     return { firm_id: firm.id, firm_name: firm.name };
   } catch {
+    return null;
+  }
+}
+
+/**
+ * Recovery helper: prior versions of hydrateFromSession would auto-create
+ * a new firm whenever a profile fetch timed out, silently moving the user
+ * to an empty firm and stranding their real cases. This detects that
+ * pattern (user has cases in a DIFFERENT firm, current firm is empty) and
+ * re-assigns them back. Runs once per user; guarded by localStorage.
+ */
+async function reconcileFirmOwnership(
+  userId: string,
+  currentFirmId: string | null,
+): Promise<{ firm_id: string; firm_name: string } | null> {
+  if (!supabase || !currentFirmId) return null;
+  try {
+    const flagKey = RECONCILE_FLAG_PREFIX + userId;
+    if (typeof window !== "undefined" && localStorage.getItem(flagKey)) return null;
+
+    const { data: orphanCases } = await supabase
+      .from("cases")
+      .select("firm_id")
+      .eq("assigned_lawyer_id", userId)
+      .neq("firm_id", currentFirmId);
+
+    const markDone = () => {
+      if (typeof window !== "undefined") localStorage.setItem(flagKey, "1");
+    };
+
+    if (!orphanCases || orphanCases.length === 0) {
+      markDone();
+      return null;
+    }
+
+    const counts = new Map<string, number>();
+    for (const c of orphanCases) {
+      if (!c.firm_id) continue;
+      counts.set(c.firm_id, (counts.get(c.firm_id) ?? 0) + 1);
+    }
+    let bestFirm: string | null = null;
+    let bestCount = 0;
+    for (const [fid, n] of counts) {
+      if (n > bestCount) { bestFirm = fid; bestCount = n; }
+    }
+    if (!bestFirm) { markDone(); return null; }
+
+    const { count: currentCaseCount } = await supabase
+      .from("cases")
+      .select("id", { count: "exact", head: true })
+      .eq("firm_id", currentFirmId);
+
+    if ((currentCaseCount ?? 0) > 0) { markDone(); return null; }
+
+    const { error: upErr } = await supabase
+      .from("user_profiles")
+      .update({ firm_id: bestFirm })
+      .eq("id", userId);
+    if (upErr) return null;
+
+    // Best-effort delete of the empty firm.
+    await supabase.from("firm_profiles").delete().eq("id", currentFirmId);
+
+    const { data: firmRow } = await supabase
+      .from("firm_profiles")
+      .select("name")
+      .eq("id", bestFirm)
+      .maybeSingle();
+
+    markDone();
+    if (import.meta.env.DEV) {
+      console.info("[AuthContext] Reconciled firm ownership:", {
+        userId, from: currentFirmId, to: bestFirm, recoveredCases: bestCount,
+      });
+    }
+    return { firm_id: bestFirm, firm_name: firmRow?.name ?? "" };
+  } catch (e) {
+    if (import.meta.env.DEV) console.warn("[AuthContext] reconcile failed:", e);
     return null;
   }
 }
@@ -163,26 +269,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(demo ? JSON.parse(demo) : null);
       return;
     }
-    // Set a session-backed user immediately so route changes never get stuck
-    // behind a slow profile/role request. The detailed profile replaces it below.
+    // Only seed a session-fallback user when we don't already have one.
+    // Never DOWNGRADE an existing hydrated user (with firm_id) back to the
+    // session fallback — this is what caused the "empty firm" bug on token refresh.
     const fallbackUser = userFromSession(s);
-    setUser((current) => (current?.id === s.user.id ? current : fallbackUser));
+    setUser((current) => (current && current.id === s.user.id ? current : fallbackUser));
 
-    let profile = await withTimeout(fetchProfile(s.user.id));
-    // Auto-provision a firm if the profile exists but has no firm_id,
-    // OR if there is no profile row at all (e.g. Google OAuth signup).
-    if (!profile || !profile.firm_id) {
-      const fullName =
-        profile?.full_name ||
-        ((s.user.user_metadata?.full_name as string) ?? "");
-      const provisioned = await withTimeout(ensureFirmForUser(
-        s.user.id,
-        s.user.email ?? "",
-        fullName,
-      ));
+    const result = await withTimeout(fetchProfile(s.user.id));
+    // Network error / timeout → leave existing user state alone.
+    if (!result || result.status === "error") return;
+
+    if (result.status === "missing") {
+      const fullName = (s.user.user_metadata?.full_name as string) ?? "";
+      const provisioned = await withTimeout(
+        ensureFirmForUser(s.user.id, s.user.email ?? "", fullName),
+      );
       if (provisioned) {
         const refreshed = await withTimeout(fetchProfile(s.user.id));
-        profile = refreshed ?? {
+        if (refreshed && refreshed.status === "ok") {
+          setUser(refreshed.profile);
+          return;
+        }
+        setUser({
           id: s.user.id,
           email: s.user.email ?? "",
           full_name: fullName,
@@ -191,12 +299,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           firm_name: provisioned.firm_name,
           avatar_url: null,
           onboarding_completed: false,
-        };
+        });
       }
+      return;
     }
-    setUser(
-      profile ?? fallbackUser,
-    );
+
+    // status === "ok" — profile loaded successfully.
+    setUser(result.profile);
+
+    // Background: recover from the old firm-corruption bug if applicable.
+    if (result.profile.firm_id) {
+      void reconcileFirmOwnership(s.user.id, result.profile.firm_id).then((rec) => {
+        if (rec) {
+          setUser((prev) =>
+            prev ? { ...prev, firm_id: rec.firm_id, firm_name: rec.firm_name } : prev,
+          );
+        }
+      });
+    }
   }, []);
 
   useEffect(() => {
@@ -216,9 +336,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           } catch (e) {
             if (import.meta.env.DEV) console.error("hydrateFromSession failed:", e);
           }
-          const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => {
+          const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
             setSession(s);
-            // defer to avoid running async work inside callback
+            // Only re-hydrate profile on identity transitions. TOKEN_REFRESHED
+            // and INITIAL_SESSION fire on tab focus / hourly refresh and used
+            // to trigger the profile refetch that corrupted firm_id whenever
+            // the request timed out.
+            if (
+              event !== "SIGNED_IN" &&
+              event !== "SIGNED_OUT" &&
+              event !== "USER_UPDATED"
+            ) {
+              return;
+            }
             setTimeout(() => hydrateFromSession(s).catch(() => {}), 0);
           });
           unsub = () => sub.subscription.unsubscribe();
@@ -352,14 +482,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const sb = requireSupabase();
     const { error } = await sb.from("user_profiles").update(data).eq("id", user.id);
     if (error) throw error;
-    const profile = await fetchProfile(user.id);
-    if (profile) setUser(profile);
+    const result = await fetchProfile(user.id);
+    if (result.status === "ok") setUser(result.profile);
   };
 
   const refresh = async () => {
     if (!supabase || !session?.user) return;
-    const profile = await fetchProfile(session.user.id);
-    if (profile) setUser(profile);
+    const result = await fetchProfile(session.user.id);
+    if (result.status === "ok") setUser(result.profile);
   };
 
   return (
