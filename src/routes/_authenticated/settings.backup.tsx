@@ -332,6 +332,22 @@ function BackupPage() {
         <ShieldCheck className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
         <p className="text-sm text-emerald-900">{t("settings.backup.storedNotice")}</p>
       </section>
+      <AlertDialog open={confirmRestore} onOpenChange={setConfirmRestore}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t("common.backup.restoreConfirmTitle", { defaultValue: "Restore backup?" })}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {t("common.backup.restoreConfirm", { defaultValue: "Restore will INSERT all rows from this backup. Existing records with conflicting IDs will be skipped. Continue?" })}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t("common.cancel", { defaultValue: "Cancel" })}</AlertDialogCancel>
+            <AlertDialogAction onClick={() => { setConfirmRestore(false); void handleRestore(); }}>
+              {t("settings.backup.restore", { defaultValue: "Restore" })}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
