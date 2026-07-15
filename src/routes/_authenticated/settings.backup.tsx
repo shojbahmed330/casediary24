@@ -69,6 +69,7 @@ function BackupPage() {
   const { user } = useAuth();
   const [busy, setBusy] = useState(false);
   const [restoreFile, setRestoreFile] = useState<File | null>(null);
+  const [confirmRestore, setConfirmRestore] = useState(false);
   const [scheduled, setScheduled] = useState<ScheduledBackup[]>([]);
   const [loadingList, setLoadingList] = useState(false);
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
@@ -174,7 +175,6 @@ function BackupPage() {
 
   const handleRestore = async () => {
     if (!restoreFile || !user?.firm_id) return;
-    if (!confirm(t("common.backup.restoreConfirm", { defaultValue: "Restore will INSERT all rows from this backup. Existing records with conflicting IDs will be skipped. Continue?" }))) return;
     setBusy(true);
     const tid = toast.loading(t("common.backup.restoring"));
     try {
