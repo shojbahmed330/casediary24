@@ -396,6 +396,7 @@
     "supabaseMissing": "Supabase সংযোগ নেই।",
     "demoUser": "ডেমো ব্যবহারকারী",
     "demoFirm": "ডেমো ল ফার্ম",
+    "demoView": "ডেমো হিসেবে অ্যাপ দেখুন",
     "invalidInvite": "অবৈধ ইনভাইট কোড",
     "errors": {
       "tooManyAttempts": "অনেকবার ভুল হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।",
