@@ -51,11 +51,11 @@ export function usePortalCases() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("cases")
-        .select("id, title, case_number, status, court_name, case_type, updated_at, assigned_lawyer_id, court_dates(date_time,court_name,status)")
+        .select("id, case_title, case_number, status, court_name, case_type, updated_at, assigned_lawyer_id, court_dates(hearing_date, hearing_time, court_name, status)")
         .eq("client_id", client!.clientId)
         .order("updated_at", { ascending: false });
       if (error) throw error;
-      return data ?? [];
+      return (data ?? []).map(mapCase);
     },
   });
 }
@@ -73,7 +73,7 @@ export function usePortalCaseDetail(caseId: string | undefined) {
         .eq("client_id", client!.clientId)
         .maybeSingle();
       if (error) throw error;
-      return data;
+      return data ? mapCase(data) : null;
     },
   });
 }
@@ -86,18 +86,39 @@ export function usePortalHearings(caseId?: string) {
     queryFn: async () => {
       let q = supabase
         .from("court_dates")
-        .select("*, cases!inner(id,title,client_id)")
+        .select("*, cases!inner(id, case_title, client_id)")
         .eq("cases.client_id", client!.clientId)
-        .order("date_time", { ascending: true });
+        .order("hearing_date", { ascending: true });
       if (caseId) q = q.eq("case_id", caseId);
       const { data, error } = await q;
       if (error) throw error;
+      const mapped = (data ?? []).map((h: any) => ({
+        ...h,
+        date_time: toDateTime(h.hearing_date, h.hearing_time),
+        cases: h.cases ? { ...h.cases, title: h.cases.case_title } : h.cases,
+      }));
       const now = Date.now();
-      const upcoming = (data ?? []).filter((h: any) => new Date(h.date_time).getTime() >= now);
-      const past = (data ?? []).filter((h: any) => new Date(h.date_time).getTime() < now).reverse();
-      return { upcoming, past, all: data ?? [] };
+      const upcoming = mapped.filter((h: any) => new Date(h.date_time).getTime() >= now);
+      const past = mapped.filter((h: any) => new Date(h.date_time).getTime() < now).reverse();
+      return { upcoming, past, all: mapped };
     },
   });
+}
+
+/** Map DB columns to the field names portal UI expects. */
+function toDateTime(date?: string | null, time?: string | null): string {
+  if (!date) return "";
+  const t = time && /^\d{2}:\d{2}/.test(time) ? time : "00:00";
+  return `${date}T${t.length === 5 ? `${t}:00` : t}`;
+}
+function mapCase(row: any) {
+  const courtDates = Array.isArray(row.court_dates)
+    ? row.court_dates.map((h: any) => ({
+        ...h,
+        date_time: toDateTime(h.hearing_date, h.hearing_time),
+      }))
+    : row.court_dates;
+  return { ...row, title: row.case_title ?? row.title, court_dates: courtDates };
 }
 
 export function usePortalDocuments(caseId?: string) {
