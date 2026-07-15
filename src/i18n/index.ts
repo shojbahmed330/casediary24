@@ -75,7 +75,9 @@ if (!i18n.isInitialized) {
         de: { common: de },
       },
       lng: initialLang,
-      fallbackLng: ["en", "bn"],
+      // English-only fallback. Never fall back to Bengali — that leaks
+      // Bengali strings into other locales when a key is missing.
+      fallbackLng: "en",
       supportedLngs: CODES,
       defaultNS: "common",
       ns: ["common"],
