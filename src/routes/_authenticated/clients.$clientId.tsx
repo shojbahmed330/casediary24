@@ -493,10 +493,10 @@ function NotesTab({ clientId }: { clientId: string }) {
                   <p className="text-xs text-text-secondary mt-1">{relativeTime(n.created_at)}</p>
                 </div>
                 <div className="flex flex-col gap-1">
-                  <button onClick={() => pin.mutate({ id: n.id, pinned: !n.pinned })} className="p-1">
+                  <button aria-label="pin" onClick={() => pin.mutate({ id: n.id, pinned: !n.pinned })} className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg hover:bg-secondary">
                     <Pin className={`h-4 w-4 ${n.pinned ? "text-accent" : "text-text-secondary"}`} />
                   </button>
-                  <button onClick={() => confirm(t("common.confirmDelete")) && del.mutate(n.id)} className="p-1 text-destructive">
+                  <button aria-label="delete" onClick={() => confirm(t("common.confirmDelete")) && del.mutate(n.id)} className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg hover:bg-secondary text-destructive">
                     <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
