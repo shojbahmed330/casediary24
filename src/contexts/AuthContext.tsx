@@ -269,26 +269,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(demo ? JSON.parse(demo) : null);
       return;
     }
-    // Set a session-backed user immediately so route changes never get stuck
-    // behind a slow profile/role request. The detailed profile replaces it below.
+    // Only seed a session-fallback user when we don't already have one.
+    // Never DOWNGRADE an existing hydrated user (with firm_id) back to the
+    // session fallback — this is what caused the "empty firm" bug on token refresh.
     const fallbackUser = userFromSession(s);
-    setUser((current) => (current?.id === s.user.id ? current : fallbackUser));
+    setUser((current) => (current && current.id === s.user.id ? current : fallbackUser));
 
-    let profile = await withTimeout(fetchProfile(s.user.id));
-    // Auto-provision a firm if the profile exists but has no firm_id,
-    // OR if there is no profile row at all (e.g. Google OAuth signup).
-    if (!profile || !profile.firm_id) {
-      const fullName =
-        profile?.full_name ||
-        ((s.user.user_metadata?.full_name as string) ?? "");
-      const provisioned = await withTimeout(ensureFirmForUser(
-        s.user.id,
-        s.user.email ?? "",
-        fullName,
-      ));
+    const result = await withTimeout(fetchProfile(s.user.id));
+    // Network error / timeout → leave existing user state alone.
+    if (!result || result.status === "error") return;
+
+    if (result.status === "missing") {
+      const fullName = (s.user.user_metadata?.full_name as string) ?? "";
+      const provisioned = await withTimeout(
+        ensureFirmForUser(s.user.id, s.user.email ?? "", fullName),
+      );
       if (provisioned) {
         const refreshed = await withTimeout(fetchProfile(s.user.id));
-        profile = refreshed ?? {
+        if (refreshed && refreshed.status === "ok") {
+          setUser(refreshed.profile);
+          return;
+        }
+        setUser({
           id: s.user.id,
           email: s.user.email ?? "",
           full_name: fullName,
@@ -297,12 +299,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           firm_name: provisioned.firm_name,
           avatar_url: null,
           onboarding_completed: false,
-        };
+        });
       }
+      return;
     }
-    setUser(
-      profile ?? fallbackUser,
-    );
+
+    // status === "ok" — profile loaded successfully.
+    setUser(result.profile);
+
+    // Background: recover from the old firm-corruption bug if applicable.
+    if (result.profile.firm_id) {
+      void reconcileFirmOwnership(s.user.id, result.profile.firm_id).then((rec) => {
+        if (rec) {
+          setUser((prev) =>
+            prev ? { ...prev, firm_id: rec.firm_id, firm_name: rec.firm_name } : prev,
+          );
+        }
+      });
+    }
   }, []);
 
   useEffect(() => {
@@ -322,9 +336,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           } catch (e) {
             if (import.meta.env.DEV) console.error("hydrateFromSession failed:", e);
           }
-          const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => {
+          const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
             setSession(s);
-            // defer to avoid running async work inside callback
+            // Only re-hydrate profile on identity transitions. TOKEN_REFRESHED
+            // and INITIAL_SESSION fire on tab focus / hourly refresh and used
+            // to trigger the profile refetch that corrupted firm_id whenever
+            // the request timed out.
+            if (
+              event !== "SIGNED_IN" &&
+              event !== "SIGNED_OUT" &&
+              event !== "USER_UPDATED"
+            ) {
+              return;
+            }
             setTimeout(() => hydrateFromSession(s).catch(() => {}), 0);
           });
           unsub = () => sub.subscription.unsubscribe();
