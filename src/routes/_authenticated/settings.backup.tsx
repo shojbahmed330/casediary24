@@ -6,6 +6,10 @@ import { ChevronLeft, Download, Upload, ShieldCheck, AlertTriangle, Clock, Calen
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/cd/Button";
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
+  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 export const Route = createFileRoute("/_authenticated/settings/backup")({
   head: () => ({ meta: [{ title: "Backup & Restore — CaseDiary" }] }),
