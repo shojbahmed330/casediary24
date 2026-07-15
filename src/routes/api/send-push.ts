@@ -55,7 +55,7 @@ export const Route = createFileRoute("/api/send-push")({
         // Authorization: caller must share a firm with the recipient (RLS-enforced query below).
         // Fetch caller firm.
         const { data: callerRow } = await sb
-          .from("users")
+          .from("user_profiles")
           .select("firm_id")
           .eq("id", userData.user.id)
           .maybeSingle();
