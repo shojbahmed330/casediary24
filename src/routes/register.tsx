@@ -71,6 +71,8 @@ function RegisterPage() {
       if (mode === "create") payload.invite_code = undefined;
       else {
         payload.firm_name = undefined;
+        // Join mode: firm owner must approve real role later. Force safe default.
+        payload.role = "junior_lawyer";
       }
       await register(payload);
       toast.success(t("register.success"));
