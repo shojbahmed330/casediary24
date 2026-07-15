@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, useSearch, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { Send, Scale, FileText, AlertTriangle, History, Plus, ArrowLeft, Paperclip, X, Loader2 } from "lucide-react";
+import { Send, Scale, FileText, AlertTriangle, History, Plus, ArrowLeft, Paperclip, X, Loader2, Mic, MicOff } from "lucide-react";
 import i18n from "@/i18n";
 import { ModeSelector } from "@/components/ai/ModeSelector";
 import { MessageBubble } from "@/components/ai/MessageBubble";
@@ -35,6 +35,10 @@ function Page() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [attachments, setAttachments] = useState<ExtractedDoc[]>([]);
   const [extracting, setExtracting] = useState(false);
+  const [listening, setListening] = useState(false);
+  const [voiceError, setVoiceError] = useState<string | null>(null);
+  const recRef = useRef<any>(null);
+  const voiceBaseRef = useRef<string>("");
   const scrollRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -75,6 +79,43 @@ function Page() {
 
   const isStreaming = chat.status === "submitted" || chat.status === "streaming";
   const limitReached = usage.data?.isLimitReached ?? false;
+
+  const LANG_MAP: Record<string, string> = {
+    bn: "bn-BD", en: "en-US", hi: "hi-IN", es: "es-ES", fa: "fa-IR", de: "de-DE",
+  };
+  const speechLang = LANG_MAP[i18n.language] ?? "en-US";
+  const speechSupported = typeof window !== "undefined" &&
+    !!((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition);
+
+  const toggleVoice = () => {
+    if (!speechSupported) {
+      setVoiceError(t("voice.notSupported"));
+      return;
+    }
+    if (listening) {
+      recRef.current?.stop();
+      setListening(false);
+      return;
+    }
+    const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    const rec = new SR();
+    rec.lang = speechLang;
+    rec.continuous = true;
+    rec.interimResults = true;
+    voiceBaseRef.current = input ? input + (input.endsWith(" ") ? "" : " ") : "";
+    rec.onresult = (e: any) => {
+      let full = "";
+      for (let i = 0; i < e.results.length; i++) full += e.results[i][0].transcript;
+      setInput(voiceBaseRef.current + full);
+    };
+    rec.onerror = (e: any) => { setVoiceError(e.error ?? "voice error"); setListening(false); };
+    rec.onend = () => setListening(false);
+    recRef.current = rec;
+    setVoiceError(null);
+    try { rec.start(); setListening(true); } catch { /* already started */ }
+  };
+
+  useEffect(() => () => { try { recRef.current?.stop(); } catch { /* ignore */ } }, []);
 
   const submit = () => {
     const text = input.trim();
@@ -272,6 +313,22 @@ function Page() {
         >
           {extracting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Paperclip className="h-4 w-4 text-muted-foreground" />}
         </button>
+        {speechSupported && (
+          <button
+            type="button"
+            onClick={toggleVoice}
+            disabled={isStreaming || limitReached}
+            aria-label={t(listening ? "voice.listening" : "voice.startVoice")}
+            title={t(listening ? "voice.listening" : "voice.startVoice")}
+            className={`h-11 w-11 rounded-full inline-flex items-center justify-center shrink-0 self-end border transition disabled:opacity-50 ${
+              listening
+                ? "border-destructive bg-destructive text-white animate-pulse"
+                : "border-border bg-background hover:bg-secondary active:scale-95"
+            }`}
+          >
+            {listening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4 text-muted-foreground" />}
+          </button>
+        )}
         <textarea
           ref={textareaRef}
           value={input}
