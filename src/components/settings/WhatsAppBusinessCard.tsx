@@ -65,7 +65,7 @@ export function WhatsAppBusinessCard() {
     const r = await sendWhatsAppBusinessText(
       { token: cfg.token, phoneNumberId: cfg.phoneNumberId },
       cfg.testPhone,
-      "CaseDiary WhatsApp Business test ✅ — যদি আপনি এটি পেয়ে থাকেন, integration কাজ করছে।",
+      t("wa.testMessage", { defaultValue: "CaseDiary WhatsApp Business test ✅ — if you received this, the integration is working." }),
     );
     setTesting(false);
     if (r.error) toast.error(r.error);
