@@ -3,6 +3,7 @@ import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/contexts/AuthContext";
 import { logActivity } from "@/utils/logActivity";
 import { toISODate, addDays } from "@/utils/bengaliCalendar";
+import i18n from "@/i18n";
 
 export type TaskRow = {
   id: string;
@@ -204,7 +205,7 @@ export function useAddTask() {
           firmId: user.firm_id,
           recipientId: payload.assigned_to,
           type: "task_assigned",
-          title: "📋 নতুন টাস্ক বরাদ্দ",
+          title: `📋 ${i18n.t("notifications.auto.taskAssigned", { defaultValue: "New task assigned" })}`,
           body: `${payload.title ?? ""} — ${user.full_name ?? user.email}`,
           entityType: "task",
           entityId: data.id,
@@ -248,7 +249,7 @@ export function useCompleteTask() {
           firmId: user.firm_id,
           recipientId: tk.created_by,
           type: "task_completed",
-          title: "🎉 টাস্ক সম্পন্ন",
+          title: `🎉 ${i18n.t("notifications.auto.taskCompleted", { defaultValue: "Task completed" })}`,
           body: `${tk.title} — ${user.full_name ?? user.email}`,
           entityType: "task",
           entityId: taskId,

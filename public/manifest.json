@@ -1,13 +1,13 @@
 {
-  "name": "CaseDiary — আইনজীবীদের ডিজিটাল সহকারী",
+  "name": "CaseDiary — Legal Practice Manager",
   "short_name": "CaseDiary",
-  "description": "আইনজীবীদের জন্য সম্পূর্ণ মামলা ব্যবস্থাপনা সফটওয়্যার",
+  "description": "Complete case, client and calendar management for law firms.",
   "start_url": "/dashboard",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#1B3A6B",
   "theme_color": "#1B3A6B",
-  "lang": "bn",
+  "lang": "en",
   "dir": "ltr",
   "categories": ["productivity", "business"],
   "icons": [
@@ -21,8 +21,8 @@
     { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ],
   "shortcuts": [
-    { "name": "নতুন মামলা", "short_name": "মামলা", "description": "নতুন মামলা যোগ করুন", "url": "/cases/new", "icons": [{ "src": "/icons/shortcut-case.png", "sizes": "96x96" }] },
-    { "name": "ক্যালেন্ডার", "short_name": "ক্যালেন্ডার", "description": "আজকের শুনানি দেখুন", "url": "/calendar", "icons": [{ "src": "/icons/shortcut-calendar.png", "sizes": "96x96" }] },
-    { "name": "AI সহকারী", "short_name": "AI", "description": "AI দিয়ে নথি তৈরি করুন", "url": "/ai-assistant", "icons": [{ "src": "/icons/shortcut-ai.png", "sizes": "96x96" }] }
+    { "name": "Cases", "short_name": "Cases", "description": "Open the case list", "url": "/cases", "icons": [{ "src": "/icons/shortcut-case.png", "sizes": "96x96" }] },
+    { "name": "Calendar", "short_name": "Calendar", "description": "Today's hearings and reminders", "url": "/calendar", "icons": [{ "src": "/icons/shortcut-calendar.png", "sizes": "96x96" }] },
+    { "name": "AI Assistant", "short_name": "AI", "description": "Draft documents with AI", "url": "/ai-assistant", "icons": [{ "src": "/icons/shortcut-ai.png", "sizes": "96x96" }] }
   ]
 }

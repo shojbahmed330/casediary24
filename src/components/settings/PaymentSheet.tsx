@@ -157,7 +157,7 @@ export function PaymentSheet({
               <div className="rounded-xl border border-warning/40 bg-warning/10 p-4 text-sm text-foreground">
                 {t(
                   "settings.payment.noMethodsAvailable",
-                  "এখন পেমেন্ট গ্রহণ করা হচ্ছে না। অনুগ্রহ করে সাপোর্টের সাথে যোগাযোগ করুন।",
+                  { defaultValue: "Payments are currently unavailable. Please contact support." },
                 )}
               </div>
             )}

@@ -6,6 +6,10 @@ import { ChevronLeft, Download, Upload, ShieldCheck, AlertTriangle, Clock, Calen
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/cd/Button";
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
+  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 export const Route = createFileRoute("/_authenticated/settings/backup")({
   head: () => ({ meta: [{ title: "Backup & Restore — CaseDiary" }] }),
@@ -65,6 +69,7 @@ function BackupPage() {
   const { user } = useAuth();
   const [busy, setBusy] = useState(false);
   const [restoreFile, setRestoreFile] = useState<File | null>(null);
+  const [confirmRestore, setConfirmRestore] = useState(false);
   const [scheduled, setScheduled] = useState<ScheduledBackup[]>([]);
   const [loadingList, setLoadingList] = useState(false);
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
@@ -170,7 +175,6 @@ function BackupPage() {
 
   const handleRestore = async () => {
     if (!restoreFile || !user?.firm_id) return;
-    if (!confirm(t("common.backup.restoreConfirm", { defaultValue: "Restore will INSERT all rows from this backup. Existing records with conflicting IDs will be skipped. Continue?" }))) return;
     setBusy(true);
     const tid = toast.loading(t("common.backup.restoring"));
     try {
@@ -244,7 +248,7 @@ function BackupPage() {
           onChange={(e) => setRestoreFile(e.target.files?.[0] ?? null)}
           className="block w-full text-sm mb-3 file:mr-3 file:px-4 file:py-2 file:rounded-lg file:border-0 file:bg-muted file:text-foreground file:font-medium"
         />
-        <Button onClick={handleRestore} loading={busy} disabled={!restoreFile} variant="primary" className="w-full sm:w-auto">
+        <Button onClick={() => setConfirmRestore(true)} loading={busy} disabled={!restoreFile} variant="primary" className="w-full sm:w-auto">
           <Upload className="h-4 w-4 mr-2" /> Restore
         </Button>
       </section>
@@ -328,6 +332,22 @@ function BackupPage() {
         <ShieldCheck className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
         <p className="text-sm text-emerald-900">{t("settings.backup.storedNotice")}</p>
       </section>
+      <AlertDialog open={confirmRestore} onOpenChange={setConfirmRestore}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t("common.backup.restoreConfirmTitle", { defaultValue: "Restore backup?" })}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {t("common.backup.restoreConfirm", { defaultValue: "Restore will INSERT all rows from this backup. Existing records with conflicting IDs will be skipped. Continue?" })}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t("common.cancel", { defaultValue: "Cancel" })}</AlertDialogCancel>
+            <AlertDialogAction onClick={() => { setConfirmRestore(false); void handleRestore(); }}>
+              {t("settings.backup.restore", { defaultValue: "Restore" })}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

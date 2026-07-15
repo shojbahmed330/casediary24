@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/lib/supabase";
 import { usePortalAuth } from "../PortalAuthContext";
+import i18n from "@/i18n";
 
 /** Generate OTP */
 export function useGenerateOTP() {
@@ -229,7 +230,7 @@ export function usePortalUpload() {
         await supabase.from("notifications").insert({
           user_id: client.assignedLawyerId,
           type: "client_portal_activity",
-          title: `${client.clientName} নথি আপলোড করেছেন`,
+          title: `${client.clientName} — ${i18n.t("portal.notif.documentUploaded", { defaultValue: "uploaded a document" })}`,
           body: opts.documentName,
           is_read: false,
         });

@@ -380,16 +380,16 @@ function Footer() {
         <div>
           <h4 className="font-semibold mb-3">{t("landing.footer.support")}</h4>
           <ul className="space-y-2 text-sm text-white/70">
-            <li><a href="#" className="hover:text-white">{t("landing.footer.help")}</a></li>
-            <li><a href="#" className="hover:text-white">{t("landing.footer.contact")}</a></li>
-            <li><a href="#" className="hover:text-white">{t("landing.footer.faq")}</a></li>
+            <li><a href="/help" className="hover:text-white">{t("landing.footer.help")}</a></li>
+            <li><a href="mailto:support@casediary.app" className="hover:text-white">{t("landing.footer.contact")}</a></li>
+            <li><a href="/help#faq" className="hover:text-white">{t("landing.footer.faq")}</a></li>
           </ul>
         </div>
         <div>
           <h4 className="font-semibold mb-3">{t("landing.footer.legal")}</h4>
           <ul className="space-y-2 text-sm text-white/70">
-            <li><a href="#" className="hover:text-white">{t("landing.footer.privacy")}</a></li>
-            <li><a href="#" className="hover:text-white">{t("landing.footer.terms")}</a></li>
+            <li><a href="/privacy" className="hover:text-white">{t("landing.footer.privacy")}</a></li>
+            <li><a href="/terms" className="hover:text-white">{t("landing.footer.terms")}</a></li>
           </ul>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { DEFAULT_TEMPLATES, renderTemplate, type EmailTemplateKey, type EmailTemplate } from "@/utils/emailTemplates";
 import { useAuth } from "@/contexts/AuthContext";
 import { formatLocaleCurrency } from "@/utils/formatLocale";
+import { supabase } from "@/lib/supabase";
 
 export const Route = createFileRoute("/_authenticated/settings/email-templates")({
   component: EmailTemplatesPage,
@@ -27,6 +28,36 @@ function saveOverrides(firmId: string, all: Partial<Record<EmailTemplateKey, Ema
   localStorage.setItem(STORAGE_KEY(firmId), JSON.stringify(all));
 }
 
+/** Try to load templates from firm_email_templates (team-shared). Falls back to localStorage. */
+async function loadOverridesFromDB(firmId: string): Promise<Partial<Record<EmailTemplateKey, EmailTemplate>>> {
+  try {
+    const { data, error } = await supabase
+      .from("firm_email_templates")
+      .select("template_key, subject, body")
+      .eq("firm_id", firmId);
+    if (error || !data) return loadOverrides(firmId);
+    const out: Partial<Record<EmailTemplateKey, EmailTemplate>> = {};
+    for (const row of data as any[]) {
+      out[row.template_key as EmailTemplateKey] = { key: row.template_key, subject: row.subject, body: row.body };
+    }
+    return out;
+  } catch {
+    return loadOverrides(firmId);
+  }
+}
+
+async function saveOverridesToDB(firmId: string, all: Partial<Record<EmailTemplateKey, EmailTemplate>>) {
+  // Always keep localStorage as offline mirror.
+  saveOverrides(firmId, all);
+  const rows = Object.entries(all).map(([k, tpl]) => ({
+    firm_id: firmId, template_key: k, subject: tpl!.subject, body: tpl!.body,
+  }));
+  if (rows.length === 0) return;
+  try {
+    await supabase.from("firm_email_templates").upsert(rows, { onConflict: "firm_id,template_key" });
+  } catch { /* localStorage fallback already saved */ }
+}
+
 function EmailTemplatesPage() {
   const { t, i18n } = useTranslation();
   const { user } = useAuth();
@@ -34,7 +65,13 @@ function EmailTemplatesPage() {
   const locale = (i18n.language in DEFAULT_TEMPLATES ? i18n.language : "en") as keyof typeof DEFAULT_TEMPLATES;
 
   const [active, setActive] = useState<EmailTemplateKey>("hearing_reminder");
-  const [overrides, setOverrides] = useState(() => loadOverrides(firmId));
+  const [overrides, setOverrides] = useState<Partial<Record<EmailTemplateKey, EmailTemplate>>>(() => loadOverrides(firmId));
+
+  useEffect(() => {
+    let cancelled = false;
+    void loadOverridesFromDB(firmId).then((all) => { if (!cancelled) setOverrides(all); });
+    return () => { cancelled = true; };
+  }, [firmId]);
 
   const current: EmailTemplate = overrides[active] ?? DEFAULT_TEMPLATES[locale][active];
 
@@ -49,10 +86,16 @@ function EmailTemplatesPage() {
     const next = { ...overrides, [active]: { ...current, ...patch, key: active } };
     setOverrides(next);
   };
-  const save = () => { saveOverrides(firmId, overrides); toast.success(t("emailTpl.saved", { defaultValue: "Templates saved" })); };
+  const save = async () => {
+    await saveOverridesToDB(firmId, overrides);
+    toast.success(t("emailTpl.saved", { defaultValue: "Templates saved" }));
+  };
   const reset = () => {
     const next = { ...overrides }; delete next[active]; setOverrides(next);
-    saveOverrides(firmId, next); toast.success(t("emailTpl.reset", { defaultValue: "Reset to default" }));
+    void saveOverridesToDB(firmId, next);
+    // best-effort remove of the deleted row from DB
+    void supabase.from("firm_email_templates").delete().eq("firm_id", firmId).eq("template_key", active);
+    toast.success(t("emailTpl.reset", { defaultValue: "Reset to default" }));
   };
   const copy = async () => {
     await navigator.clipboard.writeText(`${preview.subject}\n\n${preview.body}`);

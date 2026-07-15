@@ -6,6 +6,10 @@ import { ChevronLeft, Shield, Smartphone, CheckCircle2, Copy, AlertTriangle } fr
 import { supabase } from "@/lib/supabase";
 import { Button } from "@/components/cd/Button";
 import { Input } from "@/components/cd/Input";
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
+  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 export const Route = createFileRoute("/_authenticated/settings/two-factor")({
   head: () => ({ meta: [{ title: "Two-Factor Authentication — CaseDiary" }] }),
@@ -24,6 +28,7 @@ function TwoFactorPage() {
   const [enrolled, setEnrolled] = useState<boolean>(false);
   const [enrollment, setEnrollment] = useState<EnrollState | null>(null);
   const [code, setCode] = useState("");
+  const [confirmDisable, setConfirmDisable] = useState(false);
 
   const refreshStatus = async () => {
     const { data, error } = await supabase.auth.mfa.listFactors();
@@ -79,7 +84,6 @@ function TwoFactorPage() {
   };
 
   const disable = async () => {
-    if (!confirm(t("common.twoFactor.disableConfirm"))) return;
     setBusy(true);
     try {
       const { data } = await supabase.auth.mfa.listFactors();
@@ -187,7 +191,7 @@ function TwoFactorPage() {
       {enrolled && (
         <section className="rounded-2xl bg-card border border-border p-5 mb-4">
           <h3 className="font-semibold mb-3">{t("common.twoFactor.manage")}</h3>
-          <Button onClick={disable} loading={busy} variant="ghost" className="text-red-600 hover:bg-red-50">
+          <Button onClick={() => setConfirmDisable(true)} loading={busy} variant="ghost" className="text-red-600 hover:bg-red-50">
             {t("common.twoFactor.disable")}
           </Button>
         </section>
@@ -199,6 +203,20 @@ function TwoFactorPage() {
           <strong>{t("common.twoFactor.recoveryTitle")}</strong> {t("common.twoFactor.recoveryBody")}
         </p>
       </section>
+      <AlertDialog open={confirmDisable} onOpenChange={setConfirmDisable}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t("common.twoFactor.disable")}</AlertDialogTitle>
+            <AlertDialogDescription>{t("common.twoFactor.disableConfirm")}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
+            <AlertDialogAction onClick={() => { setConfirmDisable(false); disable(); }}>
+              {t("common.twoFactor.disable")}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

@@ -28,6 +28,7 @@ import { Route as PortalLoginRouteImport } from './routes/portal.login'
 import { Route as PortalAppRouteImport } from './routes/portal._app'
 import { Route as JoinTokenRouteImport } from './routes/join.$token'
 import { Route as InvoiceTokenRouteImport } from './routes/invoice.$token'
+import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as ApiVapidPublicKeyRouteImport } from './routes/api/vapid-public-key'
 import { Route as ApiSendSmsRouteImport } from './routes/api/send-sms'
 import { Route as ApiSendPushRouteImport } from './routes/api/send-push'
@@ -185,6 +186,11 @@ const JoinTokenRoute = JoinTokenRouteImport.update({
 const InvoiceTokenRoute = InvoiceTokenRouteImport.update({
   id: '/invoice/$token',
   path: '/invoice/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthCallbackRoute = AuthCallbackRouteImport.update({
+  id: '/auth/callback',
+  path: '/auth/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiVapidPublicKeyRoute = ApiVapidPublicKeyRouteImport.update({
@@ -582,6 +588,7 @@ export interface FileRoutesByFullPath {
   '/api/send-push': typeof ApiSendPushRoute
   '/api/send-sms': typeof ApiSendSmsRoute
   '/api/vapid-public-key': typeof ApiVapidPublicKeyRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/invoice/$token': typeof InvoiceTokenRoute
   '/join/$token': typeof JoinTokenRoute
   '/portal/login': typeof PortalLoginRoute
@@ -661,6 +668,7 @@ export interface FileRoutesByTo {
   '/api/send-push': typeof ApiSendPushRoute
   '/api/send-sms': typeof ApiSendSmsRoute
   '/api/vapid-public-key': typeof ApiVapidPublicKeyRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/invoice/$token': typeof InvoiceTokenRoute
   '/join/$token': typeof JoinTokenRoute
   '/portal': typeof PortalIndexRoute
@@ -747,6 +755,7 @@ export interface FileRoutesById {
   '/api/send-push': typeof ApiSendPushRoute
   '/api/send-sms': typeof ApiSendSmsRoute
   '/api/vapid-public-key': typeof ApiVapidPublicKeyRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/invoice/$token': typeof InvoiceTokenRoute
   '/join/$token': typeof JoinTokenRoute
   '/portal/_app': typeof PortalAppRouteWithChildren
@@ -834,6 +843,7 @@ export interface FileRouteTypes {
     | '/api/send-push'
     | '/api/send-sms'
     | '/api/vapid-public-key'
+    | '/auth/callback'
     | '/invoice/$token'
     | '/join/$token'
     | '/portal/login'
@@ -913,6 +923,7 @@ export interface FileRouteTypes {
     | '/api/send-push'
     | '/api/send-sms'
     | '/api/vapid-public-key'
+    | '/auth/callback'
     | '/invoice/$token'
     | '/join/$token'
     | '/portal'
@@ -998,6 +1009,7 @@ export interface FileRouteTypes {
     | '/api/send-push'
     | '/api/send-sms'
     | '/api/vapid-public-key'
+    | '/auth/callback'
     | '/invoice/$token'
     | '/join/$token'
     | '/portal/_app'
@@ -1071,6 +1083,7 @@ export interface RootRouteChildren {
   ApiSendPushRoute: typeof ApiSendPushRoute
   ApiSendSmsRoute: typeof ApiSendSmsRoute
   ApiVapidPublicKeyRoute: typeof ApiVapidPublicKeyRoute
+  AuthCallbackRoute: typeof AuthCallbackRoute
   InvoiceTokenRoute: typeof InvoiceTokenRoute
   JoinTokenRoute: typeof JoinTokenRoute
   SharedTokenRoute: typeof SharedTokenRoute
@@ -1210,6 +1223,13 @@ declare module '@tanstack/react-router' {
       path: '/invoice/$token'
       fullPath: '/invoice/$token'
       preLoaderRoute: typeof InvoiceTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/callback': {
+      id: '/auth/callback'
+      path: '/auth/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof AuthCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/vapid-public-key': {
@@ -1966,6 +1986,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiSendPushRoute: ApiSendPushRoute,
   ApiSendSmsRoute: ApiSendSmsRoute,
   ApiVapidPublicKeyRoute: ApiVapidPublicKeyRoute,
+  AuthCallbackRoute: AuthCallbackRoute,
   InvoiceTokenRoute: InvoiceTokenRoute,
   JoinTokenRoute: JoinTokenRoute,
   SharedTokenRoute: SharedTokenRoute,
@@ -1974,13 +1995,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
