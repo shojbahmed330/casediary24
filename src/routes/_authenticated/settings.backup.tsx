@@ -248,7 +248,7 @@ function BackupPage() {
           onChange={(e) => setRestoreFile(e.target.files?.[0] ?? null)}
           className="block w-full text-sm mb-3 file:mr-3 file:px-4 file:py-2 file:rounded-lg file:border-0 file:bg-muted file:text-foreground file:font-medium"
         />
-        <Button onClick={handleRestore} loading={busy} disabled={!restoreFile} variant="primary" className="w-full sm:w-auto">
+        <Button onClick={() => setConfirmRestore(true)} loading={busy} disabled={!restoreFile} variant="primary" className="w-full sm:w-auto">
           <Upload className="h-4 w-4 mr-2" /> Restore
         </Button>
       </section>
