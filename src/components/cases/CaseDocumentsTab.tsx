@@ -12,6 +12,10 @@ import { DocumentUploadSheet } from "@/components/documents/DocumentUploadSheet"
 import { DocumentViewer } from "@/components/documents/DocumentViewer";
 import { ShareDocumentSheet } from "@/components/documents/ShareDocumentSheet";
 import { relativeTime } from "@/utils/formatLocale";
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
+  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 export function CaseDocumentsTab({ caseId, clientId }: { caseId: string; clientId: string | null }) {
   const { t } = useTranslation();
@@ -20,6 +24,7 @@ export function CaseDocumentsTab({ caseId, clientId }: { caseId: string; clientI
   const [open, setOpen] = useState(false);
   const [viewerDoc, setViewerDoc] = useState<any | null>(null);
   const [shareDoc, setShareDoc] = useState<any | null>(null);
+  const [confirmDel, setConfirmDel] = useState<any | null>(null);
   const items = docs.data ?? [];
 
   return (
@@ -51,16 +56,21 @@ export function CaseDocumentsTab({ caseId, clientId }: { caseId: string; clientI
                   <button onClick={() => setShareDoc(d)} className="p-2" aria-label={t("documents.actions.share")}>
                     <Share2 className="h-4 w-4" />
                   </button>
-                  <a href="#" onClick={async (e) => {
-                    e.preventDefault();
-                    const url = await getDocSignedUrl(d.file_path);
-                    const a = document.createElement("a"); a.href = url; a.download = d.file_name; a.click();
-                  }} className="p-2"><Download className="h-4 w-4" /></a>
-                  <button onClick={() => {
-                    if (confirm(t("documents.actions.delete") + "?")) {
-                      del.mutate({ id: d.id, path: d.file_path });
-                    }
-                  }} className="p-2"><Trash2 className="h-4 w-4 text-destructive" /></button>
+                  <button
+                    type="button"
+                    aria-label={t("documents.actions.download", { defaultValue: "Download" })}
+                    onClick={async () => {
+                      const url = await getDocSignedUrl(d.file_path);
+                      const a = document.createElement("a"); a.href = url; a.download = d.file_name; a.click();
+                    }}
+                    className="p-2"
+                  ><Download className="h-4 w-4" /></button>
+                  <button
+                    type="button"
+                    aria-label={t("documents.actions.delete")}
+                    onClick={() => setConfirmDel(d)}
+                    className="p-2"
+                  ><Trash2 className="h-4 w-4 text-destructive" /></button>
                 </div>
               </div>
             </Card>
@@ -71,6 +81,25 @@ export function CaseDocumentsTab({ caseId, clientId }: { caseId: string; clientI
       <DocumentViewer open={!!viewerDoc} onOpenChange={(o) => !o && setViewerDoc(null)} doc={viewerDoc}
         onShare={(d) => { setViewerDoc(null); setShareDoc(d); }} />
       <ShareDocumentSheet open={!!shareDoc} onOpenChange={(o) => !o && setShareDoc(null)} doc={shareDoc} />
+      <AlertDialog open={!!confirmDel} onOpenChange={(o) => !o && setConfirmDel(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t("documents.actions.delete")}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {confirmDel?.file_name}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t("common.cancel", { defaultValue: "Cancel" })}</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => {
+                if (confirmDel) del.mutate({ id: confirmDel.id, path: confirmDel.file_path });
+                setConfirmDel(null);
+              }}
+            >{t("common.delete", { defaultValue: "Delete" })}</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
