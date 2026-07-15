@@ -71,6 +71,8 @@ function RegisterPage() {
       if (mode === "create") payload.invite_code = undefined;
       else {
         payload.firm_name = undefined;
+        // Join mode: firm owner must approve real role later. Force safe default.
+        payload.role = "junior_lawyer";
       }
       await register(payload);
       toast.success(t("register.success"));
@@ -170,17 +172,25 @@ function RegisterPage() {
         <div className="space-y-4">
           <h1 className="text-2xl font-bold">{t("register.step3Title")}</h1>
           <p className="text-sm text-text-secondary">{t("register.stepIndicator", { n: 3 })}</p>
-          <div>
-            <label className="block text-[13px] font-medium mb-2">{t("register.role")}</label>
-            <div className="grid grid-cols-2 gap-2">
-              {ROLE_KEYS.map((r) => (
-                <button key={r} type="button" onClick={() => update("role", r)}
-                  className={`p-2.5 rounded-lg border text-sm ${data.role === r ? "border-accent bg-accent/10" : "border-border"}`}>
-                  {t(`register.roles.${r}`)}
-                </button>
-              ))}
+          {mode === "join" ? (
+            <div className="rounded-lg border border-border bg-secondary/40 p-3 text-sm text-text-secondary">
+              {t("register.joinRoleNote", {
+                defaultValue: "You'll join as a junior lawyer. The firm owner can change your role after you join.",
+              })}
             </div>
-          </div>
+          ) : (
+            <div>
+              <label className="block text-[13px] font-medium mb-2">{t("register.role")}</label>
+              <div className="grid grid-cols-2 gap-2">
+                {ROLE_KEYS.map((r) => (
+                  <button key={r} type="button" onClick={() => update("role", r)}
+                    className={`p-2.5 rounded-lg border text-sm ${data.role === r ? "border-accent bg-accent/10" : "border-border"}`}>
+                    {t(`register.roles.${r}`)}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
           <Input label={t("register.yearsExp")} type="number" value={data.years_experience ?? ""} onChange={(e) => update("years_experience", e.target.value)} />
           <div className="space-y-2">
             <label className="text-[13px] font-medium">{t("register.notifications")}</label>
