@@ -13,6 +13,26 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 export const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ label, helper, error, leadingIcon, trailingIcon, className, id, ...props }, ref) => {
     const inputId = id || props.name;
+    // Auto-derive mobile keyboard hints from `type` when the caller didn't set them.
+    const t = props.type;
+    const autoInputMode: InputProps["inputMode"] | undefined =
+      props.inputMode ??
+      (t === "tel"
+        ? "tel"
+        : t === "email"
+        ? "email"
+        : t === "url"
+        ? "url"
+        : t === "number"
+        ? "decimal"
+        : t === "search"
+        ? "search"
+        : undefined);
+    const autoAutoComplete = props.autoComplete ??
+      (t === "email" ? "email"
+        : t === "tel" ? "tel"
+        : t === "url" ? "url"
+        : undefined);
     return (
       <div className="w-full">
         {label && (
@@ -39,6 +59,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
               className,
             )}
             {...props}
+            inputMode={autoInputMode}
+            autoComplete={autoAutoComplete}
           />
           {trailingIcon && (
             <div className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground">
