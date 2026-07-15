@@ -141,7 +141,7 @@ export function TaskItem({
       </div>
 
       <div className="relative" onClick={(e) => e.stopPropagation()}>
-        <button onClick={() => setMenu((m) => !m)} className="p-1.5 rounded-lg hover:bg-secondary" aria-label="menu">
+        <button onClick={() => setMenu((m) => !m)} className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg hover:bg-secondary" aria-label="menu">
           <MoreVertical className="h-4 w-4 text-muted-foreground" />
         </button>
         {menu && (
