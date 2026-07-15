@@ -4,6 +4,9 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { supabase } from "@/lib/supabase";
 import { toast } from "sonner";
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Input } from "@/components/cd/Input";
+import { Button } from "@/components/cd/Button";
 
 export const Route = createFileRoute("/_authenticated/superadmin/subscriptions")({ component: SubsPage });
 
@@ -17,6 +20,11 @@ function SubsPage() {
   const { t } = useTranslation();
   const qc = useQueryClient();
   const [filter, setFilter] = useState("");
+  const [assignFor, setAssignFor] = useState<Sub | null>(null);
+  const [assignPlan, setAssignPlan] = useState("basic");
+  const [assignMonths, setAssignMonths] = useState("1");
+  const [extendFor, setExtendFor] = useState<Sub | null>(null);
+  const [extendDays, setExtendDays] = useState("14");
 
   const { data, isLoading } = useQuery({
     queryKey: ["sa-subs", filter],
@@ -79,18 +87,14 @@ function SubsPage() {
                       <button
                         className="text-xs px-2.5 py-1 rounded-md bg-secondary hover:bg-secondary/70"
                         onClick={() => {
-                          const plan = prompt(t("superadmin.subs.newPlan"), s.plan ?? "basic");
-                          if (!plan) return;
-                          const m = parseInt(prompt(t("superadmin.subs.months"), "1") ?? "1", 10);
-                          rpc.mutate({ name: "sa_assign_plan", args: { p_firm_id: s.firm_id, p_plan: plan, p_months: m } });
+                          setAssignFor(s);
+                          setAssignPlan(s.plan ?? "basic");
+                          setAssignMonths("1");
                         }}
                       >{t("superadmin.subs.assignPlan")}</button>
                       <button
                         className="text-xs px-2.5 py-1 rounded-md bg-primary text-white hover:bg-primary/90"
-                        onClick={() => {
-                          const d = parseInt(prompt(t("superadmin.subs.extendDays"), "14") ?? "14", 10);
-                          rpc.mutate({ name: "sa_extend_trial", args: { p_firm_id: s.firm_id, p_days: d } });
-                        }}
+                        onClick={() => { setExtendFor(s); setExtendDays("14"); }}
                       >{t("superadmin.subs.extendTrial")}</button>
                     </div>
                   </td>
@@ -100,6 +104,49 @@ function SubsPage() {
           </table>
         </div>
       )}
+      <Dialog open={!!assignFor} onOpenChange={(o) => !o && setAssignFor(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t("superadmin.subs.assignPlan")} — {assignFor?.firm_profiles?.name}</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-3">
+            <Input label={t("superadmin.subs.newPlan")} value={assignPlan} onChange={(e) => setAssignPlan(e.target.value)} />
+            <Input label={t("superadmin.subs.months")} type="number" inputMode="numeric" value={assignMonths} onChange={(e) => setAssignMonths(e.target.value)} />
+          </div>
+          <DialogFooter>
+            <Button variant="ghost" onClick={() => setAssignFor(null)}>{t("common.cancel", { defaultValue: "Cancel" })}</Button>
+            <Button
+              onClick={() => {
+                const m = parseInt(assignMonths, 10) || 1;
+                if (!assignPlan.trim() || !assignFor) return;
+                rpc.mutate({ name: "sa_assign_plan", args: { p_firm_id: assignFor.firm_id, p_plan: assignPlan.trim(), p_months: m } });
+                setAssignFor(null);
+              }}
+            >{t("common.save", { defaultValue: "Save" })}</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+      <Dialog open={!!extendFor} onOpenChange={(o) => !o && setExtendFor(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t("superadmin.subs.extendTrial")} — {extendFor?.firm_profiles?.name}</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-3">
+            <Input label={t("superadmin.subs.extendDays")} type="number" inputMode="numeric" value={extendDays} onChange={(e) => setExtendDays(e.target.value)} />
+          </div>
+          <DialogFooter>
+            <Button variant="ghost" onClick={() => setExtendFor(null)}>{t("common.cancel", { defaultValue: "Cancel" })}</Button>
+            <Button
+              onClick={() => {
+                const d = parseInt(extendDays, 10) || 14;
+                if (!extendFor) return;
+                rpc.mutate({ name: "sa_extend_trial", args: { p_firm_id: extendFor.firm_id, p_days: d } });
+                setExtendFor(null);
+              }}
+            >{t("common.save", { defaultValue: "Save" })}</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
