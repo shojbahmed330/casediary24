@@ -229,7 +229,7 @@ export function usePortalUpload() {
         await supabase.from("notifications").insert({
           user_id: client.assignedLawyerId,
           type: "client_portal_activity",
-          title: `${client.clientName} নথি আপলোড করেছেন`,
+          title: `${client.clientName} — ${i18n.t("portal.notif.documentUploaded", { defaultValue: "uploaded a document" })}`,
           body: opts.documentName,
           is_read: false,
         });
