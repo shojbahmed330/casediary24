@@ -29,9 +29,25 @@ function Page() {
   const { data: prefs, save } = useNotificationPreferences();
   const { permission, busy, subscribe, unsubscribe, isSupported } = usePushSubscription();
   const [vapid, setVapid] = useState("");
+  const [showAdvanced, setShowAdvanced] = useState(false);
 
   useEffect(() => {
-    if (typeof window !== "undefined") setVapid(window.localStorage.getItem("vapid_public_key") ?? "");
+    if (typeof window === "undefined") return;
+    const stored = window.localStorage.getItem("vapid_public_key") ?? "";
+    setVapid(stored);
+    // Auto-fetch server-configured VAPID key so users don't have to paste one.
+    if (!stored) {
+      fetch("/api/vapid-public-key")
+        .then((r) => (r.ok ? r.text() : ""))
+        .then((key) => {
+          const k = (key || "").trim();
+          if (k) {
+            window.localStorage.setItem("vapid_public_key", k);
+            setVapid(k);
+          }
+        })
+        .catch(() => {});
+    }
   }, []);
 
   const saveVapid = () => {
@@ -71,18 +87,31 @@ function Page() {
               )}
             </div>
           )}
-          <div className="pt-3 border-t border-border space-y-2">
-            <label className="block text-xs font-medium text-foreground">
-              {t("settings.notifications.vapid", { defaultValue: "VAPID public key (optional)" })}
-            </label>
-            <p className="text-[11px] text-text-secondary">
-              {t("settings.notifications.vapidDesc", { defaultValue: "Required only if you operate your own web-push server. Leave empty to use device-only notifications." })}
-            </p>
-            <div className="flex gap-2">
-              <Input value={vapid} onChange={(e) => setVapid(e.target.value)}
-                placeholder="BNc...long base64url key..." />
-              <Button onClick={saveVapid}>{t("common.save", { defaultValue: "Save" })}</Button>
-            </div>
+          <div className="pt-3 border-t border-border">
+            <button
+              type="button"
+              onClick={() => setShowAdvanced((v) => !v)}
+              className="text-xs text-text-secondary hover:text-foreground underline"
+            >
+              {showAdvanced
+                ? t("common.hideAdvanced", { defaultValue: "Hide advanced" })
+                : t("common.showAdvanced", { defaultValue: "Advanced settings" })}
+            </button>
+            {showAdvanced && (
+              <div className="mt-2 space-y-2">
+                <label className="block text-xs font-medium text-foreground">
+                  {t("settings.notifications.vapid", { defaultValue: "VAPID public key (advanced)" })}
+                </label>
+                <p className="text-[11px] text-text-secondary">
+                  {t("settings.notifications.vapidDesc", { defaultValue: "Auto-loaded from the server. Override only if you run your own web-push server." })}
+                </p>
+                <div className="flex gap-2">
+                  <Input value={vapid} onChange={(e) => setVapid(e.target.value)}
+                    placeholder="BNc...long base64url key..." />
+                  <Button onClick={saveVapid}>{t("common.save", { defaultValue: "Save" })}</Button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </SettingsCard>
