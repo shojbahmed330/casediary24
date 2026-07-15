@@ -60,6 +60,7 @@ export function PasswordStrength({ password }: { password: string }) {
 }
 
 export function GoogleButton({ onClick, loading }: { onClick: () => void; loading?: boolean }) {
+  const { t } = useTranslation();
   return (
     <button
       type="button"
@@ -73,7 +74,7 @@ export function GoogleButton({ onClick, loading }: { onClick: () => void; loadin
         <path fill="#4CAF50" d="M24 43c4.8 0 9.2-1.8 12.5-4.8l-5.8-4.9C28.8 34.6 26.5 35 24 35c-5.3 0-9.7-2.8-11.3-7l-6.5 5C9.6 38.6 16.2 43 24 43z" />
         <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.3l5.8 4.9C40.9 35 43 30 43 24c0-1.2-.1-2.4-.4-3.5z" />
       </svg>
-      Google দিয়ে লগইন করুন
+      {t("auth.googleLogin", { defaultValue: "Continue with Google" })}
     </button>
   );
 }
