@@ -397,6 +397,7 @@
     "supabaseMissing": "Supabase is not connected.",
     "demoUser": "Demo user",
     "demoFirm": "Demo Law Firm",
+    "demoView": "Preview app as demo",
     "invalidInvite": "Invalid invite code",
     "errors": {
       "tooManyAttempts": "Too many failed attempts. Please try again in a few minutes.",
