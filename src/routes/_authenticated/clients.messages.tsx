@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -58,6 +58,40 @@ function ClientMessagesInbox() {
       return data ?? [];
     },
   });
+
+  // Realtime: refresh inbox + open thread when new messages land for this firm.
+  useEffect(() => {
+    if (!user?.firm_id) return;
+    const ch = supabase
+      .channel(`lawyer-msg-${user.firm_id}`)
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "client_messages", filter: `firm_id=eq.${user.firm_id}` },
+        () => {
+          qc.invalidateQueries({ queryKey: ["lawyer-msg-clients", user.firm_id] });
+          if (activeClient) qc.invalidateQueries({ queryKey: ["lawyer-msg-thread", activeClient] });
+        },
+      )
+      .subscribe();
+    return () => { supabase.removeChannel(ch); };
+  }, [user?.firm_id, activeClient, qc]);
+
+  // Mark client → lawyer messages as read when a thread is opened / refreshed.
+  useEffect(() => {
+    if (!activeClient || !user?.firm_id) return;
+    const hasUnread = (thread.data ?? []).some((m: any) => m.sender === "client" && !m.is_read);
+    if (!hasUnread) return;
+    (async () => {
+      await supabase
+        .from("client_messages")
+        .update({ is_read: true })
+        .eq("client_id", activeClient)
+        .eq("firm_id", user.firm_id!)
+        .eq("sender", "client")
+        .eq("is_read", false);
+      qc.invalidateQueries({ queryKey: ["lawyer-msg-clients", user.firm_id] });
+    })();
+  }, [activeClient, thread.data, user?.firm_id, qc]);
 
   const reply = useMutation({
     mutationFn: async (message: string) => {
