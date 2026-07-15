@@ -62,7 +62,9 @@ function SubsPage() {
       {isLoading ? <p className="text-sm text-text-secondary">Loading...</p>
         : !data || data.length === 0 ? <p className="text-sm text-text-secondary">{t("superadmin.subs.empty")}</p>
         : (
-        <div className="overflow-x-auto rounded-lg border border-border">
+        <>
+        {/* Desktop / tablet: table */}
+        <div className="hidden md:block overflow-x-auto rounded-lg border border-border">
           <table className="min-w-full text-sm">
             <thead className="bg-secondary/50 text-text-secondary text-xs">
               <tr>
@@ -85,7 +87,7 @@ function SubsPage() {
                   <td className="p-2">
                     <div className="flex flex-wrap gap-1.5">
                       <button
-                        className="text-xs px-2.5 py-1 rounded-md bg-secondary hover:bg-secondary/70"
+                        className="text-xs min-h-9 px-2.5 py-1 rounded-md bg-secondary hover:bg-secondary/70"
                         onClick={() => {
                           setAssignFor(s);
                           setAssignPlan(s.plan ?? "basic");
@@ -93,7 +95,7 @@ function SubsPage() {
                         }}
                       >{t("superadmin.subs.assignPlan")}</button>
                       <button
-                        className="text-xs px-2.5 py-1 rounded-md bg-primary text-white hover:bg-primary/90"
+                        className="text-xs min-h-9 px-2.5 py-1 rounded-md bg-primary text-white hover:bg-primary/90"
                         onClick={() => { setExtendFor(s); setExtendDays("14"); }}
                       >{t("superadmin.subs.extendTrial")}</button>
                     </div>
@@ -103,6 +105,41 @@ function SubsPage() {
             </tbody>
           </table>
         </div>
+        {/* Mobile: stacked cards */}
+        <div className="md:hidden space-y-2">
+          {data.map((s) => (
+            <div key={s.id} className="rounded-xl border border-border bg-card p-3 space-y-2">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="font-medium truncate">{s.firm_profiles?.name ?? s.firm_id.slice(0, 8)}</p>
+                  <p className="text-xs text-text-secondary">{s.plan ?? "—"}</p>
+                </div>
+                <span className="text-[11px] shrink-0 px-2 py-0.5 rounded-full bg-secondary">{s.status}</span>
+              </div>
+              <div className="grid grid-cols-2 gap-2 text-[11px] text-text-secondary">
+                <div>
+                  <span className="block text-[10px] uppercase opacity-70">{t("superadmin.subs.trialEnd")}</span>
+                  {s.trial_end ? new Date(s.trial_end).toLocaleDateString() : "—"}
+                </div>
+                <div>
+                  <span className="block text-[10px] uppercase opacity-70">{t("superadmin.subs.periodEnd")}</span>
+                  {s.current_period_end ? new Date(s.current_period_end).toLocaleDateString() : "—"}
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2 pt-1">
+                <button
+                  className="flex-1 text-xs min-h-11 px-3 rounded-lg bg-secondary hover:bg-secondary/70"
+                  onClick={() => { setAssignFor(s); setAssignPlan(s.plan ?? "basic"); setAssignMonths("1"); }}
+                >{t("superadmin.subs.assignPlan")}</button>
+                <button
+                  className="flex-1 text-xs min-h-11 px-3 rounded-lg bg-primary text-white hover:bg-primary/90"
+                  onClick={() => { setExtendFor(s); setExtendDays("14"); }}
+                >{t("superadmin.subs.extendTrial")}</button>
+              </div>
+            </div>
+          ))}
+        </div>
+        </>
       )}
       <Dialog open={!!assignFor} onOpenChange={(o) => !o && setAssignFor(null)}>
         <DialogContent>
