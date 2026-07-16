@@ -1931,6 +1931,35 @@
       "paidBanner": "Paid ✓",
       "overdueBanner": "Overdue",
       "payInstructions": "Payment Methods"
+    },
+    "clientPay": {
+      "iPaidBtn": "He pagado",
+      "title": "Notificar pago",
+      "intro": "Complete los datos de su transacción. El abogado verificará y confirmará.",
+      "senderNumber": "Número del remitente",
+      "senderName": "Su nombre",
+      "transactionId": "ID de transacción / referencia",
+      "paidOn": "Fecha del pago",
+      "receipt": "Recibo / captura (opcional)",
+      "receiptHint": "Imagen o PDF, hasta 5 MB",
+      "submitBtn": "Enviar para verificar",
+      "submitted": "Enviado para verificación",
+      "thanksTitle": "¡Gracias!",
+      "thanksDesc": "El abogado ha sido notificado y confirmará pronto.",
+      "errFileSize": "Archivo demasiado grande (máx. 5 MB)",
+      "submissionsTitle": "Pagos enviados por el cliente",
+      "approveBtn": "Aprobar y registrar",
+      "rejectBtn": "Rechazar",
+      "confirmReject": "Confirmar rechazo",
+      "reasonPh": "Motivo del rechazo…",
+      "viewReceipt": "Ver recibo",
+      "approved": "Pago aprobado y registrado ✓",
+      "rejected": "Envío rechazado",
+      "status": {
+        "pending": "En revisión",
+        "approved": "Aprobado",
+        "rejected": "Rechazado"
+      }
     }
   },
   "team": {

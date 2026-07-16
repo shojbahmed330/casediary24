@@ -1931,6 +1931,35 @@
       "paidBanner": "Paid ✓",
       "overdueBanner": "Overdue",
       "payInstructions": "Payment Methods"
+    },
+    "clientPay": {
+      "iPaidBtn": "پرداخت کرده‌ام",
+      "title": "اعلام پرداخت",
+      "intro": "اطلاعات تراکنش را وارد کنید. وکیل بررسی و تأیید می‌کند.",
+      "senderNumber": "شماره فرستنده",
+      "senderName": "نام شما",
+      "transactionId": "کد تراکنش / مرجع",
+      "paidOn": "تاریخ پرداخت",
+      "receipt": "رسید / اسکرین‌شات (اختیاری)",
+      "receiptHint": "تصویر یا PDF، حداکثر ۵ مگابایت",
+      "submitBtn": "ارسال برای تأیید",
+      "submitted": "برای تأیید ارسال شد",
+      "thanksTitle": "متشکریم!",
+      "thanksDesc": "وکیل مطلع شد و به‌زودی تأیید می‌کند.",
+      "errFileSize": "حجم فایل زیاد است (حداکثر ۵ مگابایت)",
+      "submissionsTitle": "پرداخت‌های ارسالی مشتری",
+      "approveBtn": "تأیید و ثبت",
+      "rejectBtn": "رد",
+      "confirmReject": "تأیید رد",
+      "reasonPh": "دلیل رد…",
+      "viewReceipt": "مشاهده رسید",
+      "approved": "پرداخت تأیید و ثبت شد ✓",
+      "rejected": "ارسال رد شد",
+      "status": {
+        "pending": "در انتظار بررسی",
+        "approved": "تأیید شده",
+        "rejected": "رد شده"
+      }
     }
   },
   "team": {

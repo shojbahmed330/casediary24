@@ -1963,6 +1963,35 @@
       "paidBanner": "Paid ✓",
       "overdueBanner": "Overdue",
       "payInstructions": "Payment Methods"
+    },
+    "clientPay": {
+      "iPaidBtn": "I have paid",
+      "title": "Notify payment",
+      "intro": "Fill in your transaction details. The lawyer will verify and confirm.",
+      "senderNumber": "Sender number",
+      "senderName": "Your name",
+      "transactionId": "Transaction ID / Reference",
+      "paidOn": "Payment date",
+      "receipt": "Receipt / screenshot (optional)",
+      "receiptHint": "Image or PDF, up to 5 MB",
+      "submitBtn": "Submit for verification",
+      "submitted": "Submitted for verification",
+      "thanksTitle": "Thank you!",
+      "thanksDesc": "The lawyer has been notified and will confirm shortly.",
+      "errFileSize": "File too large (max 5 MB)",
+      "submissionsTitle": "Client payment submissions",
+      "approveBtn": "Approve & record",
+      "rejectBtn": "Reject",
+      "confirmReject": "Confirm reject",
+      "reasonPh": "Reason for rejection…",
+      "viewReceipt": "View receipt",
+      "approved": "Payment approved and recorded ✓",
+      "rejected": "Submission rejected",
+      "status": {
+        "pending": "Pending review",
+        "approved": "Approved",
+        "rejected": "Rejected"
+      }
     }
   },
   "team": {
