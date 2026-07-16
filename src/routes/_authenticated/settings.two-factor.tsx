@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
-import { ChevronLeft, Shield, Smartphone, CheckCircle2, Copy, AlertTriangle } from "lucide-react";
+import { ChevronLeft, Shield, Smartphone, CheckCircle2, Copy, AlertTriangle, KeyRound, Download, RefreshCw } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { Button } from "@/components/cd/Button";
 import { Input } from "@/components/cd/Input";
@@ -22,6 +22,29 @@ interface EnrollState {
   secret: string;
 }
 
+// --- Recovery code helpers ---
+function generateRecoveryCodes(n = 10): string[] {
+  const alphabet = "abcdefghjkmnpqrstuvwxyz23456789"; // no ambiguous chars
+  const codes: string[] = [];
+  const buf = new Uint32Array(12 * n);
+  crypto.getRandomValues(buf);
+  let k = 0;
+  for (let i = 0; i < n; i++) {
+    const seg = (len: number) => {
+      let s = "";
+      for (let j = 0; j < len; j++) s += alphabet[buf[k++] % alphabet.length];
+      return s;
+    };
+    codes.push(`${seg(4)}-${seg(4)}-${seg(4)}`);
+  }
+  return codes;
+}
+async function sha256Hex(input: string): Promise<string> {
+  const data = new TextEncoder().encode(input.trim().toLowerCase());
+  const buf = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 function TwoFactorPage() {
   const { t } = useTranslation();
   const [busy, setBusy] = useState(false);
@@ -29,15 +52,35 @@ function TwoFactorPage() {
   const [enrollment, setEnrollment] = useState<EnrollState | null>(null);
   const [code, setCode] = useState("");
   const [confirmDisable, setConfirmDisable] = useState(false);
+  const [recoveryCodes, setRecoveryCodes] = useState<string[] | null>(null);
+  const [remainingCount, setRemainingCount] = useState<number>(0);
+  const [confirmRegen, setConfirmRegen] = useState(false);
+  const [recoveryInput, setRecoveryInput] = useState("");
+  const [showRecovery, setShowRecovery] = useState(false);
 
   const refreshStatus = async () => {
     const { data, error } = await supabase.auth.mfa.listFactors();
     if (error) return;
     const verified = data.totp?.find((f) => f.status === "verified");
     setEnrolled(Boolean(verified));
+    const { count } = await supabase
+      .from("user_mfa_recovery_codes")
+      .select("id", { count: "exact", head: true })
+      .is("used_at", null);
+    setRemainingCount(count ?? 0);
   };
 
   useEffect(() => { refreshStatus(); }, []);
+
+  const generateAndStoreCodes = async () => {
+    const codes = generateRecoveryCodes(10);
+    const hashes = await Promise.all(codes.map(sha256Hex));
+    const { error } = await supabase.rpc("replace_mfa_recovery_codes", { p_hashes: hashes });
+    if (error) throw error;
+    setRecoveryCodes(codes);
+    setRemainingCount(codes.length);
+    return codes;
+  };
 
   const startEnroll = async () => {
     setBusy(true);
@@ -75,6 +118,7 @@ function TwoFactorPage() {
       toast.success(t("common.twoFactor.enabled"));
       setEnrollment(null);
       setCode("");
+      try { await generateAndStoreCodes(); } catch { /* non-fatal */ }
       await refreshStatus();
     } catch (e: any) {
       toast.error(e?.message ?? t("common.twoFactor.invalidCode"));
@@ -90,6 +134,8 @@ function TwoFactorPage() {
       for (const f of data?.totp ?? []) {
         await supabase.auth.mfa.unenroll({ factorId: f.id });
       }
+      await supabase.rpc("replace_mfa_recovery_codes", { p_hashes: [] });
+      setRecoveryCodes(null);
       toast.success(t("common.twoFactor.disabled"));
       await refreshStatus();
     } catch (e: any) {
@@ -103,6 +149,55 @@ function TwoFactorPage() {
     if (!enrollment) return;
     navigator.clipboard.writeText(enrollment.secret);
     toast.success(t("common.twoFactor.secretCopied"));
+  };
+
+  const copyAllCodes = () => {
+    if (!recoveryCodes) return;
+    navigator.clipboard.writeText(recoveryCodes.join("\n"));
+    toast.success(t("common.twoFactor.codesCopied"));
+  };
+
+  const downloadCodes = () => {
+    if (!recoveryCodes) return;
+    const blob = new Blob(
+      [`CaseDiary — Recovery Codes\nGenerated: ${new Date().toISOString()}\n\n${recoveryCodes.join("\n")}\n`],
+      { type: "text/plain" }
+    );
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "casediary-recovery-codes.txt"; a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const regenerate = async () => {
+    setBusy(true);
+    try {
+      await generateAndStoreCodes();
+      toast.success(t("common.twoFactor.codesGenerated"));
+    } catch (e: any) {
+      toast.error(e?.message ?? "Failed");
+    } finally { setBusy(false); }
+  };
+
+  const consumeRecovery = async () => {
+    if (!recoveryInput.trim()) return;
+    setBusy(true);
+    try {
+      const hash = await sha256Hex(recoveryInput);
+      const { data, error } = await supabase.rpc("consume_mfa_recovery_code", { p_hash: hash });
+      if (error) throw error;
+      if (!data) { toast.error(t("common.twoFactor.recoveryInvalid")); return; }
+      const { data: list } = await supabase.auth.mfa.listFactors();
+      for (const f of list?.totp ?? []) {
+        await supabase.auth.mfa.unenroll({ factorId: f.id });
+      }
+      toast.success(t("common.twoFactor.recoveryConsumed"));
+      setRecoveryInput("");
+      setShowRecovery(false);
+      await refreshStatus();
+    } catch (e: any) {
+      toast.error(e?.message ?? t("common.twoFactor.recoveryInvalid"));
+    } finally { setBusy(false); }
   };
 
   return (
@@ -191,9 +286,58 @@ function TwoFactorPage() {
       {enrolled && (
         <section className="rounded-2xl bg-card border border-border p-5 mb-4">
           <h3 className="font-semibold mb-3">{t("common.twoFactor.manage")}</h3>
-          <Button onClick={() => setConfirmDisable(true)} loading={busy} variant="ghost" className="text-red-600 hover:bg-red-50">
-            {t("common.twoFactor.disable")}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button onClick={() => setConfirmRegen(true)} loading={busy} variant="ghost">
+              <RefreshCw className="h-4 w-4 mr-1" /> {t("common.twoFactor.regenerate")}
+            </Button>
+            <Button onClick={() => setConfirmDisable(true)} loading={busy} variant="ghost" className="text-red-600 hover:bg-red-50">
+              {t("common.twoFactor.disable")}
+            </Button>
+          </div>
+          <p className="text-xs text-muted-foreground mt-2">
+            {t("common.twoFactor.remainingCodes", { count: remainingCount })}
+          </p>
+        </section>
+      )}
+
+      {recoveryCodes && (
+        <section className="rounded-2xl bg-card border-2 border-primary/30 p-5 mb-4">
+          <h3 className="font-semibold flex items-center gap-2 mb-2">
+            <KeyRound className="h-4 w-4" /> {t("common.twoFactor.recoveryCodesTitle")}
+          </h3>
+          <p className="text-sm text-muted-foreground mb-3">{t("common.twoFactor.recoveryCodesDesc")}</p>
+          <div className="grid grid-cols-2 gap-2 font-mono text-sm bg-muted rounded-xl p-3 mb-3">
+            {recoveryCodes.map((c) => <span key={c} className="select-all">{c}</span>)}
+          </div>
+          <div className="flex gap-2 mb-2">
+            <Button onClick={copyAllCodes} variant="ghost"><Copy className="h-4 w-4 mr-1" /> {t("common.twoFactor.copyAll")}</Button>
+            <Button onClick={downloadCodes} variant="ghost"><Download className="h-4 w-4 mr-1" /> {t("common.twoFactor.downloadCodes")}</Button>
+            <Button onClick={() => setRecoveryCodes(null)} variant="primary" className="ml-auto">{t("common.twoFactor.verifyEnable").split(" ")[0] === "Verify" ? "Done" : "Done"}</Button>
+          </div>
+          <p className="text-xs text-amber-700">{t("common.twoFactor.recoveryCodesWarn")}</p>
+        </section>
+      )}
+
+      {enrolled && !recoveryCodes && (
+        <section className="rounded-2xl bg-card border border-border p-5 mb-4">
+          <button onClick={() => setShowRecovery((s) => !s)} className="w-full flex items-center justify-between text-left">
+            <span className="font-semibold flex items-center gap-2"><KeyRound className="h-4 w-4" /> {t("common.twoFactor.useRecoveryTitle")}</span>
+            <ChevronLeft className={`h-4 w-4 transition ${showRecovery ? "-rotate-90" : "rotate-180"}`} />
+          </button>
+          {showRecovery && (
+            <div className="mt-3 space-y-3">
+              <p className="text-sm text-muted-foreground">{t("common.twoFactor.useRecoveryDesc")}</p>
+              <Input
+                value={recoveryInput}
+                onChange={(e) => setRecoveryInput(e.target.value)}
+                placeholder={t("common.twoFactor.recoveryPlaceholder")}
+                className="font-mono"
+              />
+              <Button onClick={consumeRecovery} loading={busy} disabled={!recoveryInput.trim()} variant="primary">
+                {t("common.twoFactor.useRecoveryCta")}
+              </Button>
+            </div>
+          )}
         </section>
       )}
 
@@ -213,6 +357,20 @@ function TwoFactorPage() {
             <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
             <AlertDialogAction onClick={() => { setConfirmDisable(false); disable(); }}>
               {t("common.twoFactor.disable")}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+      <AlertDialog open={confirmRegen} onOpenChange={setConfirmRegen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t("common.twoFactor.regenerate")}</AlertDialogTitle>
+            <AlertDialogDescription>{t("common.twoFactor.regenerateConfirm")}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
+            <AlertDialogAction onClick={() => { setConfirmRegen(false); regenerate(); }}>
+              {t("common.twoFactor.regenerate")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
