@@ -712,3 +712,87 @@ export function useClientOutstanding(clientId: string | undefined) {
     },
   });
 }
+
+/* ============ CLIENT PAYMENT SUBMISSIONS ============ */
+
+export type ClientPaymentSubmissionRow = {
+  id: string;
+  invoice_id: string;
+  firm_id: string;
+  amount: number;
+  method: "bkash" | "nagad" | "rocket" | "bank_transfer" | "cash" | "card" | "other";
+  transaction_id: string | null;
+  sender_name: string | null;
+  sender_number: string | null;
+  paid_on: string | null;
+  note: string | null;
+  receipt_url: string | null;
+  status: "pending" | "approved" | "rejected";
+  reviewed_by: string | null;
+  reviewed_at: string | null;
+  rejection_reason: string | null;
+  resulting_payment_id: string | null;
+  created_at: string;
+};
+
+export function useClientPaymentSubmissions(invoiceId: string | undefined) {
+  return useQuery({
+    queryKey: ["client-payment-submissions", invoiceId],
+    enabled: !!invoiceId,
+    refetchInterval: 30_000,
+    queryFn: async (): Promise<ClientPaymentSubmissionRow[]> => {
+      const { data, error } = await supabase
+        .from("client_payment_submissions")
+        .select("*")
+        .eq("invoice_id", invoiceId!)
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return (data ?? []) as ClientPaymentSubmissionRow[];
+    },
+  });
+}
+
+export function useApproveClientPayment() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (submissionId: string) => {
+      const { data, error } = await supabase.rpc("approve_client_payment", {
+        p_submission_id: submissionId,
+      });
+      if (error) throw error;
+      return data as string;
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["client-payment-submissions"] });
+      qc.invalidateQueries({ queryKey: ["invoice-detail"] });
+      qc.invalidateQueries({ queryKey: ["invoices"] });
+      qc.invalidateQueries({ queryKey: ["financial-summary"] });
+    },
+  });
+}
+
+export function useRejectClientPayment() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, reason }: { id: string; reason: string }) => {
+      const { error } = await supabase.rpc("reject_client_payment", {
+        p_submission_id: id,
+        p_reason: reason,
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["client-payment-submissions"] });
+    },
+  });
+}
+
+export function useSignedReceiptUrl() {
+  return async (path: string): Promise<string | null> => {
+    const { data, error } = await supabase.storage
+      .from("client-payment-receipts")
+      .createSignedUrl(path, 600);
+    if (error) throw error;
+    return data?.signedUrl ?? null;
+  };
+}

@@ -1931,6 +1931,35 @@
       "paidBanner": "Paid ✓",
       "overdueBanner": "Overdue",
       "payInstructions": "Payment Methods"
+    },
+    "clientPay": {
+      "iPaidBtn": "Ich habe bezahlt",
+      "title": "Zahlung melden",
+      "intro": "Geben Sie Ihre Transaktionsdetails ein. Der Anwalt prüft und bestätigt.",
+      "senderNumber": "Absendernummer",
+      "senderName": "Ihr Name",
+      "transactionId": "Transaktions-ID / Referenz",
+      "paidOn": "Zahlungsdatum",
+      "receipt": "Beleg / Screenshot (optional)",
+      "receiptHint": "Bild oder PDF, max. 5 MB",
+      "submitBtn": "Zur Prüfung senden",
+      "submitted": "Zur Prüfung eingereicht",
+      "thanksTitle": "Danke!",
+      "thanksDesc": "Der Anwalt wurde benachrichtigt und bestätigt in Kürze.",
+      "errFileSize": "Datei zu groß (max. 5 MB)",
+      "submissionsTitle": "Kunden-Zahlungseinreichungen",
+      "approveBtn": "Bestätigen & erfassen",
+      "rejectBtn": "Ablehnen",
+      "confirmReject": "Ablehnung bestätigen",
+      "reasonPh": "Grund für Ablehnung…",
+      "viewReceipt": "Beleg ansehen",
+      "approved": "Zahlung bestätigt und erfasst ✓",
+      "rejected": "Einreichung abgelehnt",
+      "status": {
+        "pending": "Wird geprüft",
+        "approved": "Bestätigt",
+        "rejected": "Abgelehnt"
+      }
     }
   },
   "team": {

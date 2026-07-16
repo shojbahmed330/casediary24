@@ -1931,6 +1931,35 @@
       "paidBanner": "Paid ✓",
       "overdueBanner": "Overdue",
       "payInstructions": "Payment Methods"
+    },
+    "clientPay": {
+      "iPaidBtn": "मैंने भुगतान किया",
+      "title": "भुगतान सूचित करें",
+      "intro": "अपने लेनदेन का विवरण भरें। वकील सत्यापन करेंगे।",
+      "senderNumber": "प्रेषक नंबर",
+      "senderName": "आपका नाम",
+      "transactionId": "लेनदेन ID / संदर्भ",
+      "paidOn": "भुगतान की तिथि",
+      "receipt": "रसीद / स्क्रीनशॉट (वैकल्पिक)",
+      "receiptHint": "छवि या PDF, अधिकतम 5 MB",
+      "submitBtn": "सत्यापन के लिए भेजें",
+      "submitted": "सत्यापन के लिए भेजा गया",
+      "thanksTitle": "धन्यवाद!",
+      "thanksDesc": "वकील को सूचित कर दिया गया है।",
+      "errFileSize": "फ़ाइल बहुत बड़ी (अधिकतम 5 MB)",
+      "submissionsTitle": "क्लाइंट भुगतान सबमिशन",
+      "approveBtn": "स्वीकृत करें",
+      "rejectBtn": "अस्वीकार",
+      "confirmReject": "अस्वीकार पुष्टि करें",
+      "reasonPh": "अस्वीकार का कारण…",
+      "viewReceipt": "रसीद देखें",
+      "approved": "भुगतान स्वीकृत और दर्ज ✓",
+      "rejected": "सबमिशन अस्वीकृत",
+      "status": {
+        "pending": "समीक्षा लंबित",
+        "approved": "स्वीकृत",
+        "rejected": "अस्वीकृत"
+      }
     }
   },
   "team": {
