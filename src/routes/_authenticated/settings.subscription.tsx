@@ -88,7 +88,7 @@ function Page() {
                       {s.method?.toUpperCase()} · TrxID: <span className="font-mono">{s.transaction_id}</span>
                     </p>
                     <p className={`text-[11px] font-medium mt-1 ${statusColor}`}>
-                      {t(`settings.subscription.status.${s.status}`, s.status)} · {new Date(s.created_at).toLocaleString()}
+                      {t(`settings.subscription.status.${s.status}`, { defaultValue: s.status }) as string} · {new Date(s.created_at).toLocaleString()}
                     </p>
                     {s.status === "rejected" && s.rejection_reason && (
                       <p className="text-[11px] text-red-600 mt-1 bg-red-50 rounded p-2">{s.rejection_reason}</p>
