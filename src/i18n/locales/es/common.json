@@ -2656,7 +2656,14 @@
       "users": "Usuarios",
       "cases": "Casos",
       "storage": "Almacenamiento",
-      "aiMessages": "Mensajes IA"
+      "aiMessages": "Mensajes IA",
+      "mySubmissions": "Payment history",
+      "pendingNote": "Awaiting admin approval, usually within 24 hours.",
+      "status": {
+        "pending": "Pending review",
+        "verified": "Approved",
+        "rejected": "Rejected"
+      }
     },
     "firm": {
       "logo": "Logo",
@@ -2771,7 +2778,13 @@
       "reviewTime": "Verificamos en 1–4 horas en horario laboral (BD).",
       "errTxn": "ID de transacción requerido",
       "errSender": "Número emisor requerido",
-      "errGeneric": "No se pudo enviar."
+      "errGeneric": "No se pudo enviar.",
+      "receiptLabel": "Payment screenshot",
+      "receiptHint": "recommended for faster approval",
+      "receiptPick": "Tap to upload screenshot",
+      "receiptTooLarge": "Max 5 MB",
+      "receiptImageOnly": "Image only",
+      "uploadingReceipt": "Uploading receipt…"
     },
     "backup": {
       "downloadTitle": "Descargar copia",
@@ -3047,6 +3060,32 @@
           }
         ]
       }
+    }
+  },
+  "superadmin": {
+    "nav": {
+      "payments": "Payments"
+    },
+    "payments": {
+      "title": "Payment verification",
+      "empty": "No payments in this state",
+      "plan": "Plan",
+      "method": "Method",
+      "txn": "Transaction ID",
+      "sender": "Sender #",
+      "wallet": "Wallet",
+      "submitted": "Submitted",
+      "notes": "Notes",
+      "reason": "Reason",
+      "viewReceipt": "View receipt",
+      "approve": "Approve & activate",
+      "reject": "Reject",
+      "rejectTitle": "Reject payment",
+      "rejectDesc": "The advocate will see this reason.",
+      "confirmReject": "Confirm reject",
+      "receipt": "Receipt",
+      "approved": "Approved & subscription activated",
+      "rejected": "Rejected"
     }
   }
 }

@@ -2689,7 +2689,14 @@
       "users": "Users",
       "cases": "Cases",
       "storage": "Storage",
-      "aiMessages": "AI Messages"
+      "aiMessages": "AI Messages",
+      "mySubmissions": "Payment history",
+      "pendingNote": "Awaiting admin approval, usually within 24 hours.",
+      "status": {
+        "pending": "Pending review",
+        "verified": "Approved",
+        "rejected": "Rejected"
+      }
     },
     "firm": {
       "logo": "Logo",
@@ -2805,7 +2812,13 @@
       "errTxn": "Transaction ID is required",
       "errSender": "Sender number is required",
       "errGeneric": "Could not submit. Try again.",
-      "errNoMethod": "No payment method available"
+      "errNoMethod": "No payment method available",
+      "receiptLabel": "Payment screenshot",
+      "receiptHint": "recommended for faster approval",
+      "receiptPick": "Tap to upload screenshot",
+      "receiptTooLarge": "Max 5 MB",
+      "receiptImageOnly": "Image only",
+      "uploadingReceipt": "Uploading receipt…"
     },
     "backup": {
       "downloadTitle": "Download backup",
@@ -2948,7 +2961,8 @@
       "subscriptions": "Subscriptions",
       "paymentMethods": "Payment Methods",
       "coupons": "Coupons",
-      "audit": "Audit Log"
+      "audit": "Audit Log",
+      "payments": "Payments"
     },
     "overview": {
       "title": "Platform Overview",
@@ -3078,7 +3092,23 @@
       "confirmDelete": "Delete this method?",
       "empty": "No payment methods yet — add one using the button above",
       "saved": "Saved",
-      "deleted": "Deleted"
+      "deleted": "Deleted",
+      "plan": "Plan",
+      "txn": "Transaction ID",
+      "sender": "Sender #",
+      "wallet": "Wallet",
+      "submitted": "Submitted",
+      "notes": "Notes",
+      "reason": "Reason",
+      "viewReceipt": "View receipt",
+      "approve": "Approve & activate",
+      "reject": "Reject",
+      "rejectTitle": "Reject payment",
+      "rejectDesc": "The advocate will see this reason.",
+      "confirmReject": "Confirm reject",
+      "receipt": "Receipt",
+      "approved": "Approved & subscription activated",
+      "rejected": "Rejected"
     },
     "common": {
       "cancel": "Cancel",
