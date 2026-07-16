@@ -1,5 +1,5 @@
 import { Link, useRouterState, Outlet, useNavigate } from "@tanstack/react-router";
-import { Building2, Users, CreditCard, Ticket, ScrollText, LayoutDashboard, ArrowLeft, ShieldCheck, Wallet } from "lucide-react";
+import { Building2, Users, CreditCard, Ticket, ScrollText, LayoutDashboard, ArrowLeft, ShieldCheck, Wallet, Receipt } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 
@@ -9,6 +9,7 @@ const items: SAItem[] = [
   { path: "/superadmin/firms", labelKey: "superadmin.nav.firms", icon: Building2 },
   { path: "/superadmin/users", labelKey: "superadmin.nav.users", icon: Users },
   { path: "/superadmin/subscriptions", labelKey: "superadmin.nav.subscriptions", icon: CreditCard },
+  { path: "/superadmin/payments", labelKey: "superadmin.nav.payments", icon: Receipt },
   { path: "/superadmin/payment-methods", labelKey: "superadmin.nav.paymentMethods", icon: Wallet },
   { path: "/superadmin/coupons", labelKey: "superadmin.nav.coupons", icon: Ticket },
   { path: "/superadmin/audit", labelKey: "superadmin.nav.audit", icon: ScrollText },
