@@ -133,7 +133,7 @@ export function ClientSubmissionsCard({ invoiceId }: { invoiceId: string }) {
                 <div className="flex gap-2">
                   <Button
                     size="sm"
-                    variant="destructive"
+                    variant="danger"
                     onClick={() => doReject(s.id)}
                     loading={reject.isPending}
                     disabled={!reason.trim()}
