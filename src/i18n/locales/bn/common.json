@@ -2706,7 +2706,14 @@
       "users": "ইউজার",
       "cases": "মামলা",
       "storage": "স্টোরেজ",
-      "aiMessages": "AI মেসেজ"
+      "aiMessages": "AI মেসেজ",
+      "mySubmissions": "Payment history",
+      "pendingNote": "Awaiting admin approval, usually within 24 hours.",
+      "status": {
+        "pending": "Pending review",
+        "verified": "Approved",
+        "rejected": "Rejected"
+      }
     },
     "firm": {
       "logo": "লোগো",
@@ -2821,7 +2828,13 @@
       "reviewTime": "অফিস সময়ে (বাংলাদেশ) ১–৪ ঘণ্টায় পেমেন্ট যাচাই করা হয়।",
       "errTxn": "ট্রানজেকশন আইডি দিন",
       "errSender": "প্রেরকের নম্বর দিন",
-      "errGeneric": "সাবমিট হয়নি, আবার চেষ্টা করুন।"
+      "errGeneric": "সাবমিট হয়নি, আবার চেষ্টা করুন।",
+      "receiptLabel": "Payment screenshot",
+      "receiptHint": "recommended for faster approval",
+      "receiptPick": "Tap to upload screenshot",
+      "receiptTooLarge": "Max 5 MB",
+      "receiptImageOnly": "Image only",
+      "uploadingReceipt": "Uploading receipt…"
     },
     "backup": {
       "downloadTitle": "ব্যাকআপ ডাউনলোড",
@@ -2964,7 +2977,8 @@
       "subscriptions": "সাবস্ক্রিপশন",
       "paymentMethods": "পেমেন্ট মেথড",
       "coupons": "কুপন",
-      "audit": "অডিট লগ"
+      "audit": "অডিট লগ",
+      "payments": "Payments"
     },
     "overview": {
       "title": "প্ল্যাটফর্ম ওভারভিউ",
@@ -3094,7 +3108,23 @@
       "confirmDelete": "এই মেথড ডিলিট করবেন?",
       "empty": "কোনো পেমেন্ট মেথড নেই — উপরের বাটন দিয়ে যোগ করুন",
       "saved": "সংরক্ষিত",
-      "deleted": "ডিলিট হয়েছে"
+      "deleted": "ডিলিট হয়েছে",
+      "plan": "Plan",
+      "txn": "Transaction ID",
+      "sender": "Sender #",
+      "wallet": "Wallet",
+      "submitted": "Submitted",
+      "notes": "Notes",
+      "reason": "Reason",
+      "viewReceipt": "View receipt",
+      "approve": "Approve & activate",
+      "reject": "Reject",
+      "rejectTitle": "Reject payment",
+      "rejectDesc": "The advocate will see this reason.",
+      "confirmReject": "Confirm reject",
+      "receipt": "Receipt",
+      "approved": "Approved & subscription activated",
+      "rejected": "Rejected"
     },
     "common": {
       "cancel": "বাতিল",
