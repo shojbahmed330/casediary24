@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Copy, Check, Smartphone, Bitcoin, X } from "lucide-react";
+import { Copy, Check, Smartphone, Bitcoin, X, Upload, ImageIcon, Trash2 } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Input } from "@/components/cd/Input";
 import { Button } from "@/components/cd/Button";
@@ -33,6 +33,10 @@ export function PaymentSheet({
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
+  const [receiptFile, setReceiptFile] = useState<File | null>(null);
+  const [receiptPreview, setReceiptPreview] = useState<string | null>(null);
+  const [uploadingReceipt, setUploadingReceipt] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const mobileMethods = useMemo(
     () => (methods ?? []).filter((m) => m.account_type === "mobile"),
@@ -93,6 +97,19 @@ export function PaymentSheet({
     }
     setSubmitting(true);
     try {
+      // Upload receipt (optional but strongly recommended for verification)
+      let receiptUrl: string | null = null;
+      if (receiptFile) {
+        setUploadingReceipt(true);
+        const ext = receiptFile.name.split(".").pop()?.toLowerCase() ?? "jpg";
+        const path = `${user.firm_id}/${user.id}/${Date.now()}.${ext}`;
+        const { error: upErr } = await supabase.storage
+          .from("payment-receipts")
+          .upload(path, receiptFile, { upsert: false, contentType: receiptFile.type });
+        setUploadingReceipt(false);
+        if (upErr) throw upErr;
+        receiptUrl = path; // store storage path; superadmin will sign it on demand
+      }
       // Server computes amount from plans table; client value is ignored.
       const { error } = await supabase.rpc("submit_payment_request", {
         p_plan: plan.key,
@@ -102,16 +119,27 @@ export function PaymentSheet({
         p_sender_number: isCrypto ? null : sender.trim(),
         p_crypto_wallet: isCrypto ? selected.account_value : null,
         p_notes: notes.trim() || null,
+        p_receipt_url: receiptUrl,
       });
       if (error) throw error;
       toast.success(t("settings.payment.submitted"));
       onOpenChange(false);
       setSender(""); setTxnId(""); setNotes("");
+      setReceiptFile(null); setReceiptPreview(null);
     } catch (e: any) {
       toast.error(e.message ?? t("settings.payment.errGeneric"));
     } finally {
       setSubmitting(false);
+      setUploadingReceipt(false);
     }
+  };
+
+  const onPickReceipt = (f: File | null) => {
+    if (!f) { setReceiptFile(null); setReceiptPreview(null); return; }
+    if (f.size > 5 * 1024 * 1024) { toast.error(t("settings.payment.receiptTooLarge", "Max 5 MB")); return; }
+    if (!f.type.startsWith("image/")) { toast.error(t("settings.payment.receiptImageOnly", "Image only")); return; }
+    setReceiptFile(f);
+    setReceiptPreview(URL.createObjectURL(f));
   };
 
   // No active methods at all → show helpful empty state
@@ -302,6 +330,44 @@ export function PaymentSheet({
               placeholder={isCrypto ? "0x... / TXID" : "TrxID e.g. 9F7H2K8M"}
             />
 
+            {/* Receipt / screenshot upload */}
+            <div>
+              <label className="block text-[13px] font-medium text-foreground mb-1.5">
+                {t("settings.payment.receiptLabel", "Payment screenshot")}
+                <span className="text-text-secondary font-normal"> — {t("settings.payment.receiptHint", "recommended for faster approval")}</span>
+              </label>
+              {receiptPreview ? (
+                <div className="rounded-xl border border-border overflow-hidden relative">
+                  <img src={receiptPreview} alt="receipt" className="w-full max-h-48 object-contain bg-muted" />
+                  <button
+                    type="button"
+                    onClick={() => onPickReceipt(null)}
+                    className="absolute top-2 right-2 h-8 w-8 rounded-full bg-black/60 text-white flex items-center justify-center"
+                    aria-label="remove"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="w-full h-24 rounded-xl border-2 border-dashed border-border flex flex-col items-center justify-center gap-1 text-text-secondary hover:bg-muted"
+                >
+                  <Upload className="h-5 w-5" />
+                  <span className="text-xs">{t("settings.payment.receiptPick", "Tap to upload screenshot")}</span>
+                  <span className="text-[10px]"><ImageIcon className="h-3 w-3 inline mr-1" />JPG / PNG · ≤ 5 MB</span>
+                </button>
+              )}
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={(e) => onPickReceipt(e.target.files?.[0] ?? null)}
+              />
+            </div>
+
             <div>
               <label className="block text-[13px] font-medium text-foreground mb-1.5">
                 {t("settings.payment.notes")}
@@ -317,11 +383,11 @@ export function PaymentSheet({
 
             <Button
               onClick={submit}
-              disabled={submitting || methodsLoading || noMethodsAvailable || !selected}
+              disabled={submitting || uploadingReceipt || methodsLoading || noMethodsAvailable || !selected}
               fullWidth
               variant="primary"
             >
-              {submitting ? t("common.loading") : t("settings.payment.submit")}
+              {uploadingReceipt ? t("settings.payment.uploadingReceipt", "Uploading receipt…") : submitting ? t("common.loading") : t("settings.payment.submit")}
             </Button>
             <p className="text-[11px] text-text-secondary text-center">
               {t("settings.payment.reviewTime")}
