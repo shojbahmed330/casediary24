@@ -11,6 +11,7 @@ import { LoadingSpinner } from "@/components/cd/LoadingSpinner";
 import { InvoicePreview } from "@/components/billing/InvoicePreview";
 import { RecordPaymentSheet } from "@/components/billing/RecordPaymentSheet";
 import { SendInvoiceSheet } from "@/components/billing/SendInvoiceSheet";
+import { ClientSubmissionsCard } from "@/components/billing/ClientSubmissionsCard";
 import {
   useInvoiceDetail, useUpdateInvoice, useDeletePayment, useBillingSettings, useFirmProfile,
 } from "@/hooks/useBilling";
@@ -72,6 +73,8 @@ function Page() {
         settings={settings}
         firm={firm ? { name: firm.name, address: firm.address, phone: firm.phone } : null}
       />
+
+      <ClientSubmissionsCard invoiceId={invoice.id} />
 
       {/* Payments */}
       <div className="max-w-3xl mx-auto mt-6 bg-card rounded-xl shadow-[var(--shadow-card)] p-4 print:hidden">
