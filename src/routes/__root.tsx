@@ -16,7 +16,7 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import { Toaster } from "@/components/ui/sonner";
 import { ErrorBoundary } from "@/components/error/ErrorBoundary";
 import { ImpersonationBanner } from "@/components/superadmin/ImpersonationBanner";
-import { TrialBanner } from "@/components/billing/TrialBanner";
+import { TrialBanner } from "@/components/settings/TrialBanner";
 import { registerProductionSW } from "@/utils/registerSW";
 import "@/i18n";
 
