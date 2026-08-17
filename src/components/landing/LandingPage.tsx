@@ -51,7 +51,7 @@ function Navbar() {
           <a href="#features" className="hover:text-primary">{t("landing.features")}</a>
           <a href="#pricing" className="hover:text-primary">{t("landing.footer.pricing")}</a>
           <a href="#about" className="hover:text-primary">{t("landing.testimonials")}</a>
-          <Link to="/portal/login" className="hover:text-primary font-medium flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1B3A6B]/5 text-[#1B3A6B]">
+          <Link to="/portal/login" search={{ phone: "", redirect: "/portal/dashboard" }} className="hover:text-primary font-medium flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1B3A6B]/5 text-[#1B3A6B]">
             <Users className="h-4 w-4" />
             {t("portal.login.title", { defaultValue: "Client Portal" })}
           </Link>
@@ -75,7 +75,7 @@ function Navbar() {
           <a href="#pricing" className="block text-sm" onClick={() => setOpen(false)}>{t("landing.footer.pricing")}</a>
           <a href="#about" className="block text-sm" onClick={() => setOpen(false)}>{t("landing.testimonials")}</a>
           <div className="flex flex-col gap-2 pt-2">
-            <Link to="/portal/login" className="flex items-center justify-center gap-2 p-3 text-sm font-bold text-[#1B3A6B] bg-[#1B3A6B]/5 rounded-xl border border-[#1B3A6B]/10">
+            <Link to="/portal/login" search={{ phone: "", redirect: "/portal/dashboard" }} className="flex items-center justify-center gap-2 p-3 text-sm font-bold text-[#1B3A6B] bg-[#1B3A6B]/5 rounded-xl border border-[#1B3A6B]/10">
               <Users className="h-4 w-4" />
               {t("portal.login.title", { defaultValue: "Client Portal" })}
             </Link>
@@ -385,7 +385,7 @@ function Footer() {
             <li><a href="#features" className="hover:text-white">{t("landing.footer.features")}</a></li>
             <li><a href="#pricing" className="hover:text-white">{t("landing.footer.pricing")}</a></li>
             <li><a href="#features" className="hover:text-white">{t("landing.footer.demo")}</a></li>
-            <li><Link to="/portal/login" className="hover:text-white">{t("portal.login.title", { defaultValue: "Client Portal" })}</Link></li>
+            <li><Link to="/portal/login" search={{ phone: "", redirect: "/portal/dashboard" }} className="hover:text-white">{t("portal.login.title", { defaultValue: "Client Portal" })}</Link></li>
           </ul>
         </div>
 
