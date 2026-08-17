@@ -362,6 +362,10 @@ export function useDeactivateMember() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async ({ userId, active }: { userId: string; active: boolean }) => {
+  const { user } = useAuth();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ userId, active }: { userId: string; active: boolean }) => {
       const { error } = await supabase
         .from("user_profiles")
         .update({ is_active: active })
