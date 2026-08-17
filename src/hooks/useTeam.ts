@@ -357,11 +357,35 @@ export function useUpdateMemberRole() {
   });
 }
 
-export function useDeactivateMember() {
+export function useUpdateMemberPermissions() {
   const { user } = useAuth();
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async ({ userId, active }: { userId: string; active: boolean }) => {
+    mutationFn: async ({
+      userId,
+      overrides,
+    }: { userId: string; overrides: Record<string, boolean> }) => {
+      const { error } = await supabase
+        .from("user_profiles")
+        .update({ permission_overrides: overrides })
+        .eq("id", userId);
+      if (error) throw error;
+      if (user?.firm_id) {
+        await logActivity({
+          firmId: user.firm_id,
+          userId: user.id,
+          actionType: "team_permissions_changed",
+          entityType: "team",
+          entityId: userId,
+          metadata: { overrides },
+        });
+      }
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["team"] }),
+  });
+}
+
+export function useDeactivateMember() {
   const { user } = useAuth();
   const qc = useQueryClient();
   return useMutation({
