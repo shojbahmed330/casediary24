@@ -31,6 +31,8 @@ export function DocumentUploadSheet({
   const [hasExpiry, setHasExpiry] = useState(false);
   const [expiryDate, setExpiryDate] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  const [isProcessing, setIsProcessing] = useState(false);
+
 
   useEffect(() => {
     if (open) {
@@ -40,12 +42,30 @@ export function DocumentUploadSheet({
     }
   }, [open, defaultClientId]);
 
-  const onFile = (f: File | null) => {
+  const onFile = async (f: File | null) => {
     if (!f) return;
     if (f.size > 20 * 1024 * 1024) return toast.error(t("documents.upload.tooLarge"));
     setFile(f);
     if (!name) setName(f.name.replace(/\.[^.]+$/, ""));
+
+    // Auto-extract text if it's an image (OCR) or document
+    if (f.type.startsWith("image/") || f.type === "application/pdf" || f.name.endsWith(".docx")) {
+      setIsProcessing(true);
+      try {
+        const { extractDocumentText } = await import("@/lib/extractDocumentText");
+        const result = await extractDocumentText(f);
+        if (result.text) {
+          setTextContent(result.text);
+          toast.success(t("documents.upload.ocrSuccess", { defaultValue: "Text extracted automatically" }));
+        }
+      } catch (err) {
+        console.error("OCR/Extraction failed:", err);
+      } finally {
+        setIsProcessing(false);
+      }
+    }
   };
+
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -130,12 +150,23 @@ export function DocumentUploadSheet({
           </div>
 
           <div>
-            <label className="block text-[13px] font-medium text-foreground mb-1.5">{t("documents.upload.textContent")}</label>
-            <textarea rows={3} value={textContent} onChange={(e) => setTextContent(e.target.value)}
-              placeholder={t("documents.upload.textContentHelp")}
-              className="w-full rounded-xl border border-border bg-card p-3 text-sm" />
+            <label className="block text-[13px] font-medium text-foreground mb-1.5">
+              {t("documents.upload.textContent")}
+              {isProcessing && <span className="ml-2 text-[10px] text-primary animate-pulse">{t("documents.upload.processing", { defaultValue: "(Processing...)" })}</span>}
+            </label>
+            <div className="relative">
+              <textarea rows={3} value={textContent} onChange={(e) => setTextContent(e.target.value)}
+                placeholder={t("documents.upload.textContentHelp")}
+                className={`w-full rounded-xl border border-border bg-card p-3 text-sm transition-opacity ${isProcessing ? "opacity-50" : ""}`} />
+              {isProcessing && (
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <LoadingSpinner size="sm" />
+                </div>
+              )}
+            </div>
             <VoiceToText onTranscript={(txt) => setTextContent(txt)} className="mt-2" />
           </div>
+
 
           <label className="flex items-center justify-between bg-card border border-border rounded-xl px-3 py-2.5">
             <span className="text-sm">{t("documents.upload.expiryToggle")}</span>
