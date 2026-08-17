@@ -52,11 +52,19 @@ export function useTeamMembers(params: { filter?: MemberFilter; search?: string 
     queryKey: ["team", "members", firmId, params],
     enabled: !!firmId,
     queryFn: async () => {
-      // base list
-      const { data, error } = await supabase
+      // base list — permission_overrides only exists after the Phase 3
+      // migration, so retry without it when the column is missing.
+      const BASE = "id, full_name, role, avatar_url, phone, is_active, firm_id, updated_at, created_at";
+      let { data, error } = await supabase
         .from("user_profiles")
-        .select("id, full_name, role, avatar_url, phone, is_active, firm_id, updated_at, created_at")
+        .select(`${BASE}, permission_overrides`)
         .eq("firm_id", firmId!);
+      if (error && (error as any).code === "42703") {
+        ({ data, error } = await supabase
+          .from("user_profiles")
+          .select(BASE)
+          .eq("firm_id", firmId!));
+      }
       if (error) throw error;
 
       // emails come from auth.users; fall back to nothing if not joinable
