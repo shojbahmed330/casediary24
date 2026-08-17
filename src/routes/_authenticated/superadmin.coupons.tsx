@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { useSACoupons, useSACreateCoupon } from "@/hooks/useSuperAdminData";
-import { Ticket, Search, Plus, Calendar, Tag, Percent, ArrowRight } from "lucide-react";
+import { Ticket, Search, Plus, Calendar, Tag, Percent } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/superadmin/coupons")({ component: CouponsPage });
 
@@ -129,6 +129,7 @@ function CouponsPage() {
     </div>
   );
 }
+
 
 
 function CouponActions({ coupon: c, onMutate }: { coupon: Coupon; onMutate: (a: any) => void }) {
