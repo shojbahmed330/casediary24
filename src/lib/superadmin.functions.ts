@@ -20,10 +20,10 @@ const ListFirmsInput = z.object({
 });
 
 export const listFirms = createServerFn({ method: "GET" })
-  .validator((data: unknown) => ListFirmsInput.parse(data))
+  .inputValidator((data: unknown) => ListFirmsInput.parse(data))
   .handler(async ({ data }: any) => {
-    const admin = getSupabaseAdmin();
     const typedData = data as z.infer<typeof ListFirmsInput>;
+    const admin = getSupabaseAdmin();
     let query = admin.from("firm_profiles").select(`
       *,
       user_count:user_profiles(count),
@@ -42,10 +42,10 @@ const FirmIdInput = z.object({ firmId: z.string() });
 const SuspendFirmInput = z.object({ firmId: z.string(), reason: z.string() });
 
 export const suspendFirm = createServerFn({ method: "POST" })
-  .validator((data: unknown) => SuspendFirmInput.parse(data))
+  .inputValidator((data: unknown) => SuspendFirmInput.parse(data))
   .handler(async ({ data }: any) => {
-    const admin = getSupabaseAdmin();
     const typedData = data as z.infer<typeof SuspendFirmInput>;
+    const admin = getSupabaseAdmin();
     const { error } = await admin
       .from("firm_profiles")
       .update({ 
@@ -68,10 +68,10 @@ export const suspendFirm = createServerFn({ method: "POST" })
   });
 
 export const activateFirm = createServerFn({ method: "POST" })
-  .validator((data: unknown) => FirmIdInput.parse(data))
+  .inputValidator((data: unknown) => FirmIdInput.parse(data))
   .handler(async ({ data }: any) => {
-    const admin = getSupabaseAdmin();
     const typedData = data as z.infer<typeof FirmIdInput>;
+    const admin = getSupabaseAdmin();
     const { error } = await admin
       .from("firm_profiles")
       .update({ 
@@ -100,10 +100,10 @@ const ListUsersInput = z.object({
 });
 
 export const listUsers = createServerFn({ method: "GET" })
-  .validator((data: unknown) => ListUsersInput.parse(data))
+  .inputValidator((data: unknown) => ListUsersInput.parse(data))
   .handler(async ({ data }: any) => {
-    const admin = getSupabaseAdmin();
     const typedData = data as z.infer<typeof ListUsersInput>;
+    const admin = getSupabaseAdmin();
     let query = admin.from("user_profiles").select("*, firm:firm_profiles(name)");
 
     if (typedData.firmId) query = query.eq("firm_id", typedData.firmId);
@@ -121,10 +121,10 @@ const SetUserDisabledInput = z.object({
 });
 
 export const setUserDisabled = createServerFn({ method: "POST" })
-  .validator((data: unknown) => SetUserDisabledInput.parse(data))
+  .inputValidator((data: unknown) => SetUserDisabledInput.parse(data))
   .handler(async ({ data }: any) => {
-    const admin = getSupabaseAdmin();
     const typedData = data as z.infer<typeof SetUserDisabledInput>;
+    const admin = getSupabaseAdmin();
     const { error } = await admin
       .from("user_profiles")
       .update({ 
@@ -153,10 +153,10 @@ const ListSubscriptionsInput = z.object({
 });
 
 export const listSubscriptions = createServerFn({ method: "GET" })
-  .validator((data: unknown) => ListSubscriptionsInput.parse(data))
+  .inputValidator((data: unknown) => ListSubscriptionsInput.parse(data))
   .handler(async ({ data }: any) => {
-    const admin = getSupabaseAdmin();
     const typedData = data as z.infer<typeof ListSubscriptionsInput>;
+    const admin = getSupabaseAdmin();
     let query = admin.from("subscriptions").select("*, firm:firm_profiles(name)");
     if (typedData.status) query = query.eq("status", typedData.status);
 
@@ -204,10 +204,10 @@ const CreateCouponInput = z.object({
 });
 
 export const createCoupon = createServerFn({ method: "POST" })
-  .validator((data: unknown) => CreateCouponInput.parse(data))
+  .inputValidator((data: unknown) => CreateCouponInput.parse(data))
   .handler(async ({ data }: any) => {
-    const admin = getSupabaseAdmin();
     const typedData = data as z.infer<typeof CreateCouponInput>;
+    const admin = getSupabaseAdmin();
     const { error } = await admin.from("coupons").insert({
       code: typedData.code.toUpperCase(),
       discount_type: typedData.discount_type,

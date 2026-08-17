@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Building2, Users, CreditCard, Banknote, TrendingUp, AlertCircle } from "lucide-react";
-import { supabase } from "@/lib/supabase";
+import { useSARevenue, useSAFirms, useSAUsers, useSASubs } from "@/hooks/useSuperAdminData";
 
 export const Route = createFileRoute("/_authenticated/superadmin/")({ component: OverviewPage });
 
@@ -10,28 +9,19 @@ function fmtBDT(n: number | undefined | null) { return n == null ? "—" : "৳ 
 
 function OverviewPage() {
   const { t } = useTranslation();
-  const q = useQuery({
-    queryKey: ["sa-overview"],
-    queryFn: async () => {
-      const [firms, users, subs, analytics] = await Promise.all([
-        supabase.from("firm_profiles").select("status"),
-        supabase.from("user_profiles").select("id", { count: "exact", head: true }),
-        supabase.from("subscriptions").select("status, trial_end"),
-        supabase.rpc("sa_revenue_analytics"),
-      ]);
-      const fr = (firms.data ?? []) as { status: string }[];
-      const sr = (subs.data ?? []) as { status: string; trial_end: string | null }[];
-      return {
-        firms_total: fr.length,
-        firms_suspended: fr.filter((f) => f.status === "suspended").length,
-        users_total: users.count ?? 0,
-        active_subs: sr.filter((s) => s.status === "active" && (!s.trial_end || new Date(s.trial_end) < new Date())).length,
-        active_trials: sr.filter((s) => s.trial_end && new Date(s.trial_end) >= new Date()).length,
-        analytics: (analytics.data as Record<string, number>) ?? {},
-      };
-    },
-  });
-  const a = q.data;
+  const revQ = useSARevenue();
+  const firmsQ = useSAFirms();
+  const usersQ = useSAUsers();
+  const subsQ = useSASubs();
+
+  const analytics = revQ.data;
+  const firms = firmsQ.data ?? [];
+  const usersCount = usersQ.data?.length ?? 0;
+  const subs = subsQ.data ?? [];
+
+  const activeSubs = subs.filter(s => s.status === 'active').length;
+  const suspendedFirms = firms.filter(f => f.status === 'suspended').length;
+
   return (
     <div className="space-y-5">
       <header>
@@ -39,14 +29,31 @@ function OverviewPage() {
         <p className="text-sm text-text-secondary">{t("superadmin.overview.subtitle")}</p>
       </header>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <Stat icon={Building2} label={t("superadmin.overview.firms")} value={a?.firms_total ?? "—"} sub={`${a?.firms_suspended ?? 0} ${t("superadmin.overview.suspended")}`} />
-        <Stat icon={Users} label={t("superadmin.overview.users")} value={a?.users_total ?? "—"} />
-        <Stat icon={CreditCard} label={t("superadmin.overview.activeSubs")} value={a?.active_subs ?? "—"} sub={`${a?.active_trials ?? 0} ${t("superadmin.overview.trials")}`} />
-        <Stat icon={Banknote} label={t("superadmin.overview.totalRevenue")} value={fmtBDT(a?.analytics?.total_revenue_bdt)} />
-        <Stat icon={TrendingUp} label="MRR" value={fmtBDT(a?.analytics?.mrr_bdt)} />
-        <Stat icon={TrendingUp} label="ARR" value={fmtBDT(a?.analytics?.arr_bdt)} />
-        <Stat icon={Users} label={t("superadmin.overview.payingFirms")} value={String(a?.analytics?.paying_firms ?? 0)} />
-        <Stat icon={AlertCircle} label={t("superadmin.overview.churn")} value={`${a?.analytics?.churn_rate ?? 0}%`} />
+        <Stat 
+          icon={Building2} 
+          label={t("superadmin.overview.firms")} 
+          value={firms.length || "—"} 
+          sub={`${suspendedFirms} ${t("superadmin.overview.suspended")}`} 
+        />
+        <Stat 
+          icon={Users} 
+          label={t("superadmin.overview.users")} 
+          value={usersCount || "—"} 
+        />
+        <Stat 
+          icon={CreditCard} 
+          label={t("superadmin.overview.activeSubs")} 
+          value={activeSubs || "—"} 
+        />
+        <Stat 
+          icon={Banknote} 
+          label={t("superadmin.overview.totalRevenue")} 
+          value={fmtBDT(analytics?.arr)} 
+        />
+        <Stat icon={TrendingUp} label="MRR" value={fmtBDT(analytics?.mrr)} />
+        <Stat icon={TrendingUp} label="ARR" value={fmtBDT(analytics?.arr)} />
+        <Stat icon={Users} label={t("superadmin.overview.payingFirms")} value={String(analytics?.active_subscriptions ?? 0)} />
+        <Stat icon={AlertCircle} label={t("superadmin.overview.churn")} value="0%" />
       </div>
     </div>
   );
