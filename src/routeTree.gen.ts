@@ -60,6 +60,7 @@ import { Route as PortalAppDocumentsRouteImport } from './routes/portal._app.doc
 import { Route as PortalAppDashboardRouteImport } from './routes/portal._app.dashboard'
 import { Route as PortalAppCasesRouteImport } from './routes/portal._app.cases'
 import { Route as ApiPublicRunBackupRouteImport } from './routes/api/public/run-backup'
+import { Route as ApiPublicCalendarFeedRouteImport } from './routes/api/public/calendar-feed'
 import { Route as AuthenticatedTeamProfileRouteImport } from './routes/_authenticated/team.profile'
 import { Route as AuthenticatedSuperadminUsersRouteImport } from './routes/_authenticated/superadmin.users'
 import { Route as AuthenticatedSuperadminSubscriptionsRouteImport } from './routes/_authenticated/superadmin.subscriptions'
@@ -353,6 +354,11 @@ const ApiPublicRunBackupRoute = ApiPublicRunBackupRouteImport.update({
   path: '/api/public/run-backup',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCalendarFeedRoute = ApiPublicCalendarFeedRouteImport.update({
+  id: '/api/public/calendar-feed',
+  path: '/api/public/calendar-feed',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedTeamProfileRoute =
   AuthenticatedTeamProfileRouteImport.update({
     id: '/profile',
@@ -634,6 +640,7 @@ export interface FileRoutesByFullPath {
   '/superadmin/subscriptions': typeof AuthenticatedSuperadminSubscriptionsRoute
   '/superadmin/users': typeof AuthenticatedSuperadminUsersRoute
   '/team/profile': typeof AuthenticatedTeamProfileRoute
+  '/api/public/calendar-feed': typeof ApiPublicCalendarFeedRoute
   '/api/public/run-backup': typeof ApiPublicRunBackupRoute
   '/portal/cases': typeof PortalAppCasesRouteWithChildren
   '/portal/dashboard': typeof PortalAppDashboardRoute
@@ -715,6 +722,7 @@ export interface FileRoutesByTo {
   '/superadmin/subscriptions': typeof AuthenticatedSuperadminSubscriptionsRoute
   '/superadmin/users': typeof AuthenticatedSuperadminUsersRoute
   '/team/profile': typeof AuthenticatedTeamProfileRoute
+  '/api/public/calendar-feed': typeof ApiPublicCalendarFeedRoute
   '/api/public/run-backup': typeof ApiPublicRunBackupRoute
   '/portal/cases': typeof PortalAppCasesRouteWithChildren
   '/portal/dashboard': typeof PortalAppDashboardRoute
@@ -804,6 +812,7 @@ export interface FileRoutesById {
   '/_authenticated/superadmin/subscriptions': typeof AuthenticatedSuperadminSubscriptionsRoute
   '/_authenticated/superadmin/users': typeof AuthenticatedSuperadminUsersRoute
   '/_authenticated/team/profile': typeof AuthenticatedTeamProfileRoute
+  '/api/public/calendar-feed': typeof ApiPublicCalendarFeedRoute
   '/api/public/run-backup': typeof ApiPublicRunBackupRoute
   '/portal/_app/cases': typeof PortalAppCasesRouteWithChildren
   '/portal/_app/dashboard': typeof PortalAppDashboardRoute
@@ -892,6 +901,7 @@ export interface FileRouteTypes {
     | '/superadmin/subscriptions'
     | '/superadmin/users'
     | '/team/profile'
+    | '/api/public/calendar-feed'
     | '/api/public/run-backup'
     | '/portal/cases'
     | '/portal/dashboard'
@@ -973,6 +983,7 @@ export interface FileRouteTypes {
     | '/superadmin/subscriptions'
     | '/superadmin/users'
     | '/team/profile'
+    | '/api/public/calendar-feed'
     | '/api/public/run-backup'
     | '/portal/cases'
     | '/portal/dashboard'
@@ -1061,6 +1072,7 @@ export interface FileRouteTypes {
     | '/_authenticated/superadmin/subscriptions'
     | '/_authenticated/superadmin/users'
     | '/_authenticated/team/profile'
+    | '/api/public/calendar-feed'
     | '/api/public/run-backup'
     | '/portal/_app/cases'
     | '/portal/_app/dashboard'
@@ -1100,6 +1112,7 @@ export interface RootRouteChildren {
   InvoiceTokenRoute: typeof InvoiceTokenRoute
   JoinTokenRoute: typeof JoinTokenRoute
   SharedTokenRoute: typeof SharedTokenRoute
+  ApiPublicCalendarFeedRoute: typeof ApiPublicCalendarFeedRoute
   ApiPublicRunBackupRoute: typeof ApiPublicRunBackupRoute
 }
 
@@ -1460,6 +1473,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/run-backup'
       fullPath: '/api/public/run-backup'
       preLoaderRoute: typeof ApiPublicRunBackupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/calendar-feed': {
+      id: '/api/public/calendar-feed'
+      path: '/api/public/calendar-feed'
+      fullPath: '/api/public/calendar-feed'
+      preLoaderRoute: typeof ApiPublicCalendarFeedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/team/profile': {
@@ -2012,6 +2032,7 @@ const rootRouteChildren: RootRouteChildren = {
   InvoiceTokenRoute: InvoiceTokenRoute,
   JoinTokenRoute: JoinTokenRoute,
   SharedTokenRoute: SharedTokenRoute,
+  ApiPublicCalendarFeedRoute: ApiPublicCalendarFeedRoute,
   ApiPublicRunBackupRoute: ApiPublicRunBackupRoute,
 }
 export const routeTree = rootRouteImport

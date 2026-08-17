@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { X, Download } from "lucide-react";
+import { X, Download, Link2, RefreshCw } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/contexts/AuthContext";
 import { buildICS, downloadICS } from "@/utils/icsExport";
@@ -12,6 +12,39 @@ export function CalendarSyncSheet({ open, onClose }: Props) {
   const { t } = useTranslation();
   const { user } = useAuth();
   const [busy, setBusy] = useState(false);
+  const [feedUrl, setFeedUrl] = useState<string | null>(null);
+  const [rotating, setRotating] = useState(false);
+
+  useEffect(() => {
+    if (!open || !user?.firm_id) return;
+    void (async () => {
+      const { data } = await supabase
+        .from("firm_settings")
+        .select("calendar_feed_token")
+        .eq("firm_id", user.firm_id!)
+        .maybeSingle();
+      const token = (data as { calendar_feed_token?: string } | null)?.calendar_feed_token;
+      if (token && typeof window !== "undefined") {
+        setFeedUrl(`${window.location.origin}/api/public/calendar-feed?token=${token}`);
+      }
+    })();
+  }, [open, user?.firm_id]);
+
+  const rotate = async () => {
+    setRotating(true);
+    try {
+      const { data, error } = await supabase.rpc("rotate_calendar_feed_token");
+      if (error) throw error;
+      if (data && typeof window !== "undefined") {
+        setFeedUrl(`${window.location.origin}/api/public/calendar-feed?token=${data}`);
+      }
+      showSuccessToast(t("common.feedback.saved"));
+    } catch (e) {
+      showErrorToast((e as Error).message);
+    } finally {
+      setRotating(false);
+    }
+  };
 
   const handleDownload = async () => {
     if (!user?.firm_id) return;
@@ -66,6 +99,47 @@ export function CalendarSyncSheet({ open, onClose }: Props) {
               <Download className="w-4 h-4" />
               {busy ? t("settings.exportX.generating") : t("calendar.sync.download", "Download .ics")}
             </button>
+          </div>
+
+          <div className="rounded-xl border border-border p-3">
+            <p className="font-medium mb-2 flex items-center gap-2">
+              <Link2 className="w-4 h-4" />
+              {t("calendar.sync.subscribe", { defaultValue: "Live subscribe URL" })}
+            </p>
+            <p className="text-xs text-text-secondary mb-2">
+              {t("calendar.sync.subscribeHint", {
+                defaultValue:
+                  "Add this URL in Google Calendar (Other calendars → From URL) or Outlook. Hearings stay in sync automatically.",
+              })}
+            </p>
+            {feedUrl ? (
+              <>
+                <code className="block break-all text-[11px] bg-secondary rounded-md p-2 mb-2">{feedUrl}</code>
+                <div className="flex gap-2">
+                  <button
+                    onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText(feedUrl);
+                        showSuccessToast(t("common.toast.copied"));
+                      } catch { showErrorToast(t("common.toast.copyFailed")); }
+                    }}
+                    className="flex-1 h-11 rounded-lg border border-border"
+                  >
+                    {t("common.twoFactor.copy", { defaultValue: "Copy" })}
+                  </button>
+                  <button
+                    onClick={rotate}
+                    disabled={rotating}
+                    className="h-11 px-3 rounded-lg border border-border inline-flex items-center gap-1 disabled:opacity-50"
+                  >
+                    <RefreshCw className="w-4 h-4" />
+                    {t("calendar.sync.rotate", { defaultValue: "Reset link" })}
+                  </button>
+                </div>
+              </>
+            ) : (
+              <p className="text-xs text-text-secondary">{t("common.loading")}</p>
+            )}
           </div>
         </div>
       </div>

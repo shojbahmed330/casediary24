@@ -19,6 +19,7 @@ export type MemberRow = {
   active_cases?: number;
   pending_tasks?: number;
   upcoming_hearings?: number;
+  permission_overrides?: Record<string, boolean> | null;
 };
 
 export type Invitation = {
@@ -51,11 +52,19 @@ export function useTeamMembers(params: { filter?: MemberFilter; search?: string 
     queryKey: ["team", "members", firmId, params],
     enabled: !!firmId,
     queryFn: async () => {
-      // base list
-      const { data, error } = await supabase
+      // base list — permission_overrides only exists after the Phase 3
+      // migration, so retry without it when the column is missing.
+      const BASE = "id, full_name, role, avatar_url, phone, is_active, firm_id, updated_at, created_at";
+      let { data, error } = (await supabase
         .from("user_profiles")
-        .select("id, full_name, role, avatar_url, phone, is_active, firm_id, updated_at, created_at")
-        .eq("firm_id", firmId!);
+        .select(`${BASE}, permission_overrides`)
+        .eq("firm_id", firmId!)) as { data: any[] | null; error: any };
+      if (error && (error as any).code === "42703") {
+        ({ data, error } = (await supabase
+          .from("user_profiles")
+          .select(BASE)
+          .eq("firm_id", firmId!)) as { data: any[] | null; error: any });
+      }
       if (error) throw error;
 
       // emails come from auth.users; fall back to nothing if not joinable
@@ -341,6 +350,34 @@ export function useUpdateMemberRole() {
           entityType: "team",
           entityId: userId,
           metadata: { new_role: role },
+        });
+      }
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["team"] }),
+  });
+}
+
+export function useUpdateMemberPermissions() {
+  const { user } = useAuth();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({
+      userId,
+      overrides,
+    }: { userId: string; overrides: Record<string, boolean> }) => {
+      const { error } = await supabase
+        .from("user_profiles")
+        .update({ permission_overrides: overrides })
+        .eq("id", userId);
+      if (error) throw error;
+      if (user?.firm_id) {
+        await logActivity({
+          firmId: user.firm_id,
+          userId: user.id,
+          actionType: "team_permissions_changed",
+          entityType: "team",
+          entityId: userId,
+          metadata: { overrides },
         });
       }
     },

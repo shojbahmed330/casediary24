@@ -6,6 +6,7 @@ import { Phone, Mail, MessageCircle, AlertTriangle } from "lucide-react";
 import { MemberAvatar } from "./MemberAvatar";
 import { PerformanceCards } from "./PerformanceCards";
 import { MemberPicker } from "./MemberPicker";
+import { MemberPermissionsEditor } from "./MemberPermissionsEditor";
 import { usePermissions } from "@/hooks/usePermissions";
 import { useDeactivateMember, useRemoveMember, useUpdateMemberRole, type MemberRow } from "@/hooks/useTeam";
 import { type UserRole } from "@/contexts/AuthContext";
@@ -119,6 +120,15 @@ export function MemberDetailSheet({
                     </div>
                   </div>
                 )}
+              </section>
+            )}
+
+            {canManageTeam && member.role !== "owner" && (
+              <section className="space-y-2">
+                <h4 className="text-sm font-semibold">
+                  {t("team.permissions.title", { defaultValue: "Permissions" })}
+                </h4>
+                <MemberPermissionsEditor member={member} />
               </section>
             )}
 
