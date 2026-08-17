@@ -241,3 +241,48 @@ export const listAuditLogs = createServerFn({ method: "GET" })
     if (error) throw new Error(error.message);
     return data;
   });
+
+// --- PAYMENTS ---
+const ListPaymentsInput = z.object({
+  status: z.enum(["pending", "verified", "rejected", "all"]).default("pending"),
+});
+
+export const listPendingPayments = createServerFn({ method: "GET" })
+  .inputValidator((data: unknown) => ListPaymentsInput.parse(data))
+  .handler(async ({ data }) => {
+    const admin = getSupabaseAdmin();
+    const { data: payments, error } = await admin.rpc("sa_list_pending_payments", { 
+      p_status: data.status 
+    });
+    if (error) throw new Error(error.message);
+    return payments;
+  });
+
+export const approvePayment = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => z.object({ paymentId: z.string() }).parse(data))
+  .handler(async ({ data }) => {
+    const admin = getSupabaseAdmin();
+    const { error } = await admin.rpc("sa_approve_payment", { 
+      p_payment_id: data.paymentId 
+    });
+    if (error) throw new Error(error.message);
+    return { success: true };
+  });
+
+export const setPaymentStatus = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => z.object({ 
+    paymentId: z.string(), 
+    status: z.string(), 
+    reason: z.string().optional() 
+  }).parse(data))
+  .handler(async ({ data }) => {
+    const admin = getSupabaseAdmin();
+    const { error } = await admin.rpc("sa_set_payment_status", {
+      p_payment_id: data.paymentId,
+      p_status: data.status,
+      p_reason: data.reason,
+    });
+    if (error) throw new Error(error.message);
+    return { success: true };
+  });
+
