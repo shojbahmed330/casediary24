@@ -2,7 +2,9 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 
 import bn from "./locales/bn/common.json";
+import bnSA from "./locales/bn/superadmin.json";
 import en from "./locales/en/common.json";
+import enSA from "./locales/en/superadmin.json";
 import hi from "./locales/hi/common.json";
 import es from "./locales/es/common.json";
 import fa from "./locales/fa/common.json";
@@ -67,8 +69,8 @@ if (!i18n.isInitialized) {
     .use(initReactI18next)
     .init({
       resources: {
-        bn: { common: bn },
-        en: { common: en },
+        bn: { common: bn, superadmin: bnSA },
+        en: { common: en, superadmin: enSA },
         hi: { common: hi },
         es: { common: es },
         fa: { common: fa },
@@ -80,7 +82,7 @@ if (!i18n.isInitialized) {
       fallbackLng: "en",
       supportedLngs: CODES,
       defaultNS: "common",
-      ns: ["common"],
+      ns: ["common", "superadmin"],
       interpolation: { escapeValue: false },
       // When a key is missing in the active locale, humanize the last
       // segment instead of leaking dotted keys to users.
