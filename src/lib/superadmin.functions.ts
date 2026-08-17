@@ -20,9 +20,9 @@ const ListFirmsInput = z.object({
 });
 
 export const listFirms = createServerFn({ method: "GET" })
-  .validator((data: unknown) => ListFirmsInput.parse(data))
-  .handler(async (ctx: any) => {
-    const data = ctx.data as z.infer<typeof ListFirmsInput>;
+  .inputValidator((data: unknown) => ListFirmsInput.parse(data))
+  .handler(async ({ data }: any) => {
+    const typedData = data as z.infer<typeof ListFirmsInput>;
     const admin = getSupabaseAdmin();
     let query = admin.from("firm_profiles").select(`
       *,
@@ -30,8 +30,8 @@ export const listFirms = createServerFn({ method: "GET" })
       case_count:cases(count)
     `);
 
-    if (data.status) query = query.eq("status", data.status);
-    if (data.search) query = query.ilike("name", `%${data.search}%`);
+    if (typedData.status) query = query.eq("status", typedData.status);
+    if (typedData.search) query = query.ilike("name", `%${typedData.search}%`);
 
     const { data: firms, error } = await query.order("created_at", { ascending: false });
     if (error) throw new Error(error.message);
@@ -42,35 +42,35 @@ const FirmIdInput = z.object({ firmId: z.string() });
 const SuspendFirmInput = z.object({ firmId: z.string(), reason: z.string() });
 
 export const suspendFirm = createServerFn({ method: "POST" })
-  .validator((data: unknown) => SuspendFirmInput.parse(data))
-  .handler(async (ctx: any) => {
-    const data = ctx.data as z.infer<typeof SuspendFirmInput>;
+  .inputValidator((data: unknown) => SuspendFirmInput.parse(data))
+  .handler(async ({ data }: any) => {
+    const typedData = data as z.infer<typeof SuspendFirmInput>;
     const admin = getSupabaseAdmin();
     const { error } = await admin
       .from("firm_profiles")
       .update({ 
         status: "suspended", 
         suspended_at: new Date().toISOString(),
-        suspended_reason: data.reason 
+        suspended_reason: typedData.reason 
       })
-      .eq("id", data.firmId);
+      .eq("id", typedData.firmId);
 
     if (error) throw new Error(error.message);
     
     await admin.from("superadmin_audit_log").insert({
       action: "suspend_firm",
       target_type: "firm",
-      target_id: data.firmId,
-      metadata: { reason: data.reason }
+      target_id: typedData.firmId,
+      metadata: { reason: typedData.reason }
     });
 
     return { success: true };
   });
 
 export const activateFirm = createServerFn({ method: "POST" })
-  .validator((data: unknown) => FirmIdInput.parse(data))
-  .handler(async (ctx: any) => {
-    const data = ctx.data as z.infer<typeof FirmIdInput>;
+  .inputValidator((data: unknown) => FirmIdInput.parse(data))
+  .handler(async ({ data }: any) => {
+    const typedData = data as z.infer<typeof FirmIdInput>;
     const admin = getSupabaseAdmin();
     const { error } = await admin
       .from("firm_profiles")
@@ -79,14 +79,14 @@ export const activateFirm = createServerFn({ method: "POST" })
         suspended_at: null,
         suspended_reason: null 
       })
-      .eq("id", data.firmId);
+      .eq("id", typedData.firmId);
 
     if (error) throw new Error(error.message);
 
     await admin.from("superadmin_audit_log").insert({
       action: "activate_firm",
       target_type: "firm",
-      target_id: data.firmId
+      target_id: typedData.firmId
     });
 
     return { success: true };
@@ -100,14 +100,14 @@ const ListUsersInput = z.object({
 });
 
 export const listUsers = createServerFn({ method: "GET" })
-  .validator((data: unknown) => ListUsersInput.parse(data))
-  .handler(async (ctx: any) => {
-    const data = ctx.data as z.infer<typeof ListUsersInput>;
+  .inputValidator((data: unknown) => ListUsersInput.parse(data))
+  .handler(async ({ data }: any) => {
+    const typedData = data as z.infer<typeof ListUsersInput>;
     const admin = getSupabaseAdmin();
     let query = admin.from("user_profiles").select("*, firm:firm_profiles(name)");
 
-    if (data.firmId) query = query.eq("firm_id", data.firmId);
-    if (data.search) query = query.or(`full_name.ilike.%${data.search}%,email.ilike.%${data.search}%`);
+    if (typedData.firmId) query = query.eq("firm_id", typedData.firmId);
+    if (typedData.search) query = query.or(`full_name.ilike.%${typedData.search}%,email.ilike.%${typedData.search}%`);
 
     const { data: users, error } = await query.order("created_at", { ascending: false });
     if (error) throw new Error(error.message);
@@ -121,26 +121,26 @@ const SetUserDisabledInput = z.object({
 });
 
 export const setUserDisabled = createServerFn({ method: "POST" })
-  .validator((data: unknown) => SetUserDisabledInput.parse(data))
-  .handler(async (ctx: any) => {
-    const data = ctx.data as z.infer<typeof SetUserDisabledInput>;
+  .inputValidator((data: unknown) => SetUserDisabledInput.parse(data))
+  .handler(async ({ data }: any) => {
+    const typedData = data as z.infer<typeof SetUserDisabledInput>;
     const admin = getSupabaseAdmin();
     const { error } = await admin
       .from("user_profiles")
       .update({ 
-        disabled: data.disabled,
-        disabled_at: data.disabled ? new Date().toISOString() : null,
-        disabled_reason: data.reason || null
+        disabled: typedData.disabled,
+        disabled_at: typedData.disabled ? new Date().toISOString() : null,
+        disabled_reason: typedData.reason || null
       })
-      .eq("id", data.userId);
+      .eq("id", typedData.userId);
 
     if (error) throw new Error(error.message);
 
     await admin.from("superadmin_audit_log").insert({
-      action: data.disabled ? "disable_user" : "enable_user",
+      action: typedData.disabled ? "disable_user" : "enable_user",
       target_type: "user",
-      target_id: data.userId,
-      metadata: { reason: data.reason }
+      target_id: typedData.userId,
+      metadata: { reason: typedData.reason }
     });
 
     return { success: true };
@@ -153,12 +153,12 @@ const ListSubscriptionsInput = z.object({
 });
 
 export const listSubscriptions = createServerFn({ method: "GET" })
-  .validator((data: unknown) => ListSubscriptionsInput.parse(data))
-  .handler(async (ctx: any) => {
-    const data = ctx.data as z.infer<typeof ListSubscriptionsInput>;
+  .inputValidator((data: unknown) => ListSubscriptionsInput.parse(data))
+  .handler(async ({ data }: any) => {
+    const typedData = data as z.infer<typeof ListSubscriptionsInput>;
     const admin = getSupabaseAdmin();
     let query = admin.from("subscriptions").select("*, firm:firm_profiles(name)");
-    if (data.status) query = query.eq("status", data.status);
+    if (typedData.status) query = query.eq("status", typedData.status);
 
     const { data: subs, error } = await query.order("created_at", { ascending: false });
     if (error) throw new Error(error.message);
@@ -204,16 +204,16 @@ const CreateCouponInput = z.object({
 });
 
 export const createCoupon = createServerFn({ method: "POST" })
-  .validator((data: unknown) => CreateCouponInput.parse(data))
-  .handler(async (ctx: any) => {
-    const data = ctx.data as z.infer<typeof CreateCouponInput>;
+  .inputValidator((data: unknown) => CreateCouponInput.parse(data))
+  .handler(async ({ data }: any) => {
+    const typedData = data as z.infer<typeof CreateCouponInput>;
     const admin = getSupabaseAdmin();
     const { error } = await admin.from("coupons").insert({
-      code: data.code.toUpperCase(),
-      discount_type: data.discount_type,
-      discount_value: data.discount_value,
-      max_redemptions: data.max_redemptions,
-      valid_until: data.valid_until
+      code: typedData.code.toUpperCase(),
+      discount_type: typedData.discount_type,
+      discount_value: typedData.discount_value,
+      max_redemptions: typedData.max_redemptions,
+      valid_until: typedData.valid_until
     });
 
     if (error) throw new Error(error.message);
@@ -221,7 +221,7 @@ export const createCoupon = createServerFn({ method: "POST" })
     await admin.from("superadmin_audit_log").insert({
       action: "create_coupon",
       target_type: "coupon",
-      target_id: data.code.toUpperCase()
+      target_id: typedData.code.toUpperCase()
     });
 
     return { success: true };
