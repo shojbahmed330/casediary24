@@ -235,17 +235,33 @@ export const createCoupon = createServerFn({ method: "POST" })
 
 // --- AUDIT ---
 
+const ListAuditInput = z
+  .object({
+    search: z.string().trim().optional(),
+    action: z.string().trim().optional(),
+    limit: z.number().int().min(1).max(500).default(100),
+  })
+  .default({ limit: 100 });
+
 export const listAuditLogs = createServerFn({ method: "GET" })
-  .handler(async () => {
+  .inputValidator((data: unknown) => ListAuditInput.parse(data ?? {}))
+  .handler(async ({ data }) => {
     const admin = getSupabaseAdmin();
-    const { data, error } = await admin
+    let query = admin
       .from("superadmin_audit_log")
       .select("*, admin:user_profiles(full_name)")
       .order("created_at", { ascending: false })
-      .limit(100);
+      .limit(data.limit);
 
+    if (data.action) query = query.eq("action", data.action);
+    if (data.search) {
+      const s = `%${data.search}%`;
+      query = query.or(`action.ilike.${s},target_type.ilike.${s},target_id.ilike.${s}`);
+    }
+
+    const { data: rows, error } = await query;
     if (error) throw new Error(error.message);
-    return data;
+    return rows;
   });
 
 // --- PAYMENTS ---
