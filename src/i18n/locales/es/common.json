@@ -3158,7 +3158,8 @@
       "quickInsights": "Datos rápidos",
       "healthyGrowth": "Crecimiento saludable",
       "pendingVerifications": "Verificaciones pendientes",
-      "trialConversion": "Conversión de pruebas"
+      "trialConversion": "Conversión de pruebas",
+      "monthLabel": "Mes {{n}}"
     },
     "firms": {
       "title": "Todos los despachos",

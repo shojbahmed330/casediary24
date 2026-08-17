@@ -3026,7 +3026,8 @@
       "quickInsights": "দ্রুত বিশ্লেষণ",
       "healthyGrowth": "স্বাস্থ্যকর গ্রোথ",
       "pendingVerifications": "অপেক্ষমাণ ভেরিফিকেশন",
-      "trialConversion": "ট্রায়াল কনভার্শন"
+      "trialConversion": "ট্রায়াল কনভার্শন",
+      "monthLabel": "মাস {{n}}"
     },
     "firms": {
       "title": "সব ফার্ম",

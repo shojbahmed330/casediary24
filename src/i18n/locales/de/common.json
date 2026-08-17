@@ -3158,7 +3158,8 @@
       "quickInsights": "Schnelle Einblicke",
       "healthyGrowth": "Gesundes Wachstum",
       "pendingVerifications": "Offene Prüfungen",
-      "trialConversion": "Testphasen-Konversion"
+      "trialConversion": "Testphasen-Konversion",
+      "monthLabel": "Monat {{n}}"
     },
     "firms": {
       "title": "Alle Kanzleien",

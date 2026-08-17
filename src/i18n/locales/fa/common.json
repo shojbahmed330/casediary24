@@ -3158,7 +3158,8 @@
       "quickInsights": "بینش سریع",
       "healthyGrowth": "رشد سالم",
       "pendingVerifications": "تأییدهای در انتظار",
-      "trialConversion": "تبدیل آزمایشی"
+      "trialConversion": "تبدیل آزمایشی",
+      "monthLabel": "ماه {{n}}"
     },
     "firms": {
       "title": "همه دفاتر",

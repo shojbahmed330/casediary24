@@ -3158,7 +3158,8 @@
       "quickInsights": "त्वरित जानकारी",
       "healthyGrowth": "स्वस्थ वृद्धि",
       "pendingVerifications": "लंबित सत्यापन",
-      "trialConversion": "ट्रायल कन्वर्ज़न"
+      "trialConversion": "ट्रायल कन्वर्ज़न",
+      "monthLabel": "माह {{n}}"
     },
     "firms": {
       "title": "सभी फर्म",

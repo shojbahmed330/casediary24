@@ -3010,7 +3010,8 @@
       "quickInsights": "Quick Insights",
       "healthyGrowth": "Healthy growth",
       "pendingVerifications": "Pending verifications",
-      "trialConversion": "Trial conversion"
+      "trialConversion": "Trial conversion",
+      "monthLabel": "Month {{n}}"
     },
     "firms": {
       "title": "All Firms",
