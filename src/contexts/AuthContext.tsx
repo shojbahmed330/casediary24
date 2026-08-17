@@ -105,13 +105,19 @@ type FetchProfileResult =
 
 async function fetchProfile(userId: string): Promise<FetchProfileResult> {
   if (!supabase) return { status: "error" };
-  const { data, error } = await supabase
-    .from("user_profiles")
-    .select(
-      "id, full_name, role, avatar_url, onboarding_completed, firm_id, permission_overrides, firm_profiles(name)",
-    )
-    .eq("id", userId)
-    .maybeSingle();
+  const BASE_COLS =
+    "id, full_name, role, avatar_url, onboarding_completed, firm_id, firm_profiles(name)";
+  const select = (cols: string) =>
+    supabase!.from("user_profiles").select(cols).eq("id", userId).maybeSingle();
+
+  // permission_overrides only exists after the Phase 3 migration is applied;
+  // fall back gracefully so the app keeps working before that.
+  let { data, error } = (await select(
+    `${BASE_COLS.replace(", firm_profiles(name)", "")}, permission_overrides, firm_profiles(name)`,
+  )) as { data: any; error: any };
+  if (error && (error as any).code === "42703") {
+    ({ data, error } = (await select(BASE_COLS)) as { data: any; error: any });
+  }
   if (error) {
     if ((error as any).code === "PGRST116") return { status: "missing" };
     return { status: "error" };
