@@ -104,3 +104,32 @@ export function useSACreateCoupon() {
     onSuccess: () => qc.invalidateQueries({ queryKey: ["sa-coupons"] }),
   });
 }
+
+export function useSAPayments(status: "pending" | "verified" | "rejected" | "all" = "pending") {
+  const { isSuperAdmin } = useSuperAdmin();
+  const fetch = useServerFn(listPendingPayments);
+  return useQuery({
+    queryKey: ["sa-payments", status],
+    enabled: isSuperAdmin,
+    queryFn: () => fetch({ data: { status } }),
+  });
+}
+
+export function useSAApprovePayment() {
+  const qc = useQueryClient();
+  const mutate = useServerFn(approvePayment);
+  return useMutation({
+    mutationFn: (paymentId: string) => mutate({ data: { paymentId } }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["sa-payments"] }),
+  });
+}
+
+export function useSASetPaymentStatus() {
+  const qc = useQueryClient();
+  const mutate = useServerFn(setPaymentStatus);
+  return useMutation({
+    mutationFn: (args: { paymentId: string; status: string; reason?: string }) => mutate({ data: args }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["sa-payments"] }),
+  });
+}
+
