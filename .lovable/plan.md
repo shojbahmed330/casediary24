@@ -1,27 +1,24 @@
-# SuperAdmin Panel Phase 1: Core Functionality
+# SuperAdmin Panel Phase 1: Core Functionality (Step 3: Advanced Management & Polish)
 
-This phase focuses on wiring the new SuperAdmin server functions to the UI and localizing the dashboard.
+Step 3 focuses on finishing the SuperAdmin management components, wiring revenue charts, and ensuring full mobile responsiveness across all administrative sub-pages.
 
 ## Technical Details
 
-### Backend: Server Functions (`src/lib/superadmin.functions.ts`)
-- Re-implemented with proper TanStack Start syntax.
-- Uses Supabase Service Role for cross-firm administrative operations.
-- Operations: Firm Management (list, suspend, activate), User Management (list, disable), Revenue Analytics (MRR/ARR), Coupon CRUD, and Audit Logs.
-
-### Localization (`src/i18n/locales/*/superadmin.json`)
-- Created `superadmin` namespace for all 6 supported languages.
-- Translated all UI strings for firms, users, subscriptions, coupons, and logs.
-
 ### UI Components (`src/components/superadmin/`)
-- `SuperAdminLayout`: Sidebar navigation and header branding.
-- `LoadingSpinner`: Standardized loading state for data fetching.
+- **Management Rows**: Create `FirmRow`, `UserRow`, and `SubscriptionRow` for consistent list rendering.
+- **Revenue Analytics**: Implement `RevenueChart` component using `revenueAnalytics` server function.
+- **Impersonation Banner**: Create a global banner for superadmins when impersonating a firm owner.
 
-### Auth & Routing
-- `SuperAdminGuard`: Protects `/superadmin/*` routes using `useSuperAdmin` hook.
-- Redirects non-admins back to the main dashboard.
+### Localization & UX
+- **Responsive Tables**: Ensure all superadmin lists use `ResponsiveTable` for mobile-first experience.
+- **Multi-language Support**: Complete `superadmin.json` translations for all 6 locales (hi, es, fa, de).
+- **Error Handling**: Add robust error boundaries and toast notifications for all admin actions.
+
+### Data Management
+- **React Query Integration**: Ensure consistent caching and invalidation across all admin management hooks.
+- **Audit Logs UI**: Enhance audit log table with filtering and detailed metadata viewing.
 
 ## Next Steps
-- Implement Step 5: Concrete management components (`FirmRow`, `UserRow`, etc.).
-- Wire `RevenueChart` to `revenueAnalytics` function.
-- Add SuperAdmin Impersonation Banner.
+- Implement `RevenueChart` for the overview dashboard.
+- Add "Impersonate" functionality to the firm management list.
+- Finalize localization for all administrative views.
