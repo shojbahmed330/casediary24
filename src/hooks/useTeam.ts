@@ -19,6 +19,7 @@ export type MemberRow = {
   active_cases?: number;
   pending_tasks?: number;
   upcoming_hearings?: number;
+  permission_overrides?: Record<string, boolean> | null;
 };
 
 export type Invitation = {
