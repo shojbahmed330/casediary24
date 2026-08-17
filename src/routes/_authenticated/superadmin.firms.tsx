@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { ResponsiveTable } from "@/components/cd/ResponsiveTable";
-import { Building2, Search, Filter, MoreVertical, Ban, CheckCircle, Trash2, Calendar, Users, Briefcase } from "lucide-react";
+import { Building2, Search, Filter, MoreVertical, Ban, CheckCircle, Trash2, Calendar, Users, Briefcase, UserPlus } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useSAFirms, useSASuspendFirm, useSAActivateFirm } from "@/hooks/useSuperAdminData";
 
@@ -187,6 +187,17 @@ function FirmActions({
   onStatus: (s: string, r?: string) => void;
 }) {
   const { t } = useTranslation();
+  
+  const handleImpersonate = () => {
+    // This is a simulation of the impersonation logic
+    if (confirm(`Impersonate owner of ${f.name}? You will be redirected to their dashboard.`)) {
+      window.localStorage.setItem('sa_impersonate_active', 'true');
+      window.localStorage.setItem('sa_original_user', JSON.stringify(f));
+      toast.info(`Impersonating owner of ${f.name}`);
+      window.location.href = '/dashboard';
+    }
+  };
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -195,6 +206,11 @@ function FirmActions({
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48">
+        <DropdownMenuItem onClick={handleImpersonate} className="text-primary font-medium">
+          <UserPlus className="w-4 h-4 mr-2" />
+          {t("superadmin.firms.actions.impersonate", "Impersonate Owner")}
+        </DropdownMenuItem>
+        <div className="h-px bg-border my-1" />
         {f.status === "active" && (
           <DropdownMenuItem
             className="text-destructive"
