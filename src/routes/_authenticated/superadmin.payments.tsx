@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -9,6 +8,7 @@ import { Button } from "@/components/cd/Button";
 import { Input } from "@/components/cd/Input";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { formatLocaleCurrency } from "@/utils/formatLocale";
+import { useSAPayments, useSAApprovePayment, useSASetPaymentStatus } from "@/hooks/useSuperAdminData";
 
 export const Route = createFileRoute("/_authenticated/superadmin/payments")({
   component: PaymentsQueue,
@@ -38,41 +38,40 @@ function statusBadge(s: string) {
 
 function PaymentsQueue() {
   const { t } = useTranslation();
-  const qc = useQueryClient();
   const [status, setStatus] = useState<"pending" | "verified" | "rejected" | "all">("pending");
   const [rejectFor, setRejectFor] = useState<Row | null>(null);
   const [rejectReason, setRejectReason] = useState("");
   const [receiptSignedUrl, setReceiptSignedUrl] = useState<string | null>(null);
   const [receiptOpen, setReceiptOpen] = useState(false);
 
-  const { data, isLoading } = useQuery({
-    queryKey: ["sa-payments", status],
-    queryFn: async () => {
-      const { data, error } = await supabase.rpc("sa_list_pending_payments", { p_status: status });
-      if (error) throw error;
-      return (data ?? []) as Row[];
-    },
-  });
+  const { data, isLoading } = useSAPayments(status);
+  const approve = useSAApprovePayment();
+  const reject = useSASetPaymentStatus();
 
-  const approve = useMutation({
-    mutationFn: async (id: string) => {
-      const { error } = await supabase.rpc("sa_approve_payment", { p_payment_id: id });
-      if (error) throw error;
-    },
-    onSuccess: () => { toast.success(t("superadmin.payments.approved", "Approved & subscription activated")); qc.invalidateQueries({ queryKey: ["sa-payments"] }); },
-    onError: (e: Error) => toast.error(e.message),
-  });
+  const handleApprove = async (id: string) => {
+    try {
+      await approve.mutateAsync(id);
+      toast.success(t("superadmin.payments.approved", "Approved & subscription activated"));
+    } catch (e: any) {
+      toast.error(e.message);
+    }
+  };
 
-  const reject = useMutation({
-    mutationFn: async ({ id, reason }: { id: string; reason: string }) => {
-      const { error } = await supabase.rpc("sa_set_payment_status", {
-        p_payment_id: id, p_status: "rejected", p_reason: reason,
+  const handleReject = async () => {
+    if (!rejectFor) return;
+    try {
+      await reject.mutateAsync({ 
+        paymentId: rejectFor.id, 
+        status: "rejected", 
+        reason: rejectReason.trim() 
       });
-      if (error) throw error;
-    },
-    onSuccess: () => { toast.success(t("superadmin.payments.rejected", "Rejected")); qc.invalidateQueries({ queryKey: ["sa-payments"] }); setRejectFor(null); setRejectReason(""); },
-    onError: (e: Error) => toast.error(e.message),
-  });
+      toast.success(t("superadmin.payments.rejected", "Rejected"));
+      setRejectFor(null);
+      setRejectReason("");
+    } catch (e: any) {
+      toast.error(e.message);
+    }
+  };
 
   const openReceipt = async (path: string) => {
     const { data, error } = await supabase.storage.from("payment-receipts").createSignedUrl(path, 3600);
@@ -83,7 +82,7 @@ function PaymentsQueue() {
 
   const counts = useMemo(() => {
     const c = { pending: 0, verified: 0, rejected: 0 };
-    (data ?? []).forEach((r) => { if (r.status in c) (c as any)[r.status]++; });
+    (data ?? []).forEach((r: any) => { if (r.status in c) (c as any)[r.status]++; });
     return c;
   }, [data]);
 
@@ -116,7 +115,7 @@ function PaymentsQueue() {
         </div>
       ) : (
         <ul className="space-y-3">
-          {data.map((r) => (
+          {data.map((r: any) => (
             <li key={r.id} className="rounded-xl border border-border bg-card p-4 space-y-3">
               <div className="flex items-start justify-between gap-2 flex-wrap">
                 <div className="min-w-0">
@@ -183,7 +182,7 @@ function PaymentsQueue() {
                     <Button
                       variant="primary"
                       loading={approve.isPending}
-                      onClick={() => approve.mutate(r.id)}
+                      onClick={() => handleApprove(r.id)}
                     >
                       <CheckCircle2 className="h-4 w-4 mr-1" /> {t("superadmin.payments.approve", "Approve & activate")}
                     </Button>
@@ -222,7 +221,7 @@ function PaymentsQueue() {
               variant="primary"
               disabled={!rejectReason.trim()}
               loading={reject.isPending}
-              onClick={() => rejectFor && reject.mutate({ id: rejectFor.id, reason: rejectReason.trim() })}
+              onClick={handleReject}
             >
               {t("superadmin.payments.confirmReject", "Confirm reject")}
             </Button>
