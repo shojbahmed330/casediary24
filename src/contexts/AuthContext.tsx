@@ -12,6 +12,9 @@ import i18n from "@/i18n";
 
 export type UserRole = "owner" | "senior_lawyer" | "junior_lawyer" | "clerk" | "intern";
 
+/** Explicit per-member permission grants/revocations (RBAC overrides). */
+export type PermissionOverrideMap = Record<string, boolean>;
+
 export interface AuthUser {
   id: string;
   email: string;
@@ -21,6 +24,7 @@ export interface AuthUser {
   firm_name: string | null;
   avatar_url: string | null;
   onboarding_completed: boolean;
+  permission_overrides?: PermissionOverrideMap | null;
 }
 
 export interface RegisterPayload {
@@ -83,6 +87,7 @@ function userFromSession(s: Session): AuthUser {
     firm_name: null,
     avatar_url: null,
     onboarding_completed: true,
+    permission_overrides: null,
   };
 }
 
@@ -103,7 +108,7 @@ async function fetchProfile(userId: string): Promise<FetchProfileResult> {
   const { data, error } = await supabase
     .from("user_profiles")
     .select(
-      "id, full_name, role, avatar_url, onboarding_completed, firm_id, firm_profiles(name)",
+      "id, full_name, role, avatar_url, onboarding_completed, firm_id, permission_overrides, firm_profiles(name)",
     )
     .eq("id", userId)
     .maybeSingle();
@@ -124,6 +129,8 @@ async function fetchProfile(userId: string): Promise<FetchProfileResult> {
       firm_name: (data as any).firm_profiles?.name ?? null,
       avatar_url: data.avatar_url,
       onboarding_completed: !!data.onboarding_completed,
+      permission_overrides:
+        ((data as any).permission_overrides as PermissionOverrideMap | null) ?? null,
     },
   };
 }
