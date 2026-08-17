@@ -15,6 +15,8 @@ import appCss from "../styles.css?url";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { Toaster } from "@/components/ui/sonner";
 import { ErrorBoundary } from "@/components/error/ErrorBoundary";
+import { ImpersonationBanner } from "@/components/superadmin/ImpersonationBanner";
+import { TrialBanner } from "@/components/billing/TrialBanner";
 import { registerProductionSW } from "@/utils/registerSW";
 import "@/i18n";
 
@@ -200,7 +202,13 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <ErrorBoundary>
-          <Outlet />
+          <div className="min-h-screen flex flex-col">
+            <ImpersonationBanner />
+            <TrialBanner />
+            <div className="flex-1 flex flex-col">
+              <Outlet />
+            </div>
+          </div>
         </ErrorBoundary>
         <Toaster position="top-center" richColors />
       </AuthProvider>
