@@ -16,7 +16,7 @@ export function ImpersonationBanner() {
   const handleStopImpersonation = () => {
     window.localStorage.removeItem('sa_impersonate_active');
     window.localStorage.removeItem('sa_original_user');
-    toast.success("Stopped impersonation. Returning to SuperAdmin.");
+    toast.success(t("superadmin.impersonation.stopped"));
     window.location.href = '/superadmin/firms';
   };
 
