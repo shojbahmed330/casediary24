@@ -160,12 +160,13 @@ export function DocumentUploadSheet({
                 className={`w-full rounded-xl border border-border bg-card p-3 text-sm transition-opacity ${isProcessing ? "opacity-50" : ""}`} />
               {isProcessing && (
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <LoadingSpinner size="sm" />
+                  <div className="h-5 w-5 border-2 border-primary border-t-transparent rounded-full animate-spin" />
                 </div>
               )}
             </div>
             <VoiceToText onTranscript={(txt) => setTextContent(txt)} className="mt-2" />
           </div>
+
 
 
           <label className="flex items-center justify-between bg-card border border-border rounded-xl px-3 py-2.5">
