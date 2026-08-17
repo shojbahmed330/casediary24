@@ -89,11 +89,11 @@ function SubscriptionsPage() {
               </div>
               <div className="grid grid-cols-2 gap-2 text-[11px]">
                 <div className="flex flex-col gap-1 p-2 rounded-lg bg-secondary/30">
-                  <span className="text-text-secondary uppercase tracking-wider font-bold text-[9px]">Plan</span>
+                  <span className="text-text-secondary uppercase tracking-wider font-bold text-[9px]">{t("superadmin.subscriptions.plan")}</span>
                   <span className="font-medium uppercase">{s.plan_id} ({s.interval})</span>
                 </div>
                 <div className="flex flex-col gap-1 p-2 rounded-lg bg-secondary/30">
-                  <span className="text-text-secondary uppercase tracking-wider font-bold text-[9px]">Expires</span>
+                  <span className="text-text-secondary uppercase tracking-wider font-bold text-[9px]">{t("superadmin.subscriptions.expiry")}</span>
                   <span className="font-medium">{s.current_period_end ? new Date(s.current_period_end).toLocaleDateString() : '—'}</span>
                 </div>
               </div>

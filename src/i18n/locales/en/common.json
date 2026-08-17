@@ -3003,7 +3003,15 @@
       "totalRevenue": "Total Revenue",
       "payingFirms": "Paying Firms",
       "churn": "Churn",
-      "suspended": "suspended"
+      "suspended": "suspended",
+      "revenueTrend": "Revenue Overview",
+      "monthlyAvg": "Monthly Average",
+      "growth": "Growth Rate",
+      "quickInsights": "Quick Insights",
+      "healthyGrowth": "Healthy growth",
+      "pendingVerifications": "Pending verifications",
+      "trialConversion": "Trial conversion",
+      "monthLabel": "Month {{n}}"
     },
     "firms": {
       "title": "All Firms",
@@ -3029,7 +3037,8 @@
       "confirmHardDelete": "PERMANENTLY delete this firm and ALL its data? This cannot be undone.",
       "suspendReason": "Reason for suspension",
       "empty": "No firms found",
-      "loading": "Loading firms..."
+      "loading": "Loading firms...",
+      "impersonate": "Impersonate Owner"
     },
     "users": {
       "title": "All Users",
@@ -3092,7 +3101,12 @@
       "deactivate": "Deactivate",
       "activate": "Activate",
       "empty": "No coupons yet",
-      "confirmDelete": "Delete this coupon?"
+      "confirmDelete": "Delete this coupon?",
+      "add": "Create Coupon",
+      "expires": "Expires",
+      "noExpiry": "No expiry",
+      "uses": "Uses",
+      "inactive": "Inactive"
     },
     "audit": {
       "title": "Audit Log",
@@ -3102,7 +3116,12 @@
       "action": "Action",
       "target": "Target",
       "details": "Details",
-      "empty": "No audit entries"
+      "empty": "No audit entries",
+      "search": "Search action or target...",
+      "filterAction": "Action",
+      "allActions": "All actions",
+      "loading": "Loading audit log...",
+      "refresh": "Refresh"
     },
     "payments": {
       "title": "Payment Methods",
@@ -3148,7 +3167,20 @@
       "yes": "Yes",
       "no": "No"
     },
-    "desc": "Platform control panel"
+    "desc": "Platform control panel",
+    "subscriptions": {
+      "title": "Subscriptions",
+      "firm": "Firm",
+      "plan": "Plan",
+      "status": "Status",
+      "expiry": "Expiry",
+      "empty": "No subscriptions found"
+    },
+    "impersonation": {
+      "active": "Impersonation Active",
+      "stop": "Stop & Return",
+      "stopped": "Stopped impersonation."
+    }
   },
   "errors": {
     "notFoundTitle": "Page not found",

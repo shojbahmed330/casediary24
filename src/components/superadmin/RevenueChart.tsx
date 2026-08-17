@@ -35,7 +35,7 @@ export function RevenueChart({ data }: RevenueChartProps) {
             style={{ height: `${val}%` }}
           >
             <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 hidden group-hover:block bg-popover text-popover-foreground text-[8px] px-1 py-0.5 rounded border border-border whitespace-nowrap z-10">
-              Month {i + 1}
+              {t("superadmin.overview.monthLabel", { defaultValue: "Month {{n}}", n: i + 1 })}
             </div>
           </div>
         ))}

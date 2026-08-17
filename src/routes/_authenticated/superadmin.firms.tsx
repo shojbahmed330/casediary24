@@ -208,7 +208,7 @@ function FirmActions({
       <DropdownMenuContent align="end" className="w-48">
         <DropdownMenuItem onClick={handleImpersonate} className="text-primary font-medium">
           <UserPlus className="w-4 h-4 mr-2" />
-          {t("superadmin.firms.actions.impersonate", "Impersonate Owner")}
+          {t("superadmin.firms.impersonate", "Impersonate Owner")}
         </DropdownMenuItem>
         <div className="h-px bg-border my-1" />
         {f.status === "active" && (
