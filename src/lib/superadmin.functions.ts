@@ -9,8 +9,14 @@ function getSupabaseAdmin() {
   if (!serviceKey) throw new Error("CASEDIARY_SUPABASE_SERVICE_ROLE_KEY is not set");
   return createClient(SUPABASE_URL, serviceKey, {
     auth: { persistSession: false, autoRefreshToken: false },
+    global: {
+      headers: {
+        'x-my-custom-header': 'superadmin',
+      }
+    }
   });
 }
+
 
 // --- FIRMS ---
 
