@@ -55,15 +55,15 @@ export function useTeamMembers(params: { filter?: MemberFilter; search?: string 
       // base list — permission_overrides only exists after the Phase 3
       // migration, so retry without it when the column is missing.
       const BASE = "id, full_name, role, avatar_url, phone, is_active, firm_id, updated_at, created_at";
-      let { data, error } = await supabase
+      let { data, error } = (await supabase
         .from("user_profiles")
         .select(`${BASE}, permission_overrides`)
-        .eq("firm_id", firmId!);
+        .eq("firm_id", firmId!)) as { data: any[] | null; error: any };
       if (error && (error as any).code === "42703") {
-        ({ data, error } = await supabase
+        ({ data, error } = (await supabase
           .from("user_profiles")
           .select(BASE)
-          .eq("firm_id", firmId!));
+          .eq("firm_id", firmId!)) as { data: any[] | null; error: any });
       }
       if (error) throw error;
 
