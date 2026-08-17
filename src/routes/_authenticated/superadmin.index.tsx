@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { Building2, Users, CreditCard, Banknote, TrendingUp, AlertCircle } from "lucide-react";
+import { Building2, Users, CreditCard, Banknote, TrendingUp, AlertCircle, BarChart3 } from "lucide-react";
 import { useSARevenue, useSAFirms, useSAUsers, useSASubs } from "@/hooks/useSuperAdminData";
+import { RevenueChart } from "@/components/superadmin/RevenueChart";
 
 export const Route = createFileRoute("/_authenticated/superadmin/")({ component: OverviewPage });
 
@@ -54,6 +55,32 @@ function OverviewPage() {
         <Stat icon={TrendingUp} label="ARR" value={fmtBDT(analytics?.arr)} />
         <Stat icon={Users} label={t("superadmin.overview.payingFirms")} value={String(analytics?.active_subscriptions ?? 0)} />
         <Stat icon={AlertCircle} label={t("superadmin.overview.churn")} value="0%" />
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-6">
+        <RevenueChart data={analytics} />
+        <div className="p-4 rounded-xl border border-border bg-card shadow-sm">
+          <div className="flex items-center gap-2 mb-4">
+            <BarChart3 className="w-5 h-5 text-primary" />
+            <h3 className="font-bold text-sm uppercase tracking-wider text-text-secondary">
+              {t("superadmin.overview.quickInsights", "Quick Insights")}
+            </h3>
+          </div>
+          <div className="space-y-3">
+            <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-between">
+              <span className="text-xs text-emerald-800 font-medium">{t("superadmin.overview.healthyGrowth", "Healthy Growth")}</span>
+              <span className="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-bold">+12%</span>
+            </div>
+            <div className="p-3 rounded-lg bg-amber-50 border border-amber-100 flex items-center justify-between">
+              <span className="text-xs text-amber-800 font-medium">{t("superadmin.overview.pendingVerifications", "Pending Verifications")}</span>
+              <span className="text-[10px] bg-amber-600 text-white px-1.5 py-0.5 rounded font-bold">5</span>
+            </div>
+            <div className="p-3 rounded-lg bg-secondary/40 border border-border flex items-center justify-between">
+              <span className="text-xs text-text-secondary font-medium">{t("superadmin.overview.trialConversion", "Trial Conversion")}</span>
+              <span className="text-[10px] bg-primary text-white px-1.5 py-0.5 rounded font-bold">24%</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
