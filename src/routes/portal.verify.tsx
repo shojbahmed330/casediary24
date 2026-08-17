@@ -1,17 +1,24 @@
 import { useEffect, useRef, useState } from "react";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, Loader2, Lock, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useGenerateOTP, useVerifyOTP } from "@/portal/hooks/usePortal";
 
 export const Route = createFileRoute("/portal/verify")({
+  validateSearch: (s: Record<string, unknown>) => ({
+    phone: (s.phone as string) || "",
+    redirect: (s.redirect as string) || "/portal/dashboard",
+  }),
   component: PortalVerify,
 });
+
 
 function PortalVerify() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const search = useSearch({ from: "/portal/verify" });
+
   const [digits, setDigits] = useState<string[]>(Array(6).fill(""));
   const [shake, setShake] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(10 * 60);
@@ -24,7 +31,7 @@ function PortalVerify() {
   const phone = typeof window !== "undefined" ? sessionStorage.getItem("portal_otp_phone") ?? "" : "";
 
   useEffect(() => {
-    if (!phone) navigate({ to: "/portal/login" });
+    if (!phone) navigate({ to: "/portal/login", search: { phone: search.phone, redirect: search.redirect } });
     refs.current[0]?.focus();
   }, [phone, navigate]);
 
@@ -73,7 +80,7 @@ function PortalVerify() {
     try {
       const res = await verify.mutateAsync({ phone, otp: code, device: navigator.userAgent });
       if (res.success) {
-        navigate({ to: "/portal/dashboard" });
+        navigate({ to: search.redirect as any });
         return;
       }
       if (res.error === "too_many_attempts") {
@@ -111,7 +118,7 @@ function PortalVerify() {
         <Lock className="h-16 w-16 text-red-500" />
         <h2 className="mt-4 text-lg font-semibold">{t("portal.otp.blocked")}</h2>
         <p className="mt-2 text-sm text-slate-600">{t("portal.otp.blockedDesc")}</p>
-        <Link to="/portal/login" className="mt-6 text-sm text-[#1B3A6B] underline">{t("common.back")}</Link>
+        <Link to="/portal/login" search={{ phone: search.phone, redirect: search.redirect }} className="mt-6 text-sm text-[#1B3A6B] underline">{t("common.back")}</Link>
       </div>
     );
   }
@@ -120,7 +127,7 @@ function PortalVerify() {
     <div className="flex min-h-screen flex-col bg-slate-50">
       <div className="bg-gradient-to-b from-[#1B3A6B] to-[#0F2447] px-6 pb-8 pt-12 text-white">
         <div className="flex items-center gap-3">
-          <Link to="/portal/login" aria-label={t("common.back")} className="-ml-2 p-2"><ArrowLeft className="h-5 w-5" /></Link>
+          <Link to="/portal/login" search={{ phone: search.phone, redirect: search.redirect }} aria-label={t("common.back")} className="-ml-2 p-2"><ArrowLeft className="h-5 w-5" /></Link>
           <h1 className="text-lg font-bold">{t("portal.otp.title")}</h1>
         </div>
       </div>

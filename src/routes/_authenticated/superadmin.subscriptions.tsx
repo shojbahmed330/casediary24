@@ -7,6 +7,10 @@ import { toast } from "sonner";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/cd/Input";
 import { Button } from "@/components/cd/Button";
+import { ResponsiveTable } from "@/components/cd/ResponsiveTable";
+import { Search, Filter, ShieldCheck, Clock, Calendar, MoreVertical, CreditCard, Gift } from "lucide-react";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+
 
 export const Route = createFileRoute("/_authenticated/superadmin/subscriptions")({ component: SubsPage });
 
@@ -49,98 +53,173 @@ function SubsPage() {
   });
 
   return (
-    <div className="space-y-4">
-      <h1 className="text-xl font-bold">{t("superadmin.subs.title")}</h1>
-      <div className="flex gap-2">
-        <select value={filter} onChange={(e) => setFilter(e.target.value)} className="h-11 px-3 rounded-md border border-border bg-background">
-          <option value="">{t("superadmin.subs.all")}</option>
-          <option value="active">{t("superadmin.subs.active")}</option>
-          <option value="trial">{t("superadmin.subs.trial")}</option>
-          <option value="expired">{t("superadmin.subs.expired")}</option>
-        </select>
-      </div>
-      {isLoading ? <p className="text-sm text-text-secondary">Loading...</p>
-        : !data || data.length === 0 ? <p className="text-sm text-text-secondary">{t("superadmin.subs.empty")}</p>
-        : (
-        <>
-        {/* Desktop / tablet: table */}
-        <div className="hidden md:block overflow-x-auto rounded-lg border border-border">
-          <table className="min-w-full text-sm">
-            <thead className="bg-secondary/50 text-text-secondary text-xs">
-              <tr>
-                <th className="text-left p-2">{t("superadmin.subs.firm")}</th>
-                <th className="text-left p-2">{t("superadmin.subs.plan")}</th>
-                <th className="text-left p-2">{t("superadmin.subs.status")}</th>
-                <th className="text-left p-2">{t("superadmin.subs.trialEnd")}</th>
-                <th className="text-left p-2">{t("superadmin.subs.periodEnd")}</th>
-                <th className="text-left p-2">{t("superadmin.subs.actions")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.map((s) => (
-                <tr key={s.id} className="border-t border-border">
-                  <td className="p-2 font-medium">{s.firm_profiles?.name ?? s.firm_id.slice(0, 8)}</td>
-                  <td className="p-2">{s.plan ?? "—"}</td>
-                  <td className="p-2"><span className="text-[11px] px-2 py-0.5 rounded-full bg-secondary">{s.status}</span></td>
-                  <td className="p-2 text-xs">{s.trial_end ? new Date(s.trial_end).toLocaleDateString() : "—"}</td>
-                  <td className="p-2 text-xs">{s.current_period_end ? new Date(s.current_period_end).toLocaleDateString() : "—"}</td>
-                  <td className="p-2">
-                    <div className="flex flex-wrap gap-1.5">
-                      <button
-                        className="text-xs min-h-9 px-2.5 py-1 rounded-md bg-secondary hover:bg-secondary/70"
-                        onClick={() => {
-                          setAssignFor(s);
-                          setAssignPlan(s.plan ?? "basic");
-                          setAssignMonths("1");
-                        }}
-                      >{t("superadmin.subs.assignPlan")}</button>
-                      <button
-                        className="text-xs min-h-9 px-2.5 py-1 rounded-md bg-primary text-white hover:bg-primary/90"
-                        onClick={() => { setExtendFor(s); setExtendDays("14"); }}
-                      >{t("superadmin.subs.extendTrial")}</button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+    <div className="space-y-4 pb-20">
+      <div className="flex items-center justify-between">
+        <h1 className="text-xl font-bold">{t("superadmin.subs.title")}</h1>
+        <div className="flex items-center gap-2">
+          <div className="relative hidden sm:block">
+            <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary" />
+            <select
+              value={filter}
+              onChange={(e) => setFilter(e.target.value)}
+              className="h-10 pl-9 pr-8 rounded-xl border border-border bg-card text-sm font-medium appearance-none focus:ring-2 focus:ring-primary/20 outline-none transition-all shadow-sm"
+            >
+              <option value="">{t("superadmin.subs.all")}</option>
+              <option value="active">{t("superadmin.subs.active")}</option>
+              <option value="trial">{t("superadmin.subs.trial")}</option>
+              <option value="expired">{t("superadmin.subs.expired")}</option>
+            </select>
+          </div>
         </div>
-        {/* Mobile: stacked cards */}
-        <div className="md:hidden space-y-2">
-          {data.map((s) => (
-            <div key={s.id} className="rounded-xl border border-border bg-card p-3 space-y-2">
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <p className="font-medium truncate">{s.firm_profiles?.name ?? s.firm_id.slice(0, 8)}</p>
-                  <p className="text-xs text-text-secondary">{s.plan ?? "—"}</p>
-                </div>
-                <span className="text-[11px] shrink-0 px-2 py-0.5 rounded-full bg-secondary">{s.status}</span>
-              </div>
-              <div className="grid grid-cols-2 gap-2 text-[11px] text-text-secondary">
-                <div>
-                  <span className="block text-[10px] uppercase opacity-70">{t("superadmin.subs.trialEnd")}</span>
-                  {s.trial_end ? new Date(s.trial_end).toLocaleDateString() : "—"}
-                </div>
-                <div>
-                  <span className="block text-[10px] uppercase opacity-70">{t("superadmin.subs.periodEnd")}</span>
-                  {s.current_period_end ? new Date(s.current_period_end).toLocaleDateString() : "—"}
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-2 pt-1">
-                <button
-                  className="flex-1 text-xs min-h-11 px-3 rounded-lg bg-secondary hover:bg-secondary/70"
-                  onClick={() => { setAssignFor(s); setAssignPlan(s.plan ?? "basic"); setAssignMonths("1"); }}
-                >{t("superadmin.subs.assignPlan")}</button>
-                <button
-                  className="flex-1 text-xs min-h-11 px-3 rounded-lg bg-primary text-white hover:bg-primary/90"
-                  onClick={() => { setExtendFor(s); setExtendDays("14"); }}
-                >{t("superadmin.subs.extendTrial")}</button>
-              </div>
-            </div>
+      </div>
+
+      {/* Mobile Filter */}
+      <div className="sm:hidden overflow-x-auto pb-2 -mx-1 flex gap-2">
+        {["", "active", "trial", "expired"].map((f) => (
+          <button
+            key={f}
+            onClick={() => setFilter(f)}
+            className={`whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all border ${
+              filter === f ? "bg-primary text-white border-primary" : "bg-card text-text-secondary border-border"
+            }`}
+          >
+            {f === "" ? t("superadmin.subs.all") : t(`superadmin.subs.${f}`)}
+          </button>
+        ))}
+      </div>
+
+      {isLoading ? (
+        <div className="space-y-3">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="h-24 rounded-xl bg-muted animate-pulse" />
           ))}
         </div>
-        </>
+      ) : (
+        <ResponsiveTable
+          keyExtractor={(s) => s.id}
+          data={data ?? []}
+          emptyMessage={t("superadmin.subs.empty")}
+          columns={[
+            {
+              header: t("superadmin.subs.firm"),
+              accessor: (s) => (
+                <div className="flex items-center gap-3">
+                  <div className="h-9 w-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold">
+                    {(s.firm_profiles?.name ?? "F").charAt(0)}
+                  </div>
+                  <div>
+                    <div className="font-semibold text-foreground">{s.firm_profiles?.name ?? s.firm_id.slice(0, 8)}</div>
+                    <div className="text-[10px] text-text-secondary font-mono">{s.firm_id.slice(0, 8)}...</div>
+                  </div>
+                </div>
+              ),
+            },
+            {
+              header: t("superadmin.subs.plan"),
+              accessor: (s) => (
+                <div className="flex items-center gap-1.5 font-medium text-primary uppercase text-[11px] tracking-wider">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  {s.plan ?? "—"}
+                </div>
+              ),
+            },
+            {
+              header: t("superadmin.subs.status"),
+              accessor: (s) => <StatusBadge status={s.status} />,
+            },
+            {
+              header: t("superadmin.subs.trialEnd"),
+              accessor: (s) => (
+                <div className="flex items-center gap-1.5 text-text-secondary">
+                  <Clock className="w-3.5 h-3.5" />
+                  <span className="text-xs">{s.trial_end ? new Date(s.trial_end).toLocaleDateString() : "—"}</span>
+                </div>
+              ),
+            },
+            {
+              header: t("superadmin.subs.periodEnd"),
+              accessor: (s) => (
+                <div className="flex items-center gap-1.5 text-text-secondary">
+                  <Calendar className="w-3.5 h-3.5" />
+                  <span className="text-xs">{s.current_period_end ? new Date(s.current_period_end).toLocaleDateString() : "—"}</span>
+                </div>
+              ),
+            },
+            {
+              header: "",
+              className: "text-right",
+              accessor: (s) => (
+                <SubscriptionActions
+                  sub={s}
+                  onAssign={() => {
+                    setAssignFor(s);
+                    setAssignPlan(s.plan ?? "basic");
+                    setAssignMonths("1");
+                  }}
+                  onExtend={() => {
+                    setExtendFor(s);
+                    setExtendDays("14");
+                  }}
+                />
+              ),
+            },
+          ]}
+          renderMobileCard={(s) => (
+            <div className="p-4 space-y-4">
+              <div className="flex items-start justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="h-10 w-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-lg">
+                    {(s.firm_profiles?.name ?? "F").charAt(0)}
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-foreground leading-none">{s.firm_profiles?.name ?? s.firm_id.slice(0, 8)}</h3>
+                    <div className="flex items-center gap-2 mt-1.5">
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-primary bg-primary/5 px-2 py-0.5 rounded">
+                        {s.plan ?? "No Plan"}
+                      </span>
+                      <StatusBadge status={s.status} />
+                    </div>
+                  </div>
+                </div>
+                <SubscriptionActions
+                  sub={s}
+                  onAssign={() => {
+                    setAssignFor(s);
+                    setAssignPlan(s.plan ?? "basic");
+                    setAssignMonths("1");
+                  }}
+                  onExtend={() => {
+                    setExtendFor(s);
+                    setExtendDays("14");
+                  }}
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 pt-1">
+                <div className="space-y-1">
+                  <span className="block text-[9px] font-bold uppercase tracking-wider text-text-secondary">
+                    {t("superadmin.subs.trialEnd")}
+                  </span>
+                  <div className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+                    <Clock className="w-3 h-3 text-text-secondary" />
+                    {s.trial_end ? new Date(s.trial_end).toLocaleDateString() : "—"}
+                  </div>
+                </div>
+                <div className="space-y-1">
+                  <span className="block text-[9px] font-bold uppercase tracking-wider text-text-secondary">
+                    {t("superadmin.subs.periodEnd")}
+                  </span>
+                  <div className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+                    <Calendar className="w-3 h-3 text-text-secondary" />
+                    {s.current_period_end ? new Date(s.current_period_end).toLocaleDateString() : "—"}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        />
       )}
+
       <Dialog open={!!assignFor} onOpenChange={(o) => !o && setAssignFor(null)}>
         <DialogContent>
           <DialogHeader>
@@ -185,5 +264,49 @@ function SubsPage() {
         </DialogContent>
       </Dialog>
     </div>
+  );
+}
+
+function StatusBadge({ status }: { status: string }) {
+  const cls =
+    status === "active"
+      ? "bg-emerald-100 text-emerald-800"
+      : status === "trialing" || status === "trial"
+        ? "bg-blue-100 text-blue-800"
+        : status === "past_due"
+          ? "bg-amber-100 text-amber-800"
+          : "bg-rose-100 text-rose-800";
+
+  return <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${cls}`}>{status}</span>;
+}
+
+function SubscriptionActions({
+  sub,
+  onAssign,
+  onExtend,
+}: {
+  sub: Sub;
+  onAssign: () => void;
+  onExtend: () => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button className="h-10 w-10 inline-flex items-center justify-center rounded-full hover:bg-secondary transition-colors active:scale-95">
+          <MoreVertical className="w-4 h-4" />
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-56">
+        <DropdownMenuItem onClick={onAssign}>
+          <CreditCard className="w-4 h-4 mr-2 text-primary" />
+          {t("superadmin.subs.assignPlan")}
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={onExtend}>
+          <Gift className="w-4 h-4 mr-2 text-emerald-500" />
+          {t("superadmin.subs.extendTrial")}
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }

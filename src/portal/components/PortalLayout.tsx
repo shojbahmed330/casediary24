@@ -59,7 +59,7 @@ export function PortalLayout({ children, title }: { children: ReactNode; title?:
                 onClick={() => {
                   logout();
                   setOpen(false);
-                  navigate({ to: "/portal/login" });
+                  navigate({ to: "/portal/login", search: { phone: "", redirect: "/portal/dashboard" } });
                 }}
               >
                 {t("portal.profile.logout")}
@@ -73,8 +73,9 @@ export function PortalLayout({ children, title }: { children: ReactNode; title?:
 
       <nav
         className="fixed inset-x-0 bottom-0 z-30 flex items-stretch border-t border-slate-200 bg-white"
-        style={{ height: "64px", paddingBottom: "env(safe-area-inset-bottom)" }}
+        style={{ height: "calc(64px + env(safe-area-inset-bottom))", paddingBottom: "env(safe-area-inset-bottom)" }}
       >
+
         {NAV.map((n) => {
           const active = location.pathname === n.to || location.pathname.startsWith(n.to + "/");
           const Icon = n.icon;

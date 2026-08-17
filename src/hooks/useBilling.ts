@@ -796,3 +796,19 @@ export function useSignedReceiptUrl() {
     return data?.signedUrl ?? null;
   };
 }
+
+export function useCaseAgreedFee(caseId: string | undefined) {
+  return useQuery({
+    queryKey: ["case-agreed-fee", caseId],
+    enabled: !!caseId,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("cases")
+        .select("agreed_fee, paid_amount")
+        .eq("id", caseId!)
+        .maybeSingle();
+      if (error) throw error;
+      return data as { agreed_fee: number | null; paid_amount: number | null } | null;
+    },
+  });
+}

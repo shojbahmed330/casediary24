@@ -4,6 +4,10 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { supabase } from "@/lib/supabase";
 import { toast } from "sonner";
+import { ResponsiveTable } from "@/components/cd/ResponsiveTable";
+import { Building2, Search, Filter, MoreVertical, Ban, CheckCircle, Trash2, RefreshCw, Briefcase, Users, Star, Calendar } from "lucide-react";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+
 
 export const Route = createFileRoute("/_authenticated/superadmin/firms")({ component: FirmsPage });
 
@@ -61,97 +65,245 @@ function FirmsPage() {
   });
 
   return (
-    <div className="space-y-4">
-      <header>
+    <div className="space-y-4 pb-20">
+      <div className="flex items-center justify-between">
         <h1 className="text-xl font-bold">{t("superadmin.firms.title")}</h1>
-      </header>
+        <div className="h-8 px-2.5 rounded-full bg-primary/10 text-primary text-xs font-medium flex items-center gap-1.5">
+          <Building2 className="w-3.5 h-3.5" />
+          {data?.length ?? 0} {t("superadmin.firms.title")}
+        </div>
+      </div>
+
       <div className="flex gap-2 flex-wrap">
-        <input
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder={t("superadmin.firms.search")}
-          className="flex-1 min-w-[200px] h-11 px-3 rounded-md border border-border bg-background"
-        />
-        <select value={status} onChange={(e) => setStatus(e.target.value)} className="h-11 px-3 rounded-md border border-border bg-background">
-          <option value="">{t("superadmin.firms.all")}</option>
-          <option value="active">{t("superadmin.firms.active")}</option>
-          <option value="suspended">{t("superadmin.firms.suspended")}</option>
-          <option value="deleted">{t("superadmin.firms.deleted")}</option>
-        </select>
+        <div className="flex-1 min-w-[200px] relative">
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder={t("superadmin.firms.search")}
+            className="w-full h-12 pl-10 pr-4 rounded-xl border border-border bg-card shadow-sm focus:ring-2 focus:ring-primary/20 transition-all outline-none"
+          />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary" />
+        </div>
+        <div className="relative">
+          <select
+            value={status}
+            onChange={(e) => setStatus(e.target.value)}
+            className="h-12 pl-10 pr-8 rounded-xl border border-border bg-card shadow-sm appearance-none outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+          >
+            <option value="">{t("superadmin.firms.all")}</option>
+            <option value="active">{t("superadmin.firms.active")}</option>
+            <option value="suspended">{t("superadmin.firms.suspended")}</option>
+            <option value="deleted">{t("superadmin.firms.deleted")}</option>
+          </select>
+          <Filter className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary" />
+        </div>
       </div>
 
       {isLoading ? (
-        <p className="text-text-secondary text-sm">{t("superadmin.firms.loading")}</p>
-      ) : !data || data.length === 0 ? (
-        <p className="text-text-secondary text-sm">{t("superadmin.firms.empty")}</p>
-      ) : (
-        <div className="overflow-x-auto rounded-lg border border-border">
-          <table className="min-w-full text-sm">
-            <thead className="bg-secondary/50 text-text-secondary text-xs">
-              <tr>
-                <th className="text-left p-2">{t("superadmin.firms.name")}</th>
-                <th className="text-left p-2">{t("superadmin.firms.status")}</th>
-                <th className="text-left p-2">{t("superadmin.firms.users")}</th>
-                <th className="text-left p-2">{t("superadmin.firms.cases")}</th>
-                <th className="text-left p-2">{t("superadmin.firms.plan")}</th>
-                <th className="text-left p-2">{t("superadmin.firms.actions")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.map((f) => (
-                <tr key={f.id} className="border-t border-border">
-                  <td className="p-2 font-medium">{f.name}</td>
-                  <td className="p-2">
-                    <StatusBadge status={f.status} />
-                  </td>
-                  <td className="p-2">{f.user_count}</td>
-                  <td className="p-2">{f.case_count}</td>
-                  <td className="p-2">{f.plan ?? "—"} <span className="text-xs text-text-secondary">{f.sub_status ?? ""}</span></td>
-                  <td className="p-2">
-                    <div className="flex flex-wrap gap-1.5">
-                      {f.status === "active" && (
-                        <ActionBtn onClick={() => {
-                          const reason = prompt(t("superadmin.firms.suspendReason")) ?? "";
-                          if (!confirm(t("superadmin.firms.confirmSuspend"))) return;
-                          setStatusMut.mutate({ id: f.id, status: "suspended", reason });
-                        }}>{t("superadmin.firms.suspend")}</ActionBtn>
-                      )}
-                      {f.status === "suspended" && (
-                        <ActionBtn variant="primary" onClick={() => setStatusMut.mutate({ id: f.id, status: "active" })}>{t("superadmin.firms.activate")}</ActionBtn>
-                      )}
-                      {f.status !== "deleted" && (
-                        <ActionBtn variant="danger" onClick={() => {
-                          if (!confirm(t("superadmin.firms.confirmDelete"))) return;
-                          setStatusMut.mutate({ id: f.id, status: "deleted" });
-                        }}>{t("superadmin.firms.softDelete")}</ActionBtn>
-                      )}
-                      {f.status === "deleted" && (
-                        <>
-                          <ActionBtn variant="primary" onClick={() => restoreMut.mutate(f.id)}>{t("superadmin.firms.restore")}</ActionBtn>
-                          <ActionBtn variant="danger" onClick={() => {
-                            if (!confirm(t("superadmin.firms.confirmHardDelete"))) return;
-                            hardDelete.mutate(f.id);
-                          }}>{t("superadmin.firms.hardDelete")}</ActionBtn>
-                        </>
-                      )}
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="space-y-3">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="h-24 rounded-xl bg-muted animate-pulse" />
+          ))}
         </div>
+      ) : (
+        <ResponsiveTable
+          keyExtractor={(f) => f.id}
+          data={data ?? []}
+          emptyMessage={t("superadmin.firms.empty")}
+          columns={[
+            {
+              header: t("superadmin.firms.name"),
+              accessor: (f) => <span className="font-semibold">{f.name}</span>,
+            },
+            {
+              header: t("superadmin.firms.status"),
+              accessor: (f) => <StatusBadge status={f.status} />,
+            },
+            {
+              header: t("superadmin.firms.users"),
+              accessor: (f) => (
+                <div className="flex items-center gap-1.5 text-text-secondary">
+                  <Users className="w-3.5 h-3.5" />
+                  {f.user_count}
+                </div>
+              ),
+            },
+            {
+              header: t("superadmin.firms.cases"),
+              accessor: (f) => (
+                <div className="flex items-center gap-1.5 text-text-secondary">
+                  <Briefcase className="w-3.5 h-3.5" />
+                  {f.case_count}
+                </div>
+              ),
+            },
+            {
+              header: t("superadmin.firms.plan"),
+              accessor: (f) => (
+                <div className="flex flex-col">
+                  <span className="font-medium">{f.plan ?? "—"}</span>
+                  <span className="text-[10px] text-text-secondary uppercase tracking-tight">{f.sub_status ?? ""}</span>
+                </div>
+              ),
+            },
+            {
+              header: t("superadmin.firms.actions"),
+              className: "text-right",
+              accessor: (f) => (
+                <FirmActions
+                  firm={f}
+                  onStatus={(status, reason) => setStatusMut.mutate({ id: f.id, status, reason })}
+                  onRestore={() => restoreMut.mutate(f.id)}
+                  onHardDelete={() => hardDelete.mutate(f.id)}
+                />
+              ),
+            },
+          ]}
+          renderMobileCard={(f) => (
+            <div className="p-4 space-y-3">
+              <div className="flex items-start justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="h-10 w-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                    <Building2 className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-semibold text-foreground truncate">{f.name}</h3>
+                    <div className="mt-0.5">
+                      <StatusBadge status={f.status} />
+                    </div>
+                  </div>
+                </div>
+                <FirmActions
+                  firm={f}
+                  onStatus={(status, reason) => setStatusMut.mutate({ id: f.id, status, reason })}
+                  onRestore={() => restoreMut.mutate(f.id)}
+                  onHardDelete={() => hardDelete.mutate(f.id)}
+                />
+              </div>
+
+              <div className="grid grid-cols-3 gap-2 text-[11px]">
+                <div className="flex flex-col gap-1 p-2 rounded-lg bg-secondary/30">
+                  <span className="text-text-secondary uppercase tracking-wider font-bold text-[9px]">
+                    {t("superadmin.firms.users")}
+                  </span>
+                  <span className="font-medium">{f.user_count}</span>
+                </div>
+                <div className="flex flex-col gap-1 p-2 rounded-lg bg-secondary/30">
+                  <span className="text-text-secondary uppercase tracking-wider font-bold text-[9px]">
+                    {t("superadmin.firms.cases")}
+                  </span>
+                  <span className="font-medium">{f.case_count}</span>
+                </div>
+                <div className="flex flex-col gap-1 p-2 rounded-lg bg-secondary/30">
+                  <span className="text-text-secondary uppercase tracking-wider font-bold text-[9px]">
+                    {t("superadmin.firms.plan")}
+                  </span>
+                  <span className="font-medium truncate">{f.plan ?? "—"}</span>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between pt-2 border-t border-border/40 text-[10px] text-text-secondary">
+                <div className="flex items-center gap-1">
+                  <Calendar className="w-3 h-3" />
+                  {new Date(f.created_at).toLocaleDateString()}
+                </div>
+                {f.trial_end && (
+                  <div className="flex items-center gap-1 text-amber-600 font-medium">
+                    Trial ends {new Date(f.trial_end).toLocaleDateString()}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+        />
       )}
     </div>
   );
 }
 
-function StatusBadge({ status }: { status: string }) {
-  const cls = status === "active" ? "bg-green-100 text-green-800" :
-              status === "suspended" ? "bg-yellow-100 text-yellow-800" :
-              "bg-red-100 text-red-800";
-  return <span className={`text-[11px] px-2 py-0.5 rounded-full ${cls}`}>{status}</span>;
+function FirmActions({
+  firm: f,
+  onStatus,
+  onRestore,
+  onHardDelete,
+}: {
+  firm: Firm;
+  onStatus: (s: string, r?: string) => void;
+  onRestore: () => void;
+  onHardDelete: () => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button className="h-10 w-10 inline-flex items-center justify-center rounded-full hover:bg-secondary transition-colors active:scale-95">
+          <MoreVertical className="w-4 h-4" />
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-48">
+        {f.status === "active" && (
+          <DropdownMenuItem
+            className="text-destructive"
+            onClick={() => {
+              const reason = prompt(t("superadmin.firms.suspendReason")) ?? "";
+              if (!confirm(t("superadmin.firms.confirmSuspend"))) return;
+              onStatus("suspended", reason);
+            }}
+          >
+            <Ban className="w-4 h-4 mr-2" />
+            {t("superadmin.firms.suspend")}
+          </DropdownMenuItem>
+        )}
+        {f.status === "suspended" && (
+          <DropdownMenuItem className="text-primary" onClick={() => onStatus("active")}>
+            <CheckCircle className="w-4 h-4 mr-2" />
+            {t("superadmin.firms.activate")}
+          </DropdownMenuItem>
+        )}
+        {f.status !== "deleted" && (
+          <DropdownMenuItem
+            className="text-destructive"
+            onClick={() => {
+              if (!confirm(t("superadmin.firms.confirmDelete"))) return;
+              onStatus("deleted");
+            }}
+          >
+            <Trash2 className="w-4 h-4 mr-2" />
+            {t("superadmin.firms.softDelete")}
+          </DropdownMenuItem>
+        )}
+        {f.status === "deleted" && (
+          <>
+            <DropdownMenuItem className="text-primary" onClick={onRestore}>
+              <RefreshCw className="w-4 h-4 mr-2" />
+              {t("superadmin.firms.restore")}
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              className="text-destructive"
+              onClick={() => {
+                if (!confirm(t("superadmin.firms.confirmHardDelete"))) return;
+                onHardDelete();
+              }}
+            >
+              <Trash2 className="w-4 h-4 mr-2" />
+              {t("superadmin.firms.hardDelete")}
+            </DropdownMenuItem>
+          </>
+        )}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
 }
+
+
+
+function StatusBadge({ status }: { status: string }) {
+  const cls = status === "active" ? "bg-emerald-100 text-emerald-800" :
+              status === "suspended" ? "bg-amber-100 text-amber-800" :
+              "bg-rose-100 text-rose-800";
+  return <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${cls}`}>{status}</span>;
+}
+
 
 function ActionBtn({ children, onClick, variant = "default" }: { children: React.ReactNode; onClick: () => void; variant?: "default" | "primary" | "danger" }) {
   const cls = variant === "danger" ? "bg-destructive/10 text-destructive hover:bg-destructive/20" :
