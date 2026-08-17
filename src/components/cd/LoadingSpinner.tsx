@@ -11,8 +11,8 @@ export function LoadingSpinner({
 }) {
   if (fullPage) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      <div className="flex min-h-[50vh] w-full items-center justify-center p-8">
+        <Loader2 className={cn("h-8 w-8 animate-spin text-primary", className)} />
       </div>
     );
   }

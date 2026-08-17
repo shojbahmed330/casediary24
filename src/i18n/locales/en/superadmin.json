@@ -1,0 +1,101 @@
+{
+  "superadmin": {
+    "title": "Super Admin Panel",
+    "subtitle": "Platform Management & Oversight",
+    "exit": "Exit SuperAdmin",
+    "nav": {
+      "overview": "Overview",
+      "firms": "Firms",
+      "users": "Users",
+      "subscriptions": "Subscriptions",
+      "payments": "Payments",
+      "paymentMethods": "Payment Methods",
+      "coupons": "Coupons",
+      "audit": "Audit Logs"
+    },
+    "firms": {
+      "title": "Firm Management",
+      "searchPlaceholder": "Search by firm name...",
+      "status": {
+        "active": "Active",
+        "suspended": "Suspended",
+        "deleted": "Deleted"
+      },
+      "columns": {
+        "name": "Firm Name",
+        "owner": "Owner",
+        "users": "Users",
+        "cases": "Cases",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "actions": {
+        "view": "View Details",
+        "suspend": "Suspend Firm",
+        "activate": "Activate Firm",
+        "delete": "Delete Firm",
+        "impersonate": "Impersonate Owner"
+      },
+      "suspendModal": {
+        "title": "Suspend Firm",
+        "description": "The firm and all its users will lose access to CaseDiary immediately.",
+        "reasonLabel": "Reason for suspension",
+        "reasonPlaceholder": "e.g., Non-payment, violation of terms...",
+        "confirm": "Suspend Now"
+      }
+    },
+    "users": {
+      "title": "User Management",
+      "searchPlaceholder": "Search by name or email...",
+      "columns": {
+        "name": "Name",
+        "email": "Email",
+        "firm": "Firm",
+        "role": "Role",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "status": {
+        "active": "Active",
+        "disabled": "Disabled"
+      },
+      "actions": {
+        "disable": "Disable User",
+        "enable": "Enable User",
+        "resetPassword": "Reset Password",
+        "delete": "Delete User"
+      }
+    },
+    "subscriptions": {
+      "title": "Subscriptions",
+      "mrr": "MRR",
+      "arr": "ARR",
+      "activeSubs": "Active Subscriptions",
+      "columns": {
+        "firm": "Firm",
+        "plan": "Plan",
+        "amount": "Amount",
+        "status": "Status",
+        "expiry": "Expiry"
+      }
+    },
+    "coupons": {
+      "title": "Coupon Management",
+      "create": "Create Coupon",
+      "code": "Coupon Code",
+      "type": "Discount Type",
+      "value": "Value",
+      "validUntil": "Valid Until",
+      "active": "Active"
+    },
+    "audit": {
+      "title": "Audit Logs",
+      "columns": {
+        "admin": "Admin",
+        "action": "Action",
+        "target": "Target",
+        "time": "Time"
+      }
+    }
+  }
+}
