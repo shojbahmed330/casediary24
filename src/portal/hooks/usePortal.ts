@@ -140,6 +140,25 @@ export function usePortalDocuments(caseId?: string) {
   });
 }
 
+export function usePortalDocumentFolders(caseId?: string) {
+  const { client } = usePortalAuth();
+  return useQuery({
+    queryKey: ["portal-doc-folders", client?.clientId, caseId],
+    enabled: !!client,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("client_documents")
+        .select("category")
+        .eq("client_id", client!.clientId)
+        .neq("is_deleted", true);
+      if (error) throw error;
+      const categories = Array.from(new Set((data ?? []).map((d: any) => d.category || "other")));
+      return categories;
+    },
+  });
+}
+
+
 export function usePortalInvoices() {
   const { client } = usePortalAuth();
   return useQuery({

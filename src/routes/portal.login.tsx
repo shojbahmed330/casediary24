@@ -38,7 +38,7 @@ function PortalLogin() {
     sessionStorage.setItem("portal_otp_phone", phone);
     sessionStorage.setItem("portal_otp_client", res.client_id ?? "");
     if (res.otp_code) sessionStorage.setItem("portal_otp_debug", res.otp_code);
-    navigate({ to: "/portal/verify" });
+    navigate({ to: "/portal/verify", search: { phone: phone, redirect: search.redirect } });
   };
 
   return (

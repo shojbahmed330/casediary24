@@ -98,10 +98,11 @@ function PortalDashboard() {
               <Link to="/portal/cases" className="text-xs text-[#1B3A6B] underline">{t("portal.dashboard.viewAllCases")}</Link>
             </div>
             <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-2">
-              {cases.data!.slice(0, 5).map((c: any) => (
-                <Link key={c.id} to="/portal/cases/$id" params={{ id: c.id }} className="min-w-[200px] rounded-xl border bg-white p-3">
-                  <div className="line-clamp-2 text-sm font-semibold">{c.title}</div>
-                  <div className="mt-2 text-xs text-slate-500">{c.status}</div>
+              {cases.data!.map((c: any) => (
+                <Link key={c.id} to="/portal/cases/$id" params={{ id: c.id }} className="min-w-[200px] rounded-xl border-2 border-slate-100 bg-white p-3 shadow-sm active:scale-95 transition-all">
+                  <div className="line-clamp-2 text-[13px] font-bold text-[#1B3A6B] h-10">{c.title}</div>
+                  <div className="mt-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">{c.status}</div>
+
                 </Link>
               ))}
             </div>

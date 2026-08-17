@@ -6,6 +6,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { usePortalCaseDetail, usePortalHearings, usePortalDocuments, useClientMessages, getPortalSignedUrl } from "@/portal/hooks/usePortal";
 import { Button } from "@/components/ui/button";
 import { PortalUploadSheet } from "@/portal/components/PortalUploadSheet";
+import { ClientDocumentFolders } from "@/components/portal/ClientDocumentFolders";
+import { useCaseAgreedFee } from "@/hooks/useBilling";
+import { ShieldCheck, Scale, CreditCard } from "lucide-react";
+
 
 export const Route = createFileRoute("/portal/_app/cases/$id")({
   component: PortalCaseDetail,
@@ -18,6 +22,8 @@ function PortalCaseDetail() {
   const hearings = usePortalHearings(id);
   const docs = usePortalDocuments(id);
   const messages = useClientMessages(id);
+  const fee = useCaseAgreedFee(id);
+
   const [text, setText] = useState("");
   const [uploadOpen, setUploadOpen] = useState(false);
 
@@ -39,15 +45,45 @@ function PortalCaseDetail() {
 
           <TabsContent value="info" className="space-y-3 pt-4">
             {c && (
-              <div className="space-y-2 rounded-2xl bg-white p-4 text-sm">
-                <Row label={t("portal.detail.field.title")} value={c.title} />
-                <Row label={t("portal.detail.field.type")} value={c.case_type} />
-                <Row label={t("portal.detail.field.court")} value={c.court_name} />
-                <Row label={t("portal.detail.field.number")} value={c.case_number} />
-                <Row label={t("portal.detail.field.status")} value={c.status} />
-                <Row label={t("portal.detail.field.opponent")} value={c.opponent_name} />
+              <div className="space-y-4 pt-2">
+                <div className="rounded-2xl bg-white p-4 shadow-sm space-y-3">
+                  <div className="flex items-center gap-2 pb-2 border-b border-slate-50">
+                    <Scale className="h-4 w-4 text-primary" />
+                    <span className="text-sm font-bold uppercase tracking-wider text-primary">{t("portal.detail.tab.info")}</span>
+                  </div>
+                  <Row label={t("portal.detail.field.title")} value={c.title} />
+                  <Row label={t("portal.detail.field.type")} value={c.case_type} />
+                  <Row label={t("portal.detail.field.court")} value={c.court_name} />
+                  <Row label={t("portal.detail.field.number")} value={c.case_number} />
+                  <Row label={t("portal.detail.field.status")} value={c.status} />
+                  <Row label={t("portal.detail.field.opponent")} value={c.opponent_name} />
+                </div>
+
+                {fee.data && (
+                  <div className="rounded-2xl bg-white p-4 shadow-sm space-y-3">
+                    <div className="flex items-center gap-2 pb-2 border-b border-slate-50">
+                      <CreditCard className="h-4 w-4 text-emerald-600" />
+                      <span className="text-sm font-bold uppercase tracking-wider text-emerald-600">{t("portal.invoices.financialSummary")}</span>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <span className="text-slate-500">{t("cases.field.agreedFee")}</span>
+                      <span className="font-bold text-slate-800">৳{fee.data.agreed_fee?.toLocaleString() ?? 0}</span>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <span className="text-slate-500">{t("cases.field.paidAmount")}</span>
+                      <span className="font-bold text-emerald-600">৳{fee.data.paid_amount?.toLocaleString() ?? 0}</span>
+                    </div>
+                    <div className="flex justify-between text-sm pt-2 border-t border-slate-50">
+                      <span className="font-bold text-slate-800">{t("cases.field.dueAmount")}</span>
+                      <span className="font-bold text-rose-600">
+                        ৳{((fee.data.agreed_fee ?? 0) - (fee.data.paid_amount ?? 0)).toLocaleString()}
+                      </span>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
+
           </TabsContent>
 
           <TabsContent value="hearings" className="space-y-3 pt-4">
@@ -71,22 +107,14 @@ function PortalCaseDetail() {
           </TabsContent>
 
           <TabsContent value="docs" className="space-y-2 pt-4">
-            {docs.data?.map((d: any) => (
-              <div key={d.id} className="flex items-center justify-between rounded-xl bg-white p-3">
-                <div>
-                  <div className="text-sm font-medium">{d.document_name || d.file_name}</div>
-                  <div className="text-xs text-slate-500">
-                    {d.uploaded_by_client ? t("portal.docs.byClient") : t("portal.docs.byLawyer")}
-                  </div>
-                </div>
-                <Button size="sm" variant="outline" onClick={() => openDoc(d.file_path)}>
-                  {t("common.actions.view")}
-                </Button>
-              </div>
-            ))}
-            <Button onClick={() => setUploadOpen(true)} className="sticky bottom-20 h-12 w-full bg-[#C9A84C] text-white">
-              + {t("portal.docs.addDoc")}
-            </Button>
+            <div className="flex items-center justify-between py-2">
+              <h3 className="text-sm font-bold text-[#1B3A6B] uppercase tracking-wider">{t("portal.detail.tab.docs")}</h3>
+              <Button size="sm" onClick={() => setUploadOpen(true)} className="bg-[#C9A84C] text-white rounded-xl h-9">
+                + {t("portal.docs.addDoc")}
+              </Button>
+            </div>
+            <ClientDocumentFolders caseId={id} />
+
           </TabsContent>
 
           <TabsContent value="msg" className="space-y-2 pt-4">

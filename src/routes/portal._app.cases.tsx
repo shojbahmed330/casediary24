@@ -39,20 +39,36 @@ function PortalCaseList() {
               key={c.id}
               to="/portal/cases/$id"
               params={{ id: c.id }}
-              className="block overflow-hidden rounded-2xl border bg-white shadow-sm"
+              className="block overflow-hidden rounded-2xl border-2 border-slate-100 bg-white shadow-sm active:scale-[0.98] transition-all"
             >
-              <div className={`h-1 ${statusColor(c.status)}`} />
+              <div className={`h-1.5 ${statusColor(c.status)}`} />
               <div className="p-4">
-                <h3 className="text-base font-semibold">{c.title}</h3>
-                <span className="mt-2 inline-block rounded-full bg-slate-100 px-3 py-1 text-sm">
-                  {t(statusKey(c.status))}
-                </span>
-                <div className="mt-3 space-y-1 text-sm text-slate-600">
-                  {c.court_name && <div>🏛️ {c.court_name}</div>}
-                  {c.case_number && <div>📋 {c.case_number}</div>}
+                <div className="flex justify-between items-start gap-2">
+                  <h3 className="text-base font-bold text-[#1B3A6B] leading-snug flex-1">{c.title}</h3>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 shrink-0">
+                    {c.case_number?.slice(-6) ?? "NEW"}
+                  </span>
                 </div>
+                
+                <div className="flex flex-wrap gap-2 mt-3">
+                  <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                    {t(statusKey(c.status))}
+                  </span>
+                  {c.case_type && (
+                    <span className="inline-flex items-center rounded-full bg-[#1B3A6B]/5 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#1B3A6B]">
+                      {c.case_type}
+                    </span>
+                  )}
+                </div>
+
+                <div className="mt-3 space-y-1.5 text-xs font-medium text-slate-500">
+                  {c.court_name && <div className="flex items-center gap-2">🏛️ {c.court_name}</div>}
+                  {c.case_number && <div className="flex items-center gap-2">📋 {c.case_number}</div>}
+                </div>
+
                 {nextHearing && (
-                  <div className="mt-3 inline-block rounded-full bg-[#C9A84C]/20 px-3 py-1 text-xs text-[#7a5e1f]">
+                  <div className="mt-4 flex items-center gap-2 rounded-xl bg-[#C9A84C]/10 p-2.5 text-xs font-bold text-[#7a5e1f]">
+                    <div className="h-2 w-2 rounded-full bg-[#C9A84C] animate-pulse" />
                     {t("portal.cases.nextHearing", { date: new Date(nextHearing.date_time).toLocaleDateString(i18n.language) })}
                   </div>
                 )}
@@ -60,6 +76,7 @@ function PortalCaseList() {
             </Link>
           );
         })}
+
       </div>
     </PortalLayout>
   );
