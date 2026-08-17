@@ -286,3 +286,52 @@ export const setPaymentStatus = createServerFn({ method: "POST" })
     return { success: true };
   });
 
+// --- PAYMENT METHODS ---
+export const listAllPaymentMethods = createServerFn({ method: "GET" })
+  .handler(async () => {
+    const admin = getSupabaseAdmin();
+    const { data, error } = await admin
+      .from("payment_methods")
+      .select("*")
+      .order("sort_order", { ascending: true });
+    if (error) throw new Error(error.message);
+    return data;
+  });
+
+export const savePaymentMethod = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => z.object({ 
+    id: z.string().optional(),
+    row: z.any() 
+  }).parse(data))
+  .handler(async ({ data }) => {
+    const admin = getSupabaseAdmin();
+    let error;
+    if (data.id) {
+      const { error: err } = await admin
+        .from("payment_methods")
+        .update(data.row)
+        .eq("id", data.id);
+      error = err;
+    } else {
+      const { error: err } = await admin
+        .from("payment_methods")
+        .insert(data.row);
+      error = err;
+    }
+    if (error) throw new Error(error.message);
+    return { success: true };
+  });
+
+export const deletePaymentMethod = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => z.object({ id: z.string() }).parse(data))
+  .handler(async ({ data }) => {
+    const admin = getSupabaseAdmin();
+    const { error } = await admin
+      .from("payment_methods")
+      .delete()
+      .eq("id", data.id);
+    if (error) throw new Error(error.message);
+    return { success: true };
+  });
+
+
