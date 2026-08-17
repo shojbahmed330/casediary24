@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { useSASubs } from "@/hooks/useSuperAdminData";
-import { CreditCard, Building2, Calendar, Clock, AlertCircle } from "lucide-react";
+import { CreditCard, Building2, Calendar } from "lucide-react";
 import { ResponsiveTable } from "@/components/cd/ResponsiveTable";
 
 export const Route = createFileRoute("/_authenticated/superadmin/subscriptions")({ component: SubscriptionsPage });
@@ -102,50 +102,5 @@ function SubscriptionsPage() {
         />
       )}
     </div>
-  );
-}
-
-
-function StatusBadge({ status }: { status: string }) {
-  const cls =
-    status === "active"
-      ? "bg-emerald-100 text-emerald-800"
-      : status === "trialing" || status === "trial"
-        ? "bg-blue-100 text-blue-800"
-        : status === "past_due"
-          ? "bg-amber-100 text-amber-800"
-          : "bg-rose-100 text-rose-800";
-
-  return <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${cls}`}>{status}</span>;
-}
-
-function SubscriptionActions({
-  sub,
-  onAssign,
-  onExtend,
-}: {
-  sub: Sub;
-  onAssign: () => void;
-  onExtend: () => void;
-}) {
-  const { t } = useTranslation();
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <button className="h-10 w-10 inline-flex items-center justify-center rounded-full hover:bg-secondary transition-colors active:scale-95">
-          <MoreVertical className="w-4 h-4" />
-        </button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56">
-        <DropdownMenuItem onClick={onAssign}>
-          <CreditCard className="w-4 h-4 mr-2 text-primary" />
-          {t("superadmin.subs.assignPlan")}
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={onExtend}>
-          <Gift className="w-4 h-4 mr-2 text-emerald-500" />
-          {t("superadmin.subs.extendTrial")}
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
   );
 }
