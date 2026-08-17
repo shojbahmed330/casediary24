@@ -63,13 +63,20 @@ export function useSACoupons() {
   });
 }
 
-export function useSAAudit() {
+export function useSAAudit(search?: string, action?: string) {
   const { isSuperAdmin } = useSuperAdmin();
   const fetch = useServerFn(listAuditLogs);
   return useQuery({
-    queryKey: ["sa-audit"],
+    queryKey: ["sa-audit", search, action],
     enabled: isSuperAdmin,
-    queryFn: () => fetch(),
+    queryFn: () =>
+      fetch({
+        data: {
+          search: search?.trim() || undefined,
+          action: action && action !== "all" ? action : undefined,
+          limit: 100,
+        },
+      }),
   });
 }
 
