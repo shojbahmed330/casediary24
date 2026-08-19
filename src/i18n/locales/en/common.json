@@ -1307,6 +1307,28 @@
       "title": "Documents",
       "empty": "No documents for this case yet",
       "add": "Add document"
+    },
+    "wizard": {
+      "scanLabel": "Scan Document (AI)",
+      "scanBtn": "Scan Case Info",
+      "scanLabel": "Scan Document (AI)",
+      "scanBtn": "Extract info",
+      "processing": "Extracting details...",
+      "ocrSuccess": "Case details extracted!",
+      "ocrError": "Failed to extract details from document",
+      "saveNow": "Save now",
+      "stepOf": "Step {{n}} of {{t}}",
+      "step1": "Essentials",
+      "step2": "Court details",
+      "step3": "More info",
+      "step1Help": "Scan a document to auto-fill case details.",
+      "step2Help": "Court info — optional but useful for hearings.",
+      "step3Help": "Opposite party, fees and notes — all optional."
+    },
+    "extract": {
+      "btn": "Create Case from this Doc",
+      "success": "Case details extracted! Redirecting...",
+      "error": "Failed to extract case details"
     }
   },
   "documents": {

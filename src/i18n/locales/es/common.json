@@ -1275,7 +1275,29 @@
       "archivedToast": "{{count}} casos archivados",
       "hint": "Toca las tarjetas para seleccionar. Mantén pulsado para iniciar."
     },
-    "offlineCached": "Estás sin conexión: se muestran casos en caché."
+    "offlineCached": "Estás sin conexión: se muestran casos en caché.",
+    "wizard": {
+      "scanLabel": "Escanear documento (AI)",
+      "scanBtn": "Extraer información",
+      "scanLabel": "Escanear documento (AI)",
+      "scanBtn": "Extraer información",
+      "processing": "Extrayendo detalles...",
+      "ocrSuccess": "¡Detalles del caso extraídos!",
+      "ocrError": "Error al extraer detalles del documento",
+      "saveNow": "Guardar ahora",
+      "stepOf": "Paso {{n}} de {{t}}",
+      "step1": "Esenciales",
+      "step2": "Detalles del tribunal",
+      "step3": "Más información",
+      "step1Help": "Escanee un documento para completar los detalles del caso.",
+      "step2Help": "Información del tribunal: opcional pero útil para audiencias.",
+      "step3Help": "Contraparte, honorarios y notas: todo opcional."
+    },
+    "extract": {
+      "btn": "Crear caso a partir de este documento",
+      "success": "¡Detalles del caso extraídos! Redirigiendo...",
+      "error": "Error al extraer los detalles del caso"
+    }
   },
   "documents": {
     "title": "Documents",
