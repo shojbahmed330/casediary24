@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Upload, X } from "lucide-react";
+import { Upload, X, Scan, Loader2 } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/cd/Button";
 import { Input } from "@/components/cd/Input";
 import { VoiceToText } from "@/components/voice/VoiceToText";
 import { DOC_CATEGORIES, useUploadDocument, humanFileSize } from "@/hooks/useDocuments";
 import { useClientsList } from "@/hooks/useClients";
+import { useNavigate } from "@tanstack/react-router";
+import { extractCaseDetails } from "@/lib/caseExtraction.functions";
+import i18n from "@/i18n";
 
 export function DocumentUploadSheet({
   open, onOpenChange, defaultClientId, defaultCaseId,
@@ -19,6 +22,7 @@ export function DocumentUploadSheet({
 }) {
   const { t } = useTranslation();
   const upload = useUploadDocument();
+  const navigate = useNavigate();
   const { data: clientsPages } = useClientsList({ search: "", filter: "all", sort: "name_asc" });
   const clients = (clientsPages?.pages ?? []).flat();
 
@@ -32,6 +36,7 @@ export function DocumentUploadSheet({
   const [expiryDate, setExpiryDate] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [isExtractingCase, setIsExtractingCase] = useState(false);
 
 
   useEffect(() => {
@@ -84,6 +89,26 @@ export function DocumentUploadSheet({
       onOpenChange(false);
     } catch (err: any) {
       toast.error(err.message === "TOO_LARGE" ? t("documents.upload.tooLarge") : t("documents.upload.error"));
+    }
+  };
+
+  const onExtractToCase = async () => {
+    if (!textContent) return;
+    setIsExtractingCase(true);
+    try {
+      const details = await extractCaseDetails({ 
+        data: { text: textContent, lang: i18n.language } 
+      });
+      // Store in session storage for AddCaseSheet to pick up
+      sessionStorage.setItem("ai_extracted_case", JSON.stringify(details));
+      toast.success(t("documents.extract.success", { defaultValue: "Case details extracted! Redirecting..." }));
+      onOpenChange(false);
+      navigate({ to: "/cases", search: { add: true } });
+    } catch (err) {
+      console.error(err);
+      toast.error(t("documents.extract.error", { defaultValue: "Failed to extract case details" }));
+    } finally {
+      setIsExtractingCase(false);
     }
   };
 
