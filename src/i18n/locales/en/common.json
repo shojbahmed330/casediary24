@@ -1307,6 +1307,11 @@
       "title": "Documents",
       "empty": "No documents for this case yet",
       "add": "Add document"
+    },
+    "wizard": {
+      "scanLabel": "Scan Document (AI)",
+      "scanBtn": "Scan Case Info",
+      "processing": "Extracting details..."
     }
   },
   "documents": {

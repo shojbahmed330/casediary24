@@ -1275,7 +1275,12 @@
       "archivedToast": "{{count}} casos archivados",
       "hint": "Toca las tarjetas para seleccionar. Mantén pulsado para iniciar."
     },
-    "offlineCached": "Estás sin conexión: se muestran casos en caché."
+    "offlineCached": "Estás sin conexión: se muestran casos en caché.",
+    "wizard": {
+      "scanLabel": "Escanear documento (AI)",
+      "scanBtn": "Extraer información",
+      "processing": "Extrayendo detalles..."
+    }
   },
   "documents": {
     "title": "Documents",

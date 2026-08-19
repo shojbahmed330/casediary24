@@ -1275,7 +1275,12 @@
       "archivedToast": "{{count}} Fälle archiviert",
       "hint": "Karten antippen zum Auswählen. Lang drücken zum Starten."
     },
-    "offlineCached": "Du bist offline – zwischengespeicherte Fälle werden angezeigt."
+    "offlineCached": "Du bist offline – zwischengespeicherte Fälle werden angezeigt.",
+    "wizard": {
+      "scanLabel": "Dokument scannen (AI)",
+      "scanBtn": "Info extrahieren",
+      "processing": "Details werden extrahiert..."
+    }
   },
   "documents": {
     "title": "Documents",
