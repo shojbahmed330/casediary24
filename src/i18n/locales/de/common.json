@@ -2225,7 +2225,8 @@
       "paymentReceived": "💚 Zahlung erhalten",
       "invoiceOverdue": "💰 Rechnung überfällig",
       "taskDueToday": "⏰ Aufgabe heute fällig",
-      "sentVia": "via {{channel}}"
+      "sentVia": "via {{channel}}",
+      "hearingUpcoming": "⚖️ Bevorstehende Verhandlung"
     }
   },
   "portal": {

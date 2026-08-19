@@ -2225,7 +2225,8 @@
       "paymentReceived": "💚 भुगतान प्राप्त हुआ",
       "invoiceOverdue": "💰 इनवॉइस अतिदेय",
       "taskDueToday": "⏰ टास्क की समय सीमा आज है",
-      "sentVia": "{{channel}} के माध्यम से"
+      "sentVia": "{{channel}} के माध्यम से",
+      "hearingUpcoming": "⚖️ आगामी सुनवाई"
     }
   },
   "portal": {

@@ -2225,7 +2225,8 @@
       "paymentReceived": "💚 Pago recibido",
       "invoiceOverdue": "💰 Factura vencida",
       "taskDueToday": "⏰ Tarea vence hoy",
-      "sentVia": "vía {{channel}}"
+      "sentVia": "vía {{channel}}",
+      "hearingUpcoming": "⚖️ Audiencia próxima"
     }
   },
   "portal": {

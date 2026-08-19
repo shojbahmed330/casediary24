@@ -2275,7 +2275,8 @@
       "paymentReceived": "💚 পেমেন্ট পাওয়া গেছে",
       "invoiceOverdue": "💰 ইনভয়েসের মেয়াদ উত্তীর্ণ",
       "taskDueToday": "⏰ টাস্কের শেষ তারিখ আজ",
-      "sentVia": "via {{channel}}"
+      "sentVia": "via {{channel}}",
+      "hearingUpcoming": "⚖️ আসন্ন শুনানি"
     }
   },
   "portal": {
