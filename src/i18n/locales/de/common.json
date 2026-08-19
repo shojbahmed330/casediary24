@@ -1279,7 +1279,24 @@
     "wizard": {
       "scanLabel": "Dokument scannen (AI)",
       "scanBtn": "Info extrahieren",
-      "processing": "Details werden extrahiert..."
+      "scanLabel": "Dokument scannen (AI)",
+      "scanBtn": "Info extrahieren",
+      "processing": "Details werden extrahiert...",
+      "ocrSuccess": "Falldetails extrahiert!",
+      "ocrError": "Fehler beim Extrahieren der Details aus dem Dokument",
+      "saveNow": "Jetzt speichern",
+      "stepOf": "Schritt {{n}} von {{t}}",
+      "step1": "Grundlagen",
+      "step2": "Gerichtsdetails",
+      "step3": "Mehr Info",
+      "step1Help": "Scannen Sie ein Dokument, um Falldetails automatisch auszufüllen.",
+      "step2Help": "Gerichtsinfos — optional, aber nützlich für Anhörungen.",
+      "step3Help": "Gegenpartei, Gebühren und Notizen — alles optional."
+    },
+    "extract": {
+      "btn": "Fall aus diesem Dokument erstellen",
+      "success": "Falldetails extrahiert! Weiterleitung...",
+      "error": "Fehler beim Extrahieren der Falldetails"
     }
   },
   "documents": {
