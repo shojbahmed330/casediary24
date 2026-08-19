@@ -28,7 +28,7 @@ const LANG_NAMES: Record<string, string> = {
   de: "German (Deutsch)",
 };
 
-export type AIMode = "qa" | "drafting" | "case_analysis" | "doc_summary" | "general";
+export type AIMode = "qa" | "drafting" | "case_analysis" | "doc_summary" | "general" | "extraction";
 
 /** Build a system prompt for the given AI mode in the user's UI language. */
 export function buildSystemPrompt(mode: AIMode, lang = "en"): string {
@@ -52,6 +52,15 @@ export function buildSystemPrompt(mode: AIMode, lang = "en"): string {
       return `${expertise}\nAnalyse the case and structure as: 1) Strengths 2) Weaknesses 3) Possible strategy 4) Risks 5) Recommendations. Cite applicable law. Be concise and practical.\n${langRule}`;
     case "doc_summary":
       return `${expertise}\nSummarise legal documents. Extract key points as bullets. Dates, amounts and names of parties are important. Maximum 15 bullet points.\n${langRule}`;
+    case "extraction":
+      return `You are a legal data extractor for Bangladeshi legal documents. 
+Extract details from the provided text into a valid JSON format.
+Rules:
+1. Dates must be in YYYY-MM-DD format.
+2. If a field is not found, omit it or set to null.
+3. Do not invent information.
+4. Preserve original names and terms exactly.
+5. Respond ONLY with valid JSON.`;
     default:
       return `${expertise}\nBe brief, precise, and helpful to lawyers.\n${langRule}`;
   }
@@ -64,4 +73,5 @@ export const SYSTEM_PROMPTS: Record<AIMode, string> = {
   case_analysis: buildSystemPrompt("case_analysis", "en"),
   doc_summary: buildSystemPrompt("doc_summary", "en"),
   general: buildSystemPrompt("general", "en"),
+  extraction: buildSystemPrompt("extraction", "en"),
 };
