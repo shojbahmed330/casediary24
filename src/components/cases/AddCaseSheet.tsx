@@ -62,7 +62,18 @@ export function AddCaseSheet({
       tags: [],
     });
     setStep(0);
-  }, [editing, open, user?.id]);
+    const savedExtracted = sessionStorage.getItem("ai_extracted_case");
+    if (savedExtracted) {
+      try {
+        const details = JSON.parse(savedExtracted);
+        setForm((f: any) => ({ ...f, ...details }));
+        sessionStorage.removeItem("ai_extracted_case");
+        toast.success(t("cases.wizard.ocrSuccess", { defaultValue: "Case details loaded from document!" }));
+      } catch (e) {
+        console.error("Failed to parse saved extracted case", e);
+      }
+    }
+  }, [editing, open, user?.id, t]);
 
   const set = (k: string, v: any) => setForm((f: any) => ({ ...f, [k]: v }));
 
