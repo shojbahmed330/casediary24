@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
-import { Plus, ChevronLeft, ChevronRight, Check } from "lucide-react";
+import { Plus, ChevronLeft, ChevronRight, Check, Scan, Loader2 } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/cd/Button";
 import { Input } from "@/components/cd/Input";
@@ -15,6 +15,9 @@ import {
 import { useFirmLawyers } from "@/hooks/useClients";
 import { useAuth } from "@/contexts/AuthContext";
 import { AddClientSheet } from "@/components/clients/AddClientSheet";
+import { extractDocumentText } from "@/lib/extractDocumentText";
+import { extractCaseDetails } from "@/lib/caseExtraction.functions";
+import i18n from "@/i18n";
 
 const PRIORITIES: NonNullable<CasePriority>[] = ["low", "normal", "high", "urgent"];
 const FEE_TYPES = ["flat", "hourly", "contingency", "retainer"];
@@ -48,6 +51,8 @@ export function AddCaseSheet({
   })();
   const [form, setForm] = useState<any>({});
   const [step, setStep] = useState<Step>(0);
+  const [isScanning, setIsScanning] = useState(false);
+  const scanInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     setForm(editing ?? {
@@ -84,6 +89,27 @@ export function AddCaseSheet({
       if (!editing) navigate({ to: "/cases/$caseId", params: { caseId: res.id } });
     } catch (err: any) {
       console.error(err); toast.error(t("common.feedback.saveFailed"));
+    }
+  };
+
+  const onScanFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setIsScanning(true);
+    try {
+      const doc = await extractDocumentText(file);
+      if (!doc.text) throw new Error("No text found");
+      const details = await extractCaseDetails({ 
+        data: { text: doc.text, lang: i18n.language } 
+      });
+      setForm((f: any) => ({ ...f, ...details }));
+      toast.success(t("cases.wizard.ocrSuccess", { defaultValue: "Case details extracted!" }));
+    } catch (err: any) {
+      console.error(err);
+      toast.error(t("cases.wizard.ocrError", { defaultValue: "Failed to extract details from document" }));
+    } finally {
+      setIsScanning(false);
+      if (scanInputRef.current) scanInputRef.current.value = "";
     }
   };
 
@@ -125,9 +151,29 @@ export function AddCaseSheet({
         >
           {step === 0 && (
             <div className="space-y-3">
-              <p className="text-[13px] text-text-secondary -mt-1">
-                {t("cases.wizard.step1Help", { defaultValue: "Only these 4 fields are required. You can add more later." })}
-              </p>
+              <div className="flex items-center justify-between gap-2 p-3 bg-primary/5 rounded-xl border border-primary/10">
+                <div className="flex-1">
+                  <p className="text-xs font-semibold text-primary">{t("cases.wizard.scanLabel")}</p>
+                  <p className="text-[11px] text-text-secondary">{t("cases.wizard.step1Help")}</p>
+                </div>
+                <input ref={scanInputRef} type="file" hidden accept="image/*,application/pdf" onChange={onScanFile} />
+                <Button 
+                  type="button" 
+                  variant="outline" 
+                  size="sm" 
+                  className="shrink-0 h-9" 
+                  onClick={() => scanInputRef.current?.click()}
+                  loading={isScanning}
+                >
+                  {isScanning ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <Scan className="h-3.5 w-3.5" />
+                  )}
+                  {t("cases.wizard.scanBtn")}
+                </Button>
+              </div>
+
               <Field label={t("cases.form.title") + " *"}>
                 <Input value={form.case_title ?? ""} onChange={(e) => set("case_title", e.target.value)}
                   placeholder={t("cases.form.titlePh")} />
