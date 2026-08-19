@@ -136,6 +136,13 @@ async function loadSmsSettings(firmId: string): Promise<ReminderSettings | null>
 
 function toISO(d: Date) { return d.toISOString().split("T")[0]; }
 
+function hearingType(offsetDays: number) {
+  if (offsetDays >= 7) return "hearing_reminder_7d" as const;
+  if (offsetDays >= 3) return "hearing_reminder_3d" as const;
+  if (offsetDays >= 1) return "hearing_reminder_1d" as const;
+  return "hearing_reminder_morning" as const;
+}
+
 /**
  * Hearing reminders across configured lead days (firm_settings.reminder_days_before).
  * Sends an in-app/push reminder to the current user and an SMS to the client,
@@ -183,7 +190,7 @@ async function processHearingReminders(
         await createNotification({
           firmId,
           recipientId: userId,
-          type: "hearing_reminder",
+          type: hearingType(offsetDays),
           title: i18n.t("notifications.inApp.hearingUpcoming", {
             defaultValue: "⚖️ Upcoming hearing",
           }),

@@ -2225,7 +2225,8 @@
       "paymentReceived": "💚 پرداخت دریافت شد",
       "invoiceOverdue": "💰 فاکتور معوق",
       "taskDueToday": "⏰ مهلت وظیفه امروز است",
-      "sentVia": "از طریق {{channel}}"
+      "sentVia": "از طریق {{channel}}",
+      "hearingUpcoming": "⚖️ جلسه پیش‌رو"
     }
   },
   "portal": {
