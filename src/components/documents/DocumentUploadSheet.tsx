@@ -189,7 +189,22 @@ export function DocumentUploadSheet({
                 </div>
               )}
             </div>
-            <VoiceToText onTranscript={(txt) => setTextContent(txt)} className="mt-2" />
+            <div className="flex gap-2 mt-2">
+              <VoiceToText onTranscript={(txt) => setTextContent(txt)} />
+              {textContent && (
+                <Button 
+                  type="button" 
+                  variant="outline" 
+                  size="sm" 
+                  className="h-9 px-3 text-[11px] gap-1.5"
+                  onClick={onExtractToCase}
+                  loading={isExtractingCase}
+                >
+                  {isExtractingCase ? <Loader2 className="h-3 w-3 animate-spin" /> : <Scan className="h-3 w-3" />}
+                  {t("documents.extract.btn", { defaultValue: "Create Case from this Doc" })}
+                </Button>
+              )}
+            </div>
           </div>
 
 
