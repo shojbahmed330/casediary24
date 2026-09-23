@@ -89,6 +89,7 @@ import { Route as AuthenticatedDocumentsTemplatesRouteImport } from './routes/_a
 import { Route as AuthenticatedDocumentsExpiringRouteImport } from './routes/_authenticated/documents.expiring'
 import { Route as AuthenticatedClientsMessagesRouteImport } from './routes/_authenticated/clients.messages'
 import { Route as AuthenticatedClientsClientIdRouteImport } from './routes/_authenticated/clients.$clientId'
+import { Route as AuthenticatedCasesCauseListRouteImport } from './routes/_authenticated/cases.cause-list'
 import { Route as AuthenticatedCasesCaseIdRouteImport } from './routes/_authenticated/cases.$caseId'
 import { Route as AuthenticatedCalendarRemindersRouteImport } from './routes/_authenticated/calendar.reminders'
 import { Route as AuthenticatedBillingInvoiceIdRouteImport } from './routes/_authenticated/billing.$invoiceId'
@@ -527,6 +528,12 @@ const AuthenticatedClientsClientIdRoute =
     path: '/$clientId',
     getParentRoute: () => AuthenticatedClientsRoute,
   } as any)
+const AuthenticatedCasesCauseListRoute =
+  AuthenticatedCasesCauseListRouteImport.update({
+    id: '/cause-list',
+    path: '/cause-list',
+    getParentRoute: () => AuthenticatedCasesRoute,
+  } as any)
 const AuthenticatedCasesCaseIdRoute =
   AuthenticatedCasesCaseIdRouteImport.update({
     id: '/$caseId',
@@ -612,6 +619,7 @@ export interface FileRoutesByFullPath {
   '/billing/$invoiceId': typeof AuthenticatedBillingInvoiceIdRoute
   '/calendar/reminders': typeof AuthenticatedCalendarRemindersRoute
   '/cases/$caseId': typeof AuthenticatedCasesCaseIdRoute
+  '/cases/cause-list': typeof AuthenticatedCasesCauseListRoute
   '/clients/$clientId': typeof AuthenticatedClientsClientIdRoute
   '/clients/messages': typeof AuthenticatedClientsMessagesRoute
   '/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
@@ -694,6 +702,7 @@ export interface FileRoutesByTo {
   '/billing/$invoiceId': typeof AuthenticatedBillingInvoiceIdRoute
   '/calendar/reminders': typeof AuthenticatedCalendarRemindersRoute
   '/cases/$caseId': typeof AuthenticatedCasesCaseIdRoute
+  '/cases/cause-list': typeof AuthenticatedCasesCauseListRoute
   '/clients/$clientId': typeof AuthenticatedClientsClientIdRoute
   '/clients/messages': typeof AuthenticatedClientsMessagesRoute
   '/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
@@ -784,6 +793,7 @@ export interface FileRoutesById {
   '/_authenticated/billing/$invoiceId': typeof AuthenticatedBillingInvoiceIdRoute
   '/_authenticated/calendar/reminders': typeof AuthenticatedCalendarRemindersRoute
   '/_authenticated/cases/$caseId': typeof AuthenticatedCasesCaseIdRoute
+  '/_authenticated/cases/cause-list': typeof AuthenticatedCasesCauseListRoute
   '/_authenticated/clients/$clientId': typeof AuthenticatedClientsClientIdRoute
   '/_authenticated/clients/messages': typeof AuthenticatedClientsMessagesRoute
   '/_authenticated/documents/expiring': typeof AuthenticatedDocumentsExpiringRoute
@@ -873,6 +883,7 @@ export interface FileRouteTypes {
     | '/billing/$invoiceId'
     | '/calendar/reminders'
     | '/cases/$caseId'
+    | '/cases/cause-list'
     | '/clients/$clientId'
     | '/clients/messages'
     | '/documents/expiring'
@@ -955,6 +966,7 @@ export interface FileRouteTypes {
     | '/billing/$invoiceId'
     | '/calendar/reminders'
     | '/cases/$caseId'
+    | '/cases/cause-list'
     | '/clients/$clientId'
     | '/clients/messages'
     | '/documents/expiring'
@@ -1044,6 +1056,7 @@ export interface FileRouteTypes {
     | '/_authenticated/billing/$invoiceId'
     | '/_authenticated/calendar/reminders'
     | '/_authenticated/cases/$caseId'
+    | '/_authenticated/cases/cause-list'
     | '/_authenticated/clients/$clientId'
     | '/_authenticated/clients/messages'
     | '/_authenticated/documents/expiring'
@@ -1678,6 +1691,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedClientsClientIdRouteImport
       parentRoute: typeof AuthenticatedClientsRoute
     }
+    '/_authenticated/cases/cause-list': {
+      id: '/_authenticated/cases/cause-list'
+      path: '/cause-list'
+      fullPath: '/cases/cause-list'
+      preLoaderRoute: typeof AuthenticatedCasesCauseListRouteImport
+      parentRoute: typeof AuthenticatedCasesRoute
+    }
     '/_authenticated/cases/$caseId': {
       id: '/_authenticated/cases/$caseId'
       path: '/$caseId'
@@ -1770,11 +1790,13 @@ const AuthenticatedCalendarRouteWithChildren =
 
 interface AuthenticatedCasesRouteChildren {
   AuthenticatedCasesCaseIdRoute: typeof AuthenticatedCasesCaseIdRoute
+  AuthenticatedCasesCauseListRoute: typeof AuthenticatedCasesCauseListRoute
   AuthenticatedCasesIndexRoute: typeof AuthenticatedCasesIndexRoute
 }
 
 const AuthenticatedCasesRouteChildren: AuthenticatedCasesRouteChildren = {
   AuthenticatedCasesCaseIdRoute: AuthenticatedCasesCaseIdRoute,
+  AuthenticatedCasesCauseListRoute: AuthenticatedCasesCauseListRoute,
   AuthenticatedCasesIndexRoute: AuthenticatedCasesIndexRoute,
 }
 
