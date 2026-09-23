@@ -189,12 +189,17 @@ export function useApplyCauseList() {
           .then(undefined, () => undefined);
       }
 
-      await logActivity({
-        action: "cause_list_import",
-        entityType: "case",
-        entityId: payload.rows[0]?.caseId ?? null,
-        description: `Cause list applied to ${applied} case(s)`,
-      }).catch(() => undefined);
+      if (firmId && user?.id && user.id !== "demo-user") {
+        await logActivity({
+          firmId,
+          userId: user.id,
+          actionType: "cause_list_import",
+          entityType: "case",
+          entityId: payload.rows[0]?.caseId,
+          description: `Cause list applied to ${applied} case(s)`,
+        }).catch(() => undefined);
+      }
+
 
       return applied;
     },
