@@ -1310,8 +1310,6 @@
     },
     "wizard": {
       "scanLabel": "Scan Document (AI)",
-      "scanBtn": "Scan Case Info",
-      "scanLabel": "Scan Document (AI)",
       "scanBtn": "Extract info",
       "processing": "Extracting details...",
       "ocrSuccess": "Case details extracted!",
@@ -3368,5 +3366,29 @@
       "title": "Delegate work as tasks",
       "body": "Create tasks for yourself or your team — who does it, when it's due, all tracked."
     }
+  },
+  "causeList": {
+    "title": "Cause list update",
+    "subtitle": "Read the daily cause list and update serial numbers & orders automatically",
+    "step1": "1. Cause list source",
+    "step2": "2. Matched cases",
+    "upload": "Upload cause list (PDF / image)",
+    "pastePlaceholder": "Or paste the cause list text here…",
+    "listDate": "Cause list date",
+    "parse": "Read with AI",
+    "parsed": "{{count}} rows found",
+    "fileRead": "File read successfully",
+    "matchSummary": "{{matched}} of {{total}} rows matched your cases",
+    "noMatch": "No matching case",
+    "fuzzy": "approximate match",
+    "nextDate": "Next date",
+    "applySelected": "Update {{count}} case(s)",
+    "applied": "{{count}} case(s) updated",
+    "history": "Recent imports",
+    "errEmpty": "Please upload or paste the cause list first",
+    "errRead": "Could not read the file",
+    "errParse": "Could not read the cause list",
+    "errNoRows": "No cause list rows detected",
+    "errNoneSelected": "Select at least one row"
   }
 }
