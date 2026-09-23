@@ -62,10 +62,18 @@ function CasesListPage() {
         title={t("cases.mgmt")}
         subtitle={t("cases.subtitle")}
         action={
-          <Button size="sm" onClick={() => setOpen(true)}>
-            <Plus className="h-4 w-4" />
-            <span className="hidden sm:inline">{t("cases.addShort")}</span>
-          </Button>
+          <div className="flex items-center gap-2">
+            <Link to="/cases/cause-list">
+              <Button size="sm" variant="secondary">
+                <ListOrdered className="h-4 w-4" />
+                <span className="hidden sm:inline">{t("causeList.title")}</span>
+              </Button>
+            </Link>
+            <Button size="sm" onClick={() => setOpen(true)}>
+              <Plus className="h-4 w-4" />
+              <span className="hidden sm:inline">{t("cases.addShort")}</span>
+            </Button>
+          </div>
         }
       />
 
