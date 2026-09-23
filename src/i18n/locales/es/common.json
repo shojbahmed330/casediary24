@@ -1279,6 +1279,8 @@
     "wizard": {
       "scanLabel": "Escanear documento (AI)",
       "scanBtn": "Extraer información",
+      "scanLabel": "Escanear documento (AI)",
+      "scanBtn": "Extraer información",
       "processing": "Extrayendo detalles...",
       "ocrSuccess": "¡Detalles del caso extraídos!",
       "ocrError": "Error al extraer detalles del documento",
@@ -3314,29 +3316,5 @@
       "yes": "Sí",
       "no": "No"
     }
-  },
-  "causeList": {
-    "title": "Actualizar lista de causas",
-    "subtitle": "Lee la lista diaria y actualiza números de orden y resoluciones automáticamente",
-    "step1": "1. Origen de la lista",
-    "step2": "2. Casos coincidentes",
-    "upload": "Subir lista (PDF / imagen)",
-    "pastePlaceholder": "O pega aquí el texto de la lista…",
-    "listDate": "Fecha de la lista",
-    "parse": "Leer con IA",
-    "parsed": "{{count}} filas encontradas",
-    "fileRead": "Archivo leído correctamente",
-    "matchSummary": "{{matched}} de {{total}} filas coinciden con tus casos",
-    "noMatch": "Sin caso coincidente",
-    "fuzzy": "coincidencia aproximada",
-    "nextDate": "Próxima fecha",
-    "applySelected": "Actualizar {{count}} caso(s)",
-    "applied": "{{count}} caso(s) actualizados",
-    "history": "Importaciones recientes",
-    "errEmpty": "Primero sube o pega la lista",
-    "errRead": "No se pudo leer el archivo",
-    "errParse": "No se pudo leer la lista",
-    "errNoRows": "No se detectaron filas",
-    "errNoneSelected": "Selecciona al menos una fila"
   }
 }

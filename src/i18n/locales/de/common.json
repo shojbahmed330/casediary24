@@ -1279,6 +1279,8 @@
     "wizard": {
       "scanLabel": "Dokument scannen (AI)",
       "scanBtn": "Info extrahieren",
+      "scanLabel": "Dokument scannen (AI)",
+      "scanBtn": "Info extrahieren",
       "processing": "Details werden extrahiert...",
       "ocrSuccess": "Falldetails extrahiert!",
       "ocrError": "Fehler beim Extrahieren der Details aus dem Dokument",
@@ -3314,29 +3316,5 @@
       "yes": "Ja",
       "no": "Nein"
     }
-  },
-  "causeList": {
-    "title": "Terminliste aktualisieren",
-    "subtitle": "Tagesterminliste einlesen und Ordnungsnummern sowie Beschlüsse automatisch aktualisieren",
-    "step1": "1. Quelle der Liste",
-    "step2": "2. Zugeordnete Fälle",
-    "upload": "Liste hochladen (PDF / Bild)",
-    "pastePlaceholder": "Oder Listentext hier einfügen…",
-    "listDate": "Datum der Liste",
-    "parse": "Mit KI einlesen",
-    "parsed": "{{count}} Zeilen gefunden",
-    "fileRead": "Datei gelesen",
-    "matchSummary": "{{matched}} von {{total}} Zeilen passen zu Ihren Fällen",
-    "noMatch": "Kein passender Fall",
-    "fuzzy": "ungefähre Zuordnung",
-    "nextDate": "Nächster Termin",
-    "applySelected": "{{count}} Fall/Fälle aktualisieren",
-    "applied": "{{count}} Fall/Fälle aktualisiert",
-    "history": "Letzte Importe",
-    "errEmpty": "Bitte zuerst Liste hochladen oder einfügen",
-    "errRead": "Datei konnte nicht gelesen werden",
-    "errParse": "Liste konnte nicht gelesen werden",
-    "errNoRows": "Keine Zeilen erkannt",
-    "errNoneSelected": "Mindestens eine Zeile auswählen"
   }
 }
