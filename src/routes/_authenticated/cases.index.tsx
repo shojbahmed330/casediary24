@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
-import { Plus, Search, Scale, X, LayoutGrid, List, WifiOff, MousePointerSquareDashed } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Plus, Search, Scale, X, LayoutGrid, List, WifiOff, MousePointerSquareDashed, ListOrdered } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { PageHeader } from "@/components/cd/PageHeader";
 import { EmptyState } from "@/components/cd/EmptyState";
