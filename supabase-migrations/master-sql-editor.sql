@@ -1,4 +1,5 @@
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
+SET search_path = public, extensions;
 
 -- CaseDiary: combined SQL Editor migration
 -- Source: the checked-in supabase-migrations files listed below.
