@@ -3,7 +3,7 @@ services:
     name: casediary
     runtime: node
     plan: free
-    branch: main
+    branch: feat/render-supabase
     autoDeploy: true
     buildCommand: bun install --frozen-lockfile && NODE_OPTIONS=--max-old-space-size=4096 npm run build
     startCommand: node .output/server/index.mjs
