@@ -23,6 +23,8 @@ CREATE TABLE IF NOT EXISTS team_invitations (
   accepted_by UUID REFERENCES user_profiles(id) ON DELETE SET NULL,
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.team_invitations TO authenticated;
+GRANT ALL ON public.team_invitations TO service_role;
 
 CREATE INDEX IF NOT EXISTS idx_team_invitations_firm ON team_invitations(firm_id);
 CREATE INDEX IF NOT EXISTS idx_team_invitations_token ON team_invitations(invite_token);
@@ -44,6 +46,8 @@ CREATE TABLE IF NOT EXISTS member_performance (
   updated_at TIMESTAMPTZ DEFAULT NOW(),
   UNIQUE(firm_id, user_id, period_month)
 );
+GRANT SELECT ON public.member_performance TO authenticated;
+GRANT ALL ON public.member_performance TO service_role;
 
 ALTER TABLE team_invitations ENABLE ROW LEVEL SECURITY;
 ALTER TABLE member_performance ENABLE ROW LEVEL SECURITY;

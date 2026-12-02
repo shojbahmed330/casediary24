@@ -40,6 +40,8 @@ CREATE TABLE IF NOT EXISTS invoice_items (
   sort_order INTEGER DEFAULT 0,
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.invoice_items TO authenticated;
+GRANT ALL ON public.invoice_items TO service_role;
 CREATE INDEX IF NOT EXISTS idx_invoice_items_invoice ON invoice_items(invoice_id);
 
 -- ============================================================
@@ -58,6 +60,8 @@ CREATE TABLE IF NOT EXISTS payments (
   recorded_by UUID REFERENCES user_profiles(id) ON DELETE SET NULL,
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.payments TO authenticated;
+GRANT ALL ON public.payments TO service_role;
 CREATE INDEX IF NOT EXISTS idx_payments_invoice ON payments(invoice_id);
 CREATE INDEX IF NOT EXISTS idx_payments_firm_date ON payments(firm_id, payment_date DESC);
 
@@ -81,6 +85,8 @@ CREATE TABLE IF NOT EXISTS case_expenses (
   created_by UUID REFERENCES user_profiles(id) ON DELETE SET NULL,
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.case_expenses TO authenticated;
+GRANT ALL ON public.case_expenses TO service_role;
 CREATE INDEX IF NOT EXISTS idx_case_expenses_firm ON case_expenses(firm_id);
 CREATE INDEX IF NOT EXISTS idx_case_expenses_case ON case_expenses(case_id);
 
@@ -106,6 +112,8 @@ CREATE TABLE IF NOT EXISTS billing_settings (
   invoice_logo_url TEXT,
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.billing_settings TO authenticated;
+GRANT ALL ON public.billing_settings TO service_role;
 
 -- ============================================================
 -- 6. tasks: add is_billed flag (for time-log importer)
