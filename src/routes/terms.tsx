@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
+import { APP_URL } from "@/lib/supabase-config";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({
@@ -8,7 +9,7 @@ export const Route = createFileRoute("/terms")({
       { title: i18n.t("legal.terms.metaTitle") },
       { name: "description", content: i18n.t("legal.terms.sections.service.body") },
     ],
-    links: [{ rel: "canonical", href: "https://casediary.lovable.app/terms" }],
+    links: [{ rel: "canonical", href: `${APP_URL}/terms` }],
   }),
   component: TermsPage,
 });

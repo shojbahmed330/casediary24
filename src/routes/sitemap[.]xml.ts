@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { routeTree } from "@/routeTree.gen";
+import { APP_URL } from "@/lib/supabase-config";
 
-const BASE_URL = "https://casediary.lovable.app";
+const BASE_URL = APP_URL;
 
 interface SitemapEntry {
   path: string;

@@ -18,6 +18,7 @@ import { ErrorBoundary } from "@/components/error/ErrorBoundary";
 import { ImpersonationBanner } from "@/components/superadmin/ImpersonationBanner";
 import { TrialBanner } from "@/components/settings/TrialBanner";
 import { registerProductionSW } from "@/utils/registerSW";
+import { SUPABASE_URL } from "@/lib/supabase-config";
 import "@/i18n";
 
 function NotFoundComponent() {
@@ -110,8 +111,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/icons/icon-192.png", type: "image/png" },
       { rel: "apple-touch-icon", href: "/icons/icon-192.png" },
       { rel: "apple-touch-icon", sizes: "152x152", href: "/icons/icon-152.png" },
-      { rel: "dns-prefetch", href: "https://jkvsclmllkxpzpcvmhyt.supabase.co" },
-      { rel: "preconnect", href: "https://jkvsclmllkxpzpcvmhyt.supabase.co", crossOrigin: "anonymous" },
+      { rel: "dns-prefetch", href: SUPABASE_URL },
+      { rel: "preconnect", href: SUPABASE_URL, crossOrigin: "anonymous" },
     ],
   }),
   shellComponent: RootShell,

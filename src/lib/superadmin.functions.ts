@@ -1,8 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
-
-const SUPABASE_URL = "https://jkvsclmllkxpzpcvmhyt.supabase.co";
+import { SUPABASE_URL } from "./supabase-config";
 
 function getSupabaseAdmin() {
   const serviceKey = process.env.CASEDIARY_SUPABASE_SERVICE_ROLE_KEY;

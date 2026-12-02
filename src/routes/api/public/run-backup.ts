@@ -1,23 +1,38 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
-
-const SUPABASE_URL = "https://jkvsclmllkxpzpcvmhyt.supabase.co";
+import { SUPABASE_URL } from "@/lib/supabase-config";
 
 // Firm-scoped tables snapshotted per backup. Kept in sync with settings.backup.tsx.
 const TABLES = [
   "firm_profiles", "user_profiles", "clients", "cases", "court_dates",
-  "tasks", "documents", "client_documents", "invoices", "invoice_items",
-  "expenses", "payments", "activity_log", "notifications", "email_templates",
+  "tasks", "client_documents", "invoices", "invoice_items",
+  "case_expenses", "payments", "activity_log", "notifications",
   "voice_notes", "ai_conversations", "firm_settings", "subscriptions",
 ] as const;
 
 type SB = ReturnType<typeof createClient<any, any, any>>;
 
+async function selectFirmRows(
+  sb: SB,
+  table: string,
+  firmId: string,
+): Promise<{ data: any[] | null; error: any }> {
+  if (table === "firm_profiles") return sb.from(table).select("*").eq("id", firmId);
+  if (table === "user_profiles") return sb.from(table).select("*").eq("firm_id", firmId);
+  if (table === "invoice_items") {
+    const { data: invoices } = await sb.from("invoices").select("id").eq("firm_id", firmId);
+    const ids = (invoices ?? []).map((r: { id: string }) => r.id);
+    if (!ids.length) return { data: [], error: null };
+    return sb.from(table).select("*").in("invoice_id", ids);
+  }
+  return sb.from(table).select("*").eq("firm_id", firmId);
+}
+
 async function snapshotFirm(sb: SB, firmId: string) {
   const tables: Record<string, unknown[]> = {};
   let rowCount = 0;
   for (const t of TABLES) {
-    const { data, error } = await sb.from(t).select("*").eq("firm_id", firmId);
+    const { data, error } = await selectFirmRows(sb, t, firmId);
     if (error) { tables[t] = []; continue; }
     tables[t] = data ?? [];
     rowCount += (data ?? []).length;

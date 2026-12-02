@@ -167,26 +167,28 @@ async function ensureFirmForUser(
       };
     }
     const defaultFirmName = (fullName?.trim() || email?.split("@")[0] || "My") + "'s Firm";
-    const { data: firm, error: fErr } = await supabase
-      .from("firm_profiles")
-      .insert({ name: defaultFirmName })
-      .select("id, name")
-      .single();
-    if (fErr || !firm) return null;
+    // RPC bypasses RLS safely; direct insert+select would fail the firm SELECT
+    // policy because the user is not linked to the new firm yet.
+    const { data: newFirmId, error: fErr } = await supabase.rpc("create_firm", {
+      p_name: defaultFirmName,
+    });
+    if (fErr || !newFirmId) return null;
+    const firmId = newFirmId as string;
     if (existing) {
       await supabase
         .from("user_profiles")
-        .update({ firm_id: firm.id })
+        .update({ firm_id: firmId })
         .eq("id", userId);
     } else {
-      await supabase.from("user_profiles").insert({
+      await supabase.from("user_profiles").upsert({
         id: userId,
-        firm_id: firm.id,
+        firm_id: firmId,
         full_name: fullName || email?.split("@")[0] || "",
+        email,
         role: "owner",
-      });
+      }, { onConflict: "id" });
     }
-    return { firm_id: firm.id, firm_name: firm.name };
+    return { firm_id: firmId, firm_name: defaultFirmName };
   } catch {
     return null;
   }
@@ -425,47 +427,52 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const userId = signUp.user?.id;
     if (!userId) return;
 
+    if (!signUp.session) {
+      throw new Error(
+        "Email confirmation is enabled. Confirm your email, then log in. " +
+          "For instant signup, disable email confirmation in Supabase Auth settings.",
+      );
+    }
+
     let firmId: string | null = null;
     if (d.invite_code) {
-      const { data: firm, error: fErr } = await sb
-        .from("firm_profiles")
-        .select("id")
-        .eq("invite_code", d.invite_code.toUpperCase())
-        .maybeSingle();
+      // RPC is used instead of a permissive firm_profiles SELECT policy.
+      const { data: firmRows, error: fErr } = await sb.rpc("get_firm_by_invite_code", {
+        p_code: d.invite_code.toUpperCase(),
+      });
+      const firm = Array.isArray(firmRows) ? firmRows[0] : firmRows;
       if (fErr || !firm) throw new Error(i18n.t("auth.invalidInvite"));
       firmId = firm.id;
     } else if (d.firm_name) {
-      const { data: firm, error: fErr } = await sb
-        .from("firm_profiles")
-        .insert({
-          name: d.firm_name,
-          primary_court: d.primary_court,
-          address: d.office_address,
-          phone: d.office_phone,
-          practice_areas: d.practice_areas,
-        })
-        .select("id")
-        .single();
-      if (fErr) throw fErr;
-      firmId = firm.id;
+      const { data: newFirmId, error: fErr } = await sb.rpc("create_firm", {
+        p_name: d.firm_name,
+        p_primary_court: d.primary_court ?? null,
+        p_office_address: d.office_address ?? null,
+        p_office_phone: d.office_phone ?? null,
+        p_practice_areas: d.practice_areas ?? [],
+      });
+      if (fErr || !newFirmId) throw fErr ?? new Error("Could not create firm");
+      firmId = newFirmId as string;
     }
 
-    const { error: pErr } = await sb.from("user_profiles").insert({
+    // The signup trigger already creates a minimal user_profiles row, so upsert
+    // (not insert) is required here.
+    const { error: pErr } = await sb.from("user_profiles").upsert({
       id: userId,
       firm_id: firmId,
       full_name: d.full_name,
+      email: d.email,
       phone: d.phone,
       role: d.role,
       avatar_url: d.avatar_url ?? null,
       bar_council_id: d.bar_council_id,
       years_experience: d.years_experience,
-      practice_areas: d.practice_areas,
       notification_sms: d.notification_sms ?? true,
       notification_app: d.notification_app ?? true,
       notification_task: d.notification_task ?? true,
       notification_payment: d.notification_payment ?? true,
       onboarding_completed: false,
-    });
+    }, { onConflict: "id" });
     if (pErr) throw pErr;
   };
 

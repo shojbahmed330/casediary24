@@ -12,4 +12,6 @@ export default defineConfig({
   tanstackStart: {
     server: { entry: "server" },
   },
+  // Render runs a Node web service, not a Cloudflare Worker.
+  nitro: { preset: "node-server" },
 });

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { APP_URL } from "@/lib/supabase-config";
 
 type Body = { dataUrl?: string; name?: string; lang?: string };
 
@@ -44,7 +45,7 @@ export const Route = createFileRoute("/api/ocr-image")({
             headers: {
               "Content-Type": "application/json",
               Authorization: `Bearer ${key}`,
-              "HTTP-Referer": "https://casediary.lovable.app",
+              "HTTP-Referer": `${APP_URL}`,
               "X-Title": "CaseDiary OCR",
             },
             body: JSON.stringify({

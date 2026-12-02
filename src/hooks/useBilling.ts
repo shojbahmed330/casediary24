@@ -629,14 +629,20 @@ export function usePublicInvoice(token: string | undefined) {
         .maybeSingle();
       const { data: firm } = await supabase
         .from("firm_profiles")
-        .select("name,address,phone")
+        .select("name,office_address,office_phone")
         .eq("id", (inv as InvoiceRow).firm_id)
         .maybeSingle();
       return {
         invoice: inv as InvoiceRow,
         items: (items ?? []) as InvoiceItemRow[],
         settings: (settings ?? null) as BillingSettingsRow | null,
-        firm: firm as { name: string; address: string | null; phone: string | null } | null,
+        firm: firm
+          ? {
+              name: (firm as any).name,
+              address: (firm as any).office_address ?? null,
+              phone: (firm as any).office_phone ?? null,
+            }
+          : null,
       };
     },
   });
@@ -652,11 +658,18 @@ export function useFirmProfile() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("firm_profiles")
-        .select("id,name,address,phone,primary_court")
+        .select("id,name,office_address,office_phone,primary_court")
         .eq("id", user!.firm_id!)
         .maybeSingle();
       if (error) throw error;
-      return data as { id: string; name: string; address: string | null; phone: string | null; primary_court: string | null } | null;
+      if (!data) return null;
+      return {
+        id: (data as any).id as string,
+        name: (data as any).name as string,
+        address: ((data as any).office_address as string | null) ?? null,
+        phone: ((data as any).office_phone as string | null) ?? null,
+        primary_court: ((data as any).primary_court as string | null) ?? null,
+      };
     },
   });
 }

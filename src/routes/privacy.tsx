@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
+import { APP_URL } from "@/lib/supabase-config";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
@@ -8,7 +9,7 @@ export const Route = createFileRoute("/privacy")({
       { title: i18n.t("legal.privacy.metaTitle") },
       { name: "description", content: i18n.t("legal.privacy.sections.collection.body") },
     ],
-    links: [{ rel: "canonical", href: "https://casediary.lovable.app/privacy" }],
+    links: [{ rel: "canonical", href: `${APP_URL}/privacy` }],
   }),
   component: PrivacyPage,
 });

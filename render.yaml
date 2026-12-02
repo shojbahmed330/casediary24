@@ -1,0 +1,47 @@
+services:
+  - type: web
+    name: casediary
+    runtime: node
+    plan: free
+    branch: main
+    autoDeploy: true
+    buildCommand: bun install --frozen-lockfile && NODE_OPTIONS=--max-old-space-size=4096 npm run build
+    startCommand: node .output/server/index.mjs
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.1
+      - key: BUN_VERSION
+        value: 1.4.5
+      - key: NITRO_PRESET
+        value: node-server
+      - key: NODE_ENV
+        value: production
+      - key: APP_URL
+        sync: false
+      - key: VITE_APP_URL
+        sync: false
+      - key: SUPABASE_URL
+        value: https://grthuxfkdnrxtebryyvo.supabase.co
+      - key: VITE_SUPABASE_URL
+        value: https://grthuxfkdnrxtebryyvo.supabase.co
+      - key: SUPABASE_ANON_KEY
+        value: sb_publishable_VNhF-HKJUZZoqDWD0xAfeQ_VQWLV09v
+      - key: VITE_SUPABASE_ANON_KEY
+        value: sb_publishable_VNhF-HKJUZZoqDWD0xAfeQ_VQWLV09v
+      - key: CASEDIARY_SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM
+        sync: false
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: VAPID_SUBJECT
+        sync: false
+      - key: BACKUP_CRON_SECRET
+        sync: false

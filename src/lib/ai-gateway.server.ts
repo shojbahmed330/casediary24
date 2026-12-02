@@ -1,4 +1,5 @@
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
+import { APP_URL } from "./supabase-config";
 
 /**
  * OpenRouter provider. We keep the function name for backwards-compat with
@@ -10,7 +11,7 @@ export function createLovableAiGatewayProvider(apiKey: string) {
     baseURL: "https://openrouter.ai/api/v1",
     headers: {
       Authorization: `Bearer ${apiKey}`,
-      "HTTP-Referer": "https://casediary.lovable.app",
+      "HTTP-Referer": APP_URL,
       "X-Title": "CaseDiary",
     },
   });
