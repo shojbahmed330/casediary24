@@ -610,39 +610,17 @@ export function usePublicInvoice(token: string | undefined) {
     queryKey: ["public-invoice", token],
     enabled: !!token,
     queryFn: async () => {
-      const { data: inv, error } = await supabase
-        .from("invoices")
-        .select("*, client:clients(id,full_name,phone,email,address), case:cases(id,case_title,case_number)")
-        .eq("share_token", token!)
-        .maybeSingle();
+      // Anonymous users cannot read clients / firm_profiles / billing_settings
+      // directly (RLS). The SECURITY DEFINER RPC returns only the invoice that
+      // matches the share token, plus its header data.
+      const { data, error } = await supabase.rpc("get_public_invoice", { p_token: token! });
       if (error) throw error;
-      if (!inv) return null;
-      const { data: items } = await supabase
-        .from("invoice_items")
-        .select("*")
-        .eq("invoice_id", (inv as InvoiceRow).id)
-        .order("sort_order");
-      const { data: settings } = await supabase
-        .from("billing_settings")
-        .select("*")
-        .eq("firm_id", (inv as InvoiceRow).firm_id)
-        .maybeSingle();
-      const { data: firm } = await supabase
-        .from("firm_profiles")
-        .select("name,office_address,office_phone")
-        .eq("id", (inv as InvoiceRow).firm_id)
-        .maybeSingle();
-      return {
-        invoice: inv as InvoiceRow,
-        items: (items ?? []) as InvoiceItemRow[],
-        settings: (settings ?? null) as BillingSettingsRow | null,
-        firm: firm
-          ? {
-              name: (firm as any).name,
-              address: (firm as any).office_address ?? null,
-              phone: (firm as any).office_phone ?? null,
-            }
-          : null,
+      if (!data) return null;
+      return data as {
+        invoice: InvoiceRow;
+        items: InvoiceItemRow[];
+        settings: BillingSettingsRow | null;
+        firm: { name: string; address: string | null; phone: string | null } | null;
       };
     },
   });
