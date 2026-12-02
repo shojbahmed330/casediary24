@@ -76,12 +76,12 @@ async function processInvoiceReminders(
   try { await supabase.rpc("mark_overdue_invoices", { p_firm_id: firmId }); } catch { /* ignore */ }
   const { data } = await supabase
     .from("invoices")
-    .select("id, total_amount, clients(full_name, phone)")
+    .select("id, amount, clients(full_name, phone)")
     .eq("firm_id", firmId)
     .eq("status", "overdue")
     .is("reminder_sent_at", null);
   const rows = (data ?? []) as unknown as Array<{
-    id: string; total_amount: number;
+    id: string; amount: number;
     clients: { full_name: string; phone: string | null } | null;
   }>;
   for (const inv of rows) {
@@ -92,7 +92,7 @@ async function processInvoiceReminders(
         recipientId: userId,
         type: "invoice_overdue",
         title: i18n.t("notifications.inApp.invoiceOverdue"),
-        body: `${inv.clients?.full_name ?? ""} — ${formatLocaleCurrency(inv.total_amount)}`,
+        body: `${inv.clients?.full_name ?? ""} — ${formatLocaleCurrency(inv.amount)}`,
         entityType: "invoice",
         entityId: inv.id,
         actionUrl: `/billing/${inv.id}`,
@@ -103,7 +103,7 @@ async function processInvoiceReminders(
       if (await claimDispatch(smsKey, inv.clients.phone)) {
         const msg = renderSmsTemplate(settings.sms_invoice_template, {
           name: inv.clients.full_name,
-          amount: formatLocaleCurrency(inv.total_amount),
+          amount: formatLocaleCurrency(inv.amount),
           invoice: inv.id.slice(0, 8),
         });
         const r = await sendSms(inv.clients.phone, msg);

@@ -53,6 +53,7 @@ import { Route as AuthenticatedSuperadminIndexRouteImport } from './routes/_auth
 import { Route as AuthenticatedSettingsIndexRouteImport } from './routes/_authenticated/settings.index'
 import { Route as AuthenticatedClientsIndexRouteImport } from './routes/_authenticated/clients.index'
 import { Route as AuthenticatedCasesIndexRouteImport } from './routes/_authenticated/cases.index'
+import { Route as AuthenticatedBillingIndexRouteImport } from './routes/_authenticated/billing.index'
 import { Route as PortalInviteTokenRouteImport } from './routes/portal.invite.$token'
 import { Route as PortalAppMessagesRouteImport } from './routes/portal._app.messages'
 import { Route as PortalAppInvoicesRouteImport } from './routes/portal._app.invoices'
@@ -319,6 +320,12 @@ const AuthenticatedCasesIndexRoute = AuthenticatedCasesIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedCasesRoute,
 } as any)
+const AuthenticatedBillingIndexRoute =
+  AuthenticatedBillingIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedBillingRoute,
+  } as any)
 const PortalInviteTokenRoute = PortalInviteTokenRouteImport.update({
   id: '/invite/$token',
   path: '/invite/$token',
@@ -648,6 +655,7 @@ export interface FileRoutesByFullPath {
   '/portal/invoices': typeof PortalAppInvoicesRoute
   '/portal/messages': typeof PortalAppMessagesRoute
   '/portal/invite/$token': typeof PortalInviteTokenRoute
+  '/billing/': typeof AuthenticatedBillingIndexRoute
   '/cases/': typeof AuthenticatedCasesIndexRoute
   '/clients/': typeof AuthenticatedClientsIndexRoute
   '/settings/': typeof AuthenticatedSettingsIndexRoute
@@ -668,7 +676,6 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/verify-email': typeof VerifyEmailRoute
   '/ai-assistant': typeof AuthenticatedAiAssistantRouteWithChildren
-  '/billing': typeof AuthenticatedBillingRouteWithChildren
   '/calendar': typeof AuthenticatedCalendarRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/documents': typeof AuthenticatedDocumentsRouteWithChildren
@@ -730,6 +737,7 @@ export interface FileRoutesByTo {
   '/portal/invoices': typeof PortalAppInvoicesRoute
   '/portal/messages': typeof PortalAppMessagesRoute
   '/portal/invite/$token': typeof PortalInviteTokenRoute
+  '/billing': typeof AuthenticatedBillingIndexRoute
   '/cases': typeof AuthenticatedCasesIndexRoute
   '/clients': typeof AuthenticatedClientsIndexRoute
   '/settings': typeof AuthenticatedSettingsIndexRoute
@@ -820,6 +828,7 @@ export interface FileRoutesById {
   '/portal/_app/invoices': typeof PortalAppInvoicesRoute
   '/portal/_app/messages': typeof PortalAppMessagesRoute
   '/portal/invite/$token': typeof PortalInviteTokenRoute
+  '/_authenticated/billing/': typeof AuthenticatedBillingIndexRoute
   '/_authenticated/cases/': typeof AuthenticatedCasesIndexRoute
   '/_authenticated/clients/': typeof AuthenticatedClientsIndexRoute
   '/_authenticated/settings/': typeof AuthenticatedSettingsIndexRoute
@@ -909,6 +918,7 @@ export interface FileRouteTypes {
     | '/portal/invoices'
     | '/portal/messages'
     | '/portal/invite/$token'
+    | '/billing/'
     | '/cases/'
     | '/clients/'
     | '/settings/'
@@ -929,7 +939,6 @@ export interface FileRouteTypes {
     | '/terms'
     | '/verify-email'
     | '/ai-assistant'
-    | '/billing'
     | '/calendar'
     | '/dashboard'
     | '/documents'
@@ -991,6 +1000,7 @@ export interface FileRouteTypes {
     | '/portal/invoices'
     | '/portal/messages'
     | '/portal/invite/$token'
+    | '/billing'
     | '/cases'
     | '/clients'
     | '/settings'
@@ -1080,6 +1090,7 @@ export interface FileRouteTypes {
     | '/portal/_app/invoices'
     | '/portal/_app/messages'
     | '/portal/invite/$token'
+    | '/_authenticated/billing/'
     | '/_authenticated/cases/'
     | '/_authenticated/clients/'
     | '/_authenticated/settings/'
@@ -1426,6 +1437,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCasesIndexRouteImport
       parentRoute: typeof AuthenticatedCasesRoute
     }
+    '/_authenticated/billing/': {
+      id: '/_authenticated/billing/'
+      path: '/'
+      fullPath: '/billing/'
+      preLoaderRoute: typeof AuthenticatedBillingIndexRouteImport
+      parentRoute: typeof AuthenticatedBillingRoute
+    }
     '/portal/invite/$token': {
       id: '/portal/invite/$token'
       path: '/invite/$token'
@@ -1746,10 +1764,12 @@ const AuthenticatedAiAssistantRouteWithChildren =
 
 interface AuthenticatedBillingRouteChildren {
   AuthenticatedBillingInvoiceIdRoute: typeof AuthenticatedBillingInvoiceIdRoute
+  AuthenticatedBillingIndexRoute: typeof AuthenticatedBillingIndexRoute
 }
 
 const AuthenticatedBillingRouteChildren: AuthenticatedBillingRouteChildren = {
   AuthenticatedBillingInvoiceIdRoute: AuthenticatedBillingInvoiceIdRoute,
+  AuthenticatedBillingIndexRoute: AuthenticatedBillingIndexRoute,
 }
 
 const AuthenticatedBillingRouteWithChildren =
