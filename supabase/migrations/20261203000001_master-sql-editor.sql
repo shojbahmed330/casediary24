@@ -1,3 +1,5 @@
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
 -- CaseDiary: combined SQL Editor migration
 -- Source: the checked-in supabase-migrations files listed below.
 -- IMPORTANT: This is a one-time initial install bundle, not a safe rerun script.
